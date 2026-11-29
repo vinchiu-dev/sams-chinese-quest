@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "updated": "2026-11-16",
+  "version": 9,
+  "updated": "2026-11-29",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -3150,6 +3150,88 @@
           ]
         }
       ]
+    },
+    {
+      "id": "mika-good-friend",
+      "title": "My Good Friend",
+      "subtitle": "他是我的好朋友 — Mika and Wang Xiaotian",
+      "words": [
+        {
+          "hanzi": "朋友",
+          "pinyin": "péngyou",
+          "en": "friend",
+          "emoji": "🤝",
+          "phrases": [
+            {
+              "en": "my friend",
+              "pinyin": "wǒ de péngyou",
+              "hanzi": "我的朋友"
+            }
+          ]
+        },
+        {
+          "hanzi": "好朋友",
+          "pinyin": "hǎo péngyou",
+          "en": "good friend / best friend",
+          "emoji": "👫",
+          "phrases": [
+            {
+              "en": "He is my good friend.",
+              "pinyin": "Tā shì wǒ de hǎo péngyou.",
+              "hanzi": "他是我的好朋友。"
+            }
+          ]
+        },
+        {
+          "hanzi": "每天",
+          "pinyin": "měitiān",
+          "en": "every day",
+          "emoji": "📅",
+          "phrases": [
+            {
+              "en": "every day",
+              "pinyin": "měitiān",
+              "hanzi": "每天"
+            },
+            {
+              "en": "I play every day.",
+              "pinyin": "Wǒ měitiān wán.",
+              "hanzi": "我每天玩。"
+            }
+          ]
+        },
+        {
+          "hanzi": "东西",
+          "pinyin": "dōngxi",
+          "en": "thing / stuff",
+          "emoji": "📦",
+          "phrases": [
+            {
+              "en": "lots of things",
+              "pinyin": "hěn duō dōngxi",
+              "hanzi": "很多东西"
+            },
+            {
+              "en": "He eats a lot every day.",
+              "pinyin": "Tā měitiān chī hěn duō dōngxi.",
+              "hanzi": "他每天吃很多东西。"
+            }
+          ]
+        },
+        {
+          "hanzi": "王小天",
+          "pinyin": "Wáng Xiǎotiān",
+          "en": "Wang Xiaotian (Mika's friend's full name)",
+          "emoji": "👦",
+          "phrases": [
+            {
+              "en": "His name is Wang Xiaotian.",
+              "pinyin": "Tā jiào Wáng Xiǎotiān.",
+              "hanzi": "他叫王小天。"
+            }
+          ]
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -3326,6 +3408,9 @@
     ],
     "tallteacher": [
       "mika-tall-teacher"
+    ],
+    "goodfriend": [
+      "mika-good-friend"
     ]
   },
   "sentences": [
@@ -5554,6 +5639,42 @@
       "pinyin": "Wǒ de zhīzhū yǒu bā zhī jiǎo, jiǎo hěn cháng.",
       "hanzi": "我的蜘蛛有八只脚，脚很长。",
       "tag": "tallteacher"
+    },
+    {
+      "en": "My name is Mika. His name is Wang Xiaotian.",
+      "pinyin": "Wǒ jiào Mǐkǎ. Tā jiào Wáng Xiǎotiān.",
+      "hanzi": "我叫米卡。他叫王小天。",
+      "tag": "goodfriend"
+    },
+    {
+      "en": "He is my good friend.",
+      "pinyin": "Tā shì wǒ de hǎo péngyou.",
+      "hanzi": "他是我的好朋友。",
+      "tag": "goodfriend"
+    },
+    {
+      "en": "He eats a lot every day.",
+      "pinyin": "Tā měitiān chī hěn duō dōngxi.",
+      "hanzi": "他每天吃很多东西。",
+      "tag": "goodfriend"
+    },
+    {
+      "en": "I drink milk every day.",
+      "pinyin": "Wǒ měitiān hē niúnǎi.",
+      "hanzi": "我每天喝牛奶。",
+      "tag": "goodfriend"
+    },
+    {
+      "en": "My good friend likes to play games.",
+      "pinyin": "Wǒ de hǎo péngyou xǐhuan wán yóuxì.",
+      "hanzi": "我的好朋友喜欢玩游戏。",
+      "tag": "goodfriend"
+    },
+    {
+      "en": "Grandpa is my good friend!",
+      "pinyin": "Yéye shì wǒ de hǎo péngyou!",
+      "hanzi": "爷爷是我的好朋友！",
+      "tag": "goodfriend"
     }
   ]
 }
