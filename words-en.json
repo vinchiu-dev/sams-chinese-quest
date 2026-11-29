@@ -1,6 +1,6 @@
 {
- "version": 23,
- "updated": "2026-11-28",
+ "version": 24,
+ "updated": "2026-11-29",
  "lists": [
   {
    "id": "en-starter-1",
@@ -3609,6 +3609,36 @@
      "definition": "protecting nature so it can last",
      "example": "Conservation helped bison come back from almost disappearing.",
      "emoji": "🌱"
+    },
+    {
+     "word": "lever",
+     "definition": "A stiff bar that rests on a point and helps you lift heavy things.",
+     "example": "I used a ruler as a lever to lift the book.",
+     "emoji": "🪵"
+    },
+    {
+     "word": "fulcrum",
+     "definition": "The point a lever rests and turns on.",
+     "example": "The pencil was the fulcrum under my ruler.",
+     "emoji": "🔺"
+    },
+    {
+     "word": "wedge",
+     "definition": "A shape thick at one end and thin at the other, used to split or lift things.",
+     "example": "An axe blade is a wedge.",
+     "emoji": "🪓"
+    },
+    {
+     "word": "pulley",
+     "definition": "A wheel with a rope over it that helps you lift things by pulling down.",
+     "example": "The flag goes up the pole on a pulley.",
+     "emoji": "🏗️"
+    },
+    {
+     "word": "axle",
+     "definition": "The rod in the middle that a wheel turns around.",
+     "example": "The toy car's wheels spin on an axle.",
+     "emoji": "🛞"
     }
    ]
   }
