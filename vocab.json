@@ -1,6 +1,6 @@
 {
-  "version": 9,
-  "updated": "2026-11-29",
+  "version": 10,
+  "updated": "2026-12-02",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -3232,6 +3232,85 @@
           ]
         }
       ]
+    },
+    {
+      "id": "breakfast-and-lunch",
+      "title": "Breakfast and Lunch",
+      "subtitle": "他每天早上七点吃早饭 — Xiaotian's mealtimes",
+      "words": [
+        {
+          "hanzi": "早上",
+          "pinyin": "zǎoshang",
+          "en": "morning",
+          "emoji": "🌅",
+          "phrases": [
+            {
+              "en": "in the morning at seven",
+              "pinyin": "zǎoshang qī diǎn",
+              "hanzi": "早上七点"
+            },
+            {
+              "en": "every morning",
+              "pinyin": "měitiān zǎoshang",
+              "hanzi": "每天早上"
+            }
+          ]
+        },
+        {
+          "hanzi": "早饭",
+          "pinyin": "zǎofàn",
+          "en": "breakfast",
+          "emoji": "🥣",
+          "phrases": [
+            {
+              "en": "eat breakfast",
+              "pinyin": "chī zǎofàn",
+              "hanzi": "吃早饭"
+            },
+            {
+              "en": "He eats breakfast at seven every morning.",
+              "pinyin": "Tā měitiān zǎoshang qī diǎn chī zǎofàn.",
+              "hanzi": "他每天早上七点吃早饭。"
+            }
+          ]
+        },
+        {
+          "hanzi": "中午",
+          "pinyin": "zhōngwǔ",
+          "en": "noon / midday",
+          "emoji": "☀️",
+          "phrases": [
+            {
+              "en": "twelve o'clock noon",
+              "pinyin": "zhōngwǔ shí'èr diǎn",
+              "hanzi": "中午十二点"
+            },
+            {
+              "en": "He eats lunch at twelve noon every day.",
+              "pinyin": "Tā měitiān zhōngwǔ shí'èr diǎn chī wǔfàn.",
+              "hanzi": "他每天中午十二点吃午饭。"
+            }
+          ]
+        },
+        {
+          "hanzi": "半",
+          "pinyin": "bàn",
+          "en": "half (half past)",
+          "emoji": "🕢",
+          "phrases": [
+            {
+              "en": "half past seven",
+              "pinyin": "qī diǎn bàn",
+              "hanzi": "七点半"
+            },
+            {
+              "en": "seven thirty in the morning",
+              "pinyin": "zǎoshang qī diǎn bàn",
+              "hanzi": "早上七点半"
+            }
+          ]
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -3411,6 +3490,9 @@
     ],
     "goodfriend": [
       "mika-good-friend"
+    ],
+    "meals": [
+      "breakfast-and-lunch"
     ]
   },
   "sentences": [
@@ -5675,6 +5757,42 @@
       "pinyin": "Yéye shì wǒ de hǎo péngyou!",
       "hanzi": "爷爷是我的好朋友！",
       "tag": "goodfriend"
+    },
+    {
+      "en": "He eats breakfast at seven every morning.",
+      "pinyin": "Tā měitiān zǎoshang qī diǎn chī zǎofàn.",
+      "hanzi": "他每天早上七点吃早饭。",
+      "tag": "meals"
+    },
+    {
+      "en": "He eats lunch at twelve noon every day.",
+      "pinyin": "Tā měitiān zhōngwǔ shí'èr diǎn chī wǔfàn.",
+      "hanzi": "他每天中午十二点吃午饭。",
+      "tag": "meals"
+    },
+    {
+      "en": "I get up at seven thirty in the morning.",
+      "pinyin": "Wǒ zǎoshang qī diǎn bàn qǐchuáng.",
+      "hanzi": "我早上七点半起床。",
+      "tag": "meals"
+    },
+    {
+      "en": "I drink milk for breakfast.",
+      "pinyin": "Wǒ zǎofàn hē niúnǎi.",
+      "hanzi": "我早饭喝牛奶。",
+      "tag": "meals"
+    },
+    {
+      "en": "What time do you eat lunch?",
+      "pinyin": "Nǐ zhōngwǔ jǐ diǎn chī wǔfàn?",
+      "hanzi": "你中午几点吃午饭？",
+      "tag": "meals"
+    },
+    {
+      "en": "My tarantula doesn't eat breakfast!",
+      "pinyin": "Wǒ de zhīzhū bù chī zǎofàn!",
+      "hanzi": "我的蜘蛛不吃早饭！",
+      "tag": "meals"
     }
   ]
 }
