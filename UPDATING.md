@@ -1,5 +1,9 @@
 # Sam's Chinese Quest — how updates work
 
+> **Superseded by [AGENTS.md](AGENTS.md)** (full guide for AI agents) and the skills in
+> `.agents/skills/`. Kept for history. Use `git push` from a fresh clone; never put a
+> token in any file.
+
 This repo hosts a kids' Mandarin review app (GitHub Pages) for a child learning
 pinyin + English only (no written characters shown).
 
