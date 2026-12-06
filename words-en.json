@@ -1,6 +1,6 @@
 {
- "version": 24,
- "updated": "2026-11-29",
+ "version": 25,
+ "updated": "2026-12-06",
  "lists": [
   {
    "id": "en-starter-1",
@@ -3639,6 +3639,54 @@
      "definition": "The rod in the middle that a wheel turns around.",
      "example": "The toy car's wheels spin on an axle.",
      "emoji": "🛞"
+    },
+    {
+     "word": "merchant",
+     "definition": "a person whose job is buying and selling things",
+     "example": "The merchant sold hats and headbands at her wagon.",
+     "emoji": "🧑‍🌾"
+    },
+    {
+     "word": "exchange",
+     "definition": "to give one thing and get something else in return",
+     "example": "You exchange coins for a headband.",
+     "emoji": "🔄"
+    },
+    {
+     "word": "purchase",
+     "definition": "to buy something with money",
+     "example": "I want to purchase the red cap.",
+     "emoji": "🛍️"
+    },
+    {
+     "word": "bargain",
+     "definition": "a good deal: something you get for a fair, low price",
+     "example": "A cap for a few coins was a bargain.",
+     "emoji": "🏷️"
+    },
+    {
+     "word": "supply",
+     "definition": "the amount of something that is ready to sell or use",
+     "example": "The shop has a big supply of caps.",
+     "emoji": "📦"
+    },
+    {
+     "word": "concave",
+     "definition": "curved inward, like the inside of a bowl or a spoon",
+     "example": "The inside of a spoon is concave, so your face looks upside down.",
+     "emoji": "🥄"
+    },
+    {
+     "word": "convex",
+     "definition": "curved outward, like the back of a spoon or a ball",
+     "example": "A car side mirror can be convex to show a wide view.",
+     "emoji": "🚗"
+    },
+    {
+     "word": "refract",
+     "definition": "to bend light as it passes from one clear thing into another",
+     "example": "Water can refract light, so a straw looks bent.",
+     "emoji": "🔍"
     }
    ]
   }
