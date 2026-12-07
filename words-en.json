@@ -1,6 +1,6 @@
 {
- "version": 25,
- "updated": "2026-12-06",
+ "version": 26,
+ "updated": "2026-12-07",
  "lists": [
   {
    "id": "en-starter-1",
@@ -3687,6 +3687,36 @@
      "definition": "to bend light as it passes from one clear thing into another",
      "example": "Water can refract light, so a straw looks bent.",
      "emoji": "🔍"
+    },
+    {
+     "word": "strenuous",
+     "definition": "needing a lot of effort and energy",
+     "example": "Riding the fan bike is strenuous.",
+     "emoji": "🚴"
+    },
+    {
+     "word": "endurance",
+     "definition": "the power to keep going for a long time",
+     "example": "Practice gives you more endurance for long bike rides.",
+     "emoji": "⏱️"
+    },
+    {
+     "word": "adapt",
+     "definition": "to change so you fit a new or harder job",
+     "example": "Your muscles adapt when you exercise.",
+     "emoji": "🔄"
+    },
+    {
+     "word": "intense",
+     "definition": "very strong, with a lot of force or effort",
+     "example": "The sprint was intense.",
+     "emoji": "🔥"
+    },
+    {
+     "word": "pulse",
+     "definition": "the beat you can feel when your heart pushes blood through your body",
+     "example": "I felt my pulse on my wrist.",
+     "emoji": "💓"
     }
    ]
   }
