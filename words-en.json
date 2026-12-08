@@ -1,6 +1,6 @@
 {
- "version": 26,
- "updated": "2026-12-07",
+ "version": 27,
+ "updated": "2026-12-08",
  "lists": [
   {
    "id": "en-starter-1",
@@ -3717,6 +3717,18 @@
      "definition": "the beat you can feel when your heart pushes blood through your body",
      "example": "I felt my pulse on my wrist.",
      "emoji": "💓"
+    },
+    {
+     "word": "shackled",
+     "definition": "held in place with chains or cuffs so you cannot move away",
+     "example": "The giant was shackled with heavy chains between two stone pillars.",
+     "emoji": "⛓️"
+    },
+    {
+     "word": "successive",
+     "definition": "coming one right after another, with no break in between",
+     "example": "The Fimbulwinter was three successive winters with no summer in between.",
+     "emoji": "🔁"
     }
    ]
   }
