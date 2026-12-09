@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Why Does the Moon Change Shape?</title>
 </head>
 <body>
@@ -102,6 +103,25 @@ ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: gr
 }
 @media print { .ill { padding: 6px; margin: 10px 0; } .ill svg { max-width: 74%; margin: 0 auto; } .panel { padding: 12px 16px; margin: 10px 0; } body { font-size: 11.5pt; } .wrap { padding-inline: 0; max-width: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* Tap-to-pronounce vocab (SKILL v2.15, 2026-12-09): tap a highlighted word or Word Bank word to hear it */
+.ds-say { cursor: pointer; -webkit-tap-highlight-color: rgba(255, 138, 31, .25); touch-action: manipulation; }
+.ds-say:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; border-radius: 4px; }
+/* speaker cue: inline SVG so it looks the same on every device (no emoji font needed) */
+.ds-spk { display: inline-block; width: .68em; height: .68em; margin-left: .2em; vertical-align: -.02em; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231E2433'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7' fill='none' stroke='%231E2433' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%231E2433' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.word .ds-spk, .chip.ds-say .ds-spk { display: inline-block; width: .75em; height: .75em; } /* beat .word span { display: block } */
+button.ds-def .ds-spk { width: .95em; height: .95em; margin-left: 0; }
+button.ds-def { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 1px 9px; border: 2px solid var(--line, #E6E1D6); border-radius: 999px; background: #fff; font: inherit; font-size: .78rem; color: var(--muted, #5B6275); cursor: pointer; touch-action: manipulation; }
+button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; }
+@keyframes ds-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 138, 31, .6); } 70% { box-shadow: 0 0 0 .45em rgba(255, 138, 31, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 138, 31, 0); } }
+.ds-speaking { animation: ds-pulse .7s ease-out 2; border-radius: 4px; }
+@media print { .ds-spk, button.ds-def { display: none !important; } .ds-say { cursor: auto; } }
+
+/* Library back link (readings/index.html) */
+.ds-lib-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 2px solid var(--line, #E6E1D6); font-family: var(--display, sans-serif); font-weight: 700; font-size: 1rem; color: var(--ink, #1E2433); text-decoration: none; }
+.ds-lib-back:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; }
+@media print { .ds-lib-back { display: none !important; } }
 </style>
 
 <!-- Reusable drawings -->
@@ -129,6 +149,8 @@ ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: gr
 </svg>
 
 <div class="wrap">
+<a class="ds-lib-back" href="./">← All reading lessons</a>
+
 <header class="cover">
   <div>
     <div class="kicker">Daddy School Reading · Space &amp; Light</div>
@@ -145,7 +167,7 @@ ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: gr
   <h2><span class="n">1</span>The Moon makes no light</h2>
   <p>The Sun is a giant ball of hot, glowing gas. It makes its own light. The Moon is different. It's a cold ball of rock and dust that makes no light at all.</p>
   <p class="big">Moonlight is sunlight that bounced off the Moon.</p>
-  <p>So why does the Moon shine? Sunlight hits the Moon's <mark class="old">surface</mark> and bounces off. When light bounces off something, we say it <mark class="w">reflects</mark>. Your bike reflector does that with car headlights. <a class="photo" href="https://commons.wikimedia.org/w/index.php?search=full+moon&amp;title=Special:MediaSearch&amp;type=image" target="_blank" rel="noopener">🔎 See a photo of the full Moon</a></p>
+  <p>So why does the Moon shine? Sunlight hits the Moon's <mark class="old" data-say="surface">surface</mark> and bounces off. When light bounces off something, we say it <mark class="w" data-say="reflects">reflects</mark>. Your bike reflector does that with car headlights. <a class="photo" href="https://commons.wikimedia.org/w/index.php?search=full+moon&amp;title=Special:MediaSearch&amp;type=image" target="_blank" rel="noopener">🔎 See a photo of the full Moon</a></p>
 </div>
 <figure class="ill"><svg viewBox="0 0 520 230" role="img" aria-label="The smiling Sun shines on the Moon, and the light bounces down to a kid on Earth as moonlight"><rect width="100%" height="100%" fill="#FFFFFF"/><rect x="232" y="6" width="282" height="218" rx="14" fill="#26335A"/><circle cx="260" cy="30" r="2" fill="#FFFFFF" opacity=".9"/><circle cx="330" cy="22" r="1.6" fill="#FFFFFF" opacity=".9"/><circle cx="480" cy="40" r="2" fill="#FFFFFF" opacity=".9"/><circle cx="500" cy="120" r="1.6" fill="#FFFFFF" opacity=".9"/><circle cx="400" cy="26" r="1.6" fill="#FFFFFF" opacity=".9"/><circle cx="250" cy="140" r="1.8" fill="#FFFFFF" opacity=".9"/><path d="M130.0 96.0 L142.0 96.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M123.8 119.0 L134.2 125.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M107.0 135.8 L113.0 146.2" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M84.0 142.0 L84.0 154.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M61.0 135.8 L55.0 146.2" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M44.2 119.0 L33.8 125.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M38.0 96.0 L26.0 96.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M44.2 73.0 L33.8 67.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M61.0 56.2 L55.0 45.8" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M84.0 50.0 L84.0 38.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M107.0 56.2 L113.0 45.8" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><path d="M123.8 73.0 L134.2 67.0" stroke="#FF8A1F" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="96" r="40" fill="#FFD23F" stroke="#1E2433" stroke-width="3"/><circle cx="74.0" cy="91.71428571428571" r="3.7142857142857144" fill="#1E2433"/><circle cx="94.0" cy="91.71428571428571" r="3.7142857142857144" fill="#1E2433"/><path d="M75.42857142857143 103.14285714285714 q8.571428571428571 8.571428571428571 17.142857142857142 0" stroke="#1E2433" stroke-width="3.1428571428571432" fill="none" stroke-linecap="round"/><circle cx="66.85714285714286" cy="101.71428571428571" r="4.285714285714286" fill="#E5487A" opacity=".35"/><circle cx="101.14285714285714" cy="101.71428571428571" r="4.285714285714286" fill="#E5487A" opacity=".35"/><path d="M140 82 L268.1 64.0" stroke="#FFD23F" stroke-width="6" stroke-linecap="round"/><path d="M282 62 L267.0 55.6 L269.3 72.3Z" fill="#FFD23F"/><path d="M140 104 L268.1 86.0" stroke="#FFD23F" stroke-width="6" stroke-linecap="round"/><path d="M282 84 L267.0 77.6 L269.3 94.3Z" fill="#FFD23F"/><circle cx="320" cy="70" r="34" fill="#FFE7A0" stroke="#1E2433" stroke-width="3"/><circle cx="311.95" cy="68.55" r="2.9899999999999998" fill="#1E2433"/><circle cx="328.05" cy="68.55" r="2.9899999999999998" fill="#1E2433"/><path d="M313.1 77.75 q6.8999999999999995 6.8999999999999995 13.799999999999999 0" stroke="#1E2433" stroke-width="2.53" fill="none" stroke-linecap="round"/><circle cx="306.2" cy="76.6" r="3.4499999999999997" fill="#E5487A" opacity=".35"/><circle cx="333.8" cy="76.6" r="3.4499999999999997" fill="#E5487A" opacity=".35"/><path d="M350 92 L418.0 120.9" stroke="#FFF5C7" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/><path d="M430 126 L421.1 113.7 L415.0 128.1Z" fill="#FFF5C7"/><path d="M340 104 L406.2 134.6" stroke="#FFF5C7" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/><path d="M418 140 L409.5 127.5 L402.9 141.6Z" fill="#FFF5C7"/><rect x="232" y="196" width="282" height="28" rx="0" fill="#3B4A73"/><use href="#kid" x="436" y="96" width="58" height="106" color="#7B4FD6"/><text x="150" y="54" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="15" fill="#A84A0C" text-anchor="start" >sunlight</text><text x="320" y="124" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#FFF5C7" text-anchor="middle" >bounces off</text><text x="320" y="142" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#FFF5C7" text-anchor="middle" >(reflects)</text><text x="394" y="186" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#FFF5C7" text-anchor="middle" >moonlight</text><text x="84" y="170" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#4E5668" text-anchor="middle" >Sun: makes</text><text x="84" y="188" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#4E5668" text-anchor="middle" >its own light</text><text x="84" y="214" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#4E5668" text-anchor="middle" >Moon: makes none</text></svg><figcaption>Sunlight hits the Moon and bounces down to you. The Moon is like a giant bike reflector.</figcaption></figure>
 <div class="reading">
@@ -157,7 +179,7 @@ ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: gr
 <figure class="ill"><svg viewBox="0 0 520 260" role="img" aria-label="A lamp lights half of a ball. Three kids stand in different spots and see almost all, half, or none of the lit half"><rect width="100%" height="100%" fill="#FFFFFF"/><rect x="0" y="232" width="520" height="28" fill="#E9E4D6"/><rect x="18" y="214" width="64" height="16" rx="6" fill="#7B4FD6" stroke="#1E2433" stroke-width="3"/><path d="M50 214 V120" stroke="#1E2433" stroke-width="5"/><path d="M30 70 L86 92 L86 134 L30 150 Z" fill="#FF8A1F" stroke="#1E2433" stroke-width="3" stroke-linejoin="round"/><circle cx="92" cy="112" r="12" fill="#FFF5C7" stroke="#1E2433" stroke-width="2.5"/><path d="M104 112 L236 90 L236 134 Z" fill="#FFD23F" opacity=".35"/><circle cx="270" cy="100" r="36" fill="#46506E"/><path d="M270 64 A36 36 0 0 0 270 136 Z" fill="#FFE7A0"/><circle cx="270" cy="100" r="36" fill="none" stroke="#1E2433" stroke-width="3"/><path d="M160 160 L244 118" stroke="#C3CCDD" stroke-width="3" stroke-dasharray="4 7"/><path d="M290 168 L276 140" stroke="#C3CCDD" stroke-width="3" stroke-dasharray="4 7"/><path d="M432 92 L310 100" stroke="#C3CCDD" stroke-width="3" stroke-dasharray="4 7"/><use href="#kid" x="134" y="156" width="40" height="74" color="#3FA34D"/><use href="#kid" x="276" y="164" width="38" height="70" color="#2F7DE1"/><use href="#kid" x="432" y="70" width="40" height="74" color="#E5487A"/><circle cx="198" cy="196" r="14" fill="#46506E"/><path d="M198 182 A14 14 0 0 1 198 210 A9.80 14 0 0 1 198 182 Z" fill="#FFE7A0"/><circle cx="198" cy="196" r="14" fill="none" stroke="#1E2433" stroke-width="3"/><circle cx="338" cy="206" r="14" fill="#46506E"/><path d="M338 192 A14 14 0 0 1 338 220 A0.00 14 0 0 1 338 192 Z" fill="#FFE7A0" transform="translate(676 0) scale(-1 1)"/><circle cx="338" cy="206" r="14" fill="none" stroke="#1E2433" stroke-width="3"/><circle cx="482" cy="168" r="14" fill="#46506E"/><circle cx="482" cy="168" r="14" fill="none" stroke="#1E2433" stroke-width="3"/><text x="154" y="252" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#1E2433" text-anchor="middle" >almost all lit</text><text x="296" y="252" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#1E2433" text-anchor="middle" >half lit</text><text x="452" y="200" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#1E2433" text-anchor="middle" >all dark</text><text x="14" y="30" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#4E5668" text-anchor="start" >LAMP = SUN   ·   BALL = MOON</text><text x="270" y="30" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#A84A0C" text-anchor="middle" >lit half faces the lamp</text></svg><figcaption>Same ball, same lamp. Where you stand changes how much of the bright half you can see.</figcaption></figure>
 <div class="reading">
   <h2><span class="n">3</span>A month-long trip around Earth</h2>
-  <p>The Moon doesn't sit still. It travels in a big circle around Earth. That path is its <mark class="w">orbit</mark>. One lap takes about 29 and a half days, about 4 weeks. The word “month” even comes from the word “moon.”</p>
+  <p>The Moon doesn't sit still. It travels in a big circle around Earth. That path is its <mark class="w" data-say="orbit">orbit</mark>. One lap takes about 29 and a half days, about 4 weeks. The word “month” even comes from the word “moon.”</p>
   <p>As the Moon goes around us, we see it from a different side each night. Sometimes we see the whole sunny half. Sometimes just a sliver. Sometimes only the dark half, and the Moon seems to vanish. <a class="photo" href="https://www.youtube.com/watch?v=yXe0yxzYkjo" target="_blank" rel="noopener">▶ Watch it: the Moon's trip and its phases (SciShow Kids, 3:48)</a></p>
   <p class="big">The Moon's shape never changes. How much of its sunny half we can see does.</p>
   <p>Because the Moon keeps moving, it rises about 50 minutes later each day. On lots of days it's up while the Sun is still up. Look for it some afternoon!</p>
@@ -165,8 +187,8 @@ ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: gr
 <figure class="ill"><svg viewBox="0 0 520 300" role="img" aria-label="Top view: sunlight from the left lights the left half of the Moon at eight spots around Earth. A side box shows what each key spot looks like from Earth"><rect width="100%" height="100%" fill="#FFFFFF"/><rect x="6" y="6" width="44" height="288" rx="12" fill="#FFF5C7"/><text x="28" y="150" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#A84A0C" text-anchor="middle" transform="rotate(-90 28 150)">SUNLIGHT</text><path d="M56 50 L80.0 50.0" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/><path d="M92 50 L80.0 42.8 L80.0 57.2Z" fill="#FFD23F"/><path d="M56 110 L80.0 110.0" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/><path d="M92 110 L80.0 102.8 L80.0 117.2Z" fill="#FFD23F"/><path d="M56 190 L80.0 190.0" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/><path d="M92 190 L80.0 182.8 L80.0 197.2Z" fill="#FFD23F"/><path d="M56 250 L80.0 250.0" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/><path d="M92 250 L80.0 242.8 L80.0 257.2Z" fill="#FFD23F"/><circle cx="200" cy="150" r="96" fill="none" stroke="#C3CCDD" stroke-width="3" stroke-dasharray="6 8"/><circle cx="200" cy="150" r="24" fill="#2F7DE1" stroke="#1E2433" stroke-width="3"/><path d="M186.8 141.6 q7.199999999999999 -8.399999999999999 14.399999999999999 -2.4000000000000004 q2.4000000000000004 8.399999999999999 -6.0 10.8 q-7.199999999999999 1.2000000000000002 -8.399999999999999 -8.399999999999999Z M203.6 154.8 q8.399999999999999 -3.5999999999999996 12.0 3.5999999999999996 q-2.4000000000000004 9.600000000000001 -9.600000000000001 8.399999999999999Z" fill="#3FA34D"/><circle cx="104.0" cy="150.0" r="13" fill="#46506E"/><path d="M104.0 137.0 A13 13 0 0 0 104.0 163.0 Z" fill="#FFE7A0"/><circle cx="104.0" cy="150.0" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><circle cx="132.1" cy="217.9" r="13" fill="#46506E"/><path d="M132.1 204.9 A13 13 0 0 0 132.1 230.9 Z" fill="#FFE7A0"/><circle cx="132.1" cy="217.9" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><circle cx="200.0" cy="246.0" r="13" fill="#46506E"/><path d="M200.0 233.0 A13 13 0 0 0 200.0 259.0 Z" fill="#FFE7A0"/><circle cx="200.0" cy="246.0" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><circle cx="267.9" cy="217.9" r="13" fill="#46506E"/><path d="M267.9 204.9 A13 13 0 0 0 267.9 230.9 Z" fill="#FFE7A0"/><circle cx="267.9" cy="217.9" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><circle cx="296.0" cy="150.0" r="13" fill="#46506E"/><path d="M296.0 137.0 A13 13 0 0 0 296.0 163.0 Z" fill="#FFE7A0"/><circle cx="296.0" cy="150.0" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><circle cx="267.9" cy="82.1" r="13" fill="#46506E"/><path d="M267.9 69.1 A13 13 0 0 0 267.9 95.1 Z" fill="#FFE7A0"/><circle cx="267.9" cy="82.1" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><circle cx="200.0" cy="54.0" r="13" fill="#46506E"/><path d="M200.0 41.0 A13 13 0 0 0 200.0 67.0 Z" fill="#FFE7A0"/><circle cx="200.0" cy="54.0" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><circle cx="132.1" cy="82.1" r="13" fill="#46506E"/><path d="M132.1 69.1 A13 13 0 0 0 132.1 95.1 Z" fill="#FFE7A0"/><circle cx="132.1" cy="82.1" r="13" fill="none" stroke="#1E2433" stroke-width="2.5"/><path d="M116.86156123669389 200.0 L148.2 231.4" stroke="#7B4FD6" stroke-width="4" stroke-linecap="round"/><path d="M156.0 239.1384387633061 L152.9 226.7 L143.6 236.0Z" fill="#7B4FD6"/><text x="104" y="128" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#1E2433" text-anchor="middle" >new</text><text x="200" y="276" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#1E2433" text-anchor="middle" >first quarter</text><text x="314" y="155" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#1E2433" text-anchor="start" >full</text><text x="200" y="34" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#1E2433" text-anchor="middle" >last quarter</text><text x="200" y="192" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="12" fill="#4E5668" text-anchor="middle" >Earth</text><rect x="352" y="14" width="160" height="272" rx="14" fill="#EEE6FB"/><text x="432" y="38" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#5A35A8" text-anchor="middle" >FROM EARTH</text><text x="432" y="54" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="13" fill="#5A35A8" text-anchor="middle" >you see:</text><circle cx="380" cy="86" r="16" fill="#46506E"/><circle cx="380" cy="86" r="16" fill="none" stroke="#1E2433" stroke-width="2.5"/><text x="404" y="91" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#1E2433" text-anchor="start" >new moon</text><circle cx="380" cy="140" r="16" fill="#46506E"/><path d="M380 124 A16 16 0 0 1 380 156 A0.00 16 0 0 1 380 124 Z" fill="#FFE7A0"/><circle cx="380" cy="140" r="16" fill="none" stroke="#1E2433" stroke-width="2.5"/><text x="404" y="145" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#1E2433" text-anchor="start" >first quarter</text><circle cx="380" cy="194" r="16" fill="#FFE7A0"/><circle cx="380" cy="194" r="16" fill="none" stroke="#1E2433" stroke-width="2.5"/><text x="404" y="199" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#1E2433" text-anchor="start" >full moon</text><circle cx="380" cy="248" r="16" fill="#46506E"/><path d="M380 232 A16 16 0 0 1 380 264 A0.00 16 0 0 1 380 232 Z" fill="#FFE7A0" transform="translate(760 0) scale(-1 1)"/><circle cx="380" cy="248" r="16" fill="none" stroke="#1E2433" stroke-width="2.5"/><text x="404" y="253" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="14" fill="#1E2433" text-anchor="start" >last quarter</text><text x="432" y="288" font-family="Grandstander, Trebuchet MS, sans-serif" font-weight="800" font-size="12" fill="#4E5668" text-anchor="middle" >about 29½ days a lap</text></svg><figcaption>Seen from high above. The Sun lights the same half of the Moon in every spot, but from Earth we see a different slice.</figcaption></figure>
 <div class="reading">
   <h2><span class="n">4</span>A name for every shape</h2>
-  <p>Each look is called a <mark class="w">phase</mark>. The phases come in the same order again and again. Something that repeats like that is a <mark class="w">cycle</mark>, and its order is a <mark class="old">pattern</mark> you can <mark class="old">predict</mark>.</p>
-  <p>It starts with the new moon, when we can't see it. Then comes a thin <mark class="w">crescent</mark>, curved like a banana. Next is the first quarter, which looks like half a circle. It's called a quarter because the Moon is a quarter of the way around. Then comes gibbous (say GIB-us), more than half. Then the full moon! After that, it all runs backward. <a class="photo" href="https://commons.wikimedia.org/w/index.php?search=crescent+moon&amp;title=Special:MediaSearch&amp;type=image" target="_blank" rel="noopener">🔎 See a photo of a crescent Moon</a></p>
+  <p>Each look is called a <mark class="w" data-say="phase">phase</mark>. The phases come in the same order again and again. Something that repeats like that is a <mark class="w" data-say="cycle">cycle</mark>, and its order is a <mark class="old" data-say="pattern">pattern</mark> you can <mark class="old" data-say="predict">predict</mark>.</p>
+  <p>It starts with the new moon, when we can't see it. Then comes a thin <mark class="w" data-say="crescent">crescent</mark>, curved like a banana. Next is the first quarter, which looks like half a circle. It's called a quarter because the Moon is a quarter of the way around. Then comes gibbous (say GIB-us), more than half. Then the full moon! After that, it all runs backward. <a class="photo" href="https://commons.wikimedia.org/w/index.php?search=crescent+moon&amp;title=Special:MediaSearch&amp;type=image" target="_blank" rel="noopener">🔎 See a photo of a crescent Moon</a></p>
   <p class="big">Waxing means growing. Waning means shrinking.</p>
   <p>Think in fractions. One lap is about 4 weeks, so each quarter of the trip takes about 1 week. New moon to full moon is half the trip, about 2 weeks.</p>
 </div>
@@ -192,13 +214,13 @@ ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: gr
 <div class="panel p-sky">
   <span class="label">Word Bank</span>
   <div class="words">
-    <div class="word" style="--c: var(--berry)"><b>reflect</b><span>To bounce light back.</span></div>
-    <div class="word" style="--c: var(--tangerine)"><b>orbit</b><span>The path something takes as it travels around something else.</span></div>
-    <div class="word" style="--c: var(--lime)"><b>phase</b><span>One step or look in something that changes little by little.</span></div>
-    <div class="word" style="--c: var(--grape)"><b>cycle</b><span>Something that happens over and over in the same order.</span></div>
-    <div class="word" style="--c: var(--sky)"><b>crescent</b><span>A curved shape, like a thin slice of a circle.</span></div>
+    <div class="word" style="--c: var(--berry)"><b data-say="reflect">reflect</b><span>To bounce light back.</span></div>
+    <div class="word" style="--c: var(--tangerine)"><b data-say="orbit">orbit</b><span>The path something takes as it travels around something else.</span></div>
+    <div class="word" style="--c: var(--lime)"><b data-say="phase">phase</b><span>One step or look in something that changes little by little.</span></div>
+    <div class="word" style="--c: var(--grape)"><b data-say="cycle">cycle</b><span>Something that happens over and over in the same order.</span></div>
+    <div class="word" style="--c: var(--sky)"><b data-say="crescent">crescent</b><span>A curved shape, like a thin slice of a circle.</span></div>
   </div>
-  <div class="met"><span class="lbl">Words you've met before:</span><span class="chip">surface</span><span class="chip">pattern</span><span class="chip">predict</span></div>
+  <div class="met"><span class="lbl">Words you've met before:</span><span class="chip" data-say="surface">surface</span><span class="chip" data-say="pattern">pattern</span><span class="chip" data-say="predict">predict</span></div>
 </div>
 
 <div class="panel p-sun">
@@ -220,5 +242,120 @@ ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: gr
 
 </div>
 
+<!-- Tap-to-pronounce vocab (SKILL v2.15, 2026-12-09). Uses the browser's built-in speech (Web Speech API); no external services. -->
+<script>
+(function () {
+  'use strict';
+  var synth = window.speechSynthesis;
+  if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') return; // graceful: no speech support, do nothing
+
+  // Vocab elements: highlighted new words (mark.w), review words (mark.old),
+  // Word Bank card words (.word > b) and "Words you've met before" chips (.met .chip).
+  var SELECTOR = 'mark.w, mark.old, .word > b, .met .chip';
+  var voice = null, current = null;
+
+  function pickVoice() {
+    var vs = [];
+    try { vs = synth.getVoices() || []; } catch (e) {}
+    var enUS = vs.filter(function (v) { return /^en[-_]US/i.test(v.lang || ''); });
+    voice = enUS.filter(function (v) { return v.localService; })[0] || enUS[0] ||
+            vs.filter(function (v) { return /^en/i.test(v.lang || ''); })[0] || null;
+  }
+  pickVoice();
+  if ('onvoiceschanged' in synth) synth.onvoiceschanged = pickVoice; // voices can load asynchronously
+
+  function clean(t) { return (t || '').replace(/\s+/g, ' ').replace(/^[\s"“”'‘’]+|[\s"“”'‘’.,;:!?]+$/g, ''); }
+
+  function clearPulse() {
+    if (current) { current.classList.remove('ds-speaking'); current = null; }
+  }
+
+  function speak(text, el) {
+    text = clean(text);
+    if (!text) return;
+    try { synth.cancel(); } catch (e) {}
+    clearPulse();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    if (!voice) pickVoice();
+    if (voice) { try { u.voice = voice; } catch (e) {} }
+    if (el) { el.classList.add('ds-speaking'); current = el; }
+    u.onend = u.onerror = function () { if (current === el) clearPulse(); };
+    window.__dsUtterance = u; // keep a reference so the browser doesn't garbage-collect it mid-speech
+    try { synth.speak(u); } catch (e) { clearPulse(); }
+  }
+
+  function addCue(el) {
+    if (el.querySelector('.ds-spk')) return;
+    // Word Bank card words are already marked by the "definition" speaker button below them,
+    // and long words (e.g. circumference) leave no room for an extra icon.
+    if (el.matches('.word > b')) return;
+    var cue = document.createElement('span');
+    cue.className = 'ds-spk';
+    cue.setAttribute('aria-hidden', 'true');
+    el.appendChild(cue);
+  }
+
+  function makeSpeakable(el, text) {
+    if (el.classList.contains('ds-say')) return;
+    if (!el.hasAttribute('data-say')) el.setAttribute('data-say', clean(text));
+    el.classList.add('ds-say');
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('title', 'Tap to hear this word');
+    el.setAttribute('aria-label', 'Hear the word ' + el.getAttribute('data-say'));
+    addCue(el);
+    el.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      speak(el.getAttribute('data-say'), el);
+    });
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+        ev.preventDefault();
+        speak(el.getAttribute('data-say'), el);
+      }
+    });
+  }
+
+  function wordText(el) {
+    var c = el.cloneNode(true);
+    var cues = c.querySelectorAll('.ds-spk');
+    for (var i = 0; i < cues.length; i++) cues[i].parentNode.removeChild(cues[i]);
+    return c.textContent;
+  }
+
+  function init() {
+    var els = document.querySelectorAll(SELECTOR);
+    for (var i = 0; i < els.length; i++) makeSpeakable(els[i], wordText(els[i]));
+
+    // Word Bank cards: small button that reads the definition
+    var cards = document.querySelectorAll('.words .word');
+    for (var j = 0; j < cards.length; j++) {
+      var card = cards[j];
+      var def = card.querySelector('span:not(.ds-spk)');
+      if (!def || card.querySelector('button.ds-def')) continue;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ds-def';
+      btn.setAttribute('data-say', clean(def.textContent));
+      btn.setAttribute('aria-label', 'Hear the definition');
+      var bi = document.createElement('span');
+      bi.className = 'ds-spk';
+      bi.setAttribute('aria-hidden', 'true');
+      btn.appendChild(bi);
+      btn.appendChild(document.createTextNode('definition'));
+      btn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        speak(ev.currentTarget.getAttribute('data-say'), ev.currentTarget);
+      });
+      card.appendChild(btn);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
