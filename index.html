@@ -742,12 +742,13 @@ const bumpDayCount = (weight = 1) => {
 };
 
 const getChips = () => loadLS("chips", 0);
-const addChips = (n) => { saveLS("chips", Math.max(0, getChips() + n)); bumpProgress(); };
+const addChips = (n) => { saveTimed("chips", Math.max(0, getChips() + n)); bumpProgress(); };
 const getChipLog = () => loadLS("chipLog", []);
 const logChips = (entry) => {
   const l = getChipLog();
   l.unshift({ ...entry, at: Date.now() });
-  saveLS("chipLog", l.slice(0, 60));
+  saveLS("chipLog", l.slice(0, 100));
+  bumpProgress();
 };
 
 // Called after every graded answer. Awards the day's chip the moment
@@ -1005,7 +1006,7 @@ const bumpProgress = () => { _progressListeners.forEach((f) => { try { f(); } ca
 // For values where REMOVAL matters (unstarring a word, deselecting a lesson),
 // a union merge is wrong — it resurrects what you just removed. These carry a
 // timestamp and the most recently changed device wins the whole set.
-const TIMED_KEYS = ["trouble", "pool", "starredSentences", "hiddenWords", "archived", "en_starred", "math_missed"];
+const TIMED_KEYS = ["trouble", "pool", "starredSentences", "hiddenWords", "archived", "en_starred", "math_missed", "chips"];
 const stampKey = (k) => k + "_at";
 const saveTimed = (k, v) => { saveLS(k, v); saveLS(stampKey(k), Date.now()); };
 const timedAt = (k) => loadLS(stampKey(k), 0);
@@ -1038,15 +1039,17 @@ const mergeRemoteProgress = (remote) => {
   // additive-only sets keep the union merge
   ["practiceDays", "en_mastered", "freezes"].forEach(union);
 
-  // sets where removals matter: whichever device changed last wins outright
+  // sets/values where removals or redemptions matter: whichever device changed last wins
   TIMED_KEYS.forEach((k) => {
     if (remote[k] === undefined) return;
     const rAt = remote[stampKey(k)] || 0;
     if (rAt > timedAt(k)) { saveLS(k, remote[k]); saveLS(stampKey(k), rAt); }
   });
 
-  // chips: keep the higher balance
-  if (typeof remote.chips === "number" && remote.chips > getChips()) saveLS("chips", remote.chips);
+  // legacy fallback if neither device has a chips_at timestamp yet
+  if (typeof remote.chips === "number" && !remote.chips_at && !timedAt("chips") && remote.chips > getChips()) {
+    saveLS("chips", remote.chips);
+  }
 
   // custom word lists: add anything we don't already have
   const addNew = (k, keyOf) => {
@@ -1059,6 +1062,15 @@ const mergeRemoteProgress = (remote) => {
   addNew("customWords", (w) => (w.hanzi || "") + "|" + (w.pinyin || "") + "|" + (w.en || ""));
   addNew("en_myWords", (w) => (w.word || "").toLowerCase());
   addNew("wodHistory", (w) => (w.pinyin || "") + "|" + (w.en || ""));
+  if (Array.isArray(remote.chipLog) && remote.chipLog.length) {
+    const mine = loadLS("chipLog", []) || [];
+    const keyOf = (e) => `${e.at || 0}|${e.amount}|${e.note || ""}`;
+    const seen = new Set(mine.map(keyOf));
+    const merged = mine.concat(remote.chipLog.filter((x) => !seen.has(keyOf(x))))
+      .sort((a, b) => (b.at || 0) - (a.at || 0))
+      .slice(0, 100);
+    saveLS("chipLog", merged);
+  }
 
   // today's counters: whichever device is further along
   ["dayCount", "spokenCount"].forEach((k) => {
@@ -1590,7 +1602,7 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   );
 }
 
-// --- Dec 8: Vin asked for a simpler daily chip bar (no streak, quieter coin counter) ---
+// --- Dec 8–9: Vin asked for a simple daily money-chip bar that opens the Money Chips bank ---
 function StreakBar({ onOpenChips, accent }) {
   const done = getDayCount();
   const goal = DAILY_GOAL;
@@ -1600,125 +1612,359 @@ function StreakBar({ onOpenChips, accent }) {
   const barColor = complete ? C.leaf : (accent || C.fox);
 
   return (
-    <div style={{
-      background: "rgba(255,255,255,0.92)",
-      border: `2px solid ${complete ? C.leaf : "rgba(42,36,64,0.08)"}`,
-      borderRadius: 16,
-      padding: "8px 12px",
-      marginBottom: 12,
-      display: "flex",
-      alignItems: "center",
-      gap: 10,
-    }}>
+    <button
+      onClick={onOpenChips}
+      title="Open Money Chips bank"
+      style={{
+        width: "100%",
+        textAlign: "left",
+        fontFamily: "inherit",
+        cursor: "pointer",
+        background: "rgba(255,255,255,0.92)",
+        border: `2px solid ${complete ? C.leaf : "rgba(42,36,64,0.08)"}`,
+        borderRadius: 16,
+        padding: "8px 12px",
+        marginBottom: 12,
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+      }}
+    >
       <span style={{ fontSize: 18, flexShrink: 0 }}>🪙</span>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, fontWeight: 800, marginBottom: 4 }}>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, fontWeight: 800, marginBottom: 4 }}>
           <span style={{ color: complete ? C.leaf : "#5c5670" }}>
-            {complete ? "Today's chip earned!" : "Today's chip"}
+            {complete ? "Today's money chip earned!" : "Today's money chip"}
           </span>
           <span style={{ color: barColor }}>{Math.min(done, goal)} / {goal}</span>
-        </div>
-        <div style={{ height: 8, borderRadius: 8, background: "#EFE8D8", overflow: "hidden" }}>
-          <div style={{ width: `${pct}%`, height: "100%", borderRadius: 8, background: barColor, transition: "width 0.3s" }} />
-        </div>
-      </div>
-      <button
-        onClick={onOpenChips}
-        title="Banked chips (grown-up trade-in)"
+        </span>
+        <span style={{ display: "block", height: 8, borderRadius: 8, background: "#EFE8D8", overflow: "hidden" }}>
+          <span style={{ display: "block", width: `${pct}%`, height: "100%", borderRadius: 8, background: barColor, transition: "width 0.3s" }} />
+        </span>
+      </span>
+      <span
         style={{
-          ...ghostBtn,
           padding: "5px 9px",
           fontSize: 12,
           borderRadius: 12,
-          borderColor: C.sun,
+          border: `2px solid ${C.sun}`,
           background: "#FFF9EC",
           color: "#8A6512",
           fontWeight: 800,
           flexShrink: 0,
+          whiteSpace: "nowrap",
         }}
       >
         {chips} 🪙
-      </button>
-    </div>
+      </span>
+    </button>
   );
 }
 
-// Chips screen: Sam sees what he's banked; parent redeems from here.
+// --- Dec 9: Vin asked to expand Money Chips so he can manually add chips with a reason, redeem them down to 0 for prizes, and see a full earned/spent record ---
 function ChipsScreen({ onDone }) {
   const [, force] = useState(0);
+  const [tab, setTab] = useState("add"); // add | spend
+  const [amt, setAmt] = useState(1);
+  const [customAmt, setCustomAmt] = useState("");
+  const [note, setNote] = useState("");
+  const [filter, setFilter] = useState("all"); // all | earned | spent
+  const [showAll, setShowAll] = useState(false);
+  const [flash, setFlash] = useState("");
+
   const chips = getChips();
   const log = getChipLog();
-  const streak = currentStreak();
-  const canFreeze = freezeAvailable();
+  const effectiveAmt = customAmt !== "" ? Math.max(0, parseInt(customAmt, 10) || 0) : amt;
 
-  const spend = (n) => {
-    if (chips < n) return;
-    addChips(-n);
-    logChips({ type: "spend", amount: -n, note: "Traded in" });
+  const fmtDate = (ts) => {
+    if (!ts) return "";
+    try {
+      return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    } catch (e) { return ""; }
+  };
+
+  const doAdd = () => {
+    const n = effectiveAmt;
+    if (n <= 0) return;
+    addChips(n);
+    const label = note.trim() || "Bonus money chip";
+    logChips({ type: "manual", amount: n, note: label });
+    try { playChip(); } catch (e) {}
+    setNote("");
+    setCustomAmt("");
+    setAmt(1);
+    setFlash(`Added +${n} 🪙 (${label})`);
+    setTimeout(() => setFlash(""), 3000);
     force((x) => x + 1);
   };
 
+  const doSpend = () => {
+    const n = effectiveAmt;
+    if (n <= 0 || n > chips) return;
+    addChips(-n);
+    const label = note.trim() || "Redeemed prize";
+    logChips({ type: "spend", amount: -n, note: label });
+    setNote("");
+    setCustomAmt("");
+    setAmt(Math.min(5, Math.max(1, chips - n)));
+    setFlash(`Redeemed −${n} 🪙 for ${label}`);
+    setTimeout(() => setFlash(""), 3000);
+    force((x) => x + 1);
+  };
+
+  const switchTab = (next) => {
+    setTab(next);
+    setCustomAmt("");
+    setNote("");
+    setAmt(next === "add" ? 1 : (chips > 0 ? Math.min(5, chips) : 1));
+  };
+
+  const filteredLog = log.filter((e) => {
+    if (filter === "earned") return (e.amount || 0) > 0;
+    if (filter === "spent") return (e.amount || 0) < 0;
+    return true;
+  });
+  const visibleLog = showAll ? filteredLog : filteredLog.slice(0, 20);
+
+  const quickReasons = ["🎤 Presentation", "🌟 Great effort", "📚 Extra reading", "🤝 Helper"];
+  const quickPrizes = ["📒 Sticker book", "🧱 LEGO", "🍦 Treat", "🎮 Game time"];
+
+  const tabBtn = (active, color) => ({
+    flex: 1,
+    padding: "9px 10px",
+    borderRadius: 12,
+    border: "none",
+    fontFamily: "inherit",
+    fontWeight: 800,
+    fontSize: 14,
+    cursor: "pointer",
+    background: active ? "#fff" : "transparent",
+    color: active ? color : "#6c6582",
+    boxShadow: active ? "0 2px 6px rgba(0,0,0,0.08)" : "none",
+  });
+
+  const amtPill = (active, color) => ({
+    padding: "8px 13px",
+    borderRadius: 12,
+    border: `2px solid ${active ? color : "#e3ddcf"}`,
+    background: active ? color : "#fff",
+    color: active ? "#fff" : C.ink,
+    fontWeight: 800,
+    fontSize: 14,
+    fontFamily: "inherit",
+    cursor: "pointer",
+  });
+
   return (
     <div>
-      <div style={{ textAlign: "center", marginBottom: 16 }}>
-        <div style={{ fontSize: 54 }}>🪙</div>
-        <div style={{ fontSize: 40, fontWeight: 800, color: C.sun, lineHeight: 1.1 }}>{chips}</div>
-        <div style={{ color: "#7a7391", fontWeight: 700 }}>chips banked</div>
-        {streak > 0 && (
-          <div style={{ marginTop: 6, fontSize: 13, color: "#7a7391" }}>
-            🔥 {streak}-day streak · next bonus at {Math.ceil((streak + 1) / STREAK_BONUS_EVERY) * STREAK_BONUS_EVERY} days
+      {/* Balance Hero */}
+      <div style={{ textAlign: "center", marginBottom: 14 }}>
+        <div style={{ fontSize: 46, lineHeight: 1 }}>🪙</div>
+        <div style={{ fontSize: 42, fontWeight: 800, color: "#D99B16", lineHeight: 1.1 }}>{chips}</div>
+        <div style={{ color: "#7a7391", fontWeight: 700, fontSize: 14 }}>
+          money chip{chips === 1 ? "" : "s"} banked
+        </div>
+        <div style={{ fontSize: 12, color: "#9a94ad", marginTop: 3 }}>
+          Today's practice: {Math.min(getDayCount(), DAILY_GOAL)}/{DAILY_GOAL} → +1 🪙
+        </div>
+      </div>
+
+      {/* Add / Trade-in Card */}
+      <div style={{ background: "#fff", border: "2px solid #efe8d8", borderRadius: 20, padding: 14, marginBottom: 14 }}>
+        <div style={{ display: "flex", gap: 4, background: "rgba(42,36,64,0.07)", padding: 4, borderRadius: 14, marginBottom: 12 }}>
+          <button onClick={() => switchTab("add")} style={tabBtn(tab === "add", C.leaf)}>
+            ➕ Add chips
+          </button>
+          <button onClick={() => switchTab("spend")} style={tabBtn(tab === "spend", C.berry)}>
+            🎁 Trade in
+          </button>
+        </div>
+
+        {tab === "add" ? (
+          <div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
+              {[1, 2, 5, 10].map((n) => (
+                <button key={n} onClick={() => { setAmt(n); setCustomAmt(""); }} style={amtPill(customAmt === "" && amt === n, C.leaf)}>
+                  +{n}
+                </button>
+              ))}
+              <input
+                type="number"
+                min="1"
+                inputMode="numeric"
+                value={customAmt}
+                onChange={(e) => setCustomAmt(e.target.value)}
+                placeholder="Other"
+                aria-label="Custom chip amount"
+                style={{ ...inp, width: 74, padding: "7px 10px", fontSize: 14, textAlign: "center" }}
+              />
+            </div>
+
+            <input
+              type="text"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") doAdd(); }}
+              placeholder="What was it for? (e.g. Presentation to Grandma & Grandpa)"
+              style={{ ...inp, fontFamily: "inherit", fontSize: 14, padding: "10px 12px", marginBottom: 8 }}
+            />
+
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+              {quickReasons.map((r) => (
+                <button key={r} onClick={() => setNote(r)}
+                  style={{ ...chip, fontSize: 12, padding: "4px 9px", background: "#F7F4EC", borderColor: "#e8e1d0", color: "#5c5670" }}>
+                  {r}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={doAdd}
+              disabled={effectiveAmt <= 0}
+              style={{ ...bigBtn, width: "100%", background: C.leaf, fontSize: 15, padding: "12px", opacity: effectiveAmt > 0 ? 1 : 0.45 }}
+            >
+              ✓ Add +{effectiveAmt || 0} money chip{effectiveAmt === 1 ? "" : "s"}
+            </button>
+          </div>
+        ) : (
+          <div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
+              {[1, 5, 10].map((n) => (
+                <button key={n} onClick={() => { setAmt(n); setCustomAmt(""); }} disabled={chips < n}
+                  style={{ ...amtPill(customAmt === "" && amt === n, C.berry), opacity: chips < n ? 0.35 : 1, cursor: chips < n ? "not-allowed" : "pointer" }}>
+                  −{n}
+                </button>
+              ))}
+              {chips > 0 && (
+                <button onClick={() => { setAmt(chips); setCustomAmt(""); }}
+                  style={amtPill(customAmt === "" && amt === chips, C.fox)}>
+                  All ({chips})
+                </button>
+              )}
+              <input
+                type="number"
+                min="1"
+                max={chips}
+                inputMode="numeric"
+                value={customAmt}
+                onChange={(e) => setCustomAmt(e.target.value)}
+                placeholder="Other"
+                aria-label="Custom redeem amount"
+                style={{ ...inp, width: 74, padding: "7px 10px", fontSize: 14, textAlign: "center" }}
+              />
+            </div>
+
+            <input
+              type="text"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") doSpend(); }}
+              placeholder="What did Sam trade in for? (e.g. Sticker book)"
+              style={{ ...inp, fontFamily: "inherit", fontSize: 14, padding: "10px 12px", marginBottom: 8 }}
+            />
+
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+              {quickPrizes.map((p) => (
+                <button key={p} onClick={() => setNote(p)}
+                  style={{ ...chip, fontSize: 12, padding: "4px 9px", background: "#FFF4F7", borderColor: "#f2d3de", color: "#8a425b" }}>
+                  {p}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={doSpend}
+              disabled={chips === 0 || effectiveAmt <= 0 || effectiveAmt > chips}
+              style={{
+                ...bigBtn,
+                width: "100%",
+                background: C.berry,
+                fontSize: 15,
+                padding: "12px",
+                opacity: (chips > 0 && effectiveAmt > 0 && effectiveAmt <= chips) ? 1 : 0.45,
+              }}
+            >
+              {chips === 0
+                ? "No money chips to trade in yet"
+                : effectiveAmt > chips
+                ? `Only ${chips} chip${chips === 1 ? "" : "s"} available`
+                : `🎁 Trade in −${effectiveAmt} money chip${effectiveAmt === 1 ? "" : "s"}`}
+            </button>
+          </div>
+        )}
+
+        {flash && (
+          <div style={{ marginTop: 10, textAlign: "center", fontWeight: 800, fontSize: 13, color: C.leaf }}>
+            {flash}
           </div>
         )}
       </div>
 
-      <div style={{ background: "#FFF9EC", border: `3px solid ${C.sun}`, borderRadius: 16, padding: "12px 14px", marginBottom: 14 }}>
-        <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 4 }}>How to earn</div>
-        <div style={{ fontSize: 13, color: "#7a6a3f", lineHeight: 1.6 }}>
-          🪙 1 chip — practice {DAILY_GOAL} times in a day<br />
-          🪙 1 bonus chip — say {SPOKEN_GOAL} sentences out loud 🗣️ ({getSpokenCount()}/{SPOKEN_GOAL} today)<br />
-          🪙 {STREAK_BONUS_CHIPS} bonus chips — every {STREAK_BONUS_EVERY} days in a row
+      {/* Earned & Spent Ledger */}
+      <div style={{ marginBottom: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
+          <div style={{ fontWeight: 800, fontSize: 14 }}>Earned &amp; Spent</div>
+          <div style={{ display: "flex", gap: 4 }}>
+            {[["all", "All"], ["earned", "Earned"], ["spent", "Spent"]].map(([id, label]) => (
+              <button key={id} onClick={() => setFilter(id)}
+                style={{
+                  padding: "4px 9px",
+                  borderRadius: 10,
+                  border: `2px solid ${filter === id ? C.ink : "#e3ddcf"}`,
+                  background: filter === id ? C.ink : "#fff",
+                  color: filter === id ? "#fff" : "#7a7391",
+                  fontFamily: "inherit",
+                  fontWeight: 800,
+                  fontSize: 11,
+                  cursor: "pointer",
+                }}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <SoundToggle />
-
-      <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 8 }}>Trade in (grown-up taps this)</div>
-      <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
-        {[1, 5, 10].map((n) => (
-          <button key={n} onClick={() => spend(n)} disabled={chips < n}
-            style={{ ...miniBtn, opacity: chips < n ? 0.4 : 1, padding: "10px 14px", fontSize: 14 }}>
-            − {n} chip{n === 1 ? "" : "s"}
-          </button>
-        ))}
-      </div>
-
-      {!canFreeze ? null : (
-        <button
-          onClick={() => { if (useStreakFreeze()) force((x) => x + 1); }}
-          style={{ ...ghostBtn, width: "100%", marginBottom: 16, borderColor: C.sky, color: "#3B6FB8" }}
-        >
-          ❄️ Use a skip-day (covers one missed day, once a week)
-        </button>
-      )}
-
-      {log.length > 0 && (
-        <div>
-          <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 6 }}>Recent</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-            {log.slice(0, 12).map((e, i) => (
-              <div key={i} style={{ display: "flex", justifyContent: "space-between", background: "#fff",
-                border: "2px solid #efe8d8", borderRadius: 10, padding: "8px 10px", fontSize: 13 }}>
-                <span>{e.note}</span>
-                <span style={{ fontWeight: 800, color: e.amount > 0 ? C.leaf : C.berry }}>
-                  {e.amount > 0 ? `+${e.amount}` : e.amount}
+        {visibleLog.length === 0 ? (
+          <div style={{ background: "#fff", border: "2px solid #efe8d8", borderRadius: 14, padding: "14px", textAlign: "center", fontSize: 13, color: "#7a7391" }}>
+            No entries yet.
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            {visibleLog.map((e, i) => (
+              <div key={i} style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 10,
+                background: "#fff",
+                border: "2px solid #efe8d8",
+                borderRadius: 12,
+                padding: "9px 12px",
+                fontSize: 13,
+              }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 700, color: C.ink }}>{e.note}</div>
+                  {e.at && <div style={{ fontSize: 11, color: "#9a94ad" }}>{fmtDate(e.at)}</div>}
+                </div>
+                <span style={{ fontWeight: 800, fontSize: 14, flexShrink: 0, color: e.amount > 0 ? C.leaf : C.berry }}>
+                  {e.amount > 0 ? `+${e.amount}` : `−${Math.abs(e.amount)}`} 🪙
                 </span>
               </div>
             ))}
           </div>
-        </div>
-      )}
+        )}
 
-      <button onClick={onDone} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, marginTop: 16, width: "100%" }}>
+        {filteredLog.length > 20 && (
+          <button onClick={() => setShowAll((s) => !s)}
+            style={{ ...ghostBtn, width: "100%", marginTop: 8, fontSize: 12, padding: "8px" }}>
+            {showAll ? "Show less" : `Show all ${filteredLog.length} entries`}
+          </button>
+        )}
+      </div>
+
+      <SoundToggle />
+
+      <button onClick={onDone} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, marginTop: 12, width: "100%" }}>
         ⬅ Back to menu
       </button>
     </div>
