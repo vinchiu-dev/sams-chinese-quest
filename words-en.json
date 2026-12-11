@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "updated": "2026-12-10",
  "lists": [
   {
@@ -3783,6 +3783,48 @@
      "definition": "to make two things the same, like pressure on both sides",
      "example": "When air rushed in, the pressure on both sides began to equalize.",
      "emoji": "⚖️"
+    },
+    {
+     "word": "measure",
+     "definition": "to find out how much, how long or how big something is",
+     "example": "We measure time with clocks.",
+     "emoji": "📏"
+    },
+    {
+     "word": "rhythm",
+     "definition": "a steady pattern that repeats again and again",
+     "example": "Your heartbeat has a steady rhythm.",
+     "emoji": "🥁"
+    },
+    {
+     "word": "universe",
+     "definition": "everything that exists: all of space, with every star and planet",
+     "example": "The universe is so big that light takes years to cross it.",
+     "emoji": "🌌"
+    },
+    {
+     "word": "mystery",
+     "definition": "something nobody has figured out yet",
+     "example": "Why time exists is still a mystery.",
+     "emoji": "🔍"
+    },
+    {
+     "word": "relativity",
+     "definition": "Einstein's big idea that time and space are connected and can stretch",
+     "example": "Relativity says a clock high above Earth ticks a tiny bit faster.",
+     "emoji": "⏳"
+    },
+    {
+     "word": "curious",
+     "definition": "eager to learn or know something",
+     "example": "Sam was curious about why time exists.",
+     "emoji": "🤔"
+    },
+    {
+     "word": "pendulum",
+     "definition": "a weight hanging from a string that swings back and forth in a steady rhythm",
+     "example": "The pendulum in the old clock swung once every second.",
+     "emoji": "🕰️"
     }
    ]
   }
