@@ -1,6 +1,6 @@
 {
- "version": 27,
- "updated": "2026-12-08",
+ "version": 28,
+ "updated": "2026-12-10",
  "lists": [
   {
    "id": "en-starter-1",
@@ -3729,6 +3729,60 @@
      "definition": "coming one right after another, with no break in between",
      "example": "The Fimbulwinter was three successive winters with no summer in between.",
      "emoji": "🔁"
+    },
+    {
+     "word": "ignite",
+     "definition": "to set something on fire, or make it start to burn",
+     "example": "A match can ignite a campfire.",
+     "emoji": "🔥"
+    },
+    {
+     "word": "smother",
+     "definition": "to cover a fire so no air can reach it and it goes out",
+     "example": "Dad used a lid to smother the small pan fire.",
+     "emoji": "🫙"
+    },
+    {
+     "word": "extinguish",
+     "definition": "to put out a fire completely",
+     "example": "Firefighters use water to extinguish a fire.",
+     "emoji": "🚒"
+    },
+    {
+     "word": "scorching",
+     "definition": "so hot that it can burn you",
+     "example": "The desert sand was scorching in the sun.",
+     "emoji": "☀️"
+    },
+    {
+     "word": "molten",
+     "definition": "melted by great heat, like lava, which is melted rock",
+     "example": "Molten rock flowed out of the volcano.",
+     "emoji": "🌋"
+    },
+    {
+     "word": "suction",
+     "definition": "the grip you feel when air pressure presses a cup or bucket onto a surface",
+     "example": "Suction held the cup on the tile.",
+     "emoji": "🪠"
+    },
+    {
+     "word": "seal",
+     "definition": "a tight closing that keeps air or water from leaking through",
+     "example": "The soft rim makes a seal around the suction cup.",
+     "emoji": "🔒"
+    },
+    {
+     "word": "airtight",
+     "definition": "so tightly closed that no air can get in or out",
+     "example": "The jar has an airtight lid.",
+     "emoji": "🫙"
+    },
+    {
+     "word": "equalize",
+     "definition": "to make two things the same, like pressure on both sides",
+     "example": "When air rushed in, the pressure on both sides began to equalize.",
+     "emoji": "⚖️"
     }
    ]
   }
