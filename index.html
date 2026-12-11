@@ -1691,13 +1691,13 @@ function StreakBar({ onOpenChips, accent }) {
           whiteSpace: "nowrap",
         }}
       >
-        {chips} 🪙
+        {chips} 🪙 ±
       </span>
     </button>
   );
 }
 
-// --- Dec 9: Vin asked to expand Money Chips so he can manually add chips with a reason, redeem them down to 0 for prizes, and see a full earned/spent record ---
+// --- Dec 9–11: Vin asked to expand Money Chips for all of Sam's life (wrestling, presentations, prizes) with manual add, redeem to zero, and earned/spent record ---
 function ChipsScreen({ onDone }) {
   const [, force] = useState(0);
   const [tab, setTab] = useState("add"); // add | spend
@@ -1762,7 +1762,7 @@ function ChipsScreen({ onDone }) {
   });
   const visibleLog = showAll ? filteredLog : filteredLog.slice(0, 20);
 
-  const quickReasons = ["🎤 Presentation", "🌟 Great effort", "📚 Extra reading", "🤝 Helper"];
+  const quickReasons = ["🤼 Wrestling", "🎤 Presentation", "🥋 Jiu-Jitsu", "🌟 Great effort", "📚 Extra reading"];
   const quickPrizes = ["📒 Sticker book", "🧱 LEGO", "🍦 Treat", "🎮 Game time"];
 
   const tabBtn = (active, color) => ({
@@ -1841,7 +1841,7 @@ function ChipsScreen({ onDone }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") doAdd(); }}
-              placeholder="What was it for? (e.g. Presentation to Grandma & Grandpa)"
+              placeholder="Reason (e.g. Wrestling, Presentation)"
               style={{ ...inp, fontFamily: "inherit", fontSize: 14, padding: "10px 12px", marginBottom: 8 }}
             />
 
@@ -7401,9 +7401,38 @@ function ReadingApp({ onSwitchLang }) {
   );
 }
 
+// --- Dec 11: Direct #chips screen with live sync so Vin can bookmark Money Chips on his phone for wrestling, presentations, etc. ---
+function ChipsApp({ onSwitchLang }) {
+  const [, force] = useState(0);
+  const bump = React.useCallback(() => force((x) => x + 1), []);
+  useEffect(() => onProgressChange(() => { syncAll(); bump(); }), [bump]);
+  useLiveSync(bump);
+  useEffect(() => {
+    pullRemoteProgress().then((remote) => {
+      mergeRemoteProgress(remote);
+      markPulled();
+      if (remote) bump();
+    });
+  }, [bump]);
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: `linear-gradient(180deg, #FFF6CC 0%, ${C.paper} 340px)`,
+      color: C.ink,
+      fontFamily: DISPLAY_FONT,
+      padding: "18px 16px 60px",
+    }}>
+      <div style={{ maxWidth: 680, margin: "0 auto" }}>
+        <SubjectSwitcher lang="" onHome={() => onSwitchLang("zh")} showHome={false} onSwitchLang={onSwitchLang} />
+        <ChipsScreen onDone={() => onSwitchLang("zh")} />
+      </div>
+    </div>
+  );
+}
+
 function LanguageShell() {
   const [lang, setLang] = useState(() => {
-    // deep link: …/sams-chinese-quest/#math59 opens Math with only the 5–9 facts picked
+    // deep links: #math59, #reading, #chips
     try {
       if (/^#math-?59$/i.test(window.location.hash || "")) {
         saveLS("math_sets", [BIG59_ID]);
@@ -7414,14 +7443,19 @@ function LanguageShell() {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         return "read";
       }
+      if (/^#chips?$/i.test(window.location.hash || "")) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        return "chips";
+      }
     } catch (e) {}
     return loadLS("lang", "zh");
   });
-  useEffect(() => { saveLS("lang", lang); }, [lang]);
+  useEffect(() => { if (lang !== "chips") saveLS("lang", lang); }, [lang]);
   const switchLang = (next) => {
-    if (next === "zh" || next === "read" || next === "en" || next === "math") { setLang(next); return; }
+    if (next === "zh" || next === "read" || next === "en" || next === "math" || next === "chips") { setLang(next); return; }
     setLang((cur) => (cur === "zh" ? "read" : cur === "read" ? "en" : cur === "en" ? "math" : "zh"));
   };
+  if (lang === "chips") return <ChipsApp onSwitchLang={switchLang} />;
   if (lang === "read") return <ReadingApp onSwitchLang={switchLang} />;
   if (lang === "en") return <EnglishApp onSwitchLang={switchLang} />;
   if (lang === "math") return <MathApp onSwitchLang={switchLang} />;
