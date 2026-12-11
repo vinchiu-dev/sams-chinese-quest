@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Sam's Chinese Quest</title>
+<title>Sam's Learning Quest</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet" />
 <style>
-  html, body { margin: 0; padding: 0; background: #FFF6E9; -webkit-text-size-adjust: 100%; }
-  * { -webkit-tap-highlight-color: transparent; }
+  :root { --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6; --display:"Grandstander","Trebuchet MS",system-ui,sans-serif; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #FFFDF7; color: #1E2433; -webkit-text-size-adjust: 100%; }
   #root { min-height: 100vh; }
-  .loading { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-family: system-ui, sans-serif; color:#2A2440; }
+  button, .sq-card { transition: transform .12s ease; }
+  button:active:not(:disabled), .sq-card:active { transform: scale(.985); }
+  button:focus-visible, a:focus-visible { outline: 3px solid #FF8A1F; outline-offset: 2px; }
+  .loading { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-family: var(--display); color:#1E2433; }
 </style>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
@@ -1103,16 +1109,27 @@ const mergeRemoteProgress = (remote) => {
   });
 };
 
-// ---- palette: playful, high-contrast, "storybook" ----
+// ---- Dec 11: Vin asked to unify the whole app with the readings/index.html storybook style ----
+const DISPLAY_FONT = "'Grandstander','Trebuchet MS',system-ui,sans-serif";
 const C = {
-  paper: "#FFF6E9",
-  ink: "#2A2440",
+  paper: "#FFFDF7",
+  ink: "#1E2433",
+  muted: "#5B6275",
+  line: "#E6E1D6",
   fox: "#E8703A",   // little-fox orange
-  leaf: "#5FB894",  // GoEast green
-  sky: "#7FB2E8",
-  berry: "#E85B8A",
-  sun: "#F6C445",
+  leaf: "#3FA34D",  // crisp storybook green
+  sky: "#2F7DE1",   // reading-library blue
+  berry: "#E0527B",
+  sun: "#FFD23F",
 };
+const STORY_SHADOW = "0 6px 0 rgba(30,36,51,0.06)";
+const storyCard = (accent) => ({
+  background: "#fff",
+  border: `3px solid ${C.line}`,
+  ...(accent ? { borderTop: `8px solid ${accent}` } : {}),
+  borderRadius: 22,
+  boxShadow: STORY_SHADOW,
+});
 
 const SPECIAL_LESSON_IDS = ["starred-words", "wod-history", "my-words", "words-we-added"];
 const ADDED_ID = "words-we-added";
@@ -1373,17 +1390,13 @@ function ChineseApp({ onSwitchLang }) {
     <div
       style={{
         minHeight: "100vh",
-        background: `radial-gradient(circle at 20% 10%, #FFE6C7 0%, ${C.paper} 45%)`,
+        background: `linear-gradient(180deg, #FFEFE0 0%, ${C.paper} 360px)`,
         color: C.ink,
-        fontFamily: "'Baloo 2','Comic Sans MS',system-ui,sans-serif",
-        padding: "20px 16px 60px",
+        fontFamily: DISPLAY_FONT,
+        padding: "18px 16px 60px",
       }}
     >
-      <link
-        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap"
-        rel="stylesheet"
-      />
-      <div style={{ maxWidth: 640, margin: "0 auto" }}>
+      <div style={{ maxWidth: 680, margin: "0 auto" }}>
         <SubjectSwitcher lang="zh" onHome={() => setScreen("home")} showHome={screen !== "home"} onSwitchLang={onSwitchLang} />
 
         {screen === "home" && (
@@ -1557,24 +1570,39 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
   );
 }
 
-// --- Dec 8: Vin asked to remove the top title and use a direct 3-subject switcher ---
+// --- Dec 11: Vin asked to link Reading lessons alongside Chinese, English, and Math in the readings/index.html storybook style ---
 function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   const tabs = [
-    { id: "zh", label: "🦊 Chinese", color: C.fox },
-    { id: "en", label: "📘 English", color: "#3B6FB8" },
-    { id: "math", label: "🔢 Math", color: "#7C5CE0" },
+    { id: "zh",   emoji: "🦊", label: "Chinese", color: C.fox },
+    { id: "read", emoji: "📖", label: "Reading", color: C.sky },
+    { id: "en",   emoji: "📘", label: "English", color: "#3B6FB8" },
+    { id: "math", emoji: "🔢", label: "Math",    color: "#7B4FD6" },
   ];
   if (showHome) {
     const cur = tabs.find((t) => t.id === lang) || tabs[0];
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-        <button onClick={onHome} style={ghostBtn}>⬅ Menu</button>
-        <span style={{ fontWeight: 800, fontSize: 14, color: cur.color }}>{cur.label}</span>
+        <button onClick={onHome} style={{ ...ghostBtn, borderRadius: 999, border: `3px solid ${C.line}`, boxShadow: "0 4px 0 rgba(30,36,51,0.05)" }}>
+          ⬅ Menu
+        </button>
+        <span style={{ fontWeight: 800, fontSize: 15, color: cur.color }}>
+          {cur.emoji} {cur.label}
+        </span>
       </div>
     );
   }
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 5, background: "rgba(42,36,64,0.07)", padding: 5, borderRadius: 16, marginBottom: 12 }}>
+    <div style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+      gap: 6,
+      background: "rgba(255,255,255,0.72)",
+      border: `3px solid ${C.line}`,
+      borderRadius: 22,
+      padding: 5,
+      marginBottom: 12,
+      boxShadow: STORY_SHADOW,
+    }}>
       {tabs.map((t) => {
         const active = lang === t.id;
         return (
@@ -1582,19 +1610,26 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
             key={t.id}
             onClick={() => !active && onSwitchLang(t.id)}
             style={{
-              padding: "9px 6px",
-              borderRadius: 12,
-              border: "none",
-              background: active ? "#fff" : "transparent",
-              color: active ? t.color : "#6c6582",
+              padding: "8px 4px 7px",
+              borderRadius: 15,
+              border: active ? `2px solid ${t.color}` : "2px solid transparent",
+              background: active ? t.color : "transparent",
+              color: active ? "#fff" : C.muted,
               fontWeight: 800,
-              fontSize: 14,
+              fontSize: 12,
               fontFamily: "inherit",
               cursor: active ? "default" : "pointer",
-              boxShadow: active ? "0 2px 6px rgba(0,0,0,0.08)" : "none",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 2,
+              lineHeight: 1.1,
+              boxShadow: active ? "0 3px 0 rgba(30,36,51,0.12)" : "none",
             }}
           >
-            {t.label}
+            <span style={{ fontSize: 18, lineHeight: 1 }}>{t.emoji}</span>
+            <span>{t.label}</span>
           </button>
         );
       })}
@@ -1602,7 +1637,7 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   );
 }
 
-// --- Dec 8–9: Vin asked for a simple daily money-chip bar that opens the Money Chips bank ---
+// --- Dec 8–11: Simple daily money-chip bar in storybook card style ---
 function StreakBar({ onOpenChips, accent }) {
   const done = getDayCount();
   const goal = DAILY_GOAL;
@@ -1620,36 +1655,37 @@ function StreakBar({ onOpenChips, accent }) {
         textAlign: "left",
         fontFamily: "inherit",
         cursor: "pointer",
-        background: "rgba(255,255,255,0.92)",
-        border: `2px solid ${complete ? C.leaf : "rgba(42,36,64,0.08)"}`,
-        borderRadius: 16,
-        padding: "8px 12px",
-        marginBottom: 12,
+        background: "#fff",
+        border: `3px solid ${complete ? C.leaf : C.line}`,
+        borderRadius: 20,
+        padding: "9px 13px",
+        marginBottom: 14,
+        boxShadow: STORY_SHADOW,
         display: "flex",
         alignItems: "center",
         gap: 10,
       }}
     >
-      <span style={{ fontSize: 18, flexShrink: 0 }}>🪙</span>
+      <span style={{ fontSize: 20, flexShrink: 0 }}>🪙</span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, fontWeight: 800, marginBottom: 4 }}>
-          <span style={{ color: complete ? C.leaf : "#5c5670" }}>
+          <span style={{ color: complete ? C.leaf : C.muted }}>
             {complete ? "Today's money chip earned!" : "Today's money chip"}
           </span>
           <span style={{ color: barColor }}>{Math.min(done, goal)} / {goal}</span>
         </span>
-        <span style={{ display: "block", height: 8, borderRadius: 8, background: "#EFE8D8", overflow: "hidden" }}>
-          <span style={{ display: "block", width: `${pct}%`, height: "100%", borderRadius: 8, background: barColor, transition: "width 0.3s" }} />
+        <span style={{ display: "block", height: 9, borderRadius: 999, background: "#EFE8D8", overflow: "hidden" }}>
+          <span style={{ display: "block", width: `${pct}%`, height: "100%", borderRadius: 999, background: barColor, transition: "width 0.3s" }} />
         </span>
       </span>
       <span
         style={{
-          padding: "5px 9px",
+          padding: "5px 11px",
           fontSize: 12,
-          borderRadius: 12,
+          borderRadius: 999,
           border: `2px solid ${C.sun}`,
-          background: "#FFF9EC",
-          color: "#8A6512",
+          background: "#FFF6CC",
+          color: "#7A5800",
           fontWeight: 800,
           flexShrink: 0,
           whiteSpace: "nowrap",
@@ -2066,9 +2102,7 @@ function Home({
       {/* ---- lessons picker: collapsed summary bar ---- */}
       <div
         style={{
-          background: "#fff",
-          borderRadius: 18,
-          border: "2px solid #efe8d8",
+          ...storyCard(),
           marginBottom: 14,
           overflow: "hidden",
         }}
@@ -2083,47 +2117,47 @@ function Home({
             gap: 10,
             background: "transparent",
             border: "none",
-            padding: "11px 14px",
+            padding: "12px 14px",
             cursor: "pointer",
             fontFamily: "inherit",
             textAlign: "left",
           }}
         >
           <span style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-            <span style={{ fontSize: 20 }}>📚</span>
+            <span style={{ fontSize: 22 }}>📚</span>
             <span style={{ minWidth: 0 }}>
-              <span style={{ display: "block", fontWeight: 800, fontSize: 14, color: C.ink }}>
+              <span style={{ display: "block", fontWeight: 800, fontSize: 15, color: C.ink }}>
                 Lessons ({summary})
               </span>
-              <span style={{ display: "block", fontSize: 12, color: "#7a7391" }}>
+              <span style={{ display: "block", fontSize: 12, color: C.muted }}>
                 {sentenceCount} sentence{sentenceCount === 1 ? "" : "s"} · {wordCount} word{wordCount === 1 ? "" : "s"}
               </span>
             </span>
           </span>
-          <span style={{ fontSize: 12, fontWeight: 800, color: "#7a7391", background: "#FFF6E9", padding: "5px 10px", borderRadius: 10, flexShrink: 0 }}>
+          <span style={{ fontSize: 12, fontWeight: 800, color: C.fox, background: "#FFF3EA", border: "2px solid #F6D8C4", padding: "5px 12px", borderRadius: 999, flexShrink: 0 }}>
             {bankOpen ? "Done ▲" : "Pick ▼"}
           </span>
         </button>
 
         {bankOpen && (
-          <div style={{ padding: "8px 14px 14px", borderTop: "1px solid #f5efe2" }}>
+          <div style={{ padding: "8px 14px 14px", borderTop: `2px solid ${C.line}` }}>
             {/* quick presets */}
             <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
-              <button onClick={selectRecentLessons} style={{ ...miniBtn, borderColor: C.fox, color: C.fox }} title="Last ~3 weeks">
+              <button onClick={selectRecentLessons} style={{ ...miniBtn, borderRadius: 999, borderColor: C.fox, color: C.fox }} title="Last ~3 weeks">
                 🕒 Recent
               </button>
-              <button onClick={selectNewestLesson} style={{ ...miniBtn, borderColor: "#c8c2d4", color: C.ink }} title={newest?.title}>
+              <button onClick={selectNewestLesson} style={{ ...miniBtn, borderRadius: 999, borderColor: "#c8c2d4", color: C.ink }} title={newest?.title}>
                 ✨ Newest
               </button>
               {troubleCount > 0 && selectStarredOnly && (
-                <button onClick={selectStarredOnly} style={{ ...miniBtn, borderColor: C.sun, background: "#FFF9EC", color: "#8A6512" }}>
+                <button onClick={selectStarredOnly} style={{ ...miniBtn, borderRadius: 999, borderColor: C.sun, background: "#FFF6CC", color: "#7A5800" }}>
                   ⭐ Tricky ({troubleCount})
                 </button>
               )}
-              <button onClick={selectAllLessons} disabled={allOn} style={{ ...miniBtn, opacity: allOn ? 0.45 : 1, cursor: allOn ? "default" : "pointer" }}>
+              <button onClick={selectAllLessons} disabled={allOn} style={{ ...miniBtn, borderRadius: 999, opacity: allOn ? 0.45 : 1, cursor: allOn ? "default" : "pointer" }}>
                 ✓ All
               </button>
-              <button onClick={selectNoLessons} disabled={noneOn} style={{ ...miniBtn, opacity: noneOn ? 0.45 : 1, cursor: noneOn ? "default" : "pointer" }}>
+              <button onClick={selectNoLessons} disabled={noneOn} style={{ ...miniBtn, borderRadius: 999, opacity: noneOn ? 0.45 : 1, cursor: noneOn ? "default" : "pointer" }}>
                 ✕ Clear
               </button>
             </div>
@@ -2154,9 +2188,10 @@ function Home({
                     onClick={() => toggleLesson(l.id)}
                     style={{
                       ...chip,
+                      borderRadius: 999,
                       background: on ? C.leaf : "#fff",
                       color: on ? "#fff" : C.ink,
-                      borderColor: on ? C.leaf : "#e3ddcf",
+                      borderColor: on ? C.leaf : C.line,
                     }}
                   >
                     {on ? "✓ " : ""}
@@ -2170,29 +2205,36 @@ function Home({
       </div>
 
       {/* ---- Primary focus: Sentences ---- */}
-      <div style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: 0.6, color: "#7a7391", marginBottom: 8, paddingLeft: 2 }}>
+      <div style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1.2, color: C.fox, marginBottom: 8, paddingLeft: 4 }}>
         🗣️ Practice Sentences
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
         {primaryModes.map((m) => (
           <button
             key={m.id}
             onClick={() => !m.disabled && go(m.id)}
             disabled={m.disabled}
             style={{
-              ...modeBtn,
-              background: "#fff",
-              borderColor: m.color,
-              textAlign: "left",
+              ...storyCard(m.color),
+              display: "flex",
+              flexDirection: "column",
               alignItems: "flex-start",
-              padding: "16px 14px",
+              textAlign: "left",
+              padding: "15px 15px 14px",
+              fontFamily: "inherit",
+              color: C.ink,
               opacity: m.disabled ? 0.5 : 1,
               cursor: m.disabled ? "not-allowed" : "pointer",
             }}
           >
-            <div style={{ fontSize: 34 }}>{m.emoji}</div>
-            <div style={{ fontWeight: 800, fontSize: 16, marginTop: 6, lineHeight: 1.15 }}>{m.name}</div>
-            <div style={{ fontSize: 12, color: "#7a7391", marginTop: 4 }}>{m.desc}</div>
+            <div style={{ fontSize: 34, lineHeight: 1 }}>{m.emoji}</div>
+            <div style={{ fontWeight: 800, fontSize: 17, marginTop: 8, lineHeight: 1.15 }}>{m.name}</div>
+            <div style={{ fontSize: 12, color: C.muted, marginTop: 4, lineHeight: 1.35, fontFamily: "Georgia, 'Times New Roman', serif" }}>{m.desc}</div>
+            <span style={{ marginTop: "auto", paddingTop: 10 }}>
+              <span style={{ display: "inline-block", background: m.color, color: "#fff", borderRadius: 999, padding: "4px 12px", fontSize: 12, fontWeight: 800 }}>
+                Play →
+              </span>
+            </span>
           </button>
         ))}
       </div>
@@ -2203,12 +2245,13 @@ function Home({
         disabled={wordCount === 0 && sentenceCount === 0}
         style={{
           width: "100%",
-          background: "#2A2440",
+          background: "#1E2433",
           color: "#fff",
-          border: "none",
-          borderRadius: 18,
-          padding: "13px 16px",
-          marginBottom: 14,
+          border: "3px solid #1E2433",
+          borderRadius: 22,
+          padding: "14px 16px",
+          marginBottom: 16,
+          boxShadow: STORY_SHADOW,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -2223,12 +2266,12 @@ function Home({
           <span style={{ fontSize: 28 }}>🚗</span>
           <span>
             <span style={{ display: "block", fontWeight: 800, fontSize: 16 }}>Car Mode</span>
-            <span style={{ display: "block", fontSize: 12, color: "rgba(255,255,255,0.75)" }}>
+            <span style={{ display: "block", fontSize: 12, color: "rgba(255,255,255,0.78)" }}>
               Hands-free audio · sentences &amp; words
             </span>
           </span>
         </span>
-        <span style={{ background: "rgba(255,255,255,0.16)", padding: "6px 12px", borderRadius: 12, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>
+        <span style={{ background: C.fox, color: "#fff", padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>
           Go →
         </span>
       </button>
@@ -2253,14 +2296,14 @@ function Home({
             justifyContent: "space-between",
             background: "transparent",
             border: "none",
-            padding: "2px 2px 8px",
+            padding: "2px 4px 8px",
             cursor: "pointer",
             fontFamily: "inherit",
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             textTransform: "uppercase",
-            letterSpacing: 0.6,
-            color: "#7a7391",
+            letterSpacing: 1.1,
+            color: C.muted,
           }}
         >
           <span>More games (words &amp; listening)</span>
@@ -2275,9 +2318,11 @@ function Home({
                 disabled={m.disabled}
                 style={{
                   background: "#fff",
-                  border: `2px solid ${m.color}`,
-                  borderRadius: 16,
+                  border: `3px solid ${C.line}`,
+                  borderTop: `6px solid ${m.color}`,
+                  borderRadius: 18,
                   padding: "10px 6px",
+                  boxShadow: "0 4px 0 rgba(30,36,51,0.05)",
                   textAlign: "center",
                   fontFamily: "inherit",
                   color: C.ink,
@@ -2286,7 +2331,7 @@ function Home({
                 }}
               >
                 <div style={{ fontSize: 22 }}>{m.emoji}</div>
-                <div style={{ fontWeight: 800, fontSize: 12, marginTop: 3, lineHeight: 1.15 }}>{m.name}</div>
+                <div style={{ fontWeight: 800, fontSize: 12, marginTop: 4, lineHeight: 1.15 }}>{m.name}</div>
               </button>
             ))}
           </div>
@@ -2296,9 +2341,7 @@ function Home({
       {/* ---- Combined single utility bar (Word list + Add word) ---- */}
       <div
         style={{
-          background: "#fff",
-          borderRadius: 16,
-          border: "2px solid #efe8d8",
+          ...storyCard(),
           padding: 6,
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
@@ -2310,7 +2353,7 @@ function Home({
           style={{
             background: "transparent",
             border: "none",
-            borderRadius: 12,
+            borderRadius: 14,
             padding: "9px 8px",
             fontFamily: "inherit",
             fontWeight: 800,
@@ -2319,19 +2362,19 @@ function Home({
             cursor: "pointer",
           }}
         >
-          📖 Word list <span style={{ color: "#7a7391", fontWeight: 700 }}>({totalCount})</span>
+          📖 Word list <span style={{ color: C.muted, fontWeight: 700 }}>({totalCount})</span>
         </button>
         <button
           onClick={() => setAddOpen((o) => !o)}
           style={{
-            background: addOpen ? C.leaf : "#EAF7F0",
+            background: addOpen ? C.leaf : "#EAF7EE",
             border: "none",
-            borderRadius: 12,
+            borderRadius: 14,
             padding: "9px 8px",
             fontFamily: "inherit",
             fontWeight: 800,
             fontSize: 13,
-            color: addOpen ? "#fff" : "#2F7D5B",
+            color: addOpen ? "#fff" : "#247032",
             cursor: "pointer",
           }}
         >
@@ -4462,17 +4505,17 @@ function EnFocusPicker({ patterns, focus, setFocus, bigWords, setBigWords, bigCo
   const on = (active) => ({ ...chip, borderColor: active ? "#5B8DEF" : "#d6dcea",
     background: active ? "#5B8DEF" : "#fff", color: active ? "#fff" : C.ink, padding: "7px 11px" });
   return (
-    <div style={{ background:"#fff", borderRadius:18, border:"2px solid #cfdcf3", padding:"10px 14px", marginBottom:14 }}>
+    <div style={{ ...storyCard(), padding:"12px 14px", marginBottom:14 }}>
       <button onClick={() => setOpen((o) => !o)}
         style={{ all:"unset", cursor:"pointer", display:"flex", alignItems:"center", gap:10, width:"100%" }}>
         <span style={{ fontSize:22 }}>{isStarred ? "⭐" : cur ? cur.emoji : "🎯"}</span>
         <span style={{ flex:1, minWidth:0 }}>
-          <span style={{ display:"block", fontWeight:800, fontSize:14 }}>
+          <span style={{ display:"block", fontWeight:800, fontSize:15, color:C.ink }}>
             {isStarred ? `Tricky words (${starredCount})` : cur ? `${cur.title} words` : bigWords ? "All words" : "All words (no big words)"}
           </span>
-          {cur && <span style={{ display:"block", fontSize:12, color:"#7a7391" }}>{cur.hint}</span>}
+          {cur && <span style={{ display:"block", fontSize:12, color:C.muted }}>{cur.hint}</span>}
         </span>
-        <span style={{ fontWeight:800, color:"#3B6FB8", background:"#EDF5FD", padding:"5px 10px", borderRadius:10, fontSize:12 }}>
+        <span style={{ fontWeight:800, color:"#2F7DE1", background:"#EAF4FF", border:"2px solid #CBE1FB", padding:"5px 12px", borderRadius:999, fontSize:12, whiteSpace:"nowrap" }}>
           {open ? "Done ▲" : "Change ▼"}
         </span>
       </button>
@@ -4710,9 +4753,9 @@ function EnglishApp({ onSwitchLang }) {
   const home = () => setScreen("home");
 
   return (
-    <div style={{ minHeight:"100vh", background:`radial-gradient(circle at 20% 10%, #DCE9FB 0%, #F3F7FE 45%)`,
-      color:C.ink, fontFamily:"'Baloo 2','Comic Sans MS',system-ui,sans-serif", padding:"20px 16px 60px" }}>
-      <div style={{ maxWidth: 640, margin: "0 auto" }}>
+    <div style={{ minHeight:"100vh", background:`linear-gradient(180deg, #E8F1FF 0%, ${C.paper} 360px)`,
+      color:C.ink, fontFamily:DISPLAY_FONT, padding:"18px 16px 60px" }}>
+      <div style={{ maxWidth: 680, margin: "0 auto" }}>
         <SubjectSwitcher lang="en" onHome={home} showHome={screen !== "home"} onSwitchLang={onSwitchLang} />
         {screen === "home" && (
           <EnHome addMyWord={addMyWord} myWords={_myFiltered}
@@ -4811,33 +4854,38 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
       {picker}
 
       {/* ---- Primary games ---- */}
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14, marginBottom:14 }}>
         {primaryModes.map((m) => (
           <button key={m.id} onClick={() => !noWords && go(m.id)} disabled={noWords}
-            style={{ ...modeBtn, background:"#fff", borderColor:m.color, textAlign:"left", alignItems:"flex-start", padding:"16px 14px",
-              opacity: noWords?0.5:1, cursor: noWords?"not-allowed":"pointer" }}>
-            <div style={{ fontSize:34 }}>{m.emoji}</div>
-            <div style={{ fontWeight:800, fontSize:16, marginTop:6 }}>{m.name}</div>
-            <div style={{ fontSize:12, color:"#7a7391", marginTop:4 }}>{m.desc}</div>
+            style={{ ...storyCard(m.color), display:"flex", flexDirection:"column", alignItems:"flex-start", textAlign:"left", padding:"15px 15px 14px",
+              fontFamily:"inherit", color:C.ink, opacity: noWords?0.5:1, cursor: noWords?"not-allowed":"pointer" }}>
+            <div style={{ fontSize:34, lineHeight:1 }}>{m.emoji}</div>
+            <div style={{ fontWeight:800, fontSize:17, marginTop:8 }}>{m.name}</div>
+            <div style={{ fontSize:12, color:C.muted, marginTop:4, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</div>
+            <span style={{ marginTop:"auto", paddingTop:10 }}>
+              <span style={{ display:"inline-block", background:m.color, color:"#fff", borderRadius:999, padding:"4px 12px", fontSize:12, fontWeight:800 }}>
+                Play →
+              </span>
+            </span>
           </button>
         ))}
       </div>
 
       {/* ---- Dedicated Car Spelling banner ---- */}
       <button onClick={() => !noWords && go("car")} disabled={noWords}
-        style={{ width:"100%", background:"#2A2440", color:"#fff", border:"none", borderRadius:18, padding:"13px 16px", marginBottom:12,
-          display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, textAlign:"left", fontFamily:"inherit",
+        style={{ width:"100%", background:"#1E2433", color:"#fff", border:"3px solid #1E2433", borderRadius:22, padding:"14px 16px", marginBottom:14,
+          boxShadow:STORY_SHADOW, display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, textAlign:"left", fontFamily:"inherit",
           opacity: noWords?0.5:1, cursor: noWords?"not-allowed":"pointer" }}>
         <span style={{ display:"flex", alignItems:"center", gap:12 }}>
           <span style={{ fontSize:28 }}>🚗</span>
           <span>
             <span style={{ display:"block", fontWeight:800, fontSize:16 }}>Car Spelling</span>
-            <span style={{ display:"block", fontSize:12, color:"rgba(255,255,255,0.75)" }}>
+            <span style={{ display:"block", fontSize:12, color:"rgba(255,255,255,0.78)" }}>
               Hands-free spelling bee · {wordCount} word{wordCount===1?"":"s"}
             </span>
           </span>
         </span>
-        <span style={{ background:"rgba(255,255,255,0.16)", padding:"6px 12px", borderRadius:12, fontWeight:800, fontSize:13, whiteSpace:"nowrap", flexShrink:0 }}>
+        <span style={{ background:C.sky, color:"#fff", padding:"6px 14px", borderRadius:999, fontWeight:800, fontSize:13, whiteSpace:"nowrap", flexShrink:0 }}>
           Go →
         </span>
       </button>
@@ -4846,26 +4894,26 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
       <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:14 }}>
         {secondaryModes.map((m) => (
           <button key={m.id} onClick={() => !noWords && go(m.id)} disabled={noWords}
-            style={{ background:"#fff", border:`2px solid ${m.color}`, borderRadius:16, padding:"10px 12px",
-              display:"flex", alignItems:"center", gap:10, textAlign:"left", fontFamily:"inherit", color:C.ink,
+            style={{ background:"#fff", border:`3px solid ${C.line}`, borderTop:`6px solid ${m.color}`, borderRadius:18, padding:"11px 12px",
+              boxShadow:"0 4px 0 rgba(30,36,51,0.05)", display:"flex", alignItems:"center", gap:10, textAlign:"left", fontFamily:"inherit", color:C.ink,
               opacity: noWords?0.5:1, cursor: noWords?"not-allowed":"pointer" }}>
             <span style={{ fontSize:22 }}>{m.emoji}</span>
             <span>
               <span style={{ display:"block", fontWeight:800, fontSize:14 }}>{m.name}</span>
-              <span style={{ display:"block", fontSize:11, color:"#7a7391" }}>{m.desc}</span>
+              <span style={{ display:"block", fontSize:11, color:C.muted, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
             </span>
           </button>
         ))}
       </div>
 
       {/* ---- Combined single utility bar (Word list + Add word) ---- */}
-      <div style={{ background:"#fff", borderRadius:16, border:"2px solid #cfdcf3", padding:6, display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
+      <div style={{ ...storyCard(), padding:6, display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
         <button onClick={() => go("wordlist")}
-          style={{ background:"transparent", border:"none", borderRadius:12, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color:C.ink, cursor:"pointer" }}>
-          📖 Word list <span style={{ color:"#7a7391", fontWeight:700 }}>({totalCount})</span>
+          style={{ background:"transparent", border:"none", borderRadius:14, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color:C.ink, cursor:"pointer" }}>
+          📖 Word list <span style={{ color:C.muted, fontWeight:700 }}>({totalCount})</span>
         </button>
         <button onClick={() => setAddOpen((o) => !o)}
-          style={{ background: addOpen ? C.leaf : "#EAF7F0", border:"none", borderRadius:12, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color: addOpen ? "#fff" : "#2F7D5B", cursor:"pointer" }}>
+          style={{ background: addOpen ? C.leaf : "#EAF7EE", border:"none", borderRadius:14, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color: addOpen ? "#fff" : "#247032", cursor:"pointer" }}>
           {addOpen ? "✕ Close" : "➕ Add word"}
         </button>
       </div>
@@ -5786,9 +5834,9 @@ function MathApp({ onSwitchLang }) {
   const home = () => setScreen("home");
 
   return (
-    <div style={{ minHeight:"100vh", background:"radial-gradient(circle at 20% 10%, #E9E4FB 0%, #F6F4FE 45%)",
-      color:C.ink, fontFamily:"'Baloo 2','Comic Sans MS',system-ui,sans-serif", padding:"20px 16px 60px" }}>
-      <div style={{ maxWidth: 640, margin: "0 auto" }}>
+    <div style={{ minHeight:"100vh", background:`linear-gradient(180deg, #EFEAFF 0%, ${C.paper} 360px)`,
+      color:C.ink, fontFamily:DISPLAY_FONT, padding:"18px 16px 60px" }}>
+      <div style={{ maxWidth: 680, margin: "0 auto" }}>
         <SubjectSwitcher lang="math" onHome={home} showHome={screen !== "home"} onSwitchLang={onSwitchLang} />
 
         {screen === "home" && (
@@ -5872,20 +5920,20 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
       <StreakBar onOpenChips={() => go("chips")} accent="#7C5CE0" />
 
       {/* ---- Quick-launch focus card (5–9 Add & Subtract) ---- */}
-      <div style={{ background:"linear-gradient(135deg,#FFE7A3 0%,#FFC9A8 100%)", border:"3px solid #E8703A",
-        borderRadius:18, padding:"11px 14px", marginBottom:12, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap" }}>
+      <div style={{ background:"linear-gradient(135deg,#FFF6CC 0%,#FFE0C2 100%)", border:"3px solid #E8703A",
+        borderRadius:22, padding:"12px 15px", marginBottom:14, boxShadow:STORY_SHADOW, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap" }}>
         <div>
-          <div style={{ fontSize:10, fontWeight:800, color:"#B4501F", textTransform:"uppercase", letterSpacing:0.5 }}>⭐ {BIG59_GROUP}</div>
-          <div style={{ fontWeight:800, fontSize:16, lineHeight:1.15 }}>🚀 5–9 Add &amp; Subtract</div>
+          <div style={{ fontSize:11, fontWeight:800, color:"#B4501F", textTransform:"uppercase", letterSpacing:0.8 }}>⭐ {BIG59_GROUP}</div>
+          <div style={{ fontWeight:800, fontSize:17, lineHeight:1.15 }}>🚀 5–9 Add &amp; Subtract</div>
         </div>
         {onlyBig59 && (
           <div style={{ display:"flex", gap:6 }}>
             <button onClick={() => onlyBig59("quick")}
-              style={{ ...chip, fontSize:12, padding:"6px 10px", background:"#7C5CE0", color:"#fff", borderColor:"#7C5CE0" }}>
+              style={{ ...chip, borderRadius:999, fontSize:12, padding:"6px 12px", background:"#7B4FD6", color:"#fff", borderColor:"#7B4FD6" }}>
               ⚡ Play
             </button>
             <button onClick={() => onlyBig59("car")}
-              style={{ ...chip, fontSize:12, padding:"6px 10px", background:"#2A2440", color:"#fff", borderColor:"#2A2440" }}>
+              style={{ ...chip, borderRadius:999, fontSize:12, padding:"6px 12px", background:"#1E2433", color:"#fff", borderColor:"#1E2433" }}>
               🚗 Car
             </button>
           </div>
@@ -5893,49 +5941,49 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
       </div>
 
       {/* ---- Collapsible Practice Sets drawer ---- */}
-      <div style={{ background:"#fff", borderRadius:18, border:"2px solid #e5e0f5", marginBottom:14, overflow:"hidden" }}>
+      <div style={{ ...storyCard(), marginBottom:14, overflow:"hidden" }}>
         <button onClick={() => setSetsOpen((o) => !o)}
           style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", gap:10,
-            background:"transparent", border:"none", padding:"11px 14px", cursor:"pointer", fontFamily:"inherit", textAlign:"left" }}>
+            background:"transparent", border:"none", padding:"12px 14px", cursor:"pointer", fontFamily:"inherit", textAlign:"left" }}>
           <span style={{ display:"flex", alignItems:"center", gap:10, minWidth:0 }}>
-            <span style={{ fontSize:20 }}>🎛️</span>
+            <span style={{ fontSize:22 }}>🎛️</span>
             <span style={{ minWidth:0 }}>
-              <span style={{ display:"block", fontWeight:800, fontSize:14, color:C.ink }}>
+              <span style={{ display:"block", fontWeight:800, fontSize:15, color:C.ink }}>
                 Practice sets ({sets.length} picked · {count} facts)
               </span>
-              <span style={{ display:"block", fontSize:12, color:"#7a7391", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
+              <span style={{ display:"block", fontSize:12, color:C.muted, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
                 {setSummary}
               </span>
             </span>
           </span>
-          <span style={{ fontSize:12, fontWeight:800, color:"#7C5CE0", background:"#F3EFFC", padding:"5px 10px", borderRadius:10, flexShrink:0 }}>
+          <span style={{ fontSize:12, fontWeight:800, color:"#7B4FD6", background:"#F3EFFC", border:"2px solid #DED5F6", padding:"5px 12px", borderRadius:999, flexShrink:0 }}>
             {setsOpen ? "Done ▲" : "Pick ▼"}
           </span>
         </button>
 
         {setsOpen && (
-          <div style={{ padding:"8px 14px 14px", borderTop:"1px solid #f2eefb" }}>
+          <div style={{ padding:"8px 14px 14px", borderTop:`2px solid ${C.line}` }}>
             <div style={{ marginBottom: 10 }}>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "#8b83a8", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 5 }}>Tricky &amp; Focus</div>
+              <div style={{ fontSize: 11, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 5 }}>Tricky &amp; Focus</div>
               <div style={{ display:"flex", flexWrap:"wrap", gap:7 }}>
                 {(() => {
                   const on = sets.includes(MISSED_SET_ID);
                   return (
                     <button onClick={() => toggleSet(MISSED_SET_ID)}
-                      style={{ ...chip, background:on?C.sun:"#fff", color:C.ink, borderColor:on?C.sun:"#e3ddcf" }}>
+                      style={{ ...chip, borderRadius:999, background:on?C.sun:"#fff", color:C.ink, borderColor:on?C.sun:C.line }}>
                       {on ? "✓ " : ""}⭐ Missed ones ({missedCount})
                     </button>
                   );
                 })()}
                 <button onClick={() => go("missedlist")}
-                  style={{ ...chip, background:"#fff", color:"#7a7391", borderColor:"#e3ddcf" }}>
+                  style={{ ...chip, borderRadius:999, background:"#fff", color:C.muted, borderColor:C.line }}>
                   👀 See / edit list
                 </button>
                 {(() => {
                   const on = sets.includes(BIG59_ID);
                   return (
                     <button onClick={() => toggleSet(BIG59_ID)}
-                      style={{ ...chip, background:on?"#E8703A":"#fff", color:on?"#fff":C.ink, borderColor:on?"#E8703A":"#e3ddcf" }}>
+                      style={{ ...chip, borderRadius:999, background:on?"#E8703A":"#fff", color:on?"#fff":C.ink, borderColor:on?"#E8703A":C.line }}>
                       {on ? "✓ " : ""}🚀 5–9 Add &amp; Sub
                     </button>
                   );
@@ -5944,13 +5992,13 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
             </div>
             {["Foundations","Add & subtract","Bigger numbers","Times tables"].map((g) => (
               <div key={g} style={{ marginBottom: 10 }}>
-                <div style={{ fontSize: 11, fontWeight: 800, color: "#8b83a8", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 5 }}>{g}</div>
+                <div style={{ fontSize: 11, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 5 }}>{g}</div>
                 <div style={{ display:"flex", flexWrap:"wrap", gap:7 }}>
                   {MATH_SETS.filter((s) => s.group === g).map((s) => {
                     const on = sets.includes(s.id);
                     return (
                       <button key={s.id} onClick={() => toggleSet(s.id)}
-                        style={{ ...chip, background:on?"#7C5CE0":"#fff", color:on?"#fff":C.ink, borderColor:on?"#7C5CE0":"#e3ddcf" }}>
+                        style={{ ...chip, borderRadius:999, background:on?"#7B4FD6":"#fff", color:on?"#fff":C.ink, borderColor:on?"#7B4FD6":C.line }}>
                         {on ? "✓ " : ""}{s.emoji} {s.title}
                       </button>
                     );
@@ -5963,47 +6011,52 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
       </div>
 
       {/* ---- Primary Math games ---- */}
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14, marginBottom:14 }}>
         {primaryModes.map((m) => (
           <button key={m.id} onClick={() => !none && go(m.id)} disabled={none}
-            style={{ ...modeBtn, background:"#fff", borderColor:m.color, textAlign:"left", alignItems:"flex-start", padding:"16px 14px",
-              opacity: none?0.5:1, cursor: none?"not-allowed":"pointer" }}>
-            <div style={{ fontSize:34 }}>{m.emoji}</div>
-            <div style={{ fontWeight:800, fontSize:16, marginTop:6 }}>{m.name}</div>
-            <div style={{ fontSize:12, color:"#7a7391", marginTop:4 }}>{m.desc}</div>
+            style={{ ...storyCard(m.color), display:"flex", flexDirection:"column", alignItems:"flex-start", textAlign:"left", padding:"15px 15px 14px",
+              fontFamily:"inherit", color:C.ink, opacity: none?0.5:1, cursor: none?"not-allowed":"pointer" }}>
+            <div style={{ fontSize:34, lineHeight:1 }}>{m.emoji}</div>
+            <div style={{ fontWeight:800, fontSize:17, marginTop:8 }}>{m.name}</div>
+            <div style={{ fontSize:12, color:C.muted, marginTop:4, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</div>
+            <span style={{ marginTop:"auto", paddingTop:10 }}>
+              <span style={{ display:"inline-block", background:m.color, color:"#fff", borderRadius:999, padding:"4px 12px", fontSize:12, fontWeight:800 }}>
+                Play →
+              </span>
+            </span>
           </button>
         ))}
       </div>
 
       {/* ---- Dedicated Car Mode banner ---- */}
       <button onClick={() => go("car")}
-        style={{ width:"100%", background:"#2A2440", color:"#fff", border:"none", borderRadius:18, padding:"13px 16px", marginBottom:12,
-          display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, textAlign:"left", fontFamily:"inherit", cursor:"pointer" }}>
+        style={{ width:"100%", background:"#1E2433", color:"#fff", border:"3px solid #1E2433", borderRadius:22, padding:"14px 16px", marginBottom:14,
+          boxShadow:STORY_SHADOW, display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, textAlign:"left", fontFamily:"inherit", cursor:"pointer" }}>
         <span style={{ display:"flex", alignItems:"center", gap:12 }}>
           <span style={{ fontSize:28 }}>🚗</span>
           <span>
             <span style={{ display:"block", fontWeight:800, fontSize:16 }}>Car Mode</span>
-            <span style={{ display:"block", fontSize:12, color:"rgba(255,255,255,0.75)" }}>
+            <span style={{ display:"block", fontSize:12, color:"rgba(255,255,255,0.78)" }}>
               Eyes off, ears on · drills picked sets
             </span>
           </span>
         </span>
-        <span style={{ background:"rgba(255,255,255,0.16)", padding:"6px 12px", borderRadius:12, fontWeight:800, fontSize:13, whiteSpace:"nowrap", flexShrink:0 }}>
+        <span style={{ background:"#7B4FD6", color:"#fff", padding:"6px 14px", borderRadius:999, fontWeight:800, fontSize:13, whiteSpace:"nowrap", flexShrink:0 }}>
           Go →
         </span>
       </button>
 
       {/* ---- Compact secondary Math games ---- */}
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:10 }}>
         {secondaryModes.map((m) => {
           const dis = m.needsFacts && none;
           return (
             <button key={m.id} onClick={() => !dis && go(m.id)} disabled={dis}
-              style={{ background:"#fff", border:`2px solid ${m.color}`, borderRadius:16, padding:"10px 6px",
-                textAlign:"center", fontFamily:"inherit", color:C.ink,
+              style={{ background:"#fff", border:`3px solid ${C.line}`, borderTop:`6px solid ${m.color}`, borderRadius:18, padding:"11px 6px",
+                boxShadow:"0 4px 0 rgba(30,36,51,0.05)", textAlign:"center", fontFamily:"inherit", color:C.ink,
                 opacity: dis?0.45:1, cursor: dis?"not-allowed":"pointer" }}>
               <div style={{ fontSize:22 }}>{m.emoji}</div>
-              <div style={{ fontWeight:800, fontSize:12, marginTop:3 }}>{m.name}</div>
+              <div style={{ fontWeight:800, fontSize:12, marginTop:4 }}>{m.name}</div>
             </button>
           );
         })}
@@ -7142,6 +7195,212 @@ function useLiveSync(applyRemote, setStatus) {
   }, [applyRemote, setStatus]);
 }
 
+// --- Dec 11: Vin asked to incorporate Reading lessons directly into the app in the same storybook style ---
+let _readingsCache = null;
+function ReadingApp({ onSwitchLang }) {
+  const [screen, setScreen] = useState("home"); // home | chips
+  const [items, setItems] = useState(_readingsCache || []);
+  const [loading, setLoading] = useState(!_readingsCache);
+  const [err, setErr] = useState(false);
+
+  useEffect(() => {
+    if (_readingsCache) return;
+    let alive = true;
+    fetch("readings/index.html?t=" + Date.now())
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const cards = Array.from(doc.querySelectorAll("a.card")).map((a) => {
+          const href = a.getAttribute("href") || "";
+          const styleAttr = a.getAttribute("style") || "";
+          const m = styleAttr.match(/--accent\s*:\s*([^;]+)/i);
+          const accent = m ? m[1].trim() : C.sky;
+          const imgEl = a.querySelector(".thumb img");
+          const thumbEl = a.querySelector(".thumb");
+          const newEl = a.querySelector(".new");
+          const metaEl = a.querySelector(".meta");
+          let metaText = metaEl ? metaEl.textContent.trim() : "";
+          if (newEl) metaText = metaText.replace(newEl.textContent.trim(), "").trim();
+          const h2 = a.querySelector("h2");
+          const hook = a.querySelector(".hook");
+          return {
+            href: href.startsWith("http") || href.startsWith("readings/") ? href : "readings/" + href,
+            accent,
+            img: imgEl ? imgEl.getAttribute("src") : "",
+            thumbEmoji: !imgEl && thumbEl ? thumbEl.textContent.trim() : "",
+            isNew: !!newEl,
+            date: metaText,
+            title: h2 ? h2.textContent.trim() : href,
+            hook: hook ? hook.textContent.trim() : "",
+          };
+        });
+        _readingsCache = cards;
+        if (alive) { setItems(cards); setLoading(false); }
+      })
+      .catch(() => { if (alive) { setErr(true); setLoading(false); } });
+    return () => { alive = false; };
+  }, []);
+
+  const home = () => setScreen("home");
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: `linear-gradient(180deg, #EAF4FF 0%, ${C.paper} 380px)`,
+      color: C.ink,
+      fontFamily: DISPLAY_FONT,
+      padding: "18px 16px 60px",
+    }}>
+      <div style={{ maxWidth: 680, margin: "0 auto" }}>
+        <SubjectSwitcher lang="read" onHome={home} showHome={screen !== "home"} onSwitchLang={onSwitchLang} />
+
+        {screen === "chips" ? (
+          <ChipsScreen onDone={home} />
+        ) : (
+          <div>
+            <StreakBar onOpenChips={() => setScreen("chips")} accent={C.sky} />
+
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
+              <div style={{
+                background: "#FFF6CC",
+                border: `2px solid ${C.sun}`,
+                borderRadius: 999,
+                padding: "5px 13px",
+                fontWeight: 700,
+                fontSize: 12,
+                color: C.ink,
+              }}>
+                🔊 Tap highlighted words to hear them
+              </div>
+              <a
+                href="readings/"
+                style={{
+                  fontSize: 12,
+                  fontWeight: 800,
+                  color: C.sky,
+                  textDecoration: "none",
+                  padding: "5px 10px",
+                  borderRadius: 999,
+                  background: "#fff",
+                  border: `2px solid ${C.line}`,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                Full library ↗
+              </a>
+            </div>
+
+            {loading && (
+              <div style={{ ...storyCard(), padding: 28, textAlign: "center", color: C.muted, fontWeight: 700 }}>
+                📚 Loading Sam's reading lessons…
+              </div>
+            )}
+
+            {!loading && (err || items.length === 0) && (
+              <a
+                href="readings/"
+                className="sq-card"
+                style={{
+                  ...storyCard(C.sky),
+                  display: "block",
+                  padding: 20,
+                  textDecoration: "none",
+                  color: C.ink,
+                  textAlign: "center",
+                }}
+              >
+                <div style={{ fontSize: 38 }}>📚</div>
+                <div style={{ fontWeight: 800, fontSize: 18, marginTop: 6 }}>Open Sam's Reading Library</div>
+                <div style={{ fontSize: 13, color: C.muted, marginTop: 4, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+                  Tap here to browse all illustrated reading lessons.
+                </div>
+              </a>
+            )}
+
+            {!loading && items.length > 0 && (
+              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                {items.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="sq-card"
+                    style={{
+                      ...storyCard(item.accent),
+                      display: "grid",
+                      gridTemplateColumns: "112px minmax(0, 1fr)",
+                      overflow: "hidden",
+                      textDecoration: "none",
+                      color: C.ink,
+                    }}
+                  >
+                    {item.img ? (
+                      <div style={{ background: "#f3f0e8", minHeight: 120 }}>
+                        <img
+                          src={item.img}
+                          alt={item.title}
+                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                        />
+                      </div>
+                    ) : (
+                      <div style={{
+                        display: "grid",
+                        placeItems: "center",
+                        background: "radial-gradient(circle at 30% 30%, #2C3E73, #141B3A)",
+                        fontSize: 44,
+                        minHeight: 120,
+                      }}>
+                        {item.thumbEmoji || "📖"}
+                      </div>
+                    )}
+                    <div style={{ padding: "12px 14px", display: "flex", flexDirection: "column", minWidth: 0 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", fontSize: 11, fontWeight: 700, color: C.muted }}>
+                        {item.isNew && (
+                          <span style={{ background: "#FF8A1F", color: "#fff", borderRadius: 999, padding: "1px 8px", fontWeight: 800, fontSize: 10 }}>
+                            NEW
+                          </span>
+                        )}
+                        {item.date && <span>{item.date}</span>}
+                      </div>
+                      <div style={{ fontWeight: 800, fontSize: 16, lineHeight: 1.2, marginTop: 4, color: C.ink }}>
+                        {item.title}
+                      </div>
+                      {item.hook && (
+                        <div style={{
+                          fontSize: 13,
+                          lineHeight: 1.38,
+                          color: C.muted,
+                          marginTop: 4,
+                          marginBottom: 10,
+                          fontFamily: "Georgia, 'Times New Roman', serif",
+                        }}>
+                          {item.hook}
+                        </div>
+                      )}
+                      <span style={{ marginTop: "auto", alignSelf: "flex-start" }}>
+                        <span style={{
+                          display: "inline-block",
+                          background: item.accent,
+                          color: "#fff",
+                          borderRadius: 999,
+                          padding: "4px 13px",
+                          fontSize: 12,
+                          fontWeight: 800,
+                        }}>
+                          Read lesson →
+                        </span>
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function LanguageShell() {
   const [lang, setLang] = useState(() => {
     // deep link: …/sams-chinese-quest/#math59 opens Math with only the 5–9 facts picked
@@ -7151,14 +7410,19 @@ function LanguageShell() {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         return "math";
       }
+      if (/^#read(ing|ings)?$/i.test(window.location.hash || "")) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        return "read";
+      }
     } catch (e) {}
     return loadLS("lang", "zh");
   });
   useEffect(() => { saveLS("lang", lang); }, [lang]);
   const switchLang = (next) => {
-    if (next === "zh" || next === "en" || next === "math") { setLang(next); return; }
-    setLang((cur) => (cur === "zh" ? "en" : cur === "en" ? "math" : "zh"));
+    if (next === "zh" || next === "read" || next === "en" || next === "math") { setLang(next); return; }
+    setLang((cur) => (cur === "zh" ? "read" : cur === "read" ? "en" : cur === "en" ? "math" : "zh"));
   };
+  if (lang === "read") return <ReadingApp onSwitchLang={switchLang} />;
   if (lang === "en") return <EnglishApp onSwitchLang={switchLang} />;
   if (lang === "math") return <MathApp onSwitchLang={switchLang} />;
   return <ChineseApp onSwitchLang={switchLang} />;
