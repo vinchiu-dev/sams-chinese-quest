@@ -2505,12 +2505,13 @@
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
-  "trouble_at": 1796908515318,
-  "pool_at": 1796908515318,
-  "starredSentences_at": 1796908515318,
-  "hiddenWords_at": 1796908515314,
-  "archived_at": 1796908515318,
+  "trouble_at": 1797085380581,
+  "pool_at": 1797085380270,
+  "starredSentences_at": 1797085380581,
+  "hiddenWords_at": 1797085380270,
+  "archived_at": 1797085380581,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1795534471378,
+  "chips_at": 0,
   "chips": 13
 }
