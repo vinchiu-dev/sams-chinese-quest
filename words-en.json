@@ -1,6 +1,6 @@
 {
- "version": 29,
- "updated": "2026-12-10",
+ "version": 30,
+ "updated": "2026-12-12",
  "lists": [
   {
    "id": "en-starter-1",
@@ -3825,6 +3825,36 @@
      "definition": "a weight hanging from a string that swings back and forth in a steady rhythm",
      "example": "The pendulum in the old clock swung once every second.",
      "emoji": "🕰️"
+    },
+    {
+     "word": "chitin",
+     "definition": "the tough, light armor material in the outer skeletons of crabs, beetles and spiders",
+     "example": "A beetle's hard wing cover is made of chitin.",
+     "emoji": "🪲"
+    },
+    {
+     "word": "carapace",
+     "definition": "the hard, domed shell on the back of a turtle or a crab",
+     "example": "The turtle pulled its head toward its carapace.",
+     "emoji": "🐢"
+    },
+    {
+     "word": "buoyant",
+     "definition": "able to float because water or air pushes up on it",
+     "example": "The buoyant boat bobbed on top of the waves.",
+     "emoji": "🛟"
+    },
+    {
+     "word": "resilient",
+     "definition": "tough, able to bend or take a hit and then spring back",
+     "example": "A resilient turtle shell does not crack when the sea squeezes it.",
+     "emoji": "💪"
+    },
+    {
+     "word": "submerge",
+     "definition": "to go under the water, or to push something under the water",
+     "example": "The whale began to submerge, and the waves closed over its back.",
+     "emoji": "🌊"
     }
    ]
   }
