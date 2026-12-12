@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "updated": "2026-12-12",
  "lists": [
   {
@@ -3855,6 +3855,36 @@
      "definition": "to go under the water, or to push something under the water",
      "example": "The whale began to submerge, and the waves closed over its back.",
      "emoji": "🌊"
+    },
+    {
+     "word": "pheromone",
+     "definition": "a chemical smell message that animals of the same kind use to talk to each other",
+     "example": "The ant left a pheromone trail for the others to follow.",
+     "emoji": "🐜"
+    },
+    {
+     "word": "colony",
+     "definition": "a big group of animals, such as ants or bees, that live and work together",
+     "example": "The whole ant colony helped carry the crumb home.",
+     "emoji": "🏰"
+    },
+    {
+     "word": "matriarch",
+     "definition": "a female leader, the mother of a big family or group",
+     "example": "The old elephant was the matriarch of the herd.",
+     "emoji": "👑"
+    },
+    {
+     "word": "instinct",
+     "definition": "a way of acting that an animal is born ready to do without learning",
+     "example": "A baby sea turtle's instinct is to head for the water.",
+     "emoji": "🧬"
+    },
+    {
+     "word": "larva",
+     "definition": "the soft, wormlike young of an insect before it becomes an adult",
+     "example": "A caterpillar is the larva of a butterfly.",
+     "emoji": "🐛"
     }
    ]
   }
