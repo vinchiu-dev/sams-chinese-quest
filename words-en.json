@@ -1,5 +1,5 @@
 {
- "version": 35,
+ "version": 36,
  "updated": "2026-12-13",
  "lists": [
   {
@@ -3981,6 +3981,30 @@
      "definition": "something a person must have, or a problem they would pay to fix",
      "example": "A thirsty traveler has a need for clean water.",
      "emoji": "🧩"
+    },
+    {
+     "word": "reaction",
+     "definition": "the push back that an object gives when you push on it",
+     "example": "The wall's reaction pushed Sam backward when he shoved it.",
+     "emoji": "↩️"
+    },
+    {
+     "word": "circuit",
+     "definition": "a closed loop of wire that electricity can flow around",
+     "example": "The fan spins when the circuit is closed.",
+     "emoji": "🔌"
+    },
+    {
+     "word": "current",
+     "definition": "the flow of electricity moving through a wire",
+     "example": "The battery sends a current through the wires to the motor.",
+     "emoji": "⚡"
+    },
+    {
+     "word": "propeller",
+     "definition": "spinning blades that push air or water to move something",
+     "example": "The propeller on the toy car pushes air backward.",
+     "emoji": "🌀"
     }
    ]
   }
