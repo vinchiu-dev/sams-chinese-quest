@@ -1,6 +1,6 @@
 {
- "version": 31,
- "updated": "2026-12-12",
+ "version": 35,
+ "updated": "2026-12-13",
  "lists": [
   {
    "id": "en-starter-1",
@@ -3885,6 +3885,102 @@
      "definition": "the soft, wormlike young of an insect before it becomes an adult",
      "example": "A caterpillar is the larva of a butterfly.",
      "emoji": "🐛"
+    },
+    {
+     "word": "laborious",
+     "definition": "needing a lot of hard, tiring work",
+     "example": "Dragging a heavy box across the floor is laborious.",
+     "emoji": "😓"
+    },
+    {
+     "word": "efficient",
+     "definition": "getting a job done without wasting effort, time or energy",
+     "example": "Rolling is more efficient than dragging.",
+     "emoji": "⚙️"
+    },
+    {
+     "word": "revolution",
+     "definition": "one full turn all the way around",
+     "example": "One revolution of the wheel moved the car 10 centimeters.",
+     "emoji": "🔄"
+    },
+    {
+     "word": "circumference",
+     "definition": "the distance all the way around a circle",
+     "example": "One turn rolls the car one circumference.",
+     "emoji": "⭕"
+    },
+    {
+     "word": "mechanism",
+     "definition": "a set of parts that work together to make something move",
+     "example": "A doorknob's mechanism turns a thin rod inside the door.",
+     "emoji": "🔧"
+    },
+    {
+     "word": "inherit",
+     "definition": "to get something from your parents or from the people who came before you",
+     "example": "You inherit half of your DNA from Mom and half from Dad.",
+     "emoji": "🧬"
+    },
+    {
+     "word": "characteristic",
+     "definition": "a feature that helps make you you, like eye color or curly hair",
+     "example": "Curly hair is one of Mom's characteristics.",
+     "emoji": "👀"
+    },
+    {
+     "word": "combination",
+     "definition": "a mix of different things put together",
+     "example": "You are a combination of Mom's and Dad's DNA.",
+     "emoji": "🔀"
+    },
+    {
+     "word": "unique",
+     "definition": "the only one of its kind; nobody else is exactly like it",
+     "example": "Your mix of DNA is unique.",
+     "emoji": "⭐"
+    },
+    {
+     "word": "variation",
+     "definition": "differences between things of the same kind",
+     "example": "Lady beetles show a lot of variation in their spots.",
+     "emoji": "🐞"
+    },
+    {
+     "word": "gravity",
+     "definition": "the pull that draws things toward a planet, a moon or a star",
+     "example": "The Moon's gravity is weaker than Earth's, so you can jump higher there.",
+     "emoji": "🌙"
+    },
+    {
+     "word": "terrain",
+     "definition": "the shape and surface of the land, like hills, rocks and sand",
+     "example": "The rover drives slowly over bumpy terrain.",
+     "emoji": "⛰️"
+    },
+    {
+     "word": "transmit",
+     "definition": "to send a message or signal from one place to another",
+     "example": "Engineers transmit a plan from Earth to the rover on Mars.",
+     "emoji": "📡"
+    },
+    {
+     "word": "autonomous",
+     "definition": "able to make choices and act on its own",
+     "example": "An autonomous rover can steer around a rock by itself.",
+     "emoji": "🤖"
+    },
+    {
+     "word": "hazard",
+     "definition": "something that could cause harm or trouble",
+     "example": "A big rock is a hazard for a rover.",
+     "emoji": "⚠️"
+    },
+    {
+     "word": "need",
+     "definition": "something a person must have, or a problem they would pay to fix",
+     "example": "A thirsty traveler has a need for clean water.",
+     "emoji": "🧩"
     }
    ]
   }
