@@ -1,6 +1,6 @@
 {
-  "version": 10,
-  "updated": "2026-12-02",
+  "version": 11,
+  "updated": "2026-12-15",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -3311,6 +3311,144 @@
           ]
         }
       ]
+    },
+    {
+      "id": "mika-color-potions",
+      "title": "Mika's Color Potions",
+      "subtitle": "你喜欢什么颜色？— potions for when you're hungry or tired",
+      "words": [
+        {
+          "hanzi": "颜色",
+          "pinyin": "yánsè",
+          "en": "color",
+          "emoji": "🎨",
+          "phrases": [
+            {
+              "en": "what color?",
+              "pinyin": "shénme yánsè",
+              "hanzi": "什么颜色"
+            },
+            {
+              "en": "What color do you like?",
+              "pinyin": "Nǐ xǐhuan shénme yánsè?",
+              "hanzi": "你喜欢什么颜色？"
+            }
+          ]
+        },
+        {
+          "hanzi": "绿色的",
+          "pinyin": "lǜsè de",
+          "en": "the green one",
+          "emoji": "🟢",
+          "phrases": [
+            {
+              "en": "What is the green one?",
+              "pinyin": "Lǜsè de shì shénme?",
+              "hanzi": "绿色的是什么？"
+            },
+            {
+              "en": "What is the red one?",
+              "pinyin": "Hóngsè de shì shénme?",
+              "hanzi": "红色的是什么？"
+            }
+          ]
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "en": "water",
+          "emoji": "💧",
+          "phrases": [
+            {
+              "en": "drink water",
+              "pinyin": "hē shuǐ",
+              "hanzi": "喝水"
+            },
+            {
+              "en": "green-green water (a potion)",
+              "pinyin": "lǜlǜ shuǐ",
+              "hanzi": "绿绿水"
+            },
+            {
+              "en": "red-red water (a potion)",
+              "pinyin": "hónghóng shuǐ",
+              "hanzi": "红红水"
+            }
+          ]
+        },
+        {
+          "hanzi": "饿",
+          "pinyin": "è",
+          "en": "hungry",
+          "emoji": "😋",
+          "phrases": [
+            {
+              "en": "I'm very hungry.",
+              "pinyin": "Wǒ hěn è.",
+              "hanzi": "我很饿。"
+            },
+            {
+              "en": "when hungry",
+              "pinyin": "è de shíhou",
+              "hanzi": "饿的时候"
+            }
+          ]
+        },
+        {
+          "hanzi": "累",
+          "pinyin": "lèi",
+          "en": "tired",
+          "emoji": "🥱",
+          "phrases": [
+            {
+              "en": "I'm very tired.",
+              "pinyin": "Wǒ hěn lèi.",
+              "hanzi": "我很累。"
+            },
+            {
+              "en": "when tired",
+              "pinyin": "lèi de shíhou",
+              "hanzi": "累的时候"
+            }
+          ]
+        },
+        {
+          "hanzi": "的时候",
+          "pinyin": "de shíhou",
+          "en": "when… (at the time of)",
+          "emoji": "⏰",
+          "phrases": [
+            {
+              "en": "When we're hungry, we drink this.",
+              "pinyin": "È de shíhou, wǒmen hē zhège.",
+              "hanzi": "饿的时候，我们喝这个。"
+            },
+            {
+              "en": "When we're tired, we drink this.",
+              "pinyin": "Lèi de shíhou, wǒmen hē zhège.",
+              "hanzi": "累的时候，我们喝这个。"
+            }
+          ]
+        },
+        {
+          "hanzi": "给",
+          "pinyin": "gěi",
+          "en": "to give",
+          "emoji": "🤲",
+          "phrases": [
+            {
+              "en": "Here you go! (for you)",
+              "pinyin": "Gěi nǐ.",
+              "hanzi": "给你。"
+            },
+            {
+              "en": "give Grandpa",
+              "pinyin": "gěi yéye",
+              "hanzi": "给爷爷"
+            }
+          ]
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -3493,6 +3631,9 @@
     ],
     "meals": [
       "breakfast-and-lunch"
+    ],
+    "potions": [
+      "mika-color-potions"
     ]
   },
   "sentences": [
@@ -5793,6 +5934,42 @@
       "pinyin": "Wǒ de zhīzhū bù chī zǎofàn!",
       "hanzi": "我的蜘蛛不吃早饭！",
       "tag": "meals"
+    },
+    {
+      "en": "What is the green one? This is green-green water.",
+      "pinyin": "Lǜsè de shì shénme? Zhè shì lǜlǜ shuǐ.",
+      "hanzi": "绿色的是什么？这是绿绿水。",
+      "tag": "potions"
+    },
+    {
+      "en": "What color do you like? I like green.",
+      "pinyin": "Nǐ xǐhuan shénme yánsè? Wǒ xǐhuan lǜsè.",
+      "hanzi": "你喜欢什么颜色？我喜欢绿色。",
+      "tag": "potions"
+    },
+    {
+      "en": "When I'm hungry, I eat dumplings.",
+      "pinyin": "È de shíhou, wǒ chī jiǎozi.",
+      "hanzi": "饿的时候，我吃饺子。",
+      "tag": "potions"
+    },
+    {
+      "en": "When I'm tired, I drink water.",
+      "pinyin": "Lèi de shíhou, wǒ hē shuǐ.",
+      "hanzi": "累的时候，我喝水。",
+      "tag": "potions"
+    },
+    {
+      "en": "Good friend, here's an apple for you!",
+      "pinyin": "Hǎo péngyou, gěi nǐ yí ge píngguǒ!",
+      "hanzi": "好朋友，给你一个苹果！",
+      "tag": "potions"
+    },
+    {
+      "en": "When my tarantula is hungry, it eats bugs.",
+      "pinyin": "Wǒ de zhīzhū è de shíhou chī chóngzi.",
+      "hanzi": "我的蜘蛛饿的时候吃虫子。",
+      "tag": "potions"
     }
   ]
 }
