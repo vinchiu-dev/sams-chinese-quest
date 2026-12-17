@@ -1,5 +1,5 @@
 {
- "version": 37,
+ "version": 38,
  "updated": "2026-12-17",
  "lists": [
   {
@@ -4035,6 +4035,36 @@
      "definition": "never stopping or slowing down; keeping on going",
      "example": "The relentless brute kept charging forward.",
      "emoji": "🔁"
+    },
+    {
+     "word": "audience",
+     "definition": "the group of people you are trying to reach",
+     "example": "Dog owners are the audience for my dog treats.",
+     "emoji": "👥"
+    },
+    {
+     "word": "specific",
+     "definition": "exact and clear, not general",
+     "example": "Be specific: my customers are dog owners, not everyone.",
+     "emoji": "🎯"
+    },
+    {
+     "word": "promote",
+     "definition": "to help people notice something and want it",
+     "example": "We made a flyer to promote our lemonade stand.",
+     "emoji": "📣"
+    },
+    {
+     "word": "visible",
+     "definition": "easy to see",
+     "example": "The bright sign was visible from across the park.",
+     "emoji": "👀"
+    },
+    {
+     "word": "referral",
+     "definition": "when one person sends a new customer to you",
+     "example": "Mom's friend came to us from a referral.",
+     "emoji": "🤝"
     }
    ]
   }
