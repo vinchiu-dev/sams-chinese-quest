@@ -1,5 +1,5 @@
 {
- "version": 38,
+ "version": 39,
  "updated": "2026-12-17",
  "lists": [
   {
@@ -4065,6 +4065,36 @@
      "definition": "when one person sends a new customer to you",
      "example": "Mom's friend came to us from a referral.",
      "emoji": "🤝"
+    },
+    {
+     "word": "percussion",
+     "definition": "musical instruments you play by tapping, hitting, or shaking them",
+     "example": "Drums and xylophones belong to the percussion family.",
+     "emoji": "🥁"
+    },
+    {
+     "word": "mallet",
+     "definition": "a small stick with a round head used to tap musical bars or drums",
+     "example": "Sam tapped the metal bar with a wooden mallet.",
+     "emoji": "🔨"
+    },
+    {
+     "word": "rapid",
+     "definition": "happening very fast, over and over in a short time",
+     "example": "A short metal bar makes rapid vibrations and a high note.",
+     "emoji": "⚡"
+    },
+    {
+     "word": "dampen",
+     "definition": "to quiet down or stop a vibration so a sound fades fast",
+     "example": "Pressing your finger on the bar will dampen the ringing sound.",
+     "emoji": "🤫"
+    },
+    {
+     "word": "harmony",
+     "definition": "two or more musical notes played together that sound smooth and pleasant",
+     "example": "The two xylophone notes blended in sweet harmony.",
+     "emoji": "🎶"
     }
    ]
   }
