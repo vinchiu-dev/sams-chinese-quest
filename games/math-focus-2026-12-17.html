@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Math Quest – Longhouse Posts, Lego Bundles and Bug Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#FFFDF7; --ink:#1E2433; --muted:#5B6275; --line:#E6E1D6;
+  --sky:#2F7DE1; --tangerine:#FF8A1F; --grape:#7B4FD6; --lime:#3FA34D; --berry:#E5487A; --sun:#FFD23F; --brown:#6B4426;
+  --tint-sky:#E2EEFC; --tint-tangerine:#FFEBD6; --tint-grape:#EEE6FB; --tint-lime:#E3F4E1; --tint-sun:#FFF5C7; --tint-berry:#FDE3EB;
+  --display:"Grandstander","Comic Sans MS","Trebuchet MS",sans-serif;
+  --body:Georgia,"Times New Roman",serif;
+  color-scheme: light;
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body { margin:0; }
+body { background:linear-gradient(180deg,#EAF4FF 0%, var(--paper) 420px); color:var(--ink); font-family:var(--body); font-size:1.1rem; -webkit-text-size-adjust:100%; min-height:100vh; }
+.wrap { max-width:900px; margin:0 auto; padding:14px 14px 60px; }
+h1,h2,h3,button,.ui { font-family:var(--display); }
+button { font-family:var(--display); font-weight:800; cursor:pointer; border:none; color:var(--ink); touch-action:manipulation; }
+button:focus-visible { outline:4px solid var(--tangerine); outline-offset:3px; }
+
+/* top bar */
+.topbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.pill { display:inline-flex; align-items:center; gap:6px; background:#fff; border:3px solid var(--line); border-radius:999px; padding:7px 14px; font-family:var(--display); font-weight:800; font-size:1rem; color:var(--ink); box-shadow:0 4px 0 rgba(30,36,51,.06); min-height:46px; }
+.pill:active { transform:scale(.97); }
+.spacer { flex:1; }
+.stars { background:var(--tint-sun); border-color:var(--sun); }
+.streak { background:var(--tint-tangerine); border-color:#FFC58A; }
+.muted-on { opacity:.55; }
+
+/* cover */
+.cover { position:relative; border-radius:26px; overflow:hidden; padding:24px 22px; color:#fff; text-align:center;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(255,255,255,.18) 0 4px, transparent 5px),
+    radial-gradient(circle at 34% 88%, rgba(255,255,255,.16) 0 6px, transparent 7px),
+    radial-gradient(circle at 58% 10%, rgba(255,255,255,.2) 0 3px, transparent 4px),
+    linear-gradient(135deg,#3FA34D 0%,#2F7DE1 100%); }
+.cover .kicker { font-family:var(--display); color:var(--sun); font-size:.95rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+.cover h1 { font-size:clamp(2rem,6.5vw,3.2rem); margin:6px 0 6px; line-height:1.05; font-weight:800; }
+.cover p { margin:0; font-size:1.15rem; }
+.cover .art { font-size:2.6rem; letter-spacing:6px; margin-top:8px; }
+
+.levels { display:grid; gap:14px; margin-top:16px; }
+.level { display:grid; grid-template-columns:84px minmax(0,1fr) auto; align-items:center; gap:14px; width:100%; text-align:left; background:#fff; border:3px solid var(--line); border-left:12px solid var(--accent); border-radius:22px; padding:14px 16px; box-shadow:0 6px 0 rgba(30,36,51,.08); min-height:104px; }
+.level:active { transform:translateY(3px); box-shadow:0 3px 0 rgba(30,36,51,.08); }
+.level .icon { font-size:3.2rem; text-align:center; }
+.level h2 { margin:0 0 3px; font-size:1.45rem; }
+.level p { margin:0; font-family:var(--body); font-weight:normal; color:var(--muted); font-size:1.02rem; }
+.level .badge { font-size:1.05rem; color:var(--muted); white-space:nowrap; }
+.level .go { display:inline-block; margin-top:6px; background:var(--accent); color:#fff; border-radius:999px; padding:4px 16px; font-size:.95rem; }
+
+/* game panel */
+.game { background:#fff; border:3px solid var(--line); border-radius:24px; padding:16px 14px 20px; box-shadow:0 6px 0 rgba(30,36,51,.06); }
+.ghead { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.ghead h2 { margin:0; font-size:1.5rem; }
+.dots { display:flex; gap:6px; }
+.dots span { width:18px; height:18px; border-radius:50%; background:#E6E1D6; display:inline-block; }
+.dots span.done { background:var(--lime); }
+.dots span.now { background:var(--sun); box-shadow:0 0 0 3px #FFE58A; }
+.prompt { font-family:var(--display); font-weight:800; font-size:clamp(1.2rem,4vw,1.55rem); line-height:1.3; text-align:center; margin:6px 0 10px; }
+.story { background:var(--tint-sun); border:3px dashed var(--sun); border-radius:18px; padding:12px 16px; font-size:clamp(1.1rem,3.6vw,1.3rem); line-height:1.45; margin:8px 0 12px; text-align:center; }
+.hint { text-align:center; color:var(--muted); font-size:1rem; margin:6px 0; }
+.stage { border-radius:18px; padding:12px 8px; margin:8px 0; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.meadow { background:linear-gradient(180deg,#D8EFFF 0%,#D8EFFF 55%,#BFE6BA 55%,#A7DB9E 100%); }
+.table { background:repeating-linear-gradient(90deg,#F6E7CF 0 38px,#F1DFC2 38px 40px); }
+.shop { background:linear-gradient(180deg,#EEE6FB 0%,#FDE3EB 100%); }
+
+/* fence */
+.fence { display:flex; align-items:flex-end; justify-content:center; max-width:100%; padding:8px 4px 4px; }
+.post { position:relative; width:var(--pw,44px); flex:0 0 auto; display:flex; flex-direction:column; align-items:center; border:none; background:none; padding:0; }
+.post .num { font-family:var(--display); font-weight:800; font-size:1.05rem; color:#fff; background:var(--brown); border-radius:50%; width:28px; height:28px; display:grid; place-items:center; margin-bottom:3px; opacity:0; transform:scale(.5); transition:.2s; }
+.post.counted .num { opacity:1; transform:scale(1); }
+.post .wood { width:calc(var(--pw,44px) * .62); height:calc(var(--pw,44px) * 2.1); background:linear-gradient(90deg,#8A5A33,#B07A45 45%,#7A4E2B); border-radius:8px 8px 3px 3px; box-shadow:inset 0 0 0 2px rgba(0,0,0,.08); position:relative; }
+.post .wood::before { content:""; position:absolute; left:-3px; right:-3px; top:-7px; height:12px; background:#9C6738; border-radius:6px 6px 2px 2px; }
+.post .bug { position:absolute; top:-30px; left:50%; transform:translateX(-50%); font-size:1.4rem; }
+.gap { position:relative; flex:0 0 auto; width:var(--gw,46px); height:calc(var(--pw,44px) * 2.1 + 31px); border:none; background:none; padding:0; display:flex; align-items:flex-end; justify-content:center; }
+.gap .rail { position:absolute; left:-6px; right:-6px; height:7px; background:#C8965A; border-radius:3px; opacity:.9; }
+.gap .rail.r1 { bottom:calc(var(--pw,44px) * 1.55); }
+.gap .rail.r2 { bottom:calc(var(--pw,44px) * .55); }
+.gap .mark { position:relative; z-index:2; margin-bottom:2px; min-width:34px; height:34px; border-radius:50%; border:3px dashed #fff; background:rgba(255,255,255,.55); display:grid; place-items:center; font-family:var(--display); font-weight:800; font-size:1.1rem; color:var(--ink); transition:.15s; }
+.gap.found .mark { background:var(--sun); border:3px solid #E0A800; transform:scale(1.08); }
+.gap:active .mark { transform:scale(.9); }
+.fence.fit .mark { min-width:24px; height:28px; font-size:.9rem; }
+.gap.demo .mark { animation:pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform:scale(1.25); box-shadow:0 0 0 6px rgba(255,210,63,.5);} }
+.clips { font-size:1.2rem; letter-spacing:-2px; }
+
+.counter { font-family:var(--display); font-weight:800; font-size:1.2rem; background:#fff; border:3px solid var(--line); border-radius:999px; padding:4px 16px; }
+
+/* answer area */
+.answer { margin-top:10px; text-align:center; }
+.choices { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:8px; }
+.choice { min-width:76px; min-height:68px; font-size:1.9rem; background:#fff; border:3px solid var(--sky); color:var(--sky); border-radius:18px; box-shadow:0 5px 0 #B9D4F5; padding:4px 14px; }
+.choice:active { transform:translateY(3px); box-shadow:0 2px 0 #B9D4F5; }
+.choice.wrong { border-color:#C9CEDA; color:#9AA1B2; background:#F3F4F7; box-shadow:none; }
+.pad { display:grid; grid-template-columns:repeat(3,72px); gap:8px; justify-content:center; margin-top:8px; }
+.pad button { min-height:60px; font-size:1.7rem; background:#fff; border:3px solid var(--line); border-radius:16px; box-shadow:0 4px 0 rgba(30,36,51,.08); }
+.pad button:active { transform:translateY(2px); box-shadow:none; }
+.pad .ok { background:var(--lime); color:#fff; border-color:var(--lime); }
+.pad .del { background:var(--tint-berry); }
+.entry { display:inline-flex; align-items:center; justify-content:center; min-width:110px; min-height:60px; font-family:var(--display); font-weight:800; font-size:2.2rem; background:#fff; border:3px solid var(--grape); border-radius:16px; padding:0 16px; margin:4px; }
+.entry.empty::after { content:"?"; color:#B9BFD0; }
+.eq { font-family:var(--display); font-weight:800; font-size:clamp(1.6rem,5.5vw,2.3rem); text-align:center; margin:6px 0; }
+.eq .blank { display:inline-block; min-width:64px; border-bottom:5px solid var(--grape); color:var(--grape); }
+
+.feedback { text-align:center; font-family:var(--display); font-weight:800; font-size:1.25rem; min-height:1.6em; margin:8px 0 2px; }
+.feedback.good { color:var(--lime); }
+.feedback.try { color:#B5651D; }
+.explain { background:var(--tint-lime); border-radius:16px; padding:10px 14px; text-align:center; font-size:1.08rem; margin:8px 0; }
+.btnrow { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; }
+.big { min-height:60px; padding:10px 26px; font-size:1.3rem; border-radius:999px; background:var(--tangerine); color:#fff; box-shadow:0 5px 0 #C9650A; }
+.big:active { transform:translateY(3px); box-shadow:0 2px 0 #C9650A; }
+.big.lime { background:var(--lime); box-shadow:0 5px 0 #2B7536; }
+.big.sky { background:var(--sky); box-shadow:0 5px 0 #1D5FB8; }
+.big.ghost { background:#fff; color:var(--ink); border:3px solid var(--line); box-shadow:0 5px 0 rgba(30,36,51,.08); }
+.big[disabled] { opacity:.45; cursor:default; }
+
+/* lego blocks */
+.blocks { display:flex; align-items:flex-end; justify-content:center; gap:18px; flex-wrap:wrap; padding:6px; width:100%; }
+.tens { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; justify-content:center; }
+.ones { display:grid; grid-template-columns:repeat(5,auto); gap:5px; align-content:end; }
+.rod { display:flex; flex-direction:column; gap:2px; padding:3px; border-radius:7px; background:#2B6DC4; border:none; cursor:pointer; transition:.2s; position:relative; }
+.rod.tap { animation:wiggle 1.1s ease-in-out infinite; box-shadow:0 0 0 4px var(--sun); }
+@keyframes wiggle { 25%{transform:rotate(-3deg)} 75%{transform:rotate(3deg)} }
+.rod.gone { opacity:.25; filter:grayscale(1); }
+.rod .lab, .grp .lab { position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-family:var(--display); font-weight:800; font-size:.85rem; color:var(--muted); }
+.stud { width:20px; height:15px; border-radius:3px; background:#3E8BF0; box-shadow:inset 0 3px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.18); position:relative; }
+.cube { width:30px; height:30px; border-radius:6px; background:#FF8A1F; box-shadow:inset 0 4px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.18); position:relative; border:none; padding:0; }
+.cube::after, .stud::after { content:""; position:absolute; left:50%; top:50%; width:40%; height:40%; transform:translate(-50%,-50%); border-radius:50%; background:rgba(255,255,255,.35); }
+.cube.gone, .stud.gone { opacity:.18; filter:grayscale(1); }
+.cube.fresh { background:#E5487A; }
+.grp { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.grp .title { font-family:var(--display); font-weight:800; color:var(--muted); font-size:1rem; }
+.steps { display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:4px 0 6px; }
+.steps span { font-family:var(--display); font-weight:800; font-size:.9rem; border-radius:999px; padding:3px 12px; background:#F1EFE8; color:var(--muted); }
+.steps span.now { background:var(--grape); color:#fff; }
+.steps span.done { background:var(--tint-lime); color:#2B7536; }
+.vertical { display:inline-grid; grid-template-columns:auto auto; gap:0 6px; font-family:var(--display); font-weight:800; font-size:2rem; text-align:right; background:#fff; border:3px solid var(--line); border-radius:14px; padding:6px 16px; }
+.vertical .op { text-align:left; }
+.vertical .line { grid-column:1 / -1; border-top:4px solid var(--ink); }
+.vertical small { font-size:1rem; color:var(--berry); vertical-align:super; }
+.pv { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.pvbox { background:#fff; border:3px solid var(--line); border-radius:12px; padding:4px 14px; font-family:var(--display); font-weight:800; text-align:center; }
+.pvbox b { display:block; font-size:1.8rem; }
+
+/* bug shop counters */
+.items { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; min-height:60px; padding:6px; max-width:560px; }
+.item { font-size:2rem; line-height:1; width:44px; height:44px; display:grid; place-items:center; border-radius:12px; background:rgba(255,255,255,.7); transition:.25s; position:relative; }
+.item.sold { opacity:.28; filter:grayscale(1); }
+.item.sold::after { content:"✖"; position:absolute; color:#C62828; font-size:1.3rem; }
+.item.new { background:#FFF5C7; box-shadow:0 0 0 3px var(--sun); animation:pop .35s ease; }
+@keyframes pop { from{transform:scale(.2)} to{transform:scale(1)} }
+.countline { font-family:var(--display); font-weight:800; font-size:1.25rem; text-align:center; }
+.stepsbox { display:grid; gap:10px; margin-top:6px; }
+.steprow { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; font-family:var(--display); font-weight:800; font-size:clamp(1.4rem,5vw,1.9rem); }
+.steprow .lbl { font-size:1rem; color:#fff; background:var(--grape); border-radius:999px; padding:2px 10px; }
+.steprow.locked { opacity:.4; }
+.steprow .ans { min-width:70px; border-bottom:5px solid var(--grape); text-align:center; color:var(--grape); }
+.steprow .ans.filled { color:var(--lime); border-color:var(--lime); }
+
+/* results */
+.result { text-align:center; padding:10px; }
+.result .big-emoji { font-size:4rem; }
+.result h2 { font-size:2rem; margin:4px 0; }
+.earned { font-size:2rem; letter-spacing:4px; }
+
+/* worksheet (screen hidden) */
+#worksheet { display:none; }
+@media print {
+  body { background:#fff; }
+  .wrap, #app { display:none !important; }
+  #worksheet { display:block !important; }
+  @page { size: letter portrait; margin: 0.45in; }
+}
+#worksheet { font-family:var(--body); color:#000; font-size:10.5pt; }
+#worksheet .ak { border-collapse:collapse; font-size:9pt; color:#333; }
+#worksheet h1 { font-family:var(--display); font-size:20pt; margin:0; }
+#worksheet h2 { font-family:var(--display); font-size:12.5pt; margin:7px 0 3px; padding:2px 8px; border-radius:8px; display:inline-block; }
+#worksheet .ws-head { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #1E2433; padding-bottom:4px; }
+#worksheet .fp { display:flex; align-items:flex-end; margin:4px 0 2px; }
+#worksheet .fp i { display:inline-block; width:9px; height:26px; background:#8A5A33; border-radius:3px 3px 1px 1px; }
+#worksheet .fp b { display:inline-block; width:26px; height:4px; background:#C8965A; margin-bottom:15px; }
+#worksheet .q { margin:3px 0; line-height:1.35; }
+#worksheet .blank { display:inline-block; min-width:52px; border-bottom:2px solid #000; }
+#worksheet .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+#worksheet .vprob { font-family:var(--display); font-weight:800; font-size:15pt; text-align:right; display:inline-block; padding:4px 10px; border:1.5px solid #999; border-radius:8px; min-width:90px; }
+#worksheet .vprob .ln { border-top:2.5px solid #000; }
+#worksheet .story2 { border:1.5px solid #bbb; border-radius:8px; padding:4px 9px; margin:4px 0; }
+#worksheet .work { color:#555; font-size:10pt; }
+#worksheet .ak td { padding:1px 8px 1px 0; }
+
+@media (max-width:520px) {
+  .level { grid-template-columns:64px minmax(0,1fr); }
+  .level .icon { font-size:2.5rem; }
+  .level .badge { grid-column:2; }
+  .pad { grid-template-columns:repeat(3,64px); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="worksheet"></div>
+
+<script>
+(function () {
+"use strict";
+
+/* ======================= helpers ======================= */
+const $ = (sel, el) => (el || document).querySelector(sel);
+const app = document.getElementById("app");
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """ }[c]));
+const ROUNDS = 5;
+
+/* ======================= sound (Web Audio, no files) ======================= */
+let actx = null;
+let soundOn = true;
+try { soundOn = localStorage.getItem("samMathFocusSound") !== "off"; } catch (e) {}
+function ac() {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+  if (actx && actx.state === "suspended") actx.resume().catch(() => {});
+  return actx;
+}
+function tone(freq, start, dur, type, vol) {
+  const c = ac(); if (!c || !soundOn) return;
+  const t0 = c.currentTime + start;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || "sine"; o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.18, t0 + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.05);
+}
+const SFX = {
+  tap() { tone(660, 0, 0.09, "triangle", 0.1); },
+  pop() { tone(880, 0, 0.08, "sine", 0.12); tone(1320, 0.05, 0.1, "sine", 0.1); },
+  good() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.09, 0.35, "sine", 0.16)); },
+  star() { tone(1568, 0, 0.25, "sine", 0.12); tone(2093, 0.08, 0.3, "sine", 0.1); },
+  tryAgain() { tone(392, 0, 0.18, "sine", 0.1); tone(330, 0.14, 0.25, "sine", 0.1); },
+  trade() { [440, 554, 659, 880].forEach((f, i) => tone(f, i * 0.06, 0.2, "triangle", 0.1)); },
+  win() { [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * 0.12, 0.4, "sine", 0.16)); }
+};
+
+/* ======================= progress (local only) ======================= */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("samMathFocus_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("samMathFocus_" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const state = {
+  stars: store.get("stars", 0),
+  streak: 0,
+  best: { fence: store.get("best_fence", 0), tens: store.get("best_tens", 0), shop: store.get("best_shop", 0) }
+};
+
+/* ======================= top bar ======================= */
+function topbar(showBack) {
+  return '<div class="topbar">' +
+    (showBack ? '<button class="pill" data-act="home">⬅ Levels</button>' : '<a class="pill" href="../" style="text-decoration:none">⬅ Sam\'s Quest</a>') +
+    '<span class="spacer"></span>' +
+    '<span class="pill stars" id="starCount">⭐ ' + state.stars + '</span>' +
+    '<span class="pill streak" id="streakCount">🔥 ' + state.streak + '</span>' +
+    '<button class="pill' + (soundOn ? "" : " muted-on") + '" data-act="sound" aria-label="Sound on or off">' + (soundOn ? "🔊" : "🔇") + '</button>' +
+    '<button class="pill" data-act="print">🖨️ Print Worksheet</button>' +
+    '</div>';
+}
+function refreshBadges() {
+  const s = $("#starCount"), t = $("#streakCount");
+  if (s) s.textContent = "⭐ " + state.stars;
+  if (t) t.textContent = "🔥 " + state.streak;
+}
+function addStars(n) { state.stars += n; store.set("stars", state.stars); refreshBadges(); }
+
+/* ======================= home ======================= */
+const LEVELS = [
+  { id: "fence", icon: "🪵", accent: "var(--brown)", title: "Level 1 · Longhouse Posts", desc: "Tap the gaps between the fence posts. How many gaps for 10 posts?", bg: "" },
+  { id: "tens", icon: "🧱", accent: "var(--sky)", title: "Level 2 · Lego Tens & Ones", desc: "Trade a ten-rod for 10 ones to subtract, like 42 − 17.", bg: "" },
+  { id: "shop", icon: "🐞", accent: "var(--berry)", title: "Level 3 · Bug Shop Stories", desc: "Sold some, then bought more! Two-step stories and adding 3 numbers.", bg: "" }
+];
+function home() {
+  app.innerHTML = topbar(false) +
+    '<div class="cover"><div class="kicker">🎮 Sam\'s Math Quest · Thursday</div>' +
+    '<h1>Longhouse Math Adventure</h1><p>Three quests: fence post gaps, Lego tens & ones, and bug shop stories!</p>' +
+    '<div class="art">🪵🧱🐞🕷️</div></div>' +
+    '<div class="levels">' + LEVELS.map(l =>
+      '<button class="level" data-level="' + l.id + '" style="--accent:' + l.accent + '">' +
+      '<div class="icon">' + l.icon + '</div><div><h2>' + l.title + '</h2><p>' + l.desc + '</p><span class="go">Play ▶</span></div>' +
+      '<div class="badge">Best: ' + "⭐".repeat(state.best[l.id]) + (state.best[l.id] ? "" : "—") + '</div></button>').join("") +
+    '</div>' +
+    '<p class="hint" style="margin-top:18px">Earn ⭐ for every right answer. Get 3 in a row for a 🔥 streak bonus! Grown-ups: tap <b>Print Worksheet</b> for a paper practice page.</p>';
+}
+
+/* ======================= shared game frame ======================= */
+let G = null; // current game session
+
+function frame(title, body) {
+  const dots = [];
+  for (let i = 0; i < ROUNDS; i++) dots.push('<span class="' + (i < G.round ? "done" : i === G.round ? "now" : "") + '"></span>');
+  return topbar(true) + '<div class="game"><div class="ghead"><h2>' + title + '</h2><div class="dots" aria-label="Round ' + (G.round + 1) + ' of ' + ROUNDS + '">' + dots.join("") + '</div></div>' +
+    '<div id="round">' + body + '</div></div>';
+}
+function startLevel(id) {
+  G = { level: id, round: 0, firstTry: 0, starsEarned: 0, missed: false, locked: false };
+  nextRound();
+}
+function nextRound() {
+  if (G.round >= ROUNDS) return finishLevel();
+  G.missed = false; G.locked = false;
+  if (G.level === "fence") fenceRound();
+  else if (G.level === "tens") tensRound();
+  else shopRound();
+}
+function roundSolved(msgHtml) {
+  if (G.locked) return;
+  G.locked = true;
+  const first = !G.missed;
+  let gained = first ? 1 : 0;
+  if (first) { G.firstTry++; state.streak++; } else { state.streak = 0; }
+  let bonus = "";
+  if (first && state.streak > 0 && state.streak % 3 === 0) { gained++; bonus = ' 🔥 ' + state.streak + ' in a row! Bonus star!'; }
+  G.starsEarned += gained;
+  SFX.good(); if (gained > 1) setTimeout(() => SFX.star(), 350);
+  addStars(gained);
+  refreshBadges();
+  const praise = pick(["Awesome!", "You got it!", "Great thinking!", "Nice work, Sam!", "Brilliant!", "Super!"]);
+  const box = document.createElement("div");
+  box.innerHTML = '<div class="feedback good">🎉 ' + praise + (gained ? " +" + gained + " ⭐" : "") + bonus + '</div>' +
+    (msgHtml ? '<div class="explain">' + msgHtml + '</div>' : "") +
+    '<div class="btnrow"><button class="big lime" data-act="next">' + (G.round + 1 >= ROUNDS ? "See my results 🏁" : "Next ▶") + '</button></div>';
+  $("#round").appendChild(box);
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function wrongTry(msg) {
+  G.missed = true; state.streak = 0; refreshBadges(); SFX.tryAgain();
+  const fb = $("#fb");
+  if (fb) { fb.className = "feedback try"; fb.textContent = "🤔 " + (msg || pick(["Almost! Try again.", "Good try! Look again.", "Not yet — have another go!"])); }
+}
+function finishLevel() {
+  const stars = G.firstTry >= 5 ? 3 : G.firstTry >= 3 ? 2 : 1;
+  if (stars > state.best[G.level]) { state.best[G.level] = stars; store.set("best_" + G.level, stars); }
+  SFX.win();
+  const title = LEVELS.find(l => l.id === G.level).title;
+  app.innerHTML = topbar(true) + '<div class="game result"><div class="big-emoji">' + (stars === 3 ? "🏆" : "🎉") + '</div>' +
+    '<h2>' + esc(title) + ' complete!</h2>' +
+    '<div class="earned">' + "⭐".repeat(stars) + "☆".repeat(3 - stars) + '</div>' +
+    '<p>You got <b>' + G.firstTry + ' of ' + ROUNDS + '</b> on the first try and earned <b>' + G.starsEarned + ' stars</b> this round.</p>' +
+    '<p>' + (stars === 3 ? "Perfect scouting, Viking!" : "Keep practicing — you're getting stronger!") + '</p>' +
+    '<div class="btnrow"><button class="big" data-level="' + G.level + '">Play again 🔁</button>' +
+    '<button class="big sky" data-act="home">Pick another level</button>' +
+    '<button class="big ghost" data-act="print">🖨️ Print Worksheet</button></div></div>';
+}
+
+/* number pad for typed answers */
+function keypad(targetId) {
+  return '<div class="pad" data-target="' + targetId + '">' +
+    [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-key="' + n + '">' + n + '</button>').join("") +
+    '<button class="del" data-key="del" aria-label="Delete">⌫</button><button data-key="0">0</button><button class="ok" data-key="ok" aria-label="Check">✔</button></div>';
+}
+
+/* ======================= LEVEL 1: fencepost ======================= */
+function fenceHTML(n, opts) {
+  opts = opts || {};
+  const pw = n <= 6 ? 44 : n <= 8 ? 38 : 32;
+  const gw = n <= 6 ? 50 : n <= 8 ? 42 : 34;
+  let h = '<div class="fence" style="--pw:' + pw + 'px;--gw:' + gw + 'px">';
+  for (let i = 1; i <= n; i++) {
+    h += '<button class="post" data-post="' + i + '" aria-label="Post ' + i + '"><span class="num">' + i + '</span><span class="wood"></span></button>';
+    if (i < n) h += '<button class="gap" data-gap="' + i + '" aria-label="Gap ' + i + '"><span class="rail r1"></span><span class="rail r2"></span><span class="mark"></span></button>';
+  }
+  return h + '</div>';
+}
+function fitFence() {
+  const stage = document.getElementById("fstage"); if (!stage) return;
+  const fence = stage.querySelector(".fence"); if (!fence) return;
+  fence.classList.remove("fit"); fence.style.removeProperty("--pw"); fence.style.removeProperty("--gw");
+  const n = fence.querySelectorAll(".post").length;
+  const avail = stage.clientWidth - 16;
+  if (fence.scrollWidth > avail) {
+    fence.classList.add("fit");
+    // narrow posts, wider gaps so each gap is easy to tap
+    const unit = avail / (0.6 * n + 1.0 * (n - 1));
+    fence.style.setProperty("--pw", Math.max(12, Math.floor(unit * 0.6)) + "px");
+    fence.style.setProperty("--gw", Math.max(18, Math.floor(unit)) + "px");
+  }
+}
+window.addEventListener("resize", fitFence);
+function fenceRound() {
+  const n = rnd(4, 10);
+  const kinds = G.round < 3 ? ["gaps"] : ["gaps", "length", "posts"];
+  const kind = G.round === 0 ? "gaps" : pick(kinds);
+  const clips = pick([2, 3, 4]);
+  G.f = { n, kind, clips, found: new Set(), phase: "explore", postCount: 0 };
+  let prompt;
+  if (kind === "posts") prompt = "First, tap each <b>post</b> to count the posts!";
+  else prompt = "Tap each <b>gap</b> between the posts to count the gaps!";
+  app.innerHTML = frame("🪵 Longhouse Posts",
+    '<div class="story">Sam is building a longhouse fence with <b>' + n + ' posts</b> in a row' + (kind === "length" ? ', and each gap is <b>' + clips + ' Lego clips</b> long' : '') + '.</div>' +
+    '<div class="prompt" id="fprompt">' + prompt + '</div>' +
+    '<div class="stage meadow" id="fstage">' + fenceHTML(n) + '</div>' +
+    '<div style="text-align:center"><span class="counter" id="fcount">' + (kind === "posts" ? "Posts counted: 0" : "Gaps found: 0") + '</span></div>' +
+    '<div id="fask"></div><div class="feedback" id="fb"></div>');
+  fitFence();
+}
+function fenceAsk() {
+  const f = G.f;
+  f.phase = "ask";
+  let q, ans;
+  if (f.kind === "length") { q = 'Each gap is ' + f.clips + ' clips long. How long is the fence from the first post to the last post?'; ans = (f.n - 1) * f.clips; }
+  else if (f.kind === "posts") { q = 'How many <b>gaps</b> are between the ' + f.n + ' posts?'; ans = f.n - 1; }
+  else { q = 'There are ' + f.n + ' posts. How many <b>gaps</b> are there?'; ans = f.n - 1; }
+  f.answer = ans;
+  const set = new Set([ans]);
+  const cands = f.kind === "length" ? shuffle([ans + 1, ans - 1, f.n * f.clips, ans + f.clips, ans - f.clips, ans + 2]) : shuffle([ans + 1, ans - 1, f.n, ans + 2, ans - 2]);
+  for (const c of cands) { if (set.size >= 4) break; if (c > 0 && c <= 40) set.add(c); }
+  const opts = shuffle([...set]);
+  $("#fprompt").innerHTML = q;
+  $("#fask").innerHTML = '<div class="answer"><div class="choices">' + opts.map(o => '<button class="choice" data-fchoice="' + o + '">' + o + '</button>').join("") + '</div></div>';
+}
+function fenceGapTap(btn) {
+  const f = G.f; if (!f || G.locked) return;
+  if (f.phase !== "explore" || f.kind === "posts") { SFX.tap(); return; }
+  const i = +btn.dataset.gap;
+  if (f.found.has(i)) { f.found.delete(i); btn.classList.remove("found"); btn.querySelector(".mark").textContent = ""; }
+  else { f.found.add(i); btn.classList.add("found"); SFX.pop(); }
+  // renumber in order
+  let k = 0;
+  document.querySelectorAll("#fstage .gap").forEach(g => { const m = g.querySelector(".mark"); if (f.found.has(+g.dataset.gap)) { k++; m.textContent = k; } else m.textContent = ""; });
+  $("#fcount").textContent = "Gaps found: " + f.found.size;
+  if (f.found.size === f.n - 1) {
+    setTimeout(() => { if (f.phase === "explore" && f.found.size === f.n - 1) { SFX.star(); fenceAsk(); } }, 450);
+  }
+}
+function fencePostTap(btn) {
+  const f = G.f; if (!f || G.locked) return;
+  SFX.tap();
+  if (f.phase !== "explore" || f.kind !== "posts") return;
+  const i = +btn.dataset.post;
+  if (btn.classList.contains("counted")) return;
+  // count in order from the left to keep it simple
+  if (i !== f.postCount + 1) { $("#fb").className = "feedback try"; $("#fb").textContent = "👉 Count the posts from the left, one at a time!"; return; }
+  f.postCount++; btn.classList.add("counted"); SFX.pop();
+  $("#fb").textContent = "";
+  $("#fcount").textContent = "Posts counted: " + f.postCount;
+  if (f.postCount === f.n) {
+    $("#fprompt").innerHTML = "You counted <b>" + f.n + " posts</b>! Now tap each <b>gap</b> between the posts.";
+    $("#fcount").textContent = "Gaps found: 0";
+    f.kind = "posts-gaps";
+    // reuse gap tapping: temporarily treat as gaps kind for tapping, remember original
+    f.origKind = "posts";
+  }
+}
+function fenceChoice(btn) {
+  const f = G.f; if (!f || G.locked || f.phase !== "ask") return;
+  const v = +btn.dataset.fchoice;
+  if (v === f.answer) {
+    btn.style.background = "var(--lime)"; btn.style.color = "#fff";
+    document.querySelectorAll("#fstage .gap").forEach(g => g.classList.add("found"));
+    let msg;
+    const gaps = f.n - 1;
+    if (f.origKind === "posts") msg = f.n + ' posts in a row have <b>' + gaps + ' gaps</b> between them.';
+    else if (f.kind === "length") msg = f.n + ' posts → ' + gaps + ' gaps. ' + gaps + ' gaps × ' + f.clips + ' clips = <b>' + f.answer + ' clips</b> long.';
+    else msg = f.n + ' posts in a row have <b>' + gaps + ' gaps</b>. Count the spaces <i>between</i> the posts!';
+    roundSolved(msg);
+  } else {
+    btn.classList.add("wrong"); btn.disabled = true;
+    let hint = "Tap each gap again and count them.";
+    if (f.kind === "length" && (v === f.n * f.clips)) hint = "Careful! There are " + gapsWord(f.n) + ", not " + f.n + ". Multiply the gaps by " + f.clips + ".";
+    else if (v === f.n) hint = "That's how many posts! The gaps are the spaces between the posts.";
+    wrongTry(hint);
+  }
+}
+function gapsWord(n) { return (n - 1) + " gaps"; }
+
+/* ======================= LEVEL 2: tens and ones ======================= */
+function rodHTML(idx, cls) {
+  let s = "";
+  for (let i = 0; i < 10; i++) s += '<span class="stud"></span>';
+  return '<button class="rod ' + (cls || "") + '" data-rod="' + idx + '" aria-label="Ten rod">' + s + '</button>';
+}
+function renderBlocks() {
+  const t = G.t;
+  let rods = "";
+  for (let i = 0; i < t.tensStart; i++) {
+    const broken = i < t.broken;
+    const takenAway = !broken && (i - t.broken) < t.tensRemoved;
+    rods += rodHTML(i, broken ? "gone" : takenAway ? "gone" : (t.step === "trade" && i === t.broken ? "tap" : ""));
+  }
+  let ones = "";
+  const totalOnes = t.onesStart + 10 * t.broken;
+  for (let i = 0; i < totalOnes; i++) {
+    const isNew = i >= t.onesStart;
+    const gone = i < t.onesRemoved;
+    ones += '<span class="cube' + (isNew ? " fresh" : "") + (gone ? " gone" : "") + '"></span>';
+  }
+  $("#tblocks").innerHTML = '<div class="blocks"><div class="grp"><div class="tens">' + rods + '</div><div class="title" style="margin-top:6px">Tens</div></div>' +
+    '<div class="grp"><div class="ones">' + ones + '</div><div class="title" style="margin-top:6px">Ones</div></div></div>';
+  const tensNow = t.tensStart - t.broken - t.tensRemoved;
+  const onesNow = totalOnes - t.onesRemoved;
+  $("#tpv").innerHTML = '<div class="pvbox">Tens<b>' + tensNow + '</b></div><div class="pvbox">Ones<b>' + onesNow + '</b></div><div class="pvbox">Total<b>' + (tensNow * 10 + onesNow) + '</b></div>';
+  const order = ["look", "trade", "ones", "tens", "answer"];
+  const names = { look: "1 Look", trade: "2 Trade", ones: "3 Take ones", tens: "4 Take tens", answer: "5 How many left?" };
+  const list = t.needTrade ? order : order.filter(s => s !== "trade");
+  $("#tsteps").innerHTML = list.map(s => '<span class="' + (s === t.step ? "now" : list.indexOf(s) < list.indexOf(t.step) ? "done" : "") + '">' + names[s] + '</span>').join("");
+}
+function tensRound() {
+  // two-digit minus two-digit with regrouping (ones of top < ones of bottom)
+  let a, b;
+  do { a = rnd(31, 92); b = rnd(13, a - 11); } while ((a % 10) >= (b % 10) || (a % 10) === 0 || (a - b) < 5);
+  G.t = { a, b, tensStart: Math.floor(a / 10), onesStart: a % 10, broken: 0, onesRemoved: 0, tensRemoved: 0, needTrade: true, step: "look", entry: "" };
+  const t = G.t;
+  app.innerHTML = frame("🧱 Lego Tens & Ones",
+    '<div class="story">Sam has <b>' + a + '</b> Lego bricks. He uses <b>' + b + '</b> to build a spider tank. How many are left?</div>' +
+    '<div style="text-align:center"><div class="vertical"><span></span><span>' + a + '</span><span class="op">−</span><span>' + b + '</span><div class="line"></div><span></span><span id="vres">&nbsp;</span></div></div>' +
+    '<div class="steps" id="tsteps" style="margin-top:10px"></div>' +
+    '<div class="prompt" id="tprompt"></div>' +
+    '<div class="stage table" id="tblocks"></div>' +
+    '<div class="pv" id="tpv"></div>' +
+    '<div class="btnrow" id="tactions"></div>' +
+    '<div id="tanswer"></div><div class="feedback" id="fb"></div>');
+  tensStep();
+}
+function tensStep() {
+  const t = G.t;
+  renderBlocks();
+  const P = $("#tprompt"), A = $("#tactions");
+  A.innerHTML = ""; $("#tanswer").innerHTML = "";
+  $("#fb").textContent = ""; $("#fb").className = "feedback";
+  if (t.step === "look") {
+    P.innerHTML = 'We have <b>' + t.tensStart + ' tens</b> and <b>' + t.onesStart + ' ones</b>. We need to take away <b>' + (t.b % 10) + ' ones</b>.';
+    A.innerHTML = '<button class="big sky" data-tact="look">Can I take ' + (t.b % 10) + ' ones from ' + t.onesStart + '? 🤔</button>';
+  } else if (t.step === "trade") {
+    P.innerHTML = 'Not enough ones! <b>Tap a glowing ten-rod</b> to trade it for 10 ones. ✨';
+  } else if (t.step === "ones") {
+    P.innerHTML = 'Now we have <b>' + (t.onesStart + 10 * t.broken) + ' ones</b>. Take away <b>' + (t.b % 10) + ' ones</b>.';
+    A.innerHTML = '<button class="big" data-tact="ones">Take away ' + (t.b % 10) + ' ones ➖</button>';
+  } else if (t.step === "tens") {
+    P.innerHTML = 'Now take away <b>' + Math.floor(t.b / 10) + ' ten' + (Math.floor(t.b / 10) > 1 ? "s" : "") + '</b>.';
+    A.innerHTML = '<button class="big" data-tact="tens">Take away ' + Math.floor(t.b / 10) + ' ten' + (Math.floor(t.b / 10) > 1 ? "s" : "") + ' ➖</button>';
+  } else if (t.step === "answer") {
+    P.innerHTML = 'Count what\'s left: tens and ones. How many bricks are left?';
+    $("#tanswer").innerHTML = '<div class="answer"><div class="entry empty" id="tentry"></div>' + keypad("tentry") + '</div>';
+  }
+}
+function tensAction(act) {
+  const t = G.t; if (G.locked) return;
+  if (act === "look" && t.step === "look") {
+    SFX.tap(); t.step = "trade"; tensStep();
+    $("#fb").className = "feedback try"; $("#fb").textContent = "No! " + t.onesStart + " is less than " + (t.b % 10) + ". Let's trade a ten!";
+  } else if (act === "ones" && t.step === "ones") {
+    t.onesRemoved = t.b % 10; SFX.pop(); t.step = "tens"; tensStep();
+  } else if (act === "tens" && t.step === "tens") {
+    t.tensRemoved = Math.floor(t.b / 10); SFX.pop(); t.step = "answer"; tensStep();
+  }
+}
+function tensRodTap(btn) {
+  const t = G.t; if (!t || G.locked) return;
+  if (t.step !== "trade") { SFX.tap(); return; }
+  const i = +btn.dataset.rod;
+  if (i < t.broken) return;
+  t.broken++; SFX.trade(); t.step = "ones"; tensStep();
+  $("#fb").className = "feedback good"; $("#fb").textContent = "✨ The ten-rod broke into 10 ones!";
+}
+function tensCheck() {
+  const t = G.t; if (G.locked || t.step !== "answer") return;
+  if (t.entry === "") return;
+  const v = +t.entry;
+  const ans = t.a - t.b;
+  if (v === ans) {
+    $("#vres").textContent = ans;
+    const tensLeft = t.tensStart - 1 - Math.floor(t.b / 10), onesLeft = t.onesStart + 10 - (t.b % 10);
+    roundSolved('After trading: ' + (t.tensStart - 1) + ' tens and ' + (t.onesStart + 10) + ' ones. Take away ' + (t.b % 10) + ' ones and ' + Math.floor(t.b / 10) + ' ten' + (Math.floor(t.b / 10) > 1 ? "s" : "") + ' → <b>' + tensLeft + ' tens and ' + onesLeft + ' ones = ' + ans + '</b>. Check: ' + ans + ' + ' + t.b + ' = ' + t.a + ' ✔');
+  } else {
+    t.entry = ""; updateEntry("tentry", "");
+    wrongTry("Count the tens and ones left on the table.");
+  }
+}
+
+function updateEntry(id, val) {
+  const e = document.getElementById(id); if (!e) return;
+  e.textContent = val; e.classList.toggle("empty", val === "");
+}
+
+/* ======================= LEVEL 3: bug shop stories ======================= */
+const BUGS = ["🐞", "🐛", "🦗", "🐜", "🦋", "🐝"];
+function itemsHTML(count, cls) {
+  let s = "";
+  for (let i = 0; i < count; i++) s += '<span class="item ' + (cls || "") + '" data-i="' + i + '">' + G.s.emoji + '</span>';
+  return s;
+}
+function shopRound() {
+  const type = G.round < 3 ? (G.round === 1 ? "add3" : "soldbought") : pick(["soldbought", "add3", "boughtsold"]);
+  const emoji = pick(BUGS);
+  let p;
+  if (type === "soldbought") {
+    const start = rnd(11, 20), sold = rnd(3, start - 5), got = rnd(2, 9);
+    p = { type, emoji, start, sold, got, mid: start - sold, ans: start - sold + got };
+  } else if (type === "boughtsold") {
+    const start = rnd(8, 18), got = rnd(3, 9), sold = rnd(3, start + got - 3);
+    p = { type, emoji, start, got, sold, mid: start + got, ans: start + got - sold };
+  } else {
+    const a = rnd(15, 46), b = rnd(12, 29), c = rnd(6, 19);
+    p = { type, emoji, a, b, c, mid: a + b, ans: a + b + c };
+  }
+  p.stepDone = [false, false]; p.entries = ["", ""]; p.active = 0;
+  G.s = p;
+  let story, s1, s2;
+  const bugName = { "🐞": "ladybugs", "🐛": "caterpillars", "🦗": "crickets", "🐜": "ants", "🦋": "butterflies", "🐝": "bees" }[emoji];
+  p.bugName = bugName;
+  if (type === "soldbought") {
+    story = 'Sam\'s Bug Shop had <b>' + p.start + ' ' + bugName + '</b>. He <b>sold ' + p.sold + '</b>, then a friend gave him <b>' + p.got + ' more</b>. How many ' + bugName + ' does he have now?';
+    s1 = p.start + ' − ' + p.sold; s2 = '<span id="s2a">?</span> + ' + p.got;
+  } else if (type === "boughtsold") {
+    story = 'Sam\'s Bug Shop had <b>' + p.start + ' ' + bugName + '</b>. He <b>caught ' + p.got + ' more</b>, then <b>sold ' + p.sold + '</b>. How many ' + bugName + ' are left?';
+    s1 = p.start + ' + ' + p.got; s2 = '<span id="s2a">?</span> − ' + p.sold;
+  } else {
+    story = 'The Valheim trader has <b>' + p.a + ' arrows</b>. He gets <b>' + p.b + ' more</b>, then finds <b>' + p.c + ' more</b>. How many arrows does he have now?';
+    s1 = p.a + ' + ' + p.b; s2 = '<span id="s2a">?</span> + ' + p.c;
+    p.emoji = "🏹";
+  }
+  p.s1 = s1; p.s2 = s2;
+  app.innerHTML = frame("🐞 Bug Shop Stories",
+    '<div class="story">' + story + '</div>' +
+    '<div class="stage shop"><div class="items" id="sitems"></div><div class="countline" id="scount"></div></div>' +
+    '<div class="btnrow" id="sshow"></div>' +
+    '<div class="stepsbox">' +
+    '<div class="steprow" id="row0"><span class="lbl">Step 1</span><span>' + s1 + ' =</span><span class="ans" id="se0"></span></div>' +
+    '<div class="steprow locked" id="row1"><span class="lbl">Step 2</span><span>' + s2 + ' =</span><span class="ans" id="se1"></span></div>' +
+    '</div>' +
+    '<div class="answer" id="spad">' + keypad("se") + '</div>' +
+    '<div class="feedback" id="fb"></div>');
+  shopShowStart();
+}
+function shopShowStart() {
+  const p = G.s;
+  const n = p.type === "add3" ? p.a : p.start;
+  $("#sitems").innerHTML = itemsHTML(n);
+  $("#scount").textContent = "Start: " + n;
+  $("#sshow").innerHTML = '<button class="big ghost" data-sact="show1">👀 Show me Step 1</button>';
+}
+function shopAnimate(step) {
+  const p = G.s;
+  const items = $("#sitems");
+  if (p.type === "add3") {
+    if (step === 1) {
+      items.insertAdjacentHTML("beforeend", Array.from({ length: p.b }, () => '<span class="item new">' + p.emoji + '</span>').join(""));
+      $("#scount").textContent = p.a + " + " + p.b + " = " + p.mid;
+    } else {
+      items.insertAdjacentHTML("beforeend", Array.from({ length: p.c }, () => '<span class="item new">' + p.emoji + '</span>').join(""));
+      $("#scount").textContent = p.mid + " + " + p.c + " = " + p.ans;
+    }
+  } else if (p.type === "soldbought") {
+    if (step === 1) {
+      const list = items.querySelectorAll(".item");
+      for (let i = list.length - p.sold; i < list.length; i++) list[i].classList.add("sold");
+      $("#scount").textContent = p.start + " − " + p.sold + " = " + p.mid + " left";
+    } else {
+      items.querySelectorAll(".item.sold").forEach(x => x.remove());
+      items.insertAdjacentHTML("beforeend", Array.from({ length: p.got }, () => '<span class="item new">' + p.emoji + '</span>').join(""));
+      $("#scount").textContent = p.mid + " + " + p.got + " = " + p.ans;
+    }
+  } else {
+    if (step === 1) {
+      items.insertAdjacentHTML("beforeend", Array.from({ length: p.got }, () => '<span class="item new">' + p.emoji + '</span>').join(""));
+      $("#scount").textContent = p.start + " + " + p.got + " = " + p.mid;
+    } else {
+      const list = items.querySelectorAll(".item");
+      for (let i = list.length - p.sold; i < list.length; i++) list[i].classList.add("sold");
+      $("#scount").textContent = p.mid + " − " + p.sold + " = " + p.ans + " left";
+    }
+  }
+  SFX.pop();
+}
+function shopCheck() {
+  const p = G.s; if (G.locked) return;
+  const k = p.active;
+  const val = p.entries[k];
+  if (val === "") return;
+  const target = k === 0 ? p.mid : p.ans;
+  if (+val === target) {
+    p.stepDone[k] = true;
+    const el = $("#se" + k); el.textContent = val; el.classList.add("filled");
+    shopAnimate(k + 1);
+    if (k === 0) {
+      p.active = 1; p.entries[1] = "";
+      const s2a = document.getElementById("s2a"); if (s2a) s2a.textContent = p.mid;
+      $("#row1").classList.remove("locked");
+      $("#sshow").innerHTML = "";
+      $("#fb").className = "feedback good"; $("#fb").textContent = "✅ Step 1 is right! Now do Step 2.";
+      SFX.star();
+    } else {
+      $("#spad").innerHTML = ""; $("#sshow").innerHTML = "";
+      let msg;
+      if (p.type === "soldbought") msg = 'Sold ' + p.sold + ': ' + p.start + ' − ' + p.sold + ' = ' + p.mid + '. Then got ' + p.got + ' more: ' + p.mid + ' + ' + p.got + ' = <b>' + p.ans + '</b>.';
+      else if (p.type === "boughtsold") msg = 'Caught ' + p.got + ': ' + p.start + ' + ' + p.got + ' = ' + p.mid + '. Then sold ' + p.sold + ': ' + p.mid + ' − ' + p.sold + ' = <b>' + p.ans + '</b>.';
+      else msg = p.a + ' + ' + p.b + ' = ' + p.mid + ', then ' + p.mid + ' + ' + p.c + ' = <b>' + p.ans + '</b>.';
+      roundSolved(msg);
+    }
+  } else {
+    p.entries[k] = ""; updateEntry("se" + k, "");
+    wrongTry(k === 0 ? "Check Step 1 again. You can tap “Show me Step 1”." : "Check Step 2. Count what you have after Step 1.");
+  }
+}
+
+/* ======================= keypad input ======================= */
+function keyPress(key) {
+  if (!G || G.locked) return;
+  if (G.level === "tens") {
+    const t = G.t; if (t.step !== "answer") return;
+    if (key === "del") t.entry = t.entry.slice(0, -1);
+    else if (key === "ok") return tensCheck();
+    else if (t.entry.length < 3) t.entry += key;
+    SFX.tap(); updateEntry("tentry", t.entry);
+  } else if (G.level === "shop") {
+    const p = G.s, k = p.active;
+    if (key === "del") p.entries[k] = p.entries[k].slice(0, -1);
+    else if (key === "ok") return shopCheck();
+    else if (p.entries[k].length < 3) p.entries[k] += key;
+    SFX.tap(); updateEntry("se" + k, p.entries[k]);
+  }
+}
+
+/* ======================= worksheet ======================= */
+function wsFence(n) {
+  let s = '<div class="fp">';
+  for (let i = 0; i < n; i++) { s += '<i></i>'; if (i < n - 1) s += '<b></b>'; }
+  return s + '</div>';
+}
+function buildWorksheet() {
+  const fps = [6, 10, 8, 5];
+  const subs = [[42, 17], [53, 28], [72, 38], [61, 25], [84, 47], [90, 36], [35, 18], [63, 29]];
+  let h = '<div class="ws-head"><div><h1>Math Quest Practice</h1><div>Fence post gaps · Tens & ones · Two-step stories</div></div><div>Name: Sam &nbsp;&nbsp; Date: __________</div></div>';
+  h += '<h2 style="background:#FFEBD6">1 · Longhouse Posts: count the gaps</h2>';
+  h += '<div class="q">The gaps are the spaces <b>between</b> the posts. Count them!</div>';
+  fps.forEach((n, i) => { h += '<div class="q">' + wsFence(n) + (i + 1) + ') ' + n + ' posts in a row. How many gaps? <span class="blank"></span></div>'; });
+  h += '<div class="q">5) 10 posts in a row, 3 Lego clips in each gap. How long from the first post to the last post? <span class="blank"></span> clips<br><span class="work">Hint: first find the gaps, then multiply.</span></div>';
+  h += '<h2 style="background:#E2EEFC">2 · Lego Tens & Ones: trade a ten</h2>';
+  h += '<div class="q">If there aren\'t enough ones, trade 1 ten for 10 ones. Check by adding back.</div><div class="cols">';
+  subs.forEach(([a, b]) => { h += '<div><div class="vprob">&nbsp;' + a + '<br>− ' + b + '<div class="ln"></div>&nbsp;</div></div>'; });
+  h += '</div>';
+  h += '<div class="q">Show your trade for 72 − 38: 7 tens 2 ones → <span class="blank"></span> tens <span class="blank"></span> ones. &nbsp; 72 − 38 = <span class="blank"></span></div>';
+  h += '<h2 style="background:#FDE3EB">3 · Bug Shop: two-step stories</h2>';
+  const stories = [
+    "Sam's Bug Shop had 14 ladybugs. He sold 6, then found 5 more. How many now?",
+    "The trader has 45 arrows. He gets 28 more, then 19 more. How many arrows now?",
+    "Sam had 23 crickets. He caught 8 more, then sold 11. How many are left?",
+    "A spider tank had 31 bugs. 14 were eaten, then Sam added 9 more. How many bugs now?"
+  ];
+  stories.forEach((s, i) => {
+    h += '<div class="story2">' + (i + 1) + ') ' + s + '<br><span class="work">Step 1: ____________ = ______ &nbsp;&nbsp; Step 2: ____________ = ______ &nbsp;&nbsp; Answer: <span class="blank"></span></span></div>';
+  });
+  h += '<h2 style="background:#E3F4E1">Answer key (for Dad)</h2><table class="ak">' +
+    '<tr><td>1:</td><td>5, 9, 7, 4 gaps; 5) 9 gaps × 3 = 27 clips</td></tr>' +
+    '<tr><td>2:</td><td>' + subs.map(([a, b]) => a + '−' + b + '=' + (a - b)).join(", ") + '; trade: 6 tens 12 ones, 34</td></tr>' +
+    '<tr><td>3:</td><td>14−6=8, 8+5=13 · 45+28=73, 73+19=92 · 23+8=31, 31−11=20 · 31−14=17, 17+9=26</td></tr></table>';
+  document.getElementById("worksheet").innerHTML = h;
+}
+function printWorksheet() { buildWorksheet(); window.print(); }
+
+/* ======================= events ======================= */
+document.addEventListener("click", function (e) {
+  const b = e.target.closest("button");
+  if (!b) return;
+  ac();
+  if (b.dataset.act === "home") { SFX.tap(); home(); return; }
+  if (b.dataset.act === "sound") { soundOn = !soundOn; try { localStorage.setItem("samMathFocusSound", soundOn ? "on" : "off"); } catch (x) {} b.textContent = soundOn ? "🔊" : "🔇"; b.classList.toggle("muted-on", !soundOn); if (soundOn) SFX.tap(); return; }
+  if (b.dataset.act === "print") { printWorksheet(); return; }
+  if (b.dataset.act === "next") { SFX.tap(); G.round++; nextRound(); return; }
+  if (b.dataset.level) { SFX.tap(); startLevel(b.dataset.level); return; }
+  if (b.classList.contains("gap")) return fenceGapTap(b);
+  if (b.classList.contains("post")) return fencePostTap(b);
+  if (b.dataset.fchoice) return fenceChoice(b);
+  if (b.classList.contains("rod")) return tensRodTap(b);
+  if (b.dataset.tact) return tensAction(b.dataset.tact);
+  if (b.dataset.key) return keyPress(b.dataset.key);
+  if (b.dataset.sact === "show1") { shopAnimate(1); b.disabled = true; return; }
+});
+document.addEventListener("keydown", function (e) {
+  if (!G || G.locked) return;
+  if (G.level !== "tens" && G.level !== "shop") return;
+  if (/^[0-9]$/.test(e.key)) keyPress(e.key);
+  else if (e.key === "Backspace") keyPress("del");
+  else if (e.key === "Enter") { e.preventDefault(); keyPress("ok"); }
+});
+
+buildWorksheet();
+home();
+
+/* exposed for testing */
+window.__MQ = { get G() { return G; }, state, startLevel, home };
+})();
+</script>
+</body>
+</html>
