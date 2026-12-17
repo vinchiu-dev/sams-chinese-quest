@@ -217,7 +217,8 @@ const app = document.getElementById("app");
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&", "<": "<", ">": ">", '"': """ }[c]));
+const ENT = { "&": String.fromCharCode(38) + "amp;", "<": String.fromCharCode(38) + "lt;", ">": String.fromCharCode(38) + "gt;", '"': String.fromCharCode(38) + "quot;" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ENT[c]);
 const ROUNDS = 5;
 
 /* ======================= sound (Web Audio, no files) ======================= */
