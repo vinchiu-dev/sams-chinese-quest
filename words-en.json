@@ -1,6 +1,6 @@
 {
- "version": 36,
- "updated": "2026-12-13",
+ "version": 37,
+ "updated": "2026-12-17",
  "lists": [
   {
    "id": "en-starter-1",
@@ -4005,6 +4005,36 @@
      "definition": "spinning blades that push air or water to move something",
      "example": "The propeller on the toy car pushes air backward.",
      "emoji": "🌀"
+    },
+    {
+     "word": "hefty",
+     "definition": "heavy and solid; big and weighty",
+     "example": "The Fuling Berserker swings a hefty wooden club.",
+     "emoji": "🏋️"
+    },
+    {
+     "word": "ferocious",
+     "definition": "very fierce, wild and aggressive",
+     "example": "The ferocious brute guarded the village.",
+     "emoji": "😠"
+    },
+    {
+     "word": "velocity",
+     "definition": "how fast something moves, and in which direction",
+     "example": "The bowling ball rolled with high velocity.",
+     "emoji": "💨"
+    },
+    {
+     "word": "topple",
+     "definition": "to fall over, or to knock something over",
+     "example": "The swinging sock made the cups topple.",
+     "emoji": "🎳"
+    },
+    {
+     "word": "relentless",
+     "definition": "never stopping or slowing down; keeping on going",
+     "example": "The relentless brute kept charging forward.",
+     "emoji": "🔁"
     }
    ]
   }
