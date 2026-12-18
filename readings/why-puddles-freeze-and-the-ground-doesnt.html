@@ -171,6 +171,12 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #E07A16); outl
 .ds-lib-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 2px solid var(--line, #E6E1D6); font-family: var(--display, sans-serif); font-weight: 700; font-size: 1rem; color: var(--ink, #1E2433); text-decoration: none; }
 .ds-lib-back:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; }
 @media print { .ds-lib-back { display: none !important; } }
+
+/* Spelling companion link (SKILL v2.19, 2026-12-18): spelling practice lives on a separate printable page */
+.sp-link { margin: 18px 0 0; text-align: center; font-family: var(--display, sans-serif); font-size: .85rem; }
+.sp-link a { color: var(--muted, #4A5A6E); text-decoration: none; border-bottom: 1px dotted currentColor; }
+.sp-link a:focus-visible { outline: 3px solid var(--tangerine, #E07A16); outline-offset: 2px; }
+@media print { .sp-link { display: none !important; } }
 </style>
 </head>
 <body>
@@ -309,53 +315,6 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #E07A16); outl
   </ol>
 </div>
 
-<div class="panel p-grape">
-  <span class="label">Spelling Spotlight</span>
-  <div class="rules">
-    <div class="rule"><h3>SH says /sh/</h3><p><b>sh</b>allow · <b>sh</b>adow · <b>sh</b>elter · <b>sh</b>ine</p><p class="tip">When S and H team up, they make the quiet "shhh" sound.</p></div>
-    <div class="rule"><h3>TH says /th/</h3><p><b>th</b>aw · <b>th</b>ick · <b>th</b>in · <b>th</b>ermometer</p><p class="tip">T and H team up too. Put your tongue between your teeth to say it!</p></div>
-  </div>
-  <div class="task">
-    <h3>1. Look, Cover, Write, Check (fold strip)</h3>
-    <p class="how"><b>Look</b> and say. Spell it out loud. <b>Fold</b> the page so the word hides. <b>Write</b> it from memory. <b>Unfold and check.</b> Wrong? Write it again in the last box.</p>
-    <table class="lcwc"><thead><tr><th>Look &amp; say</th><th>Cover &amp; write</th><th>✓</th><th>Write it again</th></tr></thead><tbody>
-      <tr><td class="look">shallow</td><td></td><td class="chk"></td><td></td></tr>
-      <tr><td class="look">shadow</td><td></td><td class="chk"></td><td></td></tr>
-      <tr><td class="look">shelter</td><td></td><td class="chk"></td><td></td></tr>
-      <tr><td class="look">thaw</td><td></td><td class="chk"></td><td></td></tr>
-      <tr><td class="look">thick</td><td></td><td class="chk"></td><td></td></tr>
-      <tr><td class="look">thin</td><td></td><td class="chk"></td><td></td></tr>
-    </tbody></table>
-  </div>
-</div>
-
-<div class="panel p-grape">
-  <span class="label">From Memory · Missing Letters</span>
-  <div class="task">
-    <h3>2. Fill in the missing letters (no looking back!)</h3>
-    <ol class="clues">
-      <li>A puddle is <span class="lt">sh</span><i class="blank"></i><i class="blank"></i><i class="blank"></i><i class="blank"></i><span class="lt">w</span>, not deep.</li>
-      <li>When the sun warms the ice, it will <span class="lt">th</span><i class="blank"></i><i class="blank"></i>.</li>
-      <li>The puddle is <span class="lt">ex</span><i class="blank"></i><i class="blank"></i><i class="blank"></i><span class="lt">d</span> to the cold air.</li>
-    </ol>
-  </div>
-  <div class="task">
-    <h3>3. Fix Daddy's Mistakes!</h3>
-    <p class="how" style="margin:0 0 6px">Circle the <b>3 spelling mistakes</b>, then write the sentence the right way.</p>
-    <p class="oops">The shalow puddle had a thik layer of ice that will taw.</p>
-    <div class="wrow"><span class="wline" style="flex-basis:100%"></span></div>
-  </div>
-  <div class="task">
-    <h3>4. Big-word chunks (Word Bank words)</h3>
-    <p class="how" style="margin:0 0 4px">Read each big word in parts and clap the parts. Say the whole word. Then fold the parts away and write the whole word from memory. Unfold and check.</p>
-    <ol class="chunks">
-      <li><b>crys · tal</b><span class="wline"></span></li>
-      <li><b>ex · posed</b><span class="wline"></span></li>
-      <li><b>shal · low</b><span class="wline"></span></li>
-    </ol>
-  </div>
-</div>
-
 <div class="panel p-lime exp">
   <span class="label">Experiment · 15 min (plus freezer waiting time)</span>
   <h3 class="t">🔬 The Freezer Puddle Race</h3>
@@ -405,13 +364,9 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #E07A16); outl
     <li><b>Think it:</b> A shallow puddle is thin and exposed to the cold air across its whole top, so it loses heat fast. A deep pond holds much more water and heat, so it takes longer to freeze.</li>
     <li><b>Big question:</b> Yes. The cold sinks deeper the longer it stays freezing, so the ground freezes deeper. That's why water pipes are buried below the frost line, the deepest the ground freezes in winter.</li>
   </ol>
-  <h3>Spelling</h3>
-  <ol>
-    <li><b>Missing letters:</b> shallow, thaw, exposed.</li>
-    <li><b>Fix Daddy's Mistakes:</b> The <b>shallow</b> puddle had a <b>thick</b> layer of ice that will <b>thaw</b>.</li>
-    <li><b>Big-word chunks:</b> crystal, exposed, shallow.</li>
-  </ol>
 </div>
+
+<p class="sp-link"><a href="why-puddles-freeze-and-the-ground-doesnt-spelling.html">🖨️ Printable spelling sheet (for Dad)</a></p>
 
 </div>
 
