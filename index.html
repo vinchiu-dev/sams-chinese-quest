@@ -3658,6 +3658,8 @@ function TrickyPicker({ wordCount, sentenceCount, go, onHome }) {
 }
 
 
+// --- Dec 18: Vin asked for Say the Sentence to give 10 sentences and cycle missed ones back until all 10 are nailed ---
+const SENTENCE_ROUND_SIZE = 10;
 function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarredOnly }) {
   const [onlyStarred, setOnlyStarred] = useState(false);
 
@@ -3665,33 +3667,44 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
     ? sentences.filter((x) => starred.has(x.en))
     : sentences;
 
-  const [deck, setDeck] = useState(() => shuffle(pool));
-  const [i, setI] = useState(0);
+  const makeRound = (src) => shuffle(src).slice(0, SENTENCE_ROUND_SIZE);
+
+  const [queue, setQueue] = useState(() => makeRound(pool));
+  const [total, setTotal] = useState(() => Math.min(SENTENCE_ROUND_SIZE, pool.length));
+  const [nailed, setNailed] = useState(0);
+  const [retries, setRetries] = useState(0);
+  const [retrySet, setRetrySet] = useState(() => new Set());
   const [revealed, setRevealed] = useState(false);
   const [spoke, setSpoke] = useState(false);
-  const [got, setGot] = useState(0);
-  const [done, setDone] = useState(0);
 
-  // rebuild the deck when the filter changes or the starred pile shifts under it
-  useEffect(() => {
-    setDeck(shuffle(pool));
-    setI(0);
+  const startRound = (src) => {
+    const nextQ = makeRound(src);
+    setQueue(nextQ);
+    setTotal(nextQ.length);
+    setNailed(0);
+    setRetries(0);
+    setRetrySet(new Set());
     setRevealed(false);
     setSpoke(false);
-  }, [onlyStarred, pool.length]);
+  };
+
+  // rebuild the round only when switching the starred filter or when the underlying lesson list changes
+  useEffect(() => {
+    startRound(pool);
+  }, [onlyStarred, sentences.length]);
 
   const starredCount = sentences.filter((x) => starred.has(x.en)).length;
-  const s = deck[i] || deck[0];
+  const s = queue[0];
 
-  if (!s) {
-    // Two reasons the deck can be empty: filtering to starred-only with none
+  if (total === 0) {
+    // Two reasons the round can be empty: filtering to starred-only with none
     // starred, or no selected lesson has any sentences.
     if (onlyStarred) {
       return (
         <Center>
           <div style={{ fontSize: 54 }}>⭐</div>
           <h2 style={{ margin: "10px 0" }}>No starred sentences yet</h2>
-          <p style={{ color: "#7a7391", maxWidth: 320, textAlign: "center" }}>
+          <p style={{ color: C.muted, maxWidth: 320, textAlign: "center" }}>
             Tap the ⭐ on a sentence to save it here for extra practice.
           </p>
           <button onClick={() => setOnlyStarred(false)} style={{ ...bigBtn, background: C.leaf, marginTop: 16 }}>
@@ -3704,7 +3717,7 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
       <Center>
         <div style={{ fontSize: 54 }}>💬</div>
         <h2 style={{ margin: "10px 0" }}>No sentences for these lessons</h2>
-        <p style={{ color: "#7a7391", maxWidth: 340, textAlign: "center" }}>
+        <p style={{ color: C.muted, maxWidth: 340, textAlign: "center" }}>
           The lessons you've picked don't have sentences yet. Head back and select
           more lessons in the word bank to practice sentences.
         </p>
@@ -3712,7 +3725,33 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
     );
   }
 
+  // Session complete: every sentence in the round has been nailed!
+  if (!s && nailed >= total) {
+    return (
+      <Center>
+        <div style={{ fontSize: 64 }}>🎉</div>
+        <h2 style={{ margin: "10px 0 6px", fontSize: 26 }}>
+          All {total} sentence{total === 1 ? "" : "s"} nailed!
+        </h2>
+        <p style={{ color: C.muted, maxWidth: 340, textAlign: "center", fontSize: 15, lineHeight: 1.5, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+          {retries > 0
+            ? `You stuck with the tricky ones (${retries} extra ${retries === 1 ? "try" : "tries"}) and nailed every single one!`
+            : "Every single sentence nailed on the first try — awesome work!"}
+        </p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%", maxWidth: 320, marginTop: 18 }}>
+          <button onClick={() => startRound(pool)} style={{ ...bigBtn, background: C.leaf, width: "100%" }}>
+            🔁 Do another {Math.min(SENTENCE_ROUND_SIZE, pool.length)}
+          </button>
+          <button onClick={onHome} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, width: "100%" }}>
+            ⬅ Back to menu
+          </button>
+        </div>
+      </Center>
+    );
+  }
+
   const flagged = starred.has(s.en);
+  const isRetryCard = retrySet.has(s.en);
 
   const reveal = () => {
     if (!revealed) {
@@ -3722,23 +3761,33 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
   };
 
   const next = (knewIt) => {
-    if (knewIt) { setGot((g) => g + 1); playCorrect(got); }
     setSpoke(false);
-    setDone((d) => d + 1);
+    setRevealed(false);
     if (s) srsRecord(s.en, !!knewIt);
     recordEffort();               // one point per sentence
-    setRevealed(false);
-    if (i + 1 < deck.length) setI(i + 1);
-    else {
-      setI(0);
-      setDeck(shuffle(pool));
+    if (knewIt) {
+      const nextNailed = nailed + 1;
+      setNailed(nextNailed);
+      const rest = queue.slice(1);
+      setQueue(rest);
+      if (rest.length === 0) playFanfare();
+      else playCorrect(nailed);
+    } else {
+      setRetries((r) => r + 1);
+      setRetrySet((prev) => { const n = new Set(prev); n.add(s.en); return n; });
+      // Cycle the sentence to the back of the queue until Sam nails it
+      setQueue((q) => [...q.slice(1), q[0]]);
     }
   };
 
   return (
     <div style={{ textAlign: "center" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-        <Progress value={i} total={deck.length} label={`✅ ${got} / ${done}`} />
+        <Progress
+          value={nailed}
+          total={total}
+          label={`✅ ${nailed} / ${total} nailed${queue.length > total - nailed ? "" : ""}`}
+        />
       </div>
 
       {!forceStarredOnly && (
@@ -3782,6 +3831,20 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
       >
         <StarButton flagged={flagged} onClick={() => toggleSentence(s.en)} />
         <TopicTag text={cnSentenceTopic(s)} />
+        {isRetryCard && (
+          <div style={{
+            background: "#FFF6CC",
+            border: `2px solid ${C.sun}`,
+            borderRadius: 999,
+            padding: "3px 12px",
+            fontSize: 12,
+            fontWeight: 800,
+            color: "#7A5800",
+            marginBottom: 8,
+          }}>
+            🔁 Let's try this one again!
+          </div>
+        )}
         <div style={{ fontSize: 13, color: "#9a94ad", marginBottom: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5 }}>
           Say this in Chinese
         </div>
