@@ -356,40 +356,63 @@ const shuffle = (arr) => {
   return a;
 };
 
-// ---- audio: browser speech, but we deliberately pick the BEST Mandarin
-// voice the device has instead of accepting the default (which is often the
-// robotic one). Voices load asynchronously, so we resolve on load + retries.
+// --- Dec 18: Vin asked to toggle between a human-sounding female Mandarin voice and the funny robotic voice ---
 let bestVoice = null;
+let robotVoice = null;
 
-const PREFERRED_VOICES = [
-  "Google 普通话（中国大陆）", "Google Mandarin", "Google 国语",
-  "Microsoft Xiaoxiao", "Microsoft Yunxi", "Microsoft Yunyang",
-  "Microsoft Yaoyao", "Microsoft Huihui", "Microsoft Kangkang",
-  "Tingting", "Sinji", "Meijia",
-  "mandarin", "chinese", "cmn", "zh-CN",
-];
+const getMandarinVoices = () => {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
+  const all = window.speechSynthesis.getVoices() || [];
+  return all.filter((v) => {
+    const lang = (v.lang || "").toLowerCase();
+    const name = (v.name || "").toLowerCase();
+    return lang.startsWith("zh") || lang.includes("cmn") || name.includes("mandarin") || name.includes("chinese") || name.includes("普通话") || name.includes("国语");
+  });
+};
+
+const scoreNaturalFemaleZh = (v) => {
+  const name = (v.name || "").toLowerCase();
+  const lang = (v.lang || "").toLowerCase();
+  let s = 0;
+  // Strong preference for neural/enhanced/premium/network voices
+  if (/natural|neural|premium|enhanced|siri|wavenet|online|network/i.test(name)) s += 55;
+  if (v.localService === false) s += 35;
+  // Strong preference for female Mandarin voices
+  if (/xiaoxiao|xiaoyi|xiaohan|xiaoxuan|xiaomeng|xiaoshuang|yaoyao|huihui|tingting|ting-ting|lili|meijia|yu-shu|shanshan|zhiyu|google 普通话|google mandarin|google 国语|female|女/i.test(name)) s += 40;
+  // Prefer standard Mainland Mandarin (zh-CN / cmn-CN)
+  if (lang === "zh-cn" || lang === "zh_cn" || lang.startsWith("cmn")) s += 15;
+  // Penalize male, Cantonese, or compact/robotic voices
+  if (/yunxi|yunyang|kangkang|yunjian|yunxia|male|男/i.test(name)) s -= 45;
+  if (/hk|yue|cantonese|sinji|sin-ji/i.test(lang + " " + name)) s -= 25;
+  if (/compact|espeak/i.test(name)) s -= 25;
+  return s;
+};
 
 const selectBestVoice = () => {
-  if (!("speechSynthesis" in window)) return;
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices.length) return;
-
-  let selected = null;
-  for (const name of PREFERRED_VOICES) {
-    selected = voices.find(
-      (v) =>
-        v.lang.toLowerCase().includes("zh") &&
-        (v.name.toLowerCase().includes(name.toLowerCase()) || v.name.includes(name))
-    );
-    if (selected) break;
-  }
-  if (!selected) {
-    selected = voices.find(
-      (v) => v.lang === "zh-CN" || v.lang === "zh-TW" || v.lang.toLowerCase().startsWith("zh")
-    );
-  }
-  if (selected) bestVoice = selected;
+  const zh = getMandarinVoices();
+  if (!zh.length) return;
+  const sorted = [...zh].sort((a, b) => scoreNaturalFemaleZh(b) - scoreNaturalFemaleZh(a));
+  bestVoice = sorted[0];
+  // Classic robotic voice: prefer local/compact Mandarin voice (lowest naturalness score)
+  const localZh = zh.filter((v) => v.localService !== false);
+  const robotPool = localZh.length ? localZh : zh;
+  const robotSorted = [...robotPool].sort((a, b) => scoreNaturalFemaleZh(a) - scoreNaturalFemaleZh(b));
+  robotVoice = robotSorted[0];
 };
+
+const getActiveZhVoice = () => {
+  if (!bestVoice) selectBestVoice();
+  const mode = loadLS("zh_voice_mode", "natural");
+  if (mode === "robot") return robotVoice || bestVoice;
+  const pref = loadLS("zh_voice_pref", "");
+  if (pref && typeof window !== "undefined" && "speechSynthesis" in window) {
+    const found = (window.speechSynthesis.getVoices() || []).find((v) => v.name === pref);
+    if (found) return found;
+  }
+  return bestVoice;
+};
+
+const isRobotVoiceMode = () => loadLS("zh_voice_mode", "natural") === "robot";
 
 // Mobile webviews (incl. the Claude app) often (a) return an empty voice list
 // until the engine warms up and (b) block speech until the user's first tap.
@@ -437,14 +460,13 @@ const speak = (word) => {
       }
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "zh-CN";
-      // Speed: normal (0.88) or slow (~70% of normal) — toggled on the home screen.
-      u.rate = loadLS("zh_slow", false) ? 0.62 : 0.88;
-      u.pitch = 1.02;
-      if (!bestVoice) selectBestVoice();
-      var zhPref = loadLS("zh_voice_pref", "");
-      var zhChosen = zhPref
-        ? window.speechSynthesis.getVoices().find(function(v){ return v.name === zhPref; })
-        : bestVoice;
+      const slow = loadLS("zh_slow", false);
+      const robot = isRobotVoiceMode();
+      u.rate = slow ? 0.62 : 0.88;
+      // If device only has 1 Mandarin voice, give Robot mode a slightly flatter robotic pitch so the toggle still sounds fun
+      const sameVoice = robot && robotVoice && bestVoice && robotVoice.name === bestVoice.name;
+      u.pitch = sameVoice ? 0.82 : 1.02;
+      const zhChosen = getActiveZhVoice();
       if (zhChosen) u.voice = zhChosen; // else: let the OS pick a zh voice by lang
       window.speechSynthesis.speak(u);
       // Android sometimes leaves the queue paused after a cancel
@@ -2338,6 +2360,9 @@ function Home({
         )}
       </div>
 
+      {/* ---- Dec 18: Chinese voice switcher (Natural female vs. Robot + optional voice picker) ---- */}
+      <ZhVoiceBar />
+
       {/* ---- Combined single utility bar (Word list + Add word) ---- */}
       <div
         style={{
@@ -2403,6 +2428,163 @@ function Home({
           {added > 0 && (
             <div style={{ marginTop: 10, fontWeight: 700, color: C.leaf, fontSize: 14 }}>
               Added {added} word{added === 1 ? "" : "s"} to “Words We Added”.
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// --- Dec 18: Vin asked for a toggle between a natural female Mandarin voice and the funny robotic voice ---
+function ZhVoiceBar() {
+  const [mode, setMode] = useState(() => loadLS("zh_voice_mode", "natural"));
+  const [pref, setPref] = useState(() => loadLS("zh_voice_pref", ""));
+  const [open, setOpen] = useState(false);
+  const [voices, setVoices] = useState(() => getMandarinVoices());
+
+  useEffect(() => {
+    const refresh = () => {
+      selectBestVoice();
+      setVoices(getMandarinVoices());
+    };
+    refresh();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      if (window.speechSynthesis.addEventListener) {
+        window.speechSynthesis.addEventListener("voiceschanged", refresh);
+      }
+      const t = setTimeout(refresh, 800);
+      return () => {
+        clearTimeout(t);
+        if (window.speechSynthesis.removeEventListener) {
+          window.speechSynthesis.removeEventListener("voiceschanged", refresh);
+        }
+      };
+    }
+  }, []);
+
+  const chooseMode = (next) => {
+    setMode(next);
+    saveLS("zh_voice_mode", next);
+    speak({ hanzi: "你好！", pinyin: "nǐ hǎo!" });
+  };
+
+  const chooseVoice = (name) => {
+    setPref(name);
+    saveLS("zh_voice_pref", name);
+    setMode("natural");
+    saveLS("zh_voice_mode", "natural");
+    speak({ hanzi: "你好！我喜欢学中文。", pinyin: "nǐ hǎo!" });
+  };
+
+  const activeVoice = getActiveZhVoice();
+  const sortedVoices = [...voices].sort((a, b) => scoreNaturalFemaleZh(b) - scoreNaturalFemaleZh(a));
+
+  const pillBtn = (active, color) => ({
+    padding: "6px 12px",
+    borderRadius: 999,
+    border: `2px solid ${active ? color : "transparent"}`,
+    background: active ? color : "transparent",
+    color: active ? "#fff" : C.muted,
+    fontFamily: "inherit",
+    fontWeight: 800,
+    fontSize: 12,
+    cursor: "pointer",
+    whiteSpace: "nowrap",
+  });
+
+  return (
+    <div style={{ ...storyCard(), padding: "9px 12px", marginBottom: 14 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 800, color: C.ink }}>
+          <span>🔊</span>
+          <span>Voice</span>
+        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <div style={{ display: "inline-flex", background: "rgba(30,36,51,0.06)", borderRadius: 999, padding: 3, gap: 2 }}>
+            <button onClick={() => chooseMode("natural")} style={pillBtn(mode === "natural", C.fox)}>
+              👩 Natural
+            </button>
+            <button onClick={() => chooseMode("robot")} style={pillBtn(mode === "robot", "#5B6275")}>
+              🤖 Robot
+            </button>
+          </div>
+          <button
+            onClick={() => { selectBestVoice(); setVoices(getMandarinVoices()); setOpen((o) => !o); }}
+            title="Pick a specific Mandarin voice on this device"
+            style={{
+              background: open ? "#FFF3EA" : "transparent",
+              border: `2px solid ${open ? C.fox : C.line}`,
+              borderRadius: 999,
+              padding: "5px 9px",
+              fontFamily: "inherit",
+              fontWeight: 800,
+              fontSize: 12,
+              color: open ? C.fox : C.muted,
+              cursor: "pointer",
+            }}
+          >
+            {open ? "Done" : "⚙️"}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div style={{ marginTop: 10, paddingTop: 10, borderTop: `2px solid ${C.line}` }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: C.muted, marginBottom: 6 }}>
+            Mandarin voices on this device ({sortedVoices.length}) — tap to test &amp; pick for Natural mode:
+          </div>
+          {sortedVoices.length === 0 ? (
+            <div style={{ fontSize: 12, color: C.muted, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+              No Mandarin voices reported by this browser yet. Try tapping Play once, or install a Chinese voice in your device settings.
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 190, overflowY: "auto" }}>
+              <button
+                onClick={() => chooseVoice("")}
+                style={{
+                  display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8,
+                  padding: "7px 10px", borderRadius: 12, fontFamily: "inherit", fontSize: 12, fontWeight: 800, cursor: "pointer", textAlign: "left",
+                  background: mode === "natural" && !pref ? "#FFF3EA" : "#fff",
+                  border: `2px solid ${mode === "natural" && !pref ? C.fox : C.line}`,
+                  color: C.ink,
+                }}
+              >
+                <span>✨ Auto (best female voice{bestVoice ? `: ${bestVoice.name}` : ""})</span>
+                {mode === "natural" && !pref && <span style={{ color: C.fox }}>✓</span>}
+              </button>
+              {sortedVoices.map((v) => {
+                const picked = mode === "natural" && pref === v.name;
+                const isCloud = v.localService === false || /natural|neural|premium|enhanced|online|network/i.test(v.name);
+                return (
+                  <button
+                    key={v.name + "|" + v.lang}
+                    onClick={() => chooseVoice(v.name)}
+                    style={{
+                      display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8,
+                      padding: "7px 10px", borderRadius: 12, fontFamily: "inherit", fontSize: 12, fontWeight: 700, cursor: "pointer", textAlign: "left",
+                      background: picked ? "#FFF3EA" : "#fff",
+                      border: `2px solid ${picked ? C.fox : C.line}`,
+                      color: C.ink,
+                    }}
+                  >
+                    <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {isCloud ? "✨ " : ""}{v.name} <span style={{ color: C.muted, fontWeight: 600 }}>({v.lang})</span>
+                    </span>
+                    <span style={{ color: picked ? C.fox : C.muted, flexShrink: 0 }}>{picked ? "✓ Active" : "🔊 Test"}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {sortedVoices.length <= 1 && (
+            <div style={{ marginTop: 8, fontSize: 11, color: C.muted, lineHeight: 1.4, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+              Tip: On iPad/iPhone, you can download a much more natural voice in <strong>Settings → Accessibility → Spoken Content → Voices → Chinese (China) → Tingting (Enhanced)</strong>. On Chrome/Edge, online Google/Microsoft Natural voices appear automatically when online.
+            </div>
+          )}
+          {activeVoice && (
+            <div style={{ marginTop: 6, fontSize: 11, color: C.muted }}>
+              Now using: <strong>{activeVoice.name}</strong> ({mode === "robot" ? "Robot" : "Natural"})
             </div>
           )}
         </div>
@@ -6698,9 +6880,10 @@ const carSpeak = (text, lang) =>
       if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(text));
       u.lang = lang;
-      u.rate = lang === "zh-CN" ? 0.8 : 0.88;
-      u.pitch = 1;
-      const v = lang === "zh-CN" ? bestVoice : bestEnVoice;
+      u.rate = lang === "zh-CN" ? (loadLS("zh_slow", false) ? 0.62 : 0.8) : 0.88;
+      const sameRobot = lang === "zh-CN" && isRobotVoiceMode() && robotVoice && bestVoice && robotVoice.name === bestVoice.name;
+      u.pitch = sameRobot ? 0.82 : 1;
+      const v = lang === "zh-CN" ? getActiveZhVoice() : bestEnVoice;
       if (v) u.voice = v;
       u.onend = finish;
       u.onerror = finish;
