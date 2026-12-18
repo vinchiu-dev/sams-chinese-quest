@@ -1468,11 +1468,11 @@
       "last": 1787836773645
     },
     "Lunch is too bland.": {
-      "lvl": 0,
-      "seen": 1,
-      "right": 0,
+      "lvl": 1,
+      "seen": 2,
+      "right": 1,
       "wrong": 1,
-      "last": 1787836803738
+      "last": 1797605360162
     },
     "Is he British?": {
       "lvl": 1,
@@ -2442,11 +2442,11 @@
   ],
   "dayCount": {
     "date": "2026-12-18",
-    "n": 1
+    "n": 2
   },
   "spokenCount": {
     "date": "2026-12-18",
-    "n": 2
+    "n": 3
   },
   "wordOfDay": {
     "date": "2026-08-21",
