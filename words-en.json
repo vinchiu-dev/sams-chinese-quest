@@ -1,6 +1,6 @@
 {
- "version": 39,
- "updated": "2026-12-17",
+ "version": 40,
+ "updated": "2026-12-18",
  "lists": [
   {
    "id": "en-starter-1",
@@ -4095,6 +4095,36 @@
      "definition": "two or more musical notes played together that sound smooth and pleasant",
      "example": "The two xylophone notes blended in sweet harmony.",
      "emoji": "🎶"
+    },
+    {
+     "word": "crystal",
+     "definition": "a solid whose tiny pieces are lined up in a neat, repeating pattern",
+     "example": "When water freezes, its molecules lock together into a crystal.",
+     "emoji": "💎"
+    },
+    {
+     "word": "shallow",
+     "definition": "not deep; only a thin layer from top to bottom",
+     "example": "The shallow puddle froze fast on the cold morning.",
+     "emoji": "🥣"
+    },
+    {
+     "word": "frost",
+     "definition": "tiny ice crystals that form on cold surfaces, like grass on a chilly morning",
+     "example": "The grass sparkled with frost.",
+     "emoji": "❄️"
+    },
+    {
+     "word": "exposed",
+     "definition": "left out in the open, not covered or protected",
+     "example": "The puddle is exposed to the cold air, with no blanket.",
+     "emoji": "🌬️"
+    },
+    {
+     "word": "thaw",
+     "definition": "to melt and become soft or liquid again after being frozen",
+     "example": "The ice will thaw when the sun comes out.",
+     "emoji": "💧"
     }
    ]
   }
