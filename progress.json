@@ -69,7 +69,8 @@
     "The alien is too cool!",
     "My little brother also likes to play.",
     "My big sister is six years old too.",
-    "She has a lot of work every day."
+    "She has a lot of work every day.",
+    "What color do you like? I like green."
   ],
   "hiddenWords": [],
   "practiceDays": [
@@ -1455,11 +1456,11 @@
       "last": 1787836606333
     },
     "Sorry, I don't want to eat.": {
-      "lvl": 1,
-      "seen": 1,
+      "lvl": 0,
+      "seen": 2,
       "right": 1,
-      "wrong": 0,
-      "last": 1787836685133
+      "wrong": 1,
+      "last": 1797605399664
     },
     "I want to eat dumplings.": {
       "lvl": 0,
@@ -2450,11 +2451,11 @@
   ],
   "dayCount": {
     "date": "2026-12-18",
-    "n": 3
+    "n": 5
   },
   "spokenCount": {
     "date": "2026-12-18",
-    "n": 4
+    "n": 5
   },
   "wordOfDay": {
     "date": "2026-08-21",
@@ -2531,11 +2532,11 @@
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
-  "trouble_at": 1797605383825,
+  "trouble_at": 1797605400390,
   "pool_at": 1797605369142,
-  "starredSentences_at": 1797605383825,
+  "starredSentences_at": 1797605400390,
   "hiddenWords_at": 1797605369143,
-  "archived_at": 1797605383825,
+  "archived_at": 1797605400390,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1795534471378,
   "chips_at": 0,
