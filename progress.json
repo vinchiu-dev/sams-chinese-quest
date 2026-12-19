@@ -1883,11 +1883,11 @@
       "last": 1788197138844
     },
     "I have two big bear toys.": {
-      "lvl": 0,
-      "seen": 1,
-      "right": 0,
+      "lvl": 1,
+      "seen": 2,
+      "right": 1,
       "wrong": 1,
-      "last": 1788197279813
+      "last": 1797695686250
     },
     "Little brother is crying.": {
       "lvl": 1,
@@ -2537,8 +2537,8 @@
     "n": 5
   },
   "spokenCount": {
-    "date": "2026-12-18",
-    "n": 5
+    "date": "2026-12-19",
+    "n": 1
   },
   "wordOfDay": {
     "date": "2026-08-21",
@@ -2603,22 +2603,15 @@
     "words-we-added",
     "sheet-xiaotian-s-mom",
     "mika-color-potions",
-    "breakfast-and-lunch",
-    "mika-good-friend",
-    "mika-tall-teacher",
-    "who-is-he-she",
-    "apples-are-sweet",
-    "lots-of-fruit",
-    "what-is-this-food",
-    "kitten-bird-fish"
+    "breakfast-and-lunch"
   ],
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
   "trouble_at": 1797695658114,
-  "pool_at": 1797695657783,
+  "pool_at": 1797695671089,
   "starredSentences_at": 1797695658114,
-  "hiddenWords_at": 1797695657784,
+  "hiddenWords_at": 1797695658115,
   "archived_at": 1797695658114,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797608091254,
