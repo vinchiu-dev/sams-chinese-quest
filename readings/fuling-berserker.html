@@ -200,6 +200,12 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .ds-lib-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 2px solid var(--line, #E6E1D6); font-family: var(--display, sans-serif); font-weight: 700; font-size: 1rem; color: var(--ink, #1E2433); text-decoration: none; }
 .ds-lib-back:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; }
 @media print { .ds-lib-back { display: none !important; } }
+
+/* Spelling companion link (SKILL v2.19, 2026-12-18): spelling practice lives on a separate printable page */
+.sp-link { margin: 18px 0 0; text-align: center; font-family: var(--display, sans-serif); font-size: .85rem; }
+.sp-link a { color: var(--muted, #4A5A6E); text-decoration: none; border-bottom: 1px dotted currentColor; }
+.sp-link a:focus-visible { outline: 3px solid var(--tangerine, #E07A16); outline-offset: 2px; }
+@media print { .sp-link { display: none !important; } }
 </style></head><body>
 <div class="wrap">
 <a class="ds-lib-back" href="./">← All reading lessons</a>
@@ -296,36 +302,6 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   </ol>
 </div>
 
-<div class="panel p-grape">
-  <span class="label">Spelling Spotlight · CL- and SW- Blends</span>
-  <div class="rules">
-    <div class="rule"><h3>The “cl-” blend</h3><p><b>cl</b>ub · <b>cl</b>ap · <b>cl</b>ock · <b>cl</b>imb</p><p class="tip">Clap for the club by the clock! (The b in climb is silent.)</p></div>
-    <div class="rule"><h3>The “sw-” blend</h3><p><b>sw</b>ing · <b>sw</b>im · <b>sw</b>eep · <b>sw</b>ift</p><p class="tip">Swift swings sweep by!</p></div>
-  </div>
-  <div class="task">
-    <h3>1. Look, Cover, Write, Check (fold strip)</h3>
-    <p class="how"><b>Look</b> and say. Spell it out loud. <b>Fold</b> the page so the word hides. <b>Write</b> it from memory. <b>Unfold and check.</b> Wrong? Write it again in the last box.</p>
-    <table class="lcwc"><thead><tr><th>Look &amp; say</th><th>Cover &amp; write</th><th>✓</th><th>Write it again</th></tr></thead><tbody>
-    <tr><td class="look">club</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">clock</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">climb</td><td></td><td class="chk"></td><td></td></tr>
-    <tr><td class="look">swing</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">sweep</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">swift</td><td></td><td class="chk"></td><td></td></tr></tbody></table>
-  </div>
-</div>
-
-<div class="panel p-grape">
-  <span class="label">From Memory · Missing Letters</span>
-  <div class="task">
-    <h3>2. Fill in the missing letters (no looking back!)</h3>
-    <ol class="clues"><li>The Berserker swings a giant <span class="lt">cl</span><i class="blank"></i><i class="blank"></i>.</li><li>Pull the sock back and let it <span class="lt">sw</span><i class="blank"></i><i class="blank"></i><i class="blank"></i>.</li><li>The heavy sock will <span class="lt">kn</span><i class="blank"></i><i class="blank"></i><i class="blank"></i> down more cups.</li></ol>
-  </div>
-  <div class="task">
-    <h3>3. Fix Daddy's Mistakes!</h3>
-    <p class="how" style="margin:0 0 6px">Circle the <b>3 spelling mistakes</b>, then write the sentence the right way.</p>
-    <p class="oops">The klub made a swift sving and nocked down the cups.</p>
-    <div class="wrow"><span class="wline" style="flex-basis:100%"></span></div>
-  </div>
-  <div class="task"><h3>4. Big-word chunks (Word Bank words)</h3><p class="how" style="margin:0 0 4px">Read each big word in parts and clap the parts. Say the whole word. Then fold the parts away and write the whole word from memory. Unfold and check.</p><ol class="chunks"><li><b>fe · ro · cious</b><span class="wline"></span></li><li><b>ve · loc · i · ty</b><span class="wline"></span></li><li><b>re · lent · less</b><span class="wline"></span></li></ol></div>
-</div>
-
 <div class="panel p-lime exp">
   <span class="label">Experiment · 15 min</span>
   <h3 class="t">🔬 Sock Club Pendulum: Which Sock Knocks Down More Cups?</h3>
@@ -346,8 +322,10 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 
 <div class="panel p-key">
   <span class="label">For Daddy · Answer Key</span>
-  <div class="key"><p style="margin:0">Missing letters: club, swing, knock. Daddy's 3 mistakes: klub → <b>club</b>, sving → <b>swing</b>, nocked → <b>knocked</b>. Questions: 1) Mass and velocity. 2) The Plains; it guards Fuling villages and the stone rings (stonehenges). 3) The bowling ball, because it has more mass, so at the same speed it has more momentum. 4) Both are heavy weights swung on the end of something long, so they build up lots of momentum. 5) Answers vary: push against it steadily over a longer distance or time, slow it gradually, or step aside; more momentum needs more force or more time to stop. Experiment: A usually topples few or no cups; B topples more; C topples the most (results vary). Facts: momentum = mass × velocity; the Berserker uses a huge wooden club, swings it, and does a three-slam rage attack; it is found on the Plains.</p></div>
+  <div class="key"><p style="margin:0">Questions: 1) Mass and velocity. 2) The Plains; it guards Fuling villages and the stone rings (stonehenges). 3) The bowling ball, because it has more mass, so at the same speed it has more momentum. 4) Both are heavy weights swung on the end of something long, so they build up lots of momentum. 5) Answers vary: push against it steadily over a longer distance or time, slow it gradually, or step aside; more momentum needs more force or more time to stop. Experiment: A usually topples few or no cups; B topples more; C topples the most (results vary). Facts: momentum = mass × velocity; the Berserker uses a huge wooden club, swings it, and does a three-slam rage attack; it is found on the Plains.</p></div>
 </div>
+
+<p class="sp-link"><a href="fuling-berserker-spelling.html">🖨️ Printable spelling sheet (for Dad)</a></p>
 
 </div>
 

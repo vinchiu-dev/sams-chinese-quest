@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fuling Berserker – Momentum and the Mighty Club – Printable Spelling Sheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&amp;display=swap">
+<style>
+/* Layout: same storybook system as "How AI Thinks" (one cover, then soft colored panels, drawings in white frames, Word Bank + Questions + Hands-On). Deliberately single bright theme, so every color is set explicitly. */
+:root {
+  --paper: #FFFDF7;
+  --ink: #1E2433;
+  --sky: #2F7DE1;
+  --tangerine: #FF8A1F;
+  --grape: #7B4FD6;
+  --lime: #3FA34D;
+  --berry: #E5487A;
+  --sun: #FFD23F;
+  --brown: #6B4426;
+  --tint-sky: #E2EEFC;
+  --tint-tangerine: #FFEBD6;
+  --tint-grape: #EEE6FB;
+  --tint-lime: #E3F4E1;
+  --tint-sun: #FFF5C7;
+  --tint-berry: #FDE3EB;
+  --muted: #4E5668;
+  --line: #D6DDEA;
+  --display: "Grandstander", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  --body: Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@page { margin: 0.55in 0.6in; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 12.5pt; line-height: 1.6;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.wrap { max-width: 760px; margin: 0 auto; padding-inline: 18px; padding-block: 18px 40px; }
+h1, h2, h3, .label, .tag { font-family: var(--display); text-wrap: balance; }
+h1 { font-size: 2.6rem; line-height: 1.02; margin: 0; color: #fff; font-weight: 800; }
+h2 { font-size: 1.45rem; margin: 22px 0 .35rem; font-weight: 800; color: var(--ink); }
+h3 { font-size: 1.15rem; margin: 0 0 .3rem; font-weight: 800; }
+p { margin: 0 0 .7rem; }
+.label { display: inline-block; font-size: .78rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 800;
+  padding: 3px 12px; border-radius: 999px; margin-bottom: .55rem; }
+
+.cover { position: relative; border-radius: 26px; overflow: hidden; padding: 26px 24px 24px; color: #fff;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(255,255,255,.18) 0 4px, transparent 5px),
+    radial-gradient(circle at 34% 88%, rgba(255,255,255,.16) 0 6px, transparent 7px),
+    radial-gradient(circle at 58% 10%, rgba(255,255,255,.2) 0 3px, transparent 4px),
+    linear-gradient(135deg, #FF9A3A 0%, #E5487A 100%);
+  display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 12px; align-items: center; break-inside: avoid; }
+.cover .kicker { font-family: var(--display); color: var(--sun); font-size: .92rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.cover .sub { font-size: 1.08rem; margin: 12px 0 0; max-width: 34ch; }
+.cover svg { width: 100%; height: auto; display: block; }
+
+.panel { border-radius: 20px; padding: 18px 20px; margin: 16px 0; break-inside: avoid; }
+.p-sky { background: var(--tint-sky); } .p-sky .label { background: var(--sky); color: #fff; }
+.p-grape { background: var(--tint-grape); } .p-grape .label { background: var(--grape); color: #fff; }
+.p-lime { background: var(--tint-lime); } .p-lime .label { background: var(--lime); color: #fff; }
+.p-berry { background: var(--tint-berry); } .p-berry .label { background: var(--berry); color: #fff; }
+.p-sun { background: var(--tint-sun); border: 3px dashed var(--sun); } .p-sun .label { background: var(--sun); color: var(--ink); }
+
+.reading { padding: 4px 2px; }
+.reading p { max-width: 66ch; }
+.reading h2 .n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--tangerine); color: #fff; font-size: .8em; margin-right: 8px; vertical-align: .1em; }
+mark.w { background: linear-gradient(transparent 45%, var(--sun) 45% 92%, transparent 92%); color: inherit; font-weight: bold; padding: 0 2px; }
+mark.old { background: linear-gradient(transparent 55%, #BFE6BA 55% 92%, transparent 92%); color: inherit; font-weight: bold; padding: 0 2px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.3; color: var(--ink);
+  background: var(--tint-berry); border-radius: 16px; padding: 14px 18px; margin: 12px 0; border: 3px solid var(--berry); max-width: none !important; }
+.photo { font-family: var(--display); font-weight: 600; font-size: .9em; color: var(--sky); text-decoration: none; border-bottom: 2px dotted var(--sky); }
+.photo:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.ill { margin: 14px 0 16px; background: #fff; border: 3px solid var(--line); border-radius: 18px; padding: 10px; break-inside: avoid; }
+.ill svg { display: block; width: 100%; height: auto; }
+.ill figcaption { font-family: var(--display); font-weight: 600; font-size: .95rem; text-align: center; color: var(--muted); margin-top: 6px; }
+
+.words { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+.word { background: #fff; border-radius: 14px; padding: 10px 12px; min-width: 0; border-top: 6px solid var(--c, var(--sky)); }
+.word b { font-family: var(--display); font-size: 1.05rem; display: block; }
+.word span { font-size: .9rem; line-height: 1.35; display: block; }
+.met { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.met .lbl { font-family: var(--display); font-weight: 800; font-size: .85rem; color: var(--muted); margin-right: 2px; }
+.met span.chip { font-family: var(--display); font-weight: 600; background: var(--tint-lime); border: 2px solid var(--lime); border-radius: 999px; padding: 1px 12px; font-size: .92rem; }
+
+ol.qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+ol.qs li { background: #fff; border-radius: 14px; padding: 9px 12px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: start; }
+.tag { font-size: .74rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; white-space: nowrap; margin-top: 2px; }
+.t-find { background: var(--tint-sky); color: #1D5FB8; }
+.t-think { background: var(--tint-tangerine); color: #A84A0C; }
+.t-big { background: var(--grape); color: #fff; }
+
+@media (max-width: 640px) { .words { grid-template-columns: repeat(2, minmax(0,1fr)); } .words .word:last-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) {
+  h1 { font-size: 2.1rem; }
+  .cover { grid-template-columns: minmax(0,1fr); }
+  .cover svg { max-width: 280px; margin: 0 auto; }
+  ol.qs li { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  ol.qs li .tag { justify-self: start; }
+}
+@media print { .ill { padding: 6px; margin: 10px 0; } .ill svg { max-width: 74%; margin: 0 auto; } .panel { padding: 12px 16px; margin: 10px 0; } body { font-size: 11.5pt; } .wrap { padding-inline: 0; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* v2.11 (2026-11-22): spelling-from-memory panels, answer key, experiment panel */
+.p-key { background: #fff; border: 2px solid var(--line); font-size: .92em; }
+.p-key .label { background: var(--muted); color: #fff; }
+mark.old { background: linear-gradient(transparent 55%, #BFE3B0 55% 92%, transparent 92%); color: inherit; font-weight: bold; padding: 0 2px; }
+.task { background: #fff; border-radius: 14px; padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+.task h3 { font-size: 1rem; color: var(--grape); }
+.blank { display: inline-block; width: 1.4em; border-bottom: 3px solid var(--ink); height: 1.1em; vertical-align: -.15em; }
+.wline { display: inline-block; border-bottom: 2px solid #9AA89F; height: 2em; flex: 1 1 140px; }
+.wrow { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+.key ol { margin: 4px 0 0; padding-left: 1.3em; }
+.key li { margin: 2px 0; }
+.key h3 { font-size: .98rem; margin-top: 8px; }
+.rule { background:#fff; border:3px solid var(--grape); border-radius:14px; padding:8px 12px; break-inside:avoid; }
+.rule h3 { font-size:.98rem; color:var(--grape); margin:0 0 2px; }
+.rule p { margin:0; font-family:var(--display); font-size:1.15rem; font-weight:600; }
+.rule p.tip { font-family:inherit; font-size:.88em; font-weight:400; margin-top:4px; }
+.how { font-size:.95em; }
+.lcwc { width:100%; border-collapse:collapse; margin-top:6px; }
+.lcwc th { font-family:var(--display); font-size:.82rem; color:var(--muted); text-align:left; padding:2px 8px; }
+.lcwc td { height:36px; border-bottom:2px solid #B9B0CC; padding:0 8px; }
+.lcwc td.look { font-family:var(--display); font-weight:700; font-size:1.25rem; width:24%; border-right:3px dashed var(--grape); }
+.lcwc th:first-child { border-right:3px dashed var(--grape); }
+.lcwc td.chk { width:9%; border-left:2px solid #E2DCEC; border-right:2px solid #E2DCEC; }
+.lcwc tr { break-inside:avoid; }
+.ek { display:grid; grid-template-columns:120px auto minmax(0,1fr); align-items:center; gap:14px; background:#fff; border-radius:14px; padding:8px 12px; margin:8px 0; break-inside:avoid; }
+.ekpic { display:flex; flex-direction:column; align-items:center; }
+.ekpic svg { width:62px; height:44px; }
+.ekpic em { font-style:normal; font-family:var(--display); font-size:.7rem; color:var(--muted); text-align:center; line-height:1.15; }
+.ebs { display:flex; gap:6px; }
+.eb { width:46px; height:46px; border:3px solid var(--grape); border-radius:8px; background:#FBF8FF; }
+.ekw { display:flex; flex-direction:column; }
+.ekw .lbl { font-family:var(--display); font-size:.72rem; color:var(--muted); }
+.ekw .wline { flex:none; width:100%; height:1.6em; }
+.clues { margin:4px 0 0; padding-left:1.4em; line-height:2.3; }
+.clues .lt { font-family:var(--display); font-weight:700; font-size:1.2rem; letter-spacing:2px; }
+.clues .blank { margin:0 3px; }
+.ladder { margin:0; padding-left:1.4em; line-height:2.2; }
+.ladder li { display:flex; align-items:flex-end; gap:10px; }
+.ladder li .wline { flex:0 0 130px; height:1.5em; margin-left:auto; }
+.oops { font-family:var(--display); font-weight:600; font-size:1.2rem; background:#FFF6E0; border:2px dashed var(--berry); border-radius:12px; padding:8px 12px; margin:0 0 4px; line-height:1.6; }
+.p-key + .p-key { margin-top:18px; }
+.ek { padding:5px 10px; margin:5px 0; }
+.eb { width:40px; height:40px; }
+.ekpic svg { height:36px; }
+.lcwc td { height:31px; }
+
+/* experiment panel (2026-11-21) */
+.exp h3.t { font-family: var(--display); font-size: 1.15rem; margin: 2px 0 6px; color: var(--ink); }
+.exp p { margin: 4px 0; }
+.exp .hyp { background:#fff; border-radius:12px; padding:8px 12px; margin:8px 0; border-left:6px solid var(--lime); }
+.exp .hyp .ln { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; margin-top:4px; font-family:var(--display); }
+.exp .hyp .ln .wline { flex:1 1 140px; min-width:140px; height:1.8em; display:inline-block; border-bottom:2px solid #9AA89F; }
+.exp ol.steps { margin:6px 0 6px 1.2em; padding:0; }
+.exp ol.steps li { margin:3px 0; }
+.exp table.rec { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; margin:8px 0; font-size:.95em; }
+.exp table.rec th { font-family:var(--display); text-align:left; padding:5px 8px; border-bottom:2px solid var(--lime); }
+.exp table.rec td { padding:0 8px; height:34px; border-bottom:1px solid #D9E3DC; }
+.exp table.rec td:first-child { font-family:var(--display); font-weight:700; width:34%; }
+.exp table.rec tr { break-inside:avoid; }
+.exp .why { background:#fff; border-radius:12px; padding:8px 12px; margin-top:8px; border:2px dashed var(--lime); }
+.exp .safe { font-size:.92em; }
+
+.chunks { margin:4px 0 0; padding-left:1.4em; }
+.chunks li { display:flex; align-items:flex-end; gap:10px; margin:6px 0; font-family:var(--display); }
+.chunks li b { font-size:1.15rem; letter-spacing:1px; min-width:12em; }
+.chunks li .wline { flex:1; height:1.7em; display:inline-block; border-bottom:2px solid #9AA89F; }
+
+/* Tap-to-pronounce vocab (SKILL v2.15, 2026-12-09): tap a highlighted word or Word Bank word to hear it */
+.ds-say { cursor: pointer; -webkit-tap-highlight-color: rgba(255, 138, 31, .25); touch-action: manipulation; }
+.ds-say:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; border-radius: 4px; }
+/* speaker cue: inline SVG so it looks the same on every device (no emoji font needed) */
+.ds-spk { display: inline-block; width: .68em; height: .68em; margin-left: .2em; vertical-align: -.02em; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231E2433'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7' fill='none' stroke='%231E2433' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%231E2433' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.word .ds-spk, .chip.ds-say .ds-spk { display: inline-block; width: .75em; height: .75em; } /* beat .word span { display: block } */
+button.ds-def .ds-spk { width: .95em; height: .95em; margin-left: 0; }
+button.ds-def { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 1px 9px; border: 2px solid var(--line, #E6E1D6); border-radius: 999px; background: #fff; font: inherit; font-size: .78rem; color: var(--muted, #5B6275); cursor: pointer; touch-action: manipulation; }
+button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; }
+@keyframes ds-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 138, 31, .6); } 70% { box-shadow: 0 0 0 .45em rgba(255, 138, 31, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 138, 31, 0); } }
+.ds-speaking { animation: ds-pulse .7s ease-out 2; border-radius: 4px; }
+@media print { .ds-spk, button.ds-def { display: none !important; } .ds-say { cursor: auto; } }
+
+/* Lesson palette: Fuling Berserker (plains gold, goblin green, sunset rust, dusk teal) */
+:root{--paper:#FFFBF0;--ink:#22301F;--sky:#1F6F78;--tangerine:#D9622B;--grape:#6B4E9B;--lime:#4E8B2F;--berry:#B8324A;--sun:#F2B632;--brown:#6B4A2B;
+--tint-sky:#D9EEEF;--tint-tangerine:#FBE3D4;--tint-grape:#E8E1F3;--tint-lime:#E1EFD3;--tint-sun:#FCEFC4;--tint-berry:#F7DCE1;--muted:#54604C;--line:#E3DCC8;}
+.cover{background:radial-gradient(circle at 12% 24%,rgba(255,255,255,.22) 0 9px,transparent 10px),radial-gradient(circle at 30% 86%,rgba(255,255,255,.15) 0 13px,transparent 14px),radial-gradient(circle at 88% 16%,rgba(255,255,255,.2) 0 7px,transparent 8px),linear-gradient(135deg,#2F5D2A 0%,#8A7A24 45%,#D9622B 100%);}
+.cover .kicker{color:#FFE28A}
+.cover img{width:100%;height:auto;display:block;border-radius:16px;border:3px solid rgba(255,255,255,.55)}
+.ill img{display:block;width:100%;height:auto;border-radius:12px}
+@media print{.ill img{max-width:74%;margin:0 auto}.cover img{max-width:100%}}
+@media (max-width:560px){.cover img{max-width:340px;margin:0 auto}}
+.tf{background:#fff;border:3px solid var(--sky);border-radius:14px;padding:8px 14px;margin:10px 0;break-inside:avoid;font-family:var(--display)}
+.tf b.q{color:var(--sky);font-weight:800}
+.tf .a{font-family:var(--body);font-size:.9em;margin-top:4px;color:var(--muted);border-top:2px dotted var(--line);padding-top:4px}
+.move{background:var(--tint-sun);border:3px dashed var(--sun);border-radius:14px;padding:8px 14px;margin:10px 0;break-inside:avoid}
+.move b{font-family:var(--display)}
+.exp.panel{break-inside:auto;break-before:page}.exp .hyp,.exp table.rec,.exp .why,.exp ol.steps{break-inside:avoid}
+@media print{.exp .ill img{max-width:52%}}
+
+/* Library back link (readings/index.html) */
+.ds-lib-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 2px solid var(--line, #E6E1D6); font-family: var(--display, sans-serif); font-weight: 700; font-size: 1rem; color: var(--ink, #1E2433); text-decoration: none; }
+.ds-lib-back:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outline-offset: 2px; }
+@media print { .ds-lib-back { display: none !important; } }
+</style>
+<style>
+/* Printable spelling companion (SKILL v2.19, 2026-12-18) */
+.sp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font-family: var(--display); }
+.sp-top a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted currentColor; font-weight: 700; font-size: .95rem; }
+.sp-print { font-family: var(--display); font-weight: 800; font-size: 1rem; padding: 8px 18px; border-radius: 999px; border: 0; background: var(--grape); color: #fff; cursor: pointer; }
+.sp-head { text-align: center; margin: 4px 0 8px; }
+.sp-head .k { font-family: var(--display); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; font-size: .8rem; color: var(--grape); }
+.sp-head h1 { color: var(--ink); font-size: 1.7rem; }
+.sp-name { font-family: var(--display); font-weight: 600; text-align: center; margin: 0 0 6px; }
+.sp-name .wline { min-width: 160px; }
+.panel { break-inside: auto; }
+@media print {
+  @page { size: letter; margin: 0.35in 0.5in; }
+  .sp-top { display: none !important; }
+  body { font-size: 10pt; line-height: 1.3; }
+  .wrap { padding: 0; max-width: none; }
+  .sp-head { margin: 0 0 2px; } .sp-head h1 { font-size: 1.25rem; }
+  .sp-name { margin: 0 0 2px; }
+  .label { margin-bottom: .2rem; padding: 1px 10px; }
+  .panel { padding: 5px 10px; margin: 4px 0; border-radius: 14px; }
+  .task { padding: 5px 9px; margin: 4px 0; }
+  .rule { padding: 4px 9px; }
+  h3 { margin-bottom: .1rem; }
+  .how { margin-bottom: 2px !important; }
+  .lcwc { margin-top: 2px; }
+  .lcwc td { height: 21px; }
+  .clues { line-height: 1.7; }
+  .oops { padding: 5px 10px; }
+  .chunks li { margin: 2px 0; }
+  .wline { height: 1.45em; }
+  .key h3 { margin-top: 3px; }
+  .p-key.key h3 { display: inline; margin: 0 8px 0 0; }
+  .p-key.key ol { display: inline; margin: 0; padding: 0; list-style: none; }
+  .p-key.key li { display: inline-block; white-space: nowrap; margin: 0 16px 0 0; }
+  .p-key { font-size: .85em; }
+  .rules { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+</style>
+<style>
+/* Older lesson styles lack the .rules grid: match the puddle sheet layout and fit 1 letter page */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+@media print { .rules { gap: 8px; } .lcwc td { height: 20px; } .clues { line-height: 1.6; } }
+@media (max-width: 640px) { .rules { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sp-top">
+  <a href="fuling-berserker.html">← Back to the reading lesson</a>
+  <button type="button" class="sp-print" onclick="window.print()">🖨️ Print this spelling sheet</button>
+</div>
+<div class="sp-head">
+  <div class="k">Spelling Practice · CL- and SW- Blends</div>
+  <h1>Fuling Berserker – Momentum and the Mighty Club</h1>
+</div>
+<p class="sp-name">Name: <span class="wline"></span></p>
+<div class="panel p-grape">
+  <span class="label">Spelling Spotlight · CL- and SW- Blends</span>
+  <div class="rules">
+    <div class="rule"><h3>The “cl-” blend</h3><p><b>cl</b>ub · <b>cl</b>ap · <b>cl</b>ock · <b>cl</b>imb</p><p class="tip">Clap for the club by the clock! (The b in climb is silent.)</p></div>
+    <div class="rule"><h3>The “sw-” blend</h3><p><b>sw</b>ing · <b>sw</b>im · <b>sw</b>eep · <b>sw</b>ift</p><p class="tip">Swift swings sweep by!</p></div>
+  </div>
+  <div class="task">
+    <h3>1. Look, Cover, Write, Check (fold strip)</h3>
+    <p class="how"><b>Look</b> and say. Spell it out loud. <b>Fold</b> the page so the word hides. <b>Write</b> it from memory. <b>Unfold and check.</b> Wrong? Write it again in the last box.</p>
+    <table class="lcwc"><thead><tr><th>Look &amp; say</th><th>Cover &amp; write</th><th>✓</th><th>Write it again</th></tr></thead><tbody>
+    <tr><td class="look">club</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">clock</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">climb</td><td></td><td class="chk"></td><td></td></tr>
+    <tr><td class="look">swing</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">sweep</td><td></td><td class="chk"></td><td></td></tr><tr><td class="look">swift</td><td></td><td class="chk"></td><td></td></tr></tbody></table>
+  </div>
+</div>
+
+<div class="panel p-grape">
+  <span class="label">From Memory · Missing Letters</span>
+  <div class="task">
+    <h3>2. Fill in the missing letters (no looking back!)</h3>
+    <ol class="clues"><li>The Berserker swings a giant <span class="lt">cl</span><i class="blank"></i><i class="blank"></i>.</li><li>Pull the sock back and let it <span class="lt">sw</span><i class="blank"></i><i class="blank"></i><i class="blank"></i>.</li><li>The heavy sock will <span class="lt">kn</span><i class="blank"></i><i class="blank"></i><i class="blank"></i> down more cups.</li></ol>
+  </div>
+  <div class="task">
+    <h3>3. Fix Daddy's Mistakes!</h3>
+    <p class="how" style="margin:0 0 6px">Circle the <b>3 spelling mistakes</b>, then write the sentence the right way.</p>
+    <p class="oops">The klub made a swift sving and nocked down the cups.</p>
+    <div class="wrow"><span class="wline" style="flex-basis:100%"></span></div>
+  </div>
+  <div class="task"><h3>4. Big-word chunks (Word Bank words)</h3><p class="how" style="margin:0 0 4px">Read each big word in parts and clap the parts. Say the whole word. Then fold the parts away and write the whole word from memory. Unfold and check.</p><ol class="chunks"><li><b>fe · ro · cious</b><span class="wline"></span></li><li><b>ve · loc · i · ty</b><span class="wline"></span></li><li><b>re · lent · less</b><span class="wline"></span></li></ol></div>
+</div>
+
+<div class="panel p-key key">
+  <span class="label">For Daddy · Answer Key</span>
+  <h3>Spelling</h3>
+  <ol>
+    <li><b>Missing letters:</b> club, swing, knock.</li>
+    <li><b>Fix Daddy's Mistakes:</b> klub → <b>club</b>, sving → <b>swing</b>, nocked → <b>knocked</b>.</li>
+    <li><b>Big-word chunks:</b> ferocious, velocity, relentless.</li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>
