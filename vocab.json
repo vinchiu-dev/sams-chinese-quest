@@ -1,6 +1,6 @@
 {
-  "version": 11,
-  "updated": "2026-12-15",
+  "version": 12,
+  "updated": "2026-12-19",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -3449,6 +3449,103 @@
           ]
         }
       ]
+    },
+    {
+      "id": "her-busy-day",
+      "title": "Her Busy Day",
+      "subtitle": "她很忙 — get up, go to work, go home, go to sleep",
+      "words": [
+        {
+          "hanzi": "忙",
+          "pinyin": "máng",
+          "en": "busy",
+          "emoji": "🏃",
+          "phrases": [
+            {
+              "en": "She is very busy.",
+              "pinyin": "Tā hěn máng.",
+              "hanzi": "她很忙。"
+            },
+            {
+              "en": "Are you busy?",
+              "pinyin": "Nǐ máng ma?",
+              "hanzi": "你忙吗？"
+            }
+          ]
+        },
+        {
+          "hanzi": "工作",
+          "pinyin": "gōngzuò",
+          "en": "work; to work",
+          "emoji": "💼",
+          "phrases": [
+            {
+              "en": "go to work",
+              "pinyin": "qù gōngzuò",
+              "hanzi": "去工作"
+            },
+            {
+              "en": "Dad works.",
+              "pinyin": "Bàba gōngzuò.",
+              "hanzi": "爸爸工作。"
+            }
+          ]
+        },
+        {
+          "hanzi": "回家",
+          "pinyin": "huíjiā",
+          "en": "go home",
+          "emoji": "🏠",
+          "phrases": [
+            {
+              "en": "go home at eight",
+              "pinyin": "bā diǎn huíjiā",
+              "hanzi": "八点回家"
+            },
+            {
+              "en": "I want to go home.",
+              "pinyin": "Wǒ xiǎng huíjiā.",
+              "hanzi": "我想回家。"
+            }
+          ]
+        },
+        {
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang",
+          "en": "evening; night",
+          "emoji": "🌙",
+          "phrases": [
+            {
+              "en": "at night",
+              "pinyin": "wǎnshang",
+              "hanzi": "晚上"
+            },
+            {
+              "en": "eight o'clock at night",
+              "pinyin": "wǎnshang bā diǎn",
+              "hanzi": "晚上八点"
+            }
+          ]
+        },
+        {
+          "hanzi": "睡觉",
+          "pinyin": "shuìjiào",
+          "en": "sleep; go to bed",
+          "emoji": "😴",
+          "phrases": [
+            {
+              "en": "go to sleep at nine",
+              "pinyin": "jiǔ diǎn shuìjiào",
+              "hanzi": "九点睡觉"
+            },
+            {
+              "en": "I don't want to sleep!",
+              "pinyin": "Wǒ bù xiǎng shuìjiào!",
+              "hanzi": "我不想睡觉！"
+            }
+          ]
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -3634,6 +3731,9 @@
     ],
     "potions": [
       "mika-color-potions"
+    ],
+    "busyday": [
+      "her-busy-day"
     ]
   },
   "sentences": [
@@ -5970,6 +6070,60 @@
       "pinyin": "Wǒ de zhīzhū è de shíhou chī chóngzi.",
       "hanzi": "我的蜘蛛饿的时候吃虫子。",
       "tag": "potions"
+    },
+    {
+      "en": "She eats breakfast at seven in the morning.",
+      "pinyin": "Tā zǎoshang qī diǎn chī zǎofàn.",
+      "hanzi": "她早上七点吃早饭。",
+      "tag": "busyday"
+    },
+    {
+      "en": "She goes to work at seven thirty in the morning.",
+      "pinyin": "Tā zǎoshang qī diǎn bàn qù gōngzuò.",
+      "hanzi": "她早上七点半去工作。",
+      "tag": "busyday"
+    },
+    {
+      "en": "She goes home at eight at night.",
+      "pinyin": "Tā wǎnshang bā diǎn huíjiā.",
+      "hanzi": "她晚上八点回家。",
+      "tag": "busyday"
+    },
+    {
+      "en": "She goes to sleep at twelve at night.",
+      "pinyin": "Tā wǎnshang shí'èr diǎn shuìjiào.",
+      "hanzi": "她晚上十二点睡觉。",
+      "tag": "busyday"
+    },
+    {
+      "en": "Mom is very busy every day.",
+      "pinyin": "Māma měitiān hěn máng.",
+      "hanzi": "妈妈每天很忙。",
+      "tag": "busyday"
+    },
+    {
+      "en": "When I'm tired, I go to sleep.",
+      "pinyin": "Lèi de shíhou, wǒ shuìjiào.",
+      "hanzi": "累的时候，我睡觉。",
+      "tag": "busyday"
+    },
+    {
+      "en": "I want to go home and play games.",
+      "pinyin": "Wǒ xiǎng huíjiā wán yóuxì.",
+      "hanzi": "我想回家玩游戏。",
+      "tag": "busyday"
+    },
+    {
+      "en": "What time do you go to sleep at night?",
+      "pinyin": "Nǐ wǎnshang jǐ diǎn shuìjiào?",
+      "hanzi": "你晚上几点睡觉？",
+      "tag": "busyday"
+    },
+    {
+      "en": "My tarantula isn't busy.",
+      "pinyin": "Wǒ de zhīzhū bù máng.",
+      "hanzi": "我的蜘蛛不忙。",
+      "tag": "busyday"
     }
   ]
 }
