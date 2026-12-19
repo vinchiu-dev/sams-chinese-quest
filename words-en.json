@@ -1,5 +1,5 @@
 {
-  "version": 41,
+  "version": 42,
   "updated": "2026-12-19",
   "lists": [
     {
@@ -4275,6 +4275,36 @@
           "definition": "the power to move things, push, pull, light up, or make change happen",
           "example": "Sunlight brings energy that helps green plants grow.",
           "emoji": "🔋"
+        },
+        {
+          "word": "element",
+          "definition": "a pure substance made of just one kind of atom, like iron, copper or silver",
+          "example": "Tin is an element.",
+          "emoji": "⚛️"
+        },
+        {
+          "word": "mineral",
+          "definition": "a natural solid from the ground; rocks are made of minerals",
+          "example": "Copper ore is a green mineral.",
+          "emoji": "💎"
+        },
+        {
+          "word": "refine",
+          "definition": "to clean something until the unwanted bits are gone",
+          "example": "Workers refine copper until it is almost pure.",
+          "emoji": "🏭"
+        },
+        {
+          "word": "tarnish",
+          "definition": "a dull, dark film that forms on a metal such as silver",
+          "example": "The old silver spoon had tarnish on it.",
+          "emoji": "🥄"
+        },
+        {
+          "word": "precious",
+          "definition": "rare and worth a lot",
+          "example": "Silver is a precious metal.",
+          "emoji": "💍"
         }
       ]
     }
