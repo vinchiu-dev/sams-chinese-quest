@@ -1,6 +1,6 @@
 {
-  "version": 42,
-  "updated": "2026-12-19",
+  "version": 43,
+  "updated": "2026-12-20",
   "lists": [
     {
       "id": "en-starter-1",
@@ -4305,6 +4305,36 @@
           "definition": "rare and worth a lot",
           "example": "Silver is a precious metal.",
           "emoji": "💍"
+        },
+        {
+          "word": "matter",
+          "definition": "the stuff that makes up everything you can touch, even the air",
+          "example": "A rock, a bowling ball and even air are matter.",
+          "emoji": "🪨"
+        },
+        {
+          "word": "weightless",
+          "definition": "feeling no weight, like astronauts floating in the space station",
+          "example": "Astronauts on the space station feel weightless.",
+          "emoji": "🧑‍🚀"
+        },
+        {
+          "word": "quark",
+          "definition": "one of the tiny particles that make up protons and neutrons",
+          "example": "A proton is made of three quarks.",
+          "emoji": "⚛️"
+        },
+        {
+          "word": "Higgs field",
+          "definition": "an invisible field that fills all of space and gives tiny particles like quarks and electrons their mass",
+          "example": "The Higgs field gives electrons their mass.",
+          "emoji": "✨"
+        },
+        {
+          "word": "balance",
+          "definition": "to be steady and equal on both sides; a balance scale compares two sides",
+          "example": "The balance scale tipped until both pans were even.",
+          "emoji": "⚖️"
         }
       ]
     }
