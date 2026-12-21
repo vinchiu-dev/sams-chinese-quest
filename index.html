@@ -6133,6 +6133,11 @@ function MathApp({ onSwitchLang }) {
           <MathSkip onHome={home} />
           </React.Fragment>
         )}
+        {screen === "weaknesses" && (
+          <React.Fragment><GameTitle>Strengthen Weaknesses (G2)</GameTitle>
+          <MathWeaknesses onHome={home} />
+          </React.Fragment>
+        )}
         {screen === "chips" && <ChipsScreen onDone={home} />}
       </div>
     </div>
@@ -6184,6 +6189,21 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
           </div>
         )}
       </div>
+
+            {/* ---- Strengthen Weaknesses (G2) card — Dec 21 placement test ---- */}
+      <button onClick={() => go("weaknesses")}
+        style={{ width:"100%", background:"linear-gradient(135deg,#EBF4FF 0%,#EFEAFF 100%)", color:C.ink, border:"3px solid #7C5CE0",
+          borderRadius:22, padding:"13px 15px", marginBottom:14, boxShadow:STORY_SHADOW,
+          display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, textAlign:"left", fontFamily:"inherit", cursor:"pointer" }}>
+        <div>
+          <div style={{ fontSize:11, fontWeight:800, color:"#6843BD", textTransform:"uppercase", letterSpacing:0.8 }}>⭐ Dec 21 Grade 2 Power-Up</div>
+          <div style={{ fontWeight:900, fontSize:17, lineHeight:1.15 }}>💪 Strengthen Weaknesses (G2)</div>
+          <div style={{ fontSize:12, color:C.muted, marginTop:2, fontFamily:"Georgia, 'Times New Roman', serif" }}>6 fun mini-games + Mixed Quest + Worksheets</div>
+        </div>
+        <span style={{ display:"inline-block", background:"#7C5CE0", color:"#fff", borderRadius:999, padding:"7px 14px", fontSize:13, fontWeight:800, flexShrink:0 }}>
+          Play →
+        </span>
+      </button>
 
       {/* ---- Collapsible Practice Sets drawer ---- */}
       <div style={{ ...storyCard(), marginBottom:14, overflow:"hidden" }}>
@@ -6917,6 +6937,694 @@ function MathMissing({ facts, onHome, missed, toggleMissed, addMissed }) {
             ? <div style={{ textAlign:"center", marginTop:16, fontSize:13, color:"#9a94ad", fontWeight:700 }}>next one coming…</div>
             : <button onClick={next} style={{ ...bigBtn, background:"#7C5CE0", width:"100%", marginTop:14 }}>Next →</button>)}
       <button onClick={onHome} style={{ ...bigBtn, background:"#EBE5D8", color:C.ink, marginTop:12, width:"100%" }}>⬅ Back to menu</button>
+    </div>
+  );
+}
+
+
+
+// ============================================================
+//  STRENGTHEN WEAKNESSES (G2) — Dec 21 Placement Test Power-Up
+//  6 targeted mini-games + 10-question Mixed Weakness Quest
+// ============================================================
+const WK_MODES = [
+  { id: "balance",   emoji: "⚖️", name: "Balance the Sign",    desc: "+ or − to match both sides",  color: "#7C5CE0" },
+  { id: "countdown", emoji: "🚀", name: "Countdown & Back",    desc: "Count down & hop backwards",  color: "#E8703A" },
+  { id: "place",     emoji: "🧱", name: "Place Value Builder", desc: "32 = ___ + 2 with tens rods", color: "#2F7DE1" },
+  { id: "story",     emoji: "🐚", name: "Story Explorer",      desc: "'More than' & 3-step stories",color: "#3FA34D" },
+  { id: "tallyclk",  emoji: "📊", name: "Tally & Clock",       desc: "Tally charts & afternoon time",color: "#E0527B" },
+  { id: "pattern",   emoji: "🔷", name: "Shape Pattern Lab",   desc: "4-item 3D shape patterns",    color: "#3BA0C8" },
+];
+
+const wkRand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const wkPick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const wkShuffle = (arr) => {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+function WkTallySvg({ count }) {
+  const groups = Math.floor(count / 5);
+  const rem = count % 5;
+  const elems = [];
+  let x = 4;
+  for (let g = 0; g < groups; g++) {
+    for (let i = 0; i < 4; i++) {
+      elems.push(<line key={"g"+g+"i"+i} x1={x + i * 6} y1="4" x2={x + i * 6} y2="24" stroke="#1E2433" strokeWidth="2.4" strokeLinecap="round" />);
+    }
+    elems.push(<line key={"s"+g} x1={x - 3} y1="22" x2={x + 21} y2="6" stroke="#E8703A" strokeWidth="2.6" strokeLinecap="round" />);
+    x += 34;
+  }
+  for (let i = 0; i < rem; i++) {
+    elems.push(<line key={"r"+i} x1={x + i * 6} y1="4" x2={x + i * 6} y2="24" stroke="#1E2433" strokeWidth="2.4" strokeLinecap="round" />);
+  }
+  const w = Math.max(40, x + rem * 6 + 6);
+  return <svg width={w} height="28" viewBox={"0 0 " + w + " 28"}>{elems}</svg>;
+}
+
+function WkClockSvg({ h, m }) {
+  const rad = (deg) => (deg * Math.PI) / 180;
+  const hrA = ((h % 12) + m / 60) * 30 - 90;
+  const minA = m * 6 - 90;
+  const hx = 36 + 15 * Math.cos(rad(hrA));
+  const hy = 36 + 15 * Math.sin(rad(hrA));
+  const mx = 36 + 23 * Math.cos(rad(minA));
+  const my = 36 + 23 * Math.sin(rad(minA));
+  return (
+    <svg width="70" height="70" viewBox="0 0 72 72">
+      <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" strokeWidth="2.6" />
+      {[0,1,2,3,4,5,6,7,8,9,10,11].map((i) => {
+        const a = rad(i * 30 - 90);
+        const r1 = i % 3 === 0 ? 26 : 28.5;
+        return <line key={i} x1={36 + r1 * Math.cos(a)} y1={36 + r1 * Math.sin(a)} x2={36 + 31.5 * Math.cos(a)} y2={36 + 31.5 * Math.sin(a)} stroke="#1E2433" strokeWidth={i % 3 === 0 ? 2 : 1.1} />;
+      })}
+      <text x="36" y="16" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1E2433">12</text>
+      <text x="58" y="39" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1E2433">3</text>
+      <text x="36" y="61" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1E2433">6</text>
+      <text x="14" y="39" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1E2433">9</text>
+      <line x1="36" y1="36" x2={hx} y2={hy} stroke="#1E2433" strokeWidth="3.4" strokeLinecap="round" />
+      <line x1="36" y1="36" x2={mx} y2={my} stroke="#2F7DE1" strokeWidth="2.3" strokeLinecap="round" />
+      <circle cx="36" cy="36" r="3" fill="#E8703A" />
+    </svg>
+  );
+}
+
+function WkShapeSvg({ id, size = 44 }) {
+  const h = Math.round(size * 1.12);
+  if (id === "coneOnCyl") return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <ellipse cx="23" cy="45" rx="14" ry="4.5" fill="#2F7DE1" stroke="#1E2433" strokeWidth="1.6" />
+      <rect x="9" y="29" width="28" height="16" fill="#5CA4F6" stroke="#1E2433" strokeWidth="1.6" />
+      <ellipse cx="23" cy="29" rx="14" ry="4.5" fill="#8EC2FA" stroke="#1E2433" strokeWidth="1.6" />
+      <polygon points="23,5 11,28 35,28" fill="#E8703A" stroke="#1E2433" strokeWidth="1.6" strokeLinejoin="round" />
+      <ellipse cx="23" cy="28" rx="12" ry="3.2" fill="#F29463" stroke="#1E2433" strokeWidth="1.3" />
+    </svg>
+  );
+  if (id === "coneOnCube") return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <polygon points="8,31 28,31 36,25 16,25" fill="#C7CCD6" stroke="#1E2433" strokeWidth="1.5" />
+      <rect x="8" y="31" width="20" height="16" fill="#9AA3B2" stroke="#1E2433" strokeWidth="1.5" />
+      <polygon points="28,31 36,25 36,41 28,47" fill="#768091" stroke="#1E2433" strokeWidth="1.5" />
+      <polygon points="22,5 12,27 32,27" fill="#3FA34D" stroke="#1E2433" strokeWidth="1.6" strokeLinejoin="round" />
+      <ellipse cx="22" cy="27" rx="10" ry="2.8" fill="#63C270" stroke="#1E2433" strokeWidth="1.3" />
+    </svg>
+  );
+  if (id === "purpleCone") return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <polygon points="23,7 9,43 37,43" fill="#8B63E6" stroke="#1E2433" strokeWidth="1.7" strokeLinejoin="round" />
+      <ellipse cx="23" cy="43" rx="14" ry="4.5" fill="#AE8FF0" stroke="#1E2433" strokeWidth="1.6" />
+    </svg>
+  );
+  if (id === "cubeOverCone") return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <polygon points="23,23 12,45 34,45" fill="#FFD23F" stroke="#1E2433" strokeWidth="1.6" strokeLinejoin="round" />
+      <ellipse cx="23" cy="45" rx="11" ry="3.4" fill="#FFE37D" stroke="#1E2433" strokeWidth="1.3" />
+      <polygon points="10,12 28,12 35,7 17,7" fill="#F69BB5" stroke="#1E2433" strokeWidth="1.5" />
+      <rect x="10" y="12" width="18" height="14" fill="#E0527B" stroke="#1E2433" strokeWidth="1.5" />
+      <polygon points="28,12 35,7 35,21 28,26" fill="#BA375E" stroke="#1E2433" strokeWidth="1.5" />
+    </svg>
+  );
+  if (id === "blueCube") return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <polygon points="8,19 30,19 38,11 16,11" fill="#8AC2FA" stroke="#1E2433" strokeWidth="1.6" />
+      <rect x="8" y="19" width="22" height="24" fill="#2F7DE1" stroke="#1E2433" strokeWidth="1.6" />
+      <polygon points="30,19 38,11 38,35 30,43" fill="#1F5CB0" stroke="#1E2433" strokeWidth="1.6" />
+    </svg>
+  );
+  if (id === "goldPyr") return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <polygon points="23,7 7,41 26,45" fill="#FFD23F" stroke="#1E2433" strokeWidth="1.6" strokeLinejoin="round" />
+      <polygon points="23,7 26,45 39,37" fill="#E5A817" stroke="#1E2433" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+  if (id === "greenCyl") return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <ellipse cx="23" cy="42" rx="13" ry="4.5" fill="#2B7E37" stroke="#1E2433" strokeWidth="1.6" />
+      <rect x="10" y="14" width="26" height="28" fill="#3FA34D" stroke="#1E2433" strokeWidth="1.6" />
+      <ellipse cx="23" cy="14" rx="13" ry="4.5" fill="#7AD487" stroke="#1E2433" strokeWidth="1.6" />
+    </svg>
+  );
+  return (
+    <svg width={size} height={h} viewBox="0 0 46 52">
+      <circle cx="23" cy="28" r="16" fill="#E0527B" stroke="#1E2433" strokeWidth="1.7" />
+      <ellipse cx="18" cy="21" rx="5" ry="3.5" fill="#F8A3BC" transform="rotate(-25 18 21)" />
+    </svg>
+  );
+}
+
+function WkBase10Svg({ tens, ones }) {
+  const rodW = 10, gap = 4;
+  const totalW = Math.max(120, tens * (rodW + gap) + 30 + Math.ceil(ones / 2) * 13);
+  return (
+    <svg width={Math.min(260, totalW)} height="54" viewBox={"0 0 " + totalW + " 54"} style={{ maxWidth: "100%" }}>
+      {Array.from({ length: tens }).map((_, i) => (
+        <g key={"t"+i}>
+          <rect x={4 + i * (rodW + gap)} y="6" width={rodW} height="40" rx="2" fill="#2F7DE1" stroke="#1E2433" strokeWidth="1.3" />
+          {[1,2,3,4,5,6,7,8,9].map((j) => (
+            <line key={j} x1={4 + i * (rodW + gap)} y1={6 + j * 4} x2={4 + i * (rodW + gap) + rodW} y2={6 + j * 4} stroke="#FFFDF7" strokeWidth="0.6" />
+          ))}
+        </g>
+      ))}
+      <text x={tens * (rodW + gap) + 10} y="32" fontSize="16" fontWeight="800" fill="#E8703A">+</text>
+      {Array.from({ length: ones }).map((_, i) => {
+        const col = Math.floor(i / 2);
+        const row = i % 2;
+        return <rect key={"o"+i} x={tens * (rodW + gap) + 26 + col * 13} y={24 + row * 12} width="10" height="10" rx="2" fill="#FFD23F" stroke="#1E2433" strokeWidth="1.3" />;
+      })}
+    </svg>
+  );
+}
+
+function makeWeaknessQuestion(kind) {
+  if (kind === "balance") {
+    const leftAdd = Math.random() < 0.65;
+    let a, b, total;
+    if (leftAdd) {
+      a = wkRand(3, 12); b = wkRand(2, 9); total = a + b;
+    } else {
+      total = wkRand(4, 12); b = wkRand(2, 7); a = total + b;
+    }
+    const rightOp = Math.random() < 0.5 ? "+" : "-";
+    let c, d;
+    if (rightOp === "+") {
+      d = wkRand(1, Math.min(6, total - 1));
+      c = total - d;
+    } else {
+      d = wkRand(1, 6);
+      c = total + d;
+    }
+    const leftStr = a + (leftAdd ? " + " : " − ") + b;
+    return {
+      kind: "balance",
+      tag: "⚖️ Balance the Sign",
+      prompt: "Which sign makes both sides equal?",
+      leftStr, c, d, total,
+      ans: rightOp,
+      hint: leftStr + " = " + total + ". So we need " + c + " " + (rightOp === "+" ? "+" : "−") + " " + d + " = " + total + "!",
+      key: "wk:bal:" + leftStr + ":" + c + rightOp + d,
+    };
+  }
+  if (kind === "countdown") {
+    if (Math.random() < 0.5) {
+      const start = wkRand(14, 65);
+      const ans = start - 3;
+      const choices = wkShuffle([ans, ans + 3, ans - 1, ans + 1].filter((v, i, arr) => v >= 0 && arr.indexOf(v) === i)).slice(0, 4);
+      if (!choices.includes(ans)) choices[0] = ans;
+      return {
+        kind: "countdown",
+        sub: "down1",
+        tag: "🚀 Rocket Countdown",
+        prompt: "Count backwards by 1! What comes next?",
+        seq: [start, start - 1, start - 2, "?"],
+        ans: String(ans),
+        choices: wkShuffle(choices).map(String),
+        hint: "Going backwards by 1: " + (start - 2) + " − 1 = " + ans + "!",
+        key: "wk:down1:" + start,
+      };
+    } else {
+      const step = wkPick([2, 3, 4, 5]);
+      const first = wkRand(2, 9) * step;
+      const ans = first;
+      const n1 = first + step, n2 = first + step * 2, n3 = first + step * 3;
+      const choices = wkShuffle([...new Set([ans, Math.max(1, ans - step), ans + 1, Math.max(2, ans - 2)])]).slice(0, 4);
+      return {
+        kind: "countdown",
+        sub: "backskip",
+        tag: "🪜 Backwards Skip-Count",
+        prompt: "Find the jump, then hop BACK to fill the first box!",
+        seq: ["?", n1, n2, n3],
+        ans: String(ans),
+        choices: choices.map(String),
+        hint: "The numbers jump by +" + step + " (" + n1 + " → " + n2 + "). Going backwards: " + n1 + " − " + step + " = " + ans + "!",
+        key: "wk:backskip:" + step + ":" + ans,
+      };
+    }
+  }
+  if (kind === "place") {
+    const tens = wkRand(2, 9);
+    const ones = wkRand(1, 9);
+    const num = tens * 10 + ones;
+    const askTens = Math.random() < 0.7;
+    const ans = askTens ? tens * 10 : ones;
+    const distractors = askTens
+      ? [tens, ones, (tens + 1) * 10, Math.max(10, (tens - 1) * 10)]
+      : [ones * 10, tens, ones + 1, Math.max(0, ones - 1)];
+    const pool = [...new Set([ans, ...distractors])].slice(0, 4);
+    return {
+      kind: "place",
+      tag: "🧱 Place Value Builder",
+      prompt: "Break " + num + " into tens and ones!",
+      num, tens, ones, askTens,
+      ans: String(ans),
+      choices: wkShuffle(pool).map(String),
+      hint: num + " has " + tens + " tens (" + (tens * 10) + ") and " + ones + " ones (" + ones + "), so " + num + " = " + (tens * 10) + " + " + ones + "!",
+      key: "wk:pv:" + num + ":" + (askTens ? "t" : "o"),
+    };
+  }
+  if (kind === "story") {
+    if (Math.random() < 0.5) {
+      const themes = [
+        ["Jeff", "Kevin", "napkins", "folds"],
+        ["Sam", "Dad", "Lego bricks", "stacks"],
+        ["Maya", "Leo", "sea shells", "finds"],
+        ["Ruby", "Max", "stickers", "collects"],
+      ];
+      const [p1, p2, item, verb] = wkPick(themes);
+      const base = wkRand(14, 38);
+      const more = wkRand(5, 9);
+      const ans = base + more;
+      const choices = wkShuffle([...new Set([ans, ans - 2, ans - 3, ans + 1, base - more])].filter(v => v > 0).slice(0, 4));
+      if (!choices.includes(ans)) choices[0] = ans;
+      return {
+        kind: "story",
+        tag: "🐚 'More Than' Story",
+        prompt: p1 + " " + verb + " " + base + " " + item + ". " + p2 + " " + verb + " " + more + " more than " + p1 + ". How many " + item + " does " + p2 + " have?",
+        ans: String(ans),
+        choices: wkShuffle(choices).map(String),
+        hint: more + " more than " + base + " means " + base + " + " + more + " = " + ans + "!",
+        key: "wk:more:" + base + ":" + more,
+      };
+    } else {
+      const a = wkRand(5, 11), b = wkRand(4, 9), c = wkRand(3, 8);
+      const ans = a + b + c;
+      const templates = [
+        "Dave had " + a + " shells. He found " + b + " more shells. His sister found " + c + " shells. How many shells in all?",
+        "Sam caught " + a + " fish in the morning, " + b + " at lunch, and " + c + " in the afternoon. How many fish altogether?",
+        "A treasure chest has " + a + " gold coins, " + b + " silver coins, and " + c + " ruby coins. How many coins in all?",
+      ];
+      const choices = wkShuffle([...new Set([ans, ans - 1, ans + 1, ans - 2])]).map(String);
+      return {
+        kind: "story",
+        tag: "🏝️ 3-Number Story",
+        prompt: wkPick(templates),
+        ans: String(ans),
+        choices,
+        hint: "Step 1: " + a + " + " + b + " = " + (a + b) + ". Step 2: " + (a + b) + " + " + c + " = " + ans + "!",
+        key: "wk:3step:" + a + ":" + b + ":" + c,
+      };
+    }
+  }
+  if (kind === "tallyclk") {
+    if (Math.random() < 0.5) {
+      const big = wkRand(11, 18);
+      const small = wkRand(3, 8);
+      const mid = wkRand(6, 13);
+      const diff = big - small;
+      const rows = [
+        { label: "⭐ Stars", count: big },
+        { label: "🟦 Squares", count: mid },
+        { label: "🔺 Triangles", count: small },
+      ];
+      const choices = wkShuffle([...new Set([diff, small + 1, diff - 2, diff + 2, big])].filter(v => v > 0)).slice(0, 4);
+      if (!choices.includes(diff)) choices[0] = diff;
+      return {
+        kind: "tally",
+        tag: "📊 Tally Detective",
+        prompt: "How many MORE Star stickers than Triangle stickers?",
+        rows,
+        ans: String(diff),
+        choices: wkShuffle(choices).map(String),
+        hint: "Stars = " + big + ", Triangles = " + small + ". 'How many more' = " + big + " − " + small + " = " + diff + "!",
+        key: "wk:tally:" + big + ":" + small,
+      };
+    } else {
+      const scenarios = [
+        { text: "Clarisse goes for swimming lessons in the AFTERNOON.", ans: "4:30", opts: [{ h: 9, m: 30, l: "9:30" }, { h: 11, m: 30, l: "11:30" }, { h: 4, m: 30, l: "4:30" }], hint: "Afternoon is after 12:00 noon (12:30–5:30), so 4:30 is the afternoon!" },
+        { text: "Sam eats breakfast in the MORNING before Daddy School.", ans: "7:30", opts: [{ h: 7, m: 30, l: "7:30" }, { h: 1, m: 30, l: "1:30" }, { h: 4, m: 30, l: "4:30" }], hint: "Morning is before noon (7:00–11:30), so 7:30 is breakfast time!" },
+        { text: "Dad and Sam play at the park AFTER LUNCH in the afternoon.", ans: "2:30", opts: [{ h: 8, m: 0, l: "8:00" }, { h: 2, m: 30, l: "2:30" }, { h: 10, m: 0, l: "10:00" }], hint: "After lunch is early afternoon: 2:30!" },
+        { text: "The school bus arrives early in the MORNING.", ans: "8:30", opts: [{ h: 3, m: 30, l: "3:30" }, { h: 5, m: 0, l: "5:00" }, { h: 8, m: 30, l: "8:30" }], hint: "8:30 is morning! 3:30 and 5:00 are afternoon." },
+        { text: "Soccer practice starts right after school in the AFTERNOON.", ans: "3:30", opts: [{ h: 9, m: 0, l: "9:00" }, { h: 3, m: 30, l: "3:30" }, { h: 11, m: 0, l: "11:00" }], hint: "3:30 is afternoon — 9:00 and 11:00 are morning!" },
+      ];
+      const sc = wkPick(scenarios);
+      return {
+        kind: "clock",
+        tag: "⏰ Morning or Afternoon?",
+        prompt: sc.text,
+        opts: wkShuffle(sc.opts),
+        ans: sc.ans,
+        hint: sc.hint,
+        key: "wk:clk:" + sc.ans,
+      };
+    }
+  }
+  const sets = [
+    ["coneOnCyl", "coneOnCube", "purpleCone", "cubeOverCone"],
+    ["blueCube", "goldPyr", "greenCyl", "redSphere"],
+  ];
+  const core = wkPick(sets);
+  const showLen = wkPick([7, 8, 9]);
+  const seq = Array.from({ length: showLen }, (_, i) => core[i % 4]);
+  const ans = core[showLen % 4];
+  const distractors = wkShuffle(core.filter((x) => x !== ans)).slice(0, 2);
+  return {
+    kind: "pattern",
+    tag: "🔷 Shape Pattern Lab",
+    prompt: "Count 1-2-3-4 to spot the repeating team! What comes next?",
+    seq,
+    ans,
+    choices: wkShuffle([ans, ...distractors]),
+    hint: "The 4-shape team repeats every 4 spots! Spot #" + ((showLen % 4) + 1) + " in the team is the highlighted shape.",
+    key: "wk:pat:" + core[0] + ":" + showLen,
+  };
+}
+
+function MathWeaknesses({ onHome }) {
+  const [mode, setMode] = useState(null);
+  const [queue, setQueue] = useState([]);
+  const [idx, setIdx] = useState(0);
+  const [q, setQ] = useState(null);
+  const [picked, setPicked] = useState(null);
+  const [score, setScore] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [done, setDone] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  const startMode = (m) => {
+    setMode(m);
+    setScore(0);
+    setStreak(0);
+    setDone(0);
+    setPicked(null);
+    setFinished(false);
+    if (m === "mixed") {
+      const kinds = wkShuffle(["balance", "countdown", "place", "story", "tallyclk", "pattern", "balance", "countdown", "place", "story"]);
+      setQueue(kinds);
+      setIdx(0);
+      setQ(makeWeaknessQuestion(kinds[0]));
+    } else {
+      setQueue([]);
+      setIdx(0);
+      setQ(makeWeaknessQuestion(m));
+    }
+  };
+
+  const nextQ = () => {
+    setPicked(null);
+    if (mode === "mixed") {
+      const nextIdx = idx + 1;
+      if (nextIdx >= queue.length) {
+        setFinished(true);
+        return;
+      }
+      setIdx(nextIdx);
+      setQ(makeWeaknessQuestion(queue[nextIdx]));
+    } else {
+      setQ(makeWeaknessQuestion(mode));
+    }
+  };
+
+  const choose = (val) => {
+    if (picked !== null || !q) return;
+    setPicked(val);
+    const ok = val === q.ans;
+    setDone((d) => d + 1);
+    if (ok) {
+      setScore((s) => s + 1);
+      setStreak((st) => st + 1);
+      playCorrect(streak);
+    } else {
+      setStreak(0);
+      playSoftMiss();
+    }
+    srsRecord(q.key, ok);
+    recordEffort();
+  };
+
+  if (!mode) {
+    return (
+      <div>
+        <div style={{ background: "linear-gradient(135deg,#EBF4FF 0%,#F3EAFF 100%)", border: "3px solid #7C5CE0",
+          borderRadius: 22, padding: "16px 16px 15px", marginBottom: 14, boxShadow: STORY_SHADOW }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: "#6843BD", textTransform: "uppercase", letterSpacing: 0.8 }}>
+            Dec 21 Grade 2 Placement Power-Up
+          </div>
+          <div style={{ fontWeight: 900, fontSize: 20, marginTop: 2 }}>🌟 Mixed Weakness Quest</div>
+          <div style={{ fontSize: 13, color: C.muted, marginTop: 4, fontFamily: "Georgia, serif" }}>
+            10 fun questions across all 6 skills from your placement test — with visual hints and stars!
+          </div>
+          <button onClick={() => startMode("mixed")}
+            style={{ ...bigBtn, background: "#7C5CE0", color: "#fff", width: "100%", marginTop: 12 }}>
+            🚀 Start 10-Question Quest →
+          </button>
+        </div>
+
+        <div style={{ fontSize: 12, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 8 }}>
+          Or pick 1 skill to power up:
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 14 }}>
+          {WK_MODES.map((m) => (
+            <button key={m.id} onClick={() => startMode(m.id)}
+              style={{ ...storyCard(m.color), display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left",
+                padding: "13px 13px 12px", fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
+              <div style={{ fontSize: 30, lineHeight: 1 }}>{m.emoji}</div>
+              <div style={{ fontWeight: 800, fontSize: 15, marginTop: 6 }}>{m.name}</div>
+              <div style={{ fontSize: 11.5, color: C.muted, marginTop: 3, fontFamily: "Georgia, serif" }}>{m.desc}</div>
+            </button>
+          ))}
+        </div>
+
+        <a href="worksheets/grade2-placement-weaknesses.html" target="_blank" rel="noopener noreferrer"
+          style={{ ...bigBtn, background: "#FFF6CC", color: "#1E2433", border: "3px solid #E8703A",
+            width: "100%", textDecoration: "none", display: "block", textAlign: "center", boxSizing: "border-box", marginBottom: 10 }}>
+          🖨️ Open Printable Worksheets (3 Pages + Key)
+        </a>
+        <button onClick={onHome} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, width: "100%" }}>
+          ⬅ Back to Math menu
+        </button>
+      </div>
+    );
+  }
+
+  if (finished) {
+    return (
+      <div style={{ ...storyCard(C.leaf), padding: "26px 20px", textAlign: "center" }}>
+        <div style={{ fontSize: 54 }}>🏆</div>
+        <div style={{ fontSize: 24, fontWeight: 900, marginTop: 6 }}>Quest Complete, Sam!</div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: "#7C5CE0", marginTop: 8 }}>
+          ⭐ {score} / {queue.length} right!
+        </div>
+        <div style={{ fontSize: 14, color: C.muted, marginTop: 6, fontFamily: "Georgia, serif" }}>
+          {score >= 8 ? "Awesome power-up! Those tricky Grade 2 skills are getting super strong!" : "Great brain workout! Every single practice round makes you stronger!"}
+        </div>
+        <button onClick={() => startMode("mixed")} style={{ ...bigBtn, background: "#7C5CE0", color: "#fff", width: "100%", marginTop: 16 }}>
+          🔁 Play Another 10-Question Quest
+        </button>
+        <button onClick={() => setMode(null)} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, width: "100%", marginTop: 10 }}>
+          ⬅ Back to Weaknesses Hub
+        </button>
+      </div>
+    );
+  }
+
+  if (!q) return null;
+  const isRight = picked !== null && picked === q.ans;
+  const isWrong = picked !== null && picked !== q.ans;
+  const totalLabel = mode === "mixed"
+    ? "Question " + (idx + 1) + " / " + queue.length + " · ⭐ " + score + (streak >= 2 ? " · 🔥" + streak : "")
+    : "⭐ " + score + " / " + done + (streak >= 2 ? " · 🔥" + streak : "");
+
+  return (
+    <div>
+      <Progress value={mode === "mixed" ? idx + (picked ? 1 : 0) : score} total={mode === "mixed" ? queue.length : Math.max(done, 1)} label={totalLabel} />
+
+      <div style={{ marginTop: 12, background: "#fff", borderRadius: 24, padding: "20px 16px", textAlign: "center",
+        border: "4px solid " + (isRight ? C.leaf : isWrong ? "#F0A5A5" : "#7C5CE0"),
+        boxShadow: STORY_SHADOW }}>
+        <TopicTag text={q.tag} />
+        <div style={{ fontSize: 16, fontWeight: 800, color: C.ink, margin: "8px 0 14px", lineHeight: 1.35 }}>
+          {q.prompt}
+        </div>
+
+        {q.kind === "balance" && (
+          <div>
+            <div style={{ fontSize: 32, fontWeight: 900, letterSpacing: 1, marginBottom: 16, color: C.ink }}>
+              {q.leftStr} = {q.c}{" "}
+              <span style={{ display: "inline-block", minWidth: 42, border: "3px dashed #7C5CE0", borderRadius: 12,
+                padding: "2px 8px", color: "#7C5CE0", background: "#F6F2FF" }}>
+                {picked ? (picked === "+" ? "+" : "−") : "?"}
+              </span>{" "}
+              {q.d}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              {["+", "-"].map((sym) => {
+                const bg = picked === null ? "#F3EFFC" : sym === q.ans ? C.leaf : picked === sym ? "#F0A5A5" : "#F3F3F3";
+                const fg = picked !== null && (sym === q.ans || picked === sym) ? "#fff" : C.ink;
+                return (
+                  <button key={sym} onClick={() => choose(sym)} disabled={picked !== null}
+                    style={{ ...bigBtn, background: bg, color: fg, fontSize: 34, padding: "14px 0", border: "3px solid #D8CCF5" }}>
+                    {sym === "+" ? "+" : "−"}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {q.kind === "countdown" && (
+          <div>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
+              {q.seq.map((v, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <span style={{ color: "#9AA3B2", fontWeight: 900 }}>→</span>}
+                  <span style={{ minWidth: 52, padding: "8px 10px", borderRadius: 12, fontSize: 22, fontWeight: 900,
+                    border: v === "?" ? "3px dashed #E8703A" : "3px solid #2F7DE1",
+                    background: v === "?" ? "#FFF5ED" : "#F4F9FF", color: v === "?" ? "#E8703A" : C.ink }}>
+                    {v === "?" && picked ? q.ans : v}
+                  </span>
+                </React.Fragment>
+              ))}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              {q.choices.map((c) => {
+                const bg = picked === null ? "#FFFDF7" : c === q.ans ? C.leaf : picked === c ? "#F0A5A5" : "#F5F5F5";
+                const fg = picked !== null && (c === q.ans || picked === c) ? "#fff" : C.ink;
+                return (
+                  <button key={c} onClick={() => choose(c)} disabled={picked !== null}
+                    style={{ ...bigBtn, background: bg, color: fg, fontSize: 22, border: "3px solid " + C.line }}>
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {q.kind === "place" && (
+          <div>
+            <div style={{ marginBottom: 10 }}><WkBase10Svg tens={q.tens} ones={q.ones} /></div>
+            <div style={{ fontSize: 30, fontWeight: 900, marginBottom: 16 }}>
+              {q.num} = {q.askTens
+                ? <React.Fragment><span style={{ display: "inline-block", minWidth: 54, borderBottom: "4px solid #E8703A", color: "#E8703A" }}>{picked ? q.ans : "?"}</span> + {q.ones}</React.Fragment>
+                : <React.Fragment>{q.tens * 10} + <span style={{ display: "inline-block", minWidth: 44, borderBottom: "4px solid #E8703A", color: "#E8703A" }}>{picked ? q.ans : "?"}</span></React.Fragment>}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              {q.choices.map((c) => {
+                const bg = picked === null ? "#FFFDF7" : c === q.ans ? C.leaf : picked === c ? "#F0A5A5" : "#F5F5F5";
+                const fg = picked !== null && (c === q.ans || picked === c) ? "#fff" : C.ink;
+                return (
+                  <button key={c} onClick={() => choose(c)} disabled={picked !== null}
+                    style={{ ...bigBtn, background: bg, color: fg, fontSize: 22, border: "3px solid " + C.line }}>
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {q.kind === "story" && (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+            {q.choices.map((c) => {
+              const bg = picked === null ? "#FFFDF7" : c === q.ans ? C.leaf : picked === c ? "#F0A5A5" : "#F5F5F5";
+              const fg = picked !== null && (c === q.ans || picked === c) ? "#fff" : C.ink;
+              return (
+                <button key={c} onClick={() => choose(c)} disabled={picked !== null}
+                  style={{ ...bigBtn, background: bg, color: fg, fontSize: 22, border: "3px solid " + C.line }}>
+                  {c}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {q.kind === "tally" && (
+          <div>
+            <div style={{ background: "#FFFDF7", border: "2px solid " + C.line, borderRadius: 14, padding: "8px 12px", marginBottom: 14, textAlign: "left" }}>
+              {q.rows.map((r) => (
+                <div key={r.label} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "5px 0", borderBottom: "1px dashed " + C.line }}>
+                  <span style={{ fontWeight: 800, fontSize: 14 }}>{r.label}</span>
+                  <WkTallySvg count={r.count} />
+                </div>
+              ))}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              {q.choices.map((c) => {
+                const bg = picked === null ? "#FFFDF7" : c === q.ans ? C.leaf : picked === c ? "#F0A5A5" : "#F5F5F5";
+                const fg = picked !== null && (c === q.ans || picked === c) ? "#fff" : C.ink;
+                return (
+                  <button key={c} onClick={() => choose(c)} disabled={picked !== null}
+                    style={{ ...bigBtn, background: bg, color: fg, fontSize: 22, border: "3px solid " + C.line }}>
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {q.kind === "clock" && (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+            {q.opts.map((o) => {
+              const bg = picked === null ? "#FFFDF7" : o.l === q.ans ? "#E3F6E6" : picked === o.l ? "#FDE4E4" : "#F5F5F5";
+              const bd = picked === null ? C.line : o.l === q.ans ? C.leaf : picked === o.l ? "#E0527B" : C.line;
+              return (
+                <button key={o.l} onClick={() => choose(o.l)} disabled={picked !== null}
+                  style={{ background: bg, border: "3px solid " + bd, borderRadius: 16, padding: "10px 6px",
+                    display: "flex", flexDirection: "column", alignItems: "center", gap: 4, cursor: "pointer", fontFamily: "inherit" }}>
+                  <WkClockSvg h={o.h} m={o.m} />
+                  <span style={{ fontSize: 16, fontWeight: 900, color: C.ink }}>{o.l}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {q.kind === "pattern" && (
+          <div>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 4, flexWrap: "wrap", marginBottom: 14 }}>
+              {q.seq.map((s, i) => (
+                <div key={i} style={{ width: 46, height: 52, border: "2px solid #DCE2EC", borderRadius: 10,
+                  display: "flex", alignItems: "center", justifyContent: "center", background: "#FFFDF7" }}>
+                  <WkShapeSvg id={s} size={36} />
+                </div>
+              ))}
+              <div style={{ width: 46, height: 52, border: "3px dashed #E8703A", borderRadius: 10,
+                display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF5ED",
+                fontSize: 22, fontWeight: 900, color: "#E8703A" }}>
+                {picked ? <WkShapeSvg id={q.ans} size={36} /> : "?"}
+              </div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+              {q.choices.map((c) => {
+                const bg = picked === null ? "#FFFDF7" : c === q.ans ? "#E3F6E6" : picked === c ? "#FDE4E4" : "#F5F5F5";
+                const bd = picked === null ? C.line : c === q.ans ? C.leaf : picked === c ? "#E0527B" : C.line;
+                return (
+                  <button key={c} onClick={() => choose(c)} disabled={picked !== null}
+                    style={{ background: bg, border: "3px solid " + bd, borderRadius: 16, padding: "10px 6px",
+                      display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                    <WkShapeSvg id={c} size={46} />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {isRight && (
+          <div style={{ marginTop: 14, color: C.leaf, fontWeight: 900, fontSize: 18 }}>
+            ✓ Awesome job! ⭐
+          </div>
+        )}
+        {isWrong && (
+          <div style={{ marginTop: 14, background: "#FFF6CC", border: "2px solid #E8703A", borderRadius: 14, padding: "10px 12px", textAlign: "left" }}>
+            <div style={{ fontWeight: 900, color: "#B4501F", fontSize: 14 }}>💡 Let's look together:</div>
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: C.ink, marginTop: 3 }}>{q.hint}</div>
+          </div>
+        )}
+      </div>
+
+      {picked !== null && (
+        <button onClick={nextQ} style={{ ...bigBtn, background: "#7C5CE0", color: "#fff", width: "100%", marginTop: 14 }}>
+          {mode === "mixed" && idx + 1 >= queue.length ? "🏆 See My Score →" : "Next Question →"}
+        </button>
+      )}
+      <button onClick={() => setMode(null)} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, marginTop: 10, width: "100%" }}>
+        ⬅ Back to Weaknesses Hub
+      </button>
     </div>
   );
 }

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sam's Grade 2 Math Power-Up Worksheets</title>
+<style>
+  @page { size: letter portrait; margin: 0.45in; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #EFEAFF;
+    color: #1E2433;
+    font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.28;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #1E2433; color: #fff;
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(30,36,51,0.18);
+  }
+  .topbar h1 { margin: 0; font-size: 16px; font-weight: 800; }
+  .topbar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    border: none; border-radius: 999px; padding: 9px 16px;
+    font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
+    font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-print { background: #FFD23F; color: #1E2433; }
+  .btn-back { background: #36405A; color: #fff; }
+  .sheet {
+    width: 7.6in;
+    min-height: 9.8in;
+    margin: 20px auto;
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 18px 22px;
+    box-shadow: 0 10px 28px rgba(30,36,51,0.12);
+    border: 2px solid #E6E1D6;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  .sheet-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+    border-bottom: 3px solid #E8703A; padding-bottom: 6px; margin-bottom: 10px;
+  }
+  .sheet-title { font-size: 18px; font-weight: 900; color: #1E2433; margin: 0; }
+  .sheet-sub { font-size: 11px; color: #5B6275; margin-top: 2px; font-weight: 700; }
+  .meta { font-size: 11.5px; font-weight: 700; color: #1E2433; text-align: right; white-space: nowrap; flex-shrink: 0; }
+  .meta span { display: inline-block; border-bottom: 1.5px solid #5B6275; min-width: 62px; margin-left: 3px; text-align: center; }
+  .sec {
+    border: 2px solid #E6E1D6; border-radius: 12px; padding: 9px 12px; margin-bottom: 9px;
+    background: #FFFDF7;
+  }
+  .sec-title {
+    font-size: 13px; font-weight: 900; color: #1E2433; margin: 0 0 6px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .tip {
+    font-size: 10.5px; font-weight: 700; color: #2F7DE1; background: #EAF3FF;
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .rocket-row {
+    display: flex; align-items: center; gap: 7px; margin: 6px 0; font-size: 15.5px; font-weight: 800;
+  }
+  .num-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 31px; border: 2px solid #2F7DE1; border-radius: 8px;
+    background: #fff; font-size: 15.5px; font-weight: 800;
+  }
+  .num-box.blank { border: 2px dashed #E8703A; background: #FFF8F2; }
+  .arrow { color: #9AA3B2; font-weight: 900; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px 10px; }
+  .eq-row {
+    display: flex; align-items: center; gap: 6px; font-size: 15.5px; font-weight: 800;
+    background: #fff; border: 1.5px solid #E6E1D6; border-radius: 9px; padding: 6px 10px;
+  }
+  .blank-line {
+    display: inline-block; width: 40px; border-bottom: 2.5px solid #E8703A; height: 20px;
+  }
+  .op-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border: 2px solid #7C5CE0; border-radius: 7px;
+    background: #F6F2FF; color: #7C5CE0; font-size: 14px;
+  }
+  .story-card {
+    background: #fff; border: 1.5px solid #E6E1D6; border-radius: 9px;
+    padding: 6px 10px; margin-bottom: 6px;
+  }
+  .story-card:last-child { margin-bottom: 0; }
+  .story-text { font-size: 12.2px; font-weight: 700; margin-bottom: 5px; }
+  .work-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11.5px; font-weight: 800; color: #5B6275;
+  }
+  .work-box {
+    flex: 1; height: 24px; border: 1.5px dashed #BFC6D4; border-radius: 7px; background: #FAFBFD;
+  }
+  .ans-box {
+    min-width: 108px; height: 24px; border: 2px solid #3FA34D; border-radius: 7px;
+    background: #F4FBF5; display: flex; align-items: center; padding: 0 7px;
+    font-size: 11.5px; color: #1E2433;
+  }
+  table.tally {
+    width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 6px;
+  }
+  table.tally th, table.tally td {
+    border: 1.5px solid #D5DCE6; padding: 3px 9px; text-align: left; font-size: 12.2px; font-weight: 800;
+  }
+  table.tally th { background: #EAF3FF; color: #1E2433; }
+  .tally-q { font-size: 12.2px; font-weight: 800; margin: 4px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .clock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .clock-card {
+    background: #fff; border: 1.5px solid #E6E1D6; border-radius: 10px;
+    padding: 7px 9px;
+  }
+  .clock-q { font-size: 11.8px; font-weight: 800; margin-bottom: 5px; min-height: 30px; }
+  .clock-opts { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .clock-opt {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    border: 1.5px dashed #CFD6E3; border-radius: 8px; padding: 3px 4px; background: #FFFDF7;
+  }
+  .clock-time { font-size: 12.5px; font-weight: 900; color: #1E2433; }
+  .pat-block {
+    background: #fff; border: 1.5px solid #E6E1D6; border-radius: 10px;
+    padding: 6px 8px; margin-bottom: 7px;
+  }
+  .pat-block:last-child { margin-bottom: 0; }
+  .pat-seq { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; margin-bottom: 5px; }
+  .q-num { font-size: 13px; font-weight: 900; color: #E8703A; margin-right: 2px; }
+  .pat-cell {
+    width: 52px; height: 48px; border: 1.5px solid #DCE2EC; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center; background: #FFFDF7; flex-shrink: 0;
+  }
+  .pat-q {
+    border: 2.5px dashed #E8703A; background: #FFF5ED; color: #E8703A; font-size: 22px; font-weight: 900;
+  }
+  .pat-choices { display: flex; align-items: center; gap: 9px; padding-left: 16px; }
+  .pat-prompt { font-size: 11.5px; font-weight: 800; color: #5B6275; }
+  .pat-choice {
+    display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #C8D1E0;
+    border-radius: 9px; padding: 2px 9px 2px 5px; background: #FAFBFD;
+  }
+  .pat-letter {
+    font-size: 12px; font-weight: 900; color: #2F7DE1; background: #EAF3FF;
+    width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ak-box { background: #FFFDF7; border: 1.5px solid #E6E1D6; border-radius: 10px; padding: 10px 12px; font-size: 12.5px; }
+  .ak-box h3 { margin: 0 0 6px 0; font-size: 13.5px; color: #2F7DE1; }
+  .ak-box ul { margin: 0; padding-left: 18px; }
+  .ak-box li { margin-bottom: 4px; }
+  .coach-box {
+    margin-top: 12px; background: #FFF6CC; border: 2px solid #E8703A; border-radius: 12px;
+    padding: 11px 14px; font-size: 12.5px;
+  }
+  .coach-box h3 { margin: 0 0 6px 0; font-size: 14px; color: #B4501F; }
+  .coach-box ul { margin: 0; padding-left: 18px; }
+  .coach-box li { margin-bottom: 4px; }
+  @media print {
+    body { background: #fff; }
+    .topbar { display: none !important; }
+    .sheet {
+      width: auto; min-height: 0; margin: 0; padding: 0;
+      border: none; border-radius: 0; box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>💪 Sam's Grade 2 Math Power-Up Worksheets (3 Pages + Answer Key)</h1>
+  <div class="topbar-actions">
+    <a class="btn btn-back" href="../index.html">← Back to Math App</a>
+    <button class="btn btn-print" onclick="window.print()">🖨️ Print Worksheets</button>
+  </div>
+</div>
+
+<!-- ==================== SHEET 1 ==================== -->
+<section class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title">🚀 Sheet 1: Rocket Countdown &amp; Place Value Builder</h2>
+      <div class="sheet-sub">Grade 2 Power-Up · Backwards Counting, Skip-Count Lines, Tens &amp; Ones, Balance Signs</div>
+    </div>
+    <div class="meta">Name: <span>Sam</span> &nbsp; Date: <span></span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">
+      <span>A. 🚀 Rocket Countdown — Count backwards by 1s!</span>
+      <span class="tip">Numbers get 1 SMALLER each step!</span>
+    </div>
+    <div class="rocket-row"><span>1.</span> <span class="num-box">14</span><span class="arrow">→</span><span class="num-box">13</span><span class="arrow">→</span><span class="num-box">12</span><span class="arrow">→</span><span class="num-box blank"></span><span class="arrow">→</span><span class="num-box blank"></span><span class="arrow">→</span><span class="num-box blank"></span> <span>🚀</span></div>
+    <div class="rocket-row"><span>2.</span> <span class="num-box">32</span><span class="arrow">→</span><span class="num-box">31</span><span class="arrow">→</span><span class="num-box">30</span><span class="arrow">→</span><span class="num-box blank"></span><span class="arrow">→</span><span class="num-box blank"></span><span class="arrow">→</span><span class="num-box blank"></span> <span>🚀</span></div>
+    <div class="rocket-row"><span>3.</span> <span class="num-box">51</span><span class="arrow">→</span><span class="num-box">50</span><span class="arrow">→</span><span class="num-box">49</span><span class="arrow">→</span><span class="num-box blank"></span><span class="arrow">→</span><span class="num-box blank"></span><span class="arrow">→</span><span class="num-box blank"></span> <span>🚀</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">
+      <span>B. 🪜 Backwards-Start Number Lines — Find the jump, then hop BACK to fill the first box!</span>
+      <span class="tip">Check the jump between 2 neighbors!</span>
+    </div>
+    <div class="rocket-row"><span>1.</span> <span class="num-box blank"></span><span class="arrow">→</span><span class="num-box">24</span><span class="arrow">→</span><span class="num-box">27</span><span class="arrow">→</span><span class="num-box">30</span><span class="arrow">→</span><span class="num-box">33</span><span class="arrow">→</span><span class="num-box blank"></span> <span style="font-size:12px;color:#5B6275">(jump by ___)</span></div>
+    <div class="rocket-row"><span>2.</span> <span class="num-box blank"></span><span class="arrow">→</span><span class="num-box">18</span><span class="arrow">→</span><span class="num-box">20</span><span class="arrow">→</span><span class="num-box">22</span><span class="arrow">→</span><span class="num-box">24</span><span class="arrow">→</span><span class="num-box blank"></span> <span style="font-size:12px;color:#5B6275">(jump by ___)</span></div>
+    <div class="rocket-row"><span>3.</span> <span class="num-box blank"></span><span class="arrow">→</span><span class="num-box">35</span><span class="arrow">→</span><span class="num-box">40</span><span class="arrow">→</span><span class="num-box">45</span><span class="arrow">→</span><span class="num-box">50</span><span class="arrow">→</span><span class="num-box blank"></span> <span style="font-size:12px;color:#5B6275">(jump by ___)</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">
+      <span>C. 🧱 Lego Tens &amp; Ones Builder — Break each number into TENS + ONES!</span>
+      <span class="tip">3 tens = 30, not 3!</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;background:#EAF3FF;border-radius:9px;padding:6px 12px;">
+      <svg width="108" height="44" viewBox="0 0 108 44" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="4" width="11" height="36" rx="2" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.4"/><line x1="4" y1="7.6" x2="15" y2="7.6" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="11.2" x2="15" y2="11.2" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="14.8" x2="15" y2="14.8" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="18.4" x2="15" y2="18.4" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="22" x2="15" y2="22" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="25.6" x2="15" y2="25.6" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="29.2" x2="15" y2="29.2" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="32.8" x2="15" y2="32.8" stroke="#FFFDF7" stroke-width="0.7"/><line x1="4" y1="36.4" x2="15" y2="36.4" stroke="#FFFDF7" stroke-width="0.7"/><rect x="20" y="4" width="11" height="36" rx="2" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.4"/><line x1="20" y1="7.6" x2="31" y2="7.6" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="11.2" x2="31" y2="11.2" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="14.8" x2="31" y2="14.8" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="18.4" x2="31" y2="18.4" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="22" x2="31" y2="22" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="25.6" x2="31" y2="25.6" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="29.2" x2="31" y2="29.2" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="32.8" x2="31" y2="32.8" stroke="#FFFDF7" stroke-width="0.7"/><line x1="20" y1="36.4" x2="31" y2="36.4" stroke="#FFFDF7" stroke-width="0.7"/><rect x="36" y="4" width="11" height="36" rx="2" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.4"/><line x1="36" y1="7.6" x2="47" y2="7.6" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="11.2" x2="47" y2="11.2" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="14.8" x2="47" y2="14.8" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="18.4" x2="47" y2="18.4" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="22" x2="47" y2="22" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="25.6" x2="47" y2="25.6" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="29.2" x2="47" y2="29.2" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="32.8" x2="47" y2="32.8" stroke="#FFFDF7" stroke-width="0.7"/><line x1="36" y1="36.4" x2="47" y2="36.4" stroke="#FFFDF7" stroke-width="0.7"/>
+  <text x="58" y="27" font-size="16" font-weight="800" fill="#E8703A" font-family="Trebuchet MS,sans-serif">+</text>
+  <rect x="74" y="28" width="11" height="11" rx="2" fill="#FFD23F" stroke="#1E2433" stroke-width="1.4"/>
+  <rect x="89" y="28" width="11" height="11" rx="2" fill="#FFD23F" stroke="#1E2433" stroke-width="1.4"/>
+</svg>
+      <div style="font-size:12.5px;font-weight:800;">Example: <b>32</b> has <b>3 tens (30)</b> and <b>2 ones (2)</b> → <b>32 = 30 + 2</b></div>
+    </div>
+    <div class="grid3">
+      <div class="eq-row">1. &nbsp; 32 = <span class="blank-line"></span> + 2</div>
+      <div class="eq-row">2. &nbsp; 47 = <span class="blank-line"></span> + 7</div>
+      <div class="eq-row">3. &nbsp; 65 = 60 + <span class="blank-line"></span></div>
+      <div class="eq-row">4. &nbsp; 84 = <span class="blank-line"></span> + 4</div>
+      <div class="eq-row">5. &nbsp; 29 = <span class="blank-line"></span> + 9</div>
+      <div class="eq-row">6. &nbsp; 58 = 50 + <span class="blank-line"></span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-bottom:0;">
+    <div class="sec-title">
+      <span>D. ⚖️ Balance the Scale — Write <b>+</b> or <b>−</b> in each box so both sides match!</span>
+      <span class="tip">Solve the left side first!</span>
+    </div>
+    <div class="grid2">
+      <div class="eq-row">1. &nbsp; 5 + 3 &nbsp;=&nbsp; 7 <span class="op-box"></span> 1</div>
+      <div class="eq-row">2. &nbsp; 9 + 4 &nbsp;=&nbsp; 15 <span class="op-box"></span> 2</div>
+      <div class="eq-row">3. &nbsp; 12 − 5 &nbsp;=&nbsp; 4 <span class="op-box"></span> 3</div>
+      <div class="eq-row">4. &nbsp; 8 + 6 &nbsp;=&nbsp; 19 <span class="op-box"></span> 5</div>
+      <div class="eq-row">5. &nbsp; 10 − 4 &nbsp;=&nbsp; 2 <span class="op-box"></span> 4</div>
+      <div class="eq-row">6. &nbsp; 7 + 5 &nbsp;=&nbsp; 16 <span class="op-box"></span> 4</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SHEET 2 ==================== -->
+<section class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title">🐚 Sheet 2: Shell &amp; Sticker Adventure Stories</h2>
+      <div class="sheet-sub">Grade 2 Power-Up · "More Than" Problems, 3-Number Stories, Tally Chart Detective</div>
+    </div>
+    <div class="meta">Name: <span>Sam</span> &nbsp; Date: <span></span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">
+      <span>A. 🐚 "More Than" Stories — Write the equation and solve!</span>
+      <span class="tip">"8 more than 27" means 27 + 8!</span>
+    </div>
+    <div class="story-card">
+      <div class="story-text">1. Jeff folds <b>27</b> napkins. Kevin folds <b>8 more</b> napkins than Jeff. How many napkins does Kevin fold?</div>
+      <div class="work-row"><span>Equation:</span><div class="work-box"></div><div class="ans-box">Answer: ____</div></div>
+    </div>
+    <div class="story-card">
+      <div class="story-text">2. Sam builds a Lego tower with <b>34</b> bricks. His friend's tower has <b>9 more</b> bricks. How many bricks are in his friend's tower?</div>
+      <div class="work-row"><span>Equation:</span><div class="work-box"></div><div class="ans-box">Answer: ____</div></div>
+    </div>
+    <div class="story-card">
+      <div class="story-text">3. A green frog jumps <b>19</b> cm. A blue frog jumps <b>6 more</b> cm than the green frog. How far does the blue frog jump?</div>
+      <div class="work-row"><span>Equation:</span><div class="work-box"></div><div class="ans-box">Answer: ____ cm</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">
+      <span>B. 🏝️ 3-Number Treasure Stories — Add the first two, then add the third!</span>
+      <span class="tip">Mini-sum first, then add #3!</span>
+    </div>
+    <div class="story-card">
+      <div class="story-text">1. Dave had <b>7</b> shells. He collected <b>7 more</b> shells. His sister collected <b>5</b> shells. How many shells did they have in all?</div>
+      <div class="work-row"><span>Step 1 + Step 2:</span><div class="work-box"></div><div class="ans-box">Total: ____</div></div>
+    </div>
+    <div class="story-card">
+      <div class="story-text">2. Sam caught <b>8</b> fish in the morning, <b>6</b> fish at lunch, and <b>9</b> fish in the afternoon. How many fish did he catch altogether?</div>
+      <div class="work-row"><span>Step 1 + Step 2:</span><div class="work-box"></div><div class="ans-box">Total: ____</div></div>
+    </div>
+    <div class="story-card">
+      <div class="story-text">3. A pirate chest holds <b>12</b> gold coins, <b>8</b> silver coins, and <b>7</b> ruby coins. How many coins are in the chest in all?</div>
+      <div class="work-row"><span>Step 1 + Step 2:</span><div class="work-box"></div><div class="ans-box">Total: ____</div></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-bottom:0;">
+    <div class="sec-title">
+      <span>C. 📊 Sticker Tally Detective — Count the tallies, then find "how many MORE"!</span>
+      <span class="tip">Each crossed bundle = 5!</span>
+    </div>
+    <table class="tally">
+      <thead><tr><th>Sticker Shape</th><th>Tally Marks</th><th style="width:90px;text-align:center;">Total</th></tr></thead>
+      <tbody>
+        <tr><td>⭐ Star Stickers</td><td><svg width="114" height="23" viewBox="0 0 114 23" xmlns="http://www.w3.org/2000/svg"><line x1="4" y1="3" x2="4" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="9.5" y1="3" x2="9.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="15" y1="3" x2="15" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="20.5" y1="3" x2="20.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="1.5" y1="18" x2="23.5" y2="5" stroke="#E8703A" stroke-width="2.4" stroke-linecap="round"/><line x1="35" y1="3" x2="35" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="40.5" y1="3" x2="40.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="46" y1="3" x2="46" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="51.5" y1="3" x2="51.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="32.5" y1="18" x2="54.5" y2="5" stroke="#E8703A" stroke-width="2.4" stroke-linecap="round"/><line x1="66" y1="3" x2="66" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="71.5" y1="3" x2="71.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="77" y1="3" x2="77" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="82.5" y1="3" x2="82.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="63.5" y1="18" x2="85.5" y2="5" stroke="#E8703A" stroke-width="2.4" stroke-linecap="round"/><line x1="97" y1="3" x2="97" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="102.5" y1="3" x2="102.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/></svg></td><td style="text-align:center;"></td></tr>
+        <tr><td>🟦 Square Stickers</td><td><svg width="83" height="23" viewBox="0 0 83 23" xmlns="http://www.w3.org/2000/svg"><line x1="4" y1="3" x2="4" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="9.5" y1="3" x2="9.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="15" y1="3" x2="15" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="20.5" y1="3" x2="20.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="1.5" y1="18" x2="23.5" y2="5" stroke="#E8703A" stroke-width="2.4" stroke-linecap="round"/><line x1="35" y1="3" x2="35" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="40.5" y1="3" x2="40.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="46" y1="3" x2="46" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="51.5" y1="3" x2="51.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="32.5" y1="18" x2="54.5" y2="5" stroke="#E8703A" stroke-width="2.4" stroke-linecap="round"/><line x1="66" y1="3" x2="66" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="71.5" y1="3" x2="71.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/></svg></td><td style="text-align:center;"></td></tr>
+        <tr><td>🔺 Triangle Stickers</td><td><svg width="40" height="23" viewBox="0 0 40 23" xmlns="http://www.w3.org/2000/svg"><line x1="4" y1="3" x2="4" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="9.5" y1="3" x2="9.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="15" y1="3" x2="15" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="20.5" y1="3" x2="20.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/></svg></td><td style="text-align:center;"></td></tr>
+        <tr><td>🟢 Circle Stickers</td><td><svg width="63" height="23" viewBox="0 0 63 23" xmlns="http://www.w3.org/2000/svg"><line x1="4" y1="3" x2="4" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="9.5" y1="3" x2="9.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="15" y1="3" x2="15" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="20.5" y1="3" x2="20.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="1.5" y1="18" x2="23.5" y2="5" stroke="#E8703A" stroke-width="2.4" stroke-linecap="round"/><line x1="35" y1="3" x2="35" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="40.5" y1="3" x2="40.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="46" y1="3" x2="46" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/><line x1="51.5" y1="3" x2="51.5" y2="20" stroke="#1E2433" stroke-width="2.2" stroke-linecap="round"/></svg></td><td style="text-align:center;"></td></tr>
+      </tbody>
+    </table>
+    <div class="tally-q"><span>1. How many <b>more</b> Star stickers than Triangle stickers?</span><span>_____ − _____ = _____</span></div>
+    <div class="tally-q"><span>2. How many <b>more</b> Square stickers than Triangle stickers?</span><span>_____ − _____ = _____</span></div>
+    <div class="tally-q"><span>3. How many <b>more</b> Star stickers than Circle stickers?</span><span>_____ − _____ = _____</span></div>
+  </div>
+</section>
+
+<!-- ==================== SHEET 3 ==================== -->
+<section class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title">⏰ Sheet 3: Afternoon Clock &amp; 🔷 Shape Pattern Lab</h2>
+      <div class="sheet-sub">Grade 2 Power-Up · Morning vs. Afternoon Clocks &amp; 4-Item Repeating 3D Patterns</div>
+    </div>
+    <div class="meta">Name: <span>Sam</span> &nbsp; Date: <span></span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">
+      <span>A. ⏰ Morning or Afternoon? Circle the clock that matches the story!</span>
+      <span class="tip">Morning: 7:00–11:30 · Afternoon: 12:30–5:30</span>
+    </div>
+    <div class="clock-grid">
+      <div class="clock-card">
+        <div class="clock-q">1. Clarisse goes for <b>swimming lessons in the afternoon</b>.</div>
+        <div class="clock-opts">
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="21.5" y2="32.1" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">9:30</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="32.1" y2="21.5" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">11:30</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="46.6" y2="46.6" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">4:30</span></div>
+        </div>
+      </div>
+      <div class="clock-card">
+        <div class="clock-q">2. Sam eats <b>breakfast in the morning</b> before Daddy School.</div>
+        <div class="clock-opts">
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="25.4" y2="46.6" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">7:30</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="46.6" y2="25.4" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">1:30</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="39.9" y2="50.5" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">5:30</span></div>
+        </div>
+      </div>
+      <div class="clock-card">
+        <div class="clock-q">3. Dad and Sam go to the <b>park after lunch in the afternoon</b>.</div>
+        <div class="clock-opts">
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="23.0" y2="43.5" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="13.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">8:00</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="50.5" y2="32.1" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">2:30</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="23.0" y2="28.5" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="13.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">10:00</span></div>
+        </div>
+      </div>
+      <div class="clock-card">
+        <div class="clock-q">4. The school bus picks up kids <b>early in the morning</b>.</div>
+        <div class="clock-opts">
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="50.5" y2="39.9" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">3:30</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="36.0" y2="51.0" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="13.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">6:00</span></div>
+          <div class="clock-opt"><svg width="56" height="56" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="36" cy="36" r="33" fill="#FFFDF7" stroke="#1E2433" stroke-width="2.6"/>
+    <line x1="36.0" y1="10.0" x2="36.0" y2="4.5" stroke="#1E2433" stroke-width="2"/><line x1="50.3" y1="11.3" x2="51.8" y2="8.7" stroke="#1E2433" stroke-width="1.1"/><line x1="60.7" y1="21.8" x2="63.3" y2="20.3" stroke="#1E2433" stroke-width="1.1"/><line x1="62.0" y1="36.0" x2="67.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="60.7" y1="50.3" x2="63.3" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="50.3" y1="60.7" x2="51.8" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="36.0" y1="62.0" x2="36.0" y2="67.5" stroke="#1E2433" stroke-width="2"/><line x1="21.8" y1="60.7" x2="20.3" y2="63.3" stroke="#1E2433" stroke-width="1.1"/><line x1="11.3" y1="50.3" x2="8.7" y2="51.8" stroke="#1E2433" stroke-width="1.1"/><line x1="10.0" y1="36.0" x2="4.5" y2="36.0" stroke="#1E2433" stroke-width="2"/><line x1="11.3" y1="21.7" x2="8.7" y2="20.2" stroke="#1E2433" stroke-width="1.1"/><line x1="21.7" y1="11.3" x2="20.2" y2="8.7" stroke="#1E2433" stroke-width="1.1"/>
+    <text x="36" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">12</text>
+    <text x="58" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">3</text>
+    <text x="36" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">6</text>
+    <text x="14" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E2433" font-family="Trebuchet MS,sans-serif">9</text>
+    <line x1="36" y1="36" x2="21.5" y2="39.9" stroke="#1E2433" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="36" y1="36" x2="36.0" y2="59.0" stroke="#2F7DE1" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="36" cy="36" r="3" fill="#E8703A"/>
+  </svg><span class="clock-time">8:30</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-bottom:0;">
+    <div class="sec-title">
+      <span>B. 🔷 3D Shape Pattern Lab — Count 1-2-3-4 to spot the repeating team!</span>
+      <span class="tip">Draw a slash after every 4th shape!</span>
+    </div>
+    <div class="pat-block">
+    <div class="pat-seq">
+      <span class="q-num">1.</span>
+      <div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="45" rx="14" ry="4.5" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="9" y="29" width="28" height="16" fill="#5CA4F6" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="29" rx="14" ry="4.5" fill="#8EC2FA" stroke="#1E2433" stroke-width="1.6"/>
+    <polygon points="23,5 11,28 35,28" fill="#E8703A" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="28" rx="12" ry="3.2" fill="#F29463" stroke="#1E2433" stroke-width="1.3"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="8,31 28,31 36,25 16,25" fill="#C7CCD6" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="8" y="31" width="20" height="16" fill="#9AA3B2" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="28,31 36,25 36,41 28,47" fill="#768091" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="22,5 12,27 32,27" fill="#3FA34D" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="22" cy="27" rx="10" ry="2.8" fill="#63C270" stroke="#1E2433" stroke-width="1.3"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,7 9,43 37,43" fill="#8B63E6" stroke="#1E2433" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="43" rx="14" ry="4.5" fill="#AE8FF0" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,23 12,45 34,45" fill="#FFD23F" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="45" rx="11" ry="3.4" fill="#FFE37D" stroke="#1E2433" stroke-width="1.3"/>
+    <polygon points="10,12 28,12 35,7 17,7" fill="#F69BB5" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="10" y="12" width="18" height="14" fill="#E0527B" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="28,12 35,7 35,21 28,26" fill="#BA375E" stroke="#1E2433" stroke-width="1.5"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="45" rx="14" ry="4.5" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="9" y="29" width="28" height="16" fill="#5CA4F6" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="29" rx="14" ry="4.5" fill="#8EC2FA" stroke="#1E2433" stroke-width="1.6"/>
+    <polygon points="23,5 11,28 35,28" fill="#E8703A" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="28" rx="12" ry="3.2" fill="#F29463" stroke="#1E2433" stroke-width="1.3"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="8,31 28,31 36,25 16,25" fill="#C7CCD6" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="8" y="31" width="20" height="16" fill="#9AA3B2" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="28,31 36,25 36,41 28,47" fill="#768091" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="22,5 12,27 32,27" fill="#3FA34D" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="22" cy="27" rx="10" ry="2.8" fill="#63C270" stroke="#1E2433" stroke-width="1.3"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,7 9,43 37,43" fill="#8B63E6" stroke="#1E2433" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="43" rx="14" ry="4.5" fill="#AE8FF0" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,23 12,45 34,45" fill="#FFD23F" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="45" rx="11" ry="3.4" fill="#FFE37D" stroke="#1E2433" stroke-width="1.3"/>
+    <polygon points="10,12 28,12 35,7 17,7" fill="#F69BB5" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="10" y="12" width="18" height="14" fill="#E0527B" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="28,12 35,7 35,21 28,26" fill="#BA375E" stroke="#1E2433" stroke-width="1.5"/>
+  </svg></div>
+      <div class="pat-cell pat-q">?</div>
+    </div>
+    <div class="pat-choices">
+      <span class="pat-prompt">Circle what comes next:</span>
+      <div class="pat-choice"><span class="pat-letter">A</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,7 9,43 37,43" fill="#8B63E6" stroke="#1E2433" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="43" rx="14" ry="4.5" fill="#AE8FF0" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-choice"><span class="pat-letter">B</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="45" rx="14" ry="4.5" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="9" y="29" width="28" height="16" fill="#5CA4F6" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="29" rx="14" ry="4.5" fill="#8EC2FA" stroke="#1E2433" stroke-width="1.6"/>
+    <polygon points="23,5 11,28 35,28" fill="#E8703A" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="28" rx="12" ry="3.2" fill="#F29463" stroke="#1E2433" stroke-width="1.3"/>
+  </svg></div><div class="pat-choice"><span class="pat-letter">C</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="8,31 28,31 36,25 16,25" fill="#C7CCD6" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="8" y="31" width="20" height="16" fill="#9AA3B2" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="28,31 36,25 36,41 28,47" fill="#768091" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="22,5 12,27 32,27" fill="#3FA34D" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="22" cy="27" rx="10" ry="2.8" fill="#63C270" stroke="#1E2433" stroke-width="1.3"/>
+  </svg></div>
+    </div>
+  </div>
+    <div class="pat-block">
+    <div class="pat-seq">
+      <span class="q-num">2.</span>
+      <div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="8,19 30,19 38,11 16,11" fill="#8AC2FA" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="8" y="19" width="22" height="24" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.6"/>
+    <polygon points="30,19 38,11 38,35 30,43" fill="#1F5CB0" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,7 7,41 26,45" fill="#FFD23F" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="23,7 26,45 39,37" fill="#E5A817" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="42" rx="13" ry="4.5" fill="#2B7E37" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="10" y="14" width="26" height="28" fill="#3FA34D" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="14" rx="13" ry="4.5" fill="#7AD487" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="23" cy="28" r="16" fill="#E0527B" stroke="#1E2433" stroke-width="1.7"/>
+    <ellipse cx="18" cy="21" rx="5" ry="3.5" fill="#F8A3BC" transform="rotate(-25 18 21)"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="8,19 30,19 38,11 16,11" fill="#8AC2FA" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="8" y="19" width="22" height="24" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.6"/>
+    <polygon points="30,19 38,11 38,35 30,43" fill="#1F5CB0" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,7 7,41 26,45" fill="#FFD23F" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="23,7 26,45 39,37" fill="#E5A817" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="42" rx="13" ry="4.5" fill="#2B7E37" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="10" y="14" width="26" height="28" fill="#3FA34D" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="14" rx="13" ry="4.5" fill="#7AD487" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="23" cy="28" r="16" fill="#E0527B" stroke="#1E2433" stroke-width="1.7"/>
+    <ellipse cx="18" cy="21" rx="5" ry="3.5" fill="#F8A3BC" transform="rotate(-25 18 21)"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="8,19 30,19 38,11 16,11" fill="#8AC2FA" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="8" y="19" width="22" height="24" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.6"/>
+    <polygon points="30,19 38,11 38,35 30,43" fill="#1F5CB0" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div>
+      <div class="pat-cell pat-q">?</div>
+    </div>
+    <div class="pat-choices">
+      <span class="pat-prompt">Circle what comes next:</span>
+      <div class="pat-choice"><span class="pat-letter">A</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="42" rx="13" ry="4.5" fill="#2B7E37" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="10" y="14" width="26" height="28" fill="#3FA34D" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="14" rx="13" ry="4.5" fill="#7AD487" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-choice"><span class="pat-letter">B</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="23" cy="28" r="16" fill="#E0527B" stroke="#1E2433" stroke-width="1.7"/>
+    <ellipse cx="18" cy="21" rx="5" ry="3.5" fill="#F8A3BC" transform="rotate(-25 18 21)"/>
+  </svg></div><div class="pat-choice"><span class="pat-letter">C</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,7 7,41 26,45" fill="#FFD23F" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="23,7 26,45 39,37" fill="#E5A817" stroke="#1E2433" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg></div>
+    </div>
+  </div>
+    <div class="pat-block">
+    <div class="pat-seq">
+      <span class="q-num">3.</span>
+      <div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="9,31 29,31 36,25 16,25" fill="#9BC8FA" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="9" y="31" width="20" height="15" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="29,31 36,25 36,40 29,46" fill="#1E5CA8" stroke="#1E2433" stroke-width="1.5"/>
+    <circle cx="22" cy="16" r="10" fill="#E8703A" stroke="#1E2433" stroke-width="1.6"/>
+    <circle cx="19" cy="13" r="3" fill="#F8B08E"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,8 9,43 37,43" fill="#3FA34D" stroke="#1E2433" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="43" rx="14" ry="4.5" fill="#7AD487" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="10,33 28,33 34,28 16,28" fill="#FFE68C" stroke="#1E2433" stroke-width="1.4"/>
+    <rect x="10" y="33" width="18" height="13" fill="#FFD23F" stroke="#1E2433" stroke-width="1.4"/>
+    <polygon points="28,33 34,28 34,41 28,46" fill="#DDA613" stroke="#1E2433" stroke-width="1.4"/>
+    <polygon points="12,17 28,17 34,12 18,12" fill="#B99BF2" stroke="#1E2433" stroke-width="1.4"/>
+    <rect x="12" y="17" width="16" height="13" fill="#8B63E6" stroke="#1E2433" stroke-width="1.4"/>
+    <polygon points="28,17 34,12 34,25 28,30" fill="#6843BD" stroke="#1E2433" stroke-width="1.4"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="42" rx="13" ry="4.5" fill="#C4531F" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="10" y="14" width="26" height="28" fill="#E8703A" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="14" rx="13" ry="4.5" fill="#F8A881" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="9,31 29,31 36,25 16,25" fill="#9BC8FA" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="9" y="31" width="20" height="15" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="29,31 36,25 36,40 29,46" fill="#1E5CA8" stroke="#1E2433" stroke-width="1.5"/>
+    <circle cx="22" cy="16" r="10" fill="#E8703A" stroke="#1E2433" stroke-width="1.6"/>
+    <circle cx="19" cy="13" r="3" fill="#F8B08E"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,8 9,43 37,43" fill="#3FA34D" stroke="#1E2433" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="43" rx="14" ry="4.5" fill="#7AD487" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-cell"><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="10,33 28,33 34,28 16,28" fill="#FFE68C" stroke="#1E2433" stroke-width="1.4"/>
+    <rect x="10" y="33" width="18" height="13" fill="#FFD23F" stroke="#1E2433" stroke-width="1.4"/>
+    <polygon points="28,33 34,28 34,41 28,46" fill="#DDA613" stroke="#1E2433" stroke-width="1.4"/>
+    <polygon points="12,17 28,17 34,12 18,12" fill="#B99BF2" stroke="#1E2433" stroke-width="1.4"/>
+    <rect x="12" y="17" width="16" height="13" fill="#8B63E6" stroke="#1E2433" stroke-width="1.4"/>
+    <polygon points="28,17 34,12 34,25 28,30" fill="#6843BD" stroke="#1E2433" stroke-width="1.4"/>
+  </svg></div>
+      <div class="pat-cell pat-q">?</div>
+    </div>
+    <div class="pat-choices">
+      <span class="pat-prompt">Circle what comes next:</span>
+      <div class="pat-choice"><span class="pat-letter">A</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="23" cy="42" rx="13" ry="4.5" fill="#C4531F" stroke="#1E2433" stroke-width="1.6"/>
+    <rect x="10" y="14" width="26" height="28" fill="#E8703A" stroke="#1E2433" stroke-width="1.6"/>
+    <ellipse cx="23" cy="14" rx="13" ry="4.5" fill="#F8A881" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div><div class="pat-choice"><span class="pat-letter">B</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="9,31 29,31 36,25 16,25" fill="#9BC8FA" stroke="#1E2433" stroke-width="1.5"/>
+    <rect x="9" y="31" width="20" height="15" fill="#2F7DE1" stroke="#1E2433" stroke-width="1.5"/>
+    <polygon points="29,31 36,25 36,40 29,46" fill="#1E5CA8" stroke="#1E2433" stroke-width="1.5"/>
+    <circle cx="22" cy="16" r="10" fill="#E8703A" stroke="#1E2433" stroke-width="1.6"/>
+    <circle cx="19" cy="13" r="3" fill="#F8B08E"/>
+  </svg></div><div class="pat-choice"><span class="pat-letter">C</span><svg width="38" height="43" viewBox="0 0 46 52" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="23,8 9,43 37,43" fill="#3FA34D" stroke="#1E2433" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="43" rx="14" ry="4.5" fill="#7AD487" stroke="#1E2433" stroke-width="1.6"/>
+  </svg></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ==================== SHEET 4: PARENT ANSWER KEY ==================== -->
+<section class="sheet">
+  <div class="sheet-head">
+    <div>
+      <h2 class="sheet-title">✅ Parent Answer Key — Grade 2 Placement Power-Up</h2>
+      <div class="sheet-sub">Built from Sam's Dec 21, 2026 eSingaporeMath Grade 2 Placement Test (77%, 9 questions with misses)</div>
+    </div>
+    <div class="meta">For Vin · Keep separate</div>
+  </div>
+
+  <div class="ak-grid">
+    <div class="ak-box">
+      <h3>🚀 Sheet 1: Countdown, Place Value &amp; Signs</h3>
+      <ul>
+        <li><b>A. Countdown by 1s:</b><br/>
+          1) <b>11, 10, 9</b> &nbsp;|&nbsp; 2) <b>29, 28, 27</b> &nbsp;|&nbsp; 3) <b>48, 47, 46</b></li>
+        <li><b>B. Backwards-Start Number Lines:</b><br/>
+          1) <b>21</b> … <b>36</b> (jump by 3)<br/>
+          2) <b>16</b> … <b>26</b> (jump by 2)<br/>
+          3) <b>30</b> … <b>55</b> (jump by 5)</li>
+        <li><b>C. Lego Tens &amp; Ones:</b><br/>
+          1) <b>30</b> &nbsp; 2) <b>40</b> &nbsp; 3) <b>5</b> &nbsp; 4) <b>80</b> &nbsp; 5) <b>20</b> &nbsp; 6) <b>8</b></li>
+        <li><b>D. Balance the Scale (+ or −):</b><br/>
+          1) <b>+</b> (8=8) &nbsp; 2) <b>−</b> (13=13) &nbsp; 3) <b>+</b> (7=7)<br/>
+          4) <b>−</b> (14=14) &nbsp; 5) <b>+</b> (6=6) &nbsp; 6) <b>−</b> (12=12)</li>
+      </ul>
+    </div>
+
+    <div class="ak-box">
+      <h3>🐚 Sheet 2: Stories &amp; Tally Charts</h3>
+      <ul>
+        <li><b>A. "More Than" Stories:</b><br/>
+          1) 27 + 8 = <b>35 napkins</b><br/>
+          2) 34 + 9 = <b>43 bricks</b><br/>
+          3) 19 + 6 = <b>25 cm</b></li>
+        <li><b>B. 3-Number Treasure Stories:</b><br/>
+          1) 7 + 7 = 14; 14 + 5 = <b>19 shells</b><br/>
+          2) 8 + 6 = 14; 14 + 9 = <b>23 fish</b><br/>
+          3) 12 + 8 = 20; 20 + 7 = <b>27 coins</b></li>
+        <li><b>C. Sticker Tally Detective:</b><br/>
+          Totals: Star = <b>17</b>, Square = <b>12</b>, Triangle = <b>4</b>, Circle = <b>9</b><br/>
+          1) 17 − 4 = <b>13</b> &nbsp; 2) 12 − 4 = <b>8</b> &nbsp; 3) 17 − 9 = <b>8</b></li>
+      </ul>
+    </div>
+
+    <div class="ak-box" style="grid-column: 1 / -1;">
+      <h3>⏰ Sheet 3: Afternoon Clocks &amp; 3D Shape Patterns</h3>
+      <ul>
+        <li><b>A. Morning vs. Afternoon Clocks:</b> 1) <b>4:30</b> (afternoon) &nbsp;|&nbsp; 2) <b>7:30</b> (morning) &nbsp;|&nbsp; 3) <b>2:30</b> (afternoon) &nbsp;|&nbsp; 4) <b>8:30</b> (morning)</li>
+        <li><b>B. 3D Shape Pattern Lab:</b><br/>
+          1) <b>B — Cone on Cylinder</b> (4-item core repeats twice; next starts item #1)<br/>
+          2) <b>C — Gold Pyramid</b> (4-item core repeats twice + item #1; next is item #2)<br/>
+          3) <b>A — Orange Cylinder</b> (4-item core repeats once + items #1–3; next is item #4)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="coach-box">
+    <h3>💡 Vin's 30-Second Coaching Tips (from today's placement test)</h3>
+    <ul>
+      <li><b>Backwards counting &amp; skip lines:</b> Sam nailed counting <i>forward</i> (45, 48) but tripped going <i>backward</i> (repeated 14, 13, 12 and wrote 13 before 24). Have him say "minus 1" or "minus 3" out loud before writing.</li>
+      <li><b>Tens place value (32 = 30 + 2):</b> He wrote 2 instead of 30. Ask "How many <i>tens</i> are in 32? Three tens is…" — saying "thirty-two" slowly lets him hear "thirty + two".</li>
+      <li><b>Balance signs (5 + 3 = 7 ? 1):</b> Have him write the left-side total (8) right above the equals sign, then ask "7 what 1 makes 8?"</li>
+      <li><b>Tally "how many more":</b> He counted the tallies right (17 and 4) but answered 5 instead of 13. Remind him: "how many more = BIG minus SMALL".</li>
+      <li><b>4-item patterns:</b> Have him draw a vertical pencil line after every 4th shape so the repeating group pops out visually.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
