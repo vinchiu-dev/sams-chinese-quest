@@ -2463,6 +2463,13 @@
       "right": 0,
       "wrong": 1,
       "last": 1797605384756
+    },
+    "When I'm tired, I go to sleep.": {
+      "lvl": 0,
+      "seen": 1,
+      "right": 0,
+      "wrong": 1,
+      "last": 1797891752822
     }
   },
   "chipLog": [
@@ -2603,7 +2610,7 @@
   "trouble_at": 1797891737512,
   "pool_at": 1797891737511,
   "starredSentences_at": 1797891737512,
-  "hiddenWords_at": 1797891737157,
+  "hiddenWords_at": 1797891737512,
   "archived_at": 1797891737512,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797860345928,
