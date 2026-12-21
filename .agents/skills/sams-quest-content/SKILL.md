@@ -60,7 +60,13 @@ Vin's standing instruction: do new lessons without asking.
   `{ id: "pat-<key>", family, title, hint, emoji, words }`, age-7 words only.
 - Mark a word `"hard": true|false` only to override the automatic big-word guess.
 
-## D. Chinese audio review quiz (one per new lesson, ~7 min MP3)
+## D. Chinese audio: two files per lesson, "NN Recall" and "NN Refresher"
+
+Vin (21 Dec 2026): every lesson gets TWO MP3s, and titles no longer say "Chinese Review":
+- **"NN Recall — <lesson title> (YYYY-MM-DD).mp3"**: the quiz described below.
+- **"NN Refresher — <lesson title> (YYYY-MM-DD).mp3"**: 5–10 min of easy softballs, see D2.
+
+### D1. Recall (the quiz, ~7 min MP3)
 
 Vin's format (Nov 2026): each item starts with its number in Mandarin (第一句 … 第十句,
 never English "Number one"). Item = English prompt → pause for Sam to say it in Chinese
@@ -79,9 +85,23 @@ silently dropped (plurals/inflections); reword or add them to a lexicon. If poss
 run each Chinese clip back through a Mandarin speech recognizer to catch wrong syllables.
 Any good Mandarin TTS works if it follows this format.
 
-Deliver: give Vin the MP3 and a sentence list (English · pinyin). Name it
-"Chinese Review NN — <lesson title> (YYYY-MM-DD).mp3"; Vin keeps them in Google Drive →
-Daddy School → Chinese Audio Reviews, numbered after the highest existing one.
+### D2. Refresher (easy dictation, 5–10 min MP3)
+
+Plain dictation, no quizzing pressure: "The word for water is 水" → 水 again (slowed with
+atempo) → ~2 s pause for Sam to say it out loud → next word. Order: the newest lesson's
+words first (each with one short example phrase, Chinese then English), then the 2–3
+lessons before it, then ~10 "golden oldies" from older lessons (pick ones that fit the
+new lesson's theme). Then a short, easy quick-check (English → 3.5 s → chime → Chinese)
+and the new words once more at the end (spaced repetition). Write a spec like
+`tools/refresher-specs/09-her-busy-day.json`, then run
+`python3 tools/check_refresher_asr.py spec.json <kokoro dir> <paraformer-zh-small dir>`
+and `python3 tools/render_refresher.py spec.json "NN Refresher — ….mp3" <kokoro dir>`.
+Single-syllable words come out garbled in Kokoro; give them as a short phrase
+(很忙 "very busy", 喝水 "drink water", 我很累 "I'm very tired").
+
+Deliver both files: give Vin the MP3s and the Recall sentence list (English · pinyin).
+Vin keeps them in Google Drive → Daddy School → Chinese Audio Reviews, numbered after the
+highest existing lesson number (Recall and Refresher share the number).
 
 ## Report back (short)
 

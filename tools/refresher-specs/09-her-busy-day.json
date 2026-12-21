@@ -1,0 +1,144 @@
+{
+ "number": "09",
+ "title": "Her Busy Day",
+ "new": [
+  {
+   "en": "very busy",
+   "zh": "很忙",
+   "ex_zh": "我不忙。",
+   "ex_en": "I'm not busy."
+  },
+  {
+   "en": "work",
+   "zh": "工作",
+   "ex_zh": "爸爸去工作。",
+   "ex_en": "Dad goes to work."
+  },
+  {
+   "en": "go home",
+   "zh": "回家",
+   "ex_zh": "八点回家。",
+   "ex_en": "Go home at eight o'clock."
+  },
+  {
+   "en": "evening",
+   "zh": "晚上",
+   "ex_zh": "晚上八点。",
+   "ex_en": "Eight o'clock in the evening."
+  },
+  {
+   "en": "sleep",
+   "zh": "睡觉",
+   "ex_zh": "九点睡觉。",
+   "ex_en": "Go to sleep at nine o'clock."
+  }
+ ],
+ "recent": [
+  {
+   "en": "color",
+   "zh": "颜色"
+  },
+  {
+   "en": "water",
+   "zh": "水"
+  },
+  {
+   "en": "I'm very hungry",
+   "zh": "我很饿"
+  },
+  {
+   "en": "I'm very tired",
+   "zh": "我很累"
+  },
+  {
+   "en": "here you go",
+   "zh": "给你"
+  },
+  {
+   "en": "morning",
+   "zh": "早上"
+  },
+  {
+   "en": "eat breakfast",
+   "zh": "吃早饭"
+  },
+  {
+   "en": "noon",
+   "zh": "中午"
+  },
+  {
+   "en": "half past seven",
+   "zh": "七点半"
+  },
+  {
+   "en": "my friend",
+   "zh": "我的朋友"
+  },
+  {
+   "en": "good friend",
+   "zh": "好朋友"
+  },
+  {
+   "en": "every day",
+   "zh": "每天"
+  },
+  {
+   "en": "things",
+   "zh": "东西"
+  }
+ ],
+ "older": [
+  {
+   "en": "get up at seven",
+   "zh": "七点起床"
+  },
+  {
+   "en": "eat lunch",
+   "zh": "吃午饭"
+  },
+  {
+   "en": "drink water",
+   "zh": "喝水"
+  },
+  {
+   "en": "milk",
+   "zh": "牛奶"
+  },
+  {
+   "en": "school",
+   "zh": "学校"
+  },
+  {
+   "en": "now",
+   "zh": "现在"
+  },
+  {
+   "en": "teacher",
+   "zh": "老师"
+  },
+  {
+   "en": "very tall",
+   "zh": "很高"
+  },
+  {
+   "en": "apples are very sweet",
+   "zh": "苹果很甜"
+  },
+  {
+   "en": "like",
+   "zh": "喜欢"
+  }
+ ],
+ "check": [
+  "very busy",
+  "go home",
+  "water",
+  "eat breakfast",
+  "sleep",
+  "my friend",
+  "get up at seven",
+  "work",
+  "I'm very tired",
+  "evening"
+ ]
+}
