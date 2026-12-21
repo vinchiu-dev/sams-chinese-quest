@@ -1,6 +1,6 @@
 {
-  "version": 43,
-  "updated": "2026-12-20",
+  "version": 44,
+  "updated": "2026-12-21",
   "lists": [
     {
       "id": "en-starter-1",
@@ -4335,6 +4335,36 @@
           "definition": "to be steady and equal on both sides; a balance scale compares two sides",
           "example": "The balance scale tipped until both pans were even.",
           "emoji": "⚖️"
+        },
+        {
+          "word": "cell",
+          "definition": "one of the tiny rooms that living things like grass, animals and people are built from",
+          "example": "A blade of grass is built from many tiny cells.",
+          "emoji": "🔬"
+        },
+        {
+          "word": "chlorophyll",
+          "definition": "the green coloring in plants that catches sunlight so the plant can make food",
+          "example": "Chlorophyll makes grass green.",
+          "emoji": "🌿"
+        },
+        {
+          "word": "imagination",
+          "definition": "the ability to make pictures and ideas in your mind, even of things that are not real",
+          "example": "In my imagination, a purple dragon sat on my bed.",
+          "emoji": "🐉"
+        },
+        {
+          "word": "stardust",
+          "definition": "tiny bits of matter made inside stars and spread through space",
+          "example": "The atoms in grass and in you are made of stardust.",
+          "emoji": "✨"
+        },
+        {
+          "word": "existence",
+          "definition": "the fact of being real; that something is there at all",
+          "example": "Scientists wonder about the existence of the universe.",
+          "emoji": "🌌"
         }
       ]
     }
