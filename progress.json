@@ -2478,6 +2478,13 @@
       "right": 0,
       "wrong": 1,
       "last": 1797891846821
+    },
+    "shuìjiào": {
+      "lvl": 1,
+      "seen": 1,
+      "right": 1,
+      "wrong": 0,
+      "last": 1797952306869
     }
   },
   "chipLog": [
@@ -2615,11 +2622,11 @@
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
-  "trouble_at": 1797952245964,
-  "pool_at": 1797952245499,
-  "starredSentences_at": 1797952245964,
-  "hiddenWords_at": 1797952245500,
-  "archived_at": 1797952245964,
+  "trouble_at": 1797952306064,
+  "pool_at": 1797952306063,
+  "starredSentences_at": 1797952306064,
+  "hiddenWords_at": 1797952306064,
+  "archived_at": 1797952306064,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797860345928,
   "chips_at": 0,
