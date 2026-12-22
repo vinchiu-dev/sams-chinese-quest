@@ -1,6 +1,6 @@
 {
-  "version": 45,
-  "updated": "2026-12-21",
+  "version": 46,
+  "updated": "2026-12-22",
   "lists": [
     {
       "id": "en-starter-1",
@@ -4395,6 +4395,36 @@
           "definition": "a machine that spins things very fast to separate heavier parts from lighter parts",
           "example": "A centrifuge spins very fast to separate heavy bits from light bits.",
           "emoji": "🌀"
+        },
+        {
+          "word": "supersonic",
+          "definition": "faster than the speed of sound",
+          "example": "The supersonic jet outran its own sound waves.",
+          "emoji": "🛩️"
+        },
+        {
+          "word": "shock wave",
+          "definition": "a sudden, powerful wave of squeezed air, like the one that makes a sonic boom",
+          "example": "The sound waves piled up into a shock wave behind the jet.",
+          "emoji": "💥"
+        },
+        {
+          "word": "condensation",
+          "definition": "water changing from invisible vapor in the air into tiny liquid drops",
+          "example": "Condensation made a cone-shaped cloud around the fast jet.",
+          "emoji": "💧"
+        },
+        {
+          "word": "thunder",
+          "definition": "the loud rumble or bang you hear after lightning",
+          "example": "We saw the lightning, and then we heard the thunder.",
+          "emoji": "⛈️"
+        },
+        {
+          "word": "cone",
+          "definition": "a shape with a round bottom that narrows to a point at the top, like a party hat",
+          "example": "The shock waves spread out behind the jet in the shape of a cone.",
+          "emoji": "🍦"
         }
       ]
     }
