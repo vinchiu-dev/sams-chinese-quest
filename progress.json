@@ -886,10 +886,10 @@
     },
     "jǐ suì": {
       "lvl": 0,
-      "seen": 11,
+      "seen": 12,
       "right": 3,
-      "wrong": 8,
-      "last": 1790088593892
+      "wrong": 9,
+      "last": 1797952491504
     },
     "sānshíwǔ": {
       "lvl": 3,
@@ -2671,7 +2671,7 @@
   "trouble_at": 1797952485872,
   "pool_at": 1797952485872,
   "starredSentences_at": 1797952485872,
-  "hiddenWords_at": 1797952425876,
+  "hiddenWords_at": 1797952485872,
   "archived_at": 1797952485872,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797860345928,
