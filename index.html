@@ -1467,6 +1467,11 @@ function ChineseApp({ onSwitchLang }) {
           </React.Fragment>
         )}
         {screen === "chips" && <ChipsScreen onDone={() => setScreen("home")} />}
+        {screen === "swaponeword" && (
+          <React.Fragment><GameTitle>Swap One Word</GameTitle>
+          <SwapOneWord onHome={() => setScreen("home")} />
+          </React.Fragment>
+        )}
         {screen === "buildsentence" && (
           <React.Fragment><GameTitle>Build a Sentence</GameTitle>
           <BuildSentence
@@ -2260,6 +2265,44 @@ function Home({
           </button>
         ))}
       </div>
+
+      {/* ---- Dec 21: Swap One Word daily sentence game (Vin approved) ---- */}
+      <button
+        onClick={() => go("swaponeword")}
+        style={{
+          ...storyCard(swapDoneToday() ? C.leaf : C.berry),
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+          padding: "14px 16px",
+          marginBottom: 14,
+          textAlign: "left",
+          fontFamily: "inherit",
+          color: C.ink,
+          cursor: "pointer",
+        }}
+      >
+        <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{ fontSize: 32 }}>🔄</span>
+          <span>
+            <span style={{ display: "block", fontWeight: 800, fontSize: 17 }}>Swap One Word</span>
+            <span style={{ display: "block", fontSize: 12, color: C.muted, marginTop: 2, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+              Hear a sentence, change one word, say the new one · 5 sentences
+            </span>
+            {swapDoneToday() && (
+              <span style={{ display: "inline-block", marginTop: 6, background: "#EAF7F0", color: C.leaf, borderRadius: 999, padding: "2px 10px", fontSize: 12, fontWeight: 800 }}>
+                ✓ Done today
+              </span>
+            )}
+          </span>
+        </span>
+        <span style={{ background: swapDoneToday() ? C.leaf : C.berry, color: "#fff", padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>
+          {swapDoneToday() ? "Again →" : "Play →"}
+        </span>
+      </button>
+
 
       {/* ---- Dedicated Car Mode banner ---- */}
       <button
@@ -3273,6 +3316,363 @@ const speakToken = (token) => {
   const hz = getPinyinMap()[pinyinKey(token)];
   speak(hz ? { hanzi: hz, pinyin: token } : { pinyin: token });
 };
+
+// --- Dec 21: Vin said Sam picks word meanings well but struggles to form a sentence himself,
+// and asked for "Swap One Word": a short daily step between Build a Sentence and Say the Sentence. ---
+// Every sentence is built from a hand-checked frame + curated word list (no blind combinations).
+// Objects/subjects carry hanzi only so the voice says them with good tones; Sam sees pinyin + English.
+const SWAP_ROUND_SIZE = 5;
+const SWAP_WHO_UNLOCK = 3; // object-swap "Got it"s on a frame before that frame also swaps who
+
+// [pinyin, hanzi, emoji, cue shown to Sam, English noun phrase inside the sentence]
+const SWAP_PEOPLE = [
+  { key: "wo", py: "Wǒ", hz: "我", emoji: "🙋", cue: "me (I)", en: "I", s3: false, poss: "my" },
+  { key: "ni", py: "Nǐ", hz: "你", emoji: "👉", cue: "you", en: "You", s3: false, poss: "your" },
+  { key: "mama", py: "Māma", hz: "妈妈", emoji: "👩", cue: "Mom", en: "Mom", s3: true, poss: "Mom's" },
+  { key: "baba", py: "Bàba", hz: "爸爸", emoji: "👨", cue: "Dad", en: "Dad", s3: true, poss: "Dad's" },
+  { key: "jiejie", py: "Jiějie", hz: "姐姐", emoji: "👧", cue: "big sister", en: "Big sister", s3: true, poss: "big sister's" },
+  { key: "gege", py: "Gēge", hz: "哥哥", emoji: "👦", cue: "big brother", en: "Big brother", s3: true, poss: "big brother's" },
+  { key: "didi", py: "Dìdi", hz: "弟弟", emoji: "🧒", cue: "little brother", en: "Little brother", s3: true, poss: "little brother's" },
+  { key: "meimei", py: "Mèimei", hz: "妹妹", emoji: "👶", cue: "little sister", en: "Little sister", s3: true, poss: "little sister's" },
+  { key: "yeye", py: "Yéye", hz: "爷爷", emoji: "👴", cue: "grandpa", en: "Grandpa", s3: true, poss: "grandpa's" },
+];
+
+const SWAP_FOODS = [
+  // py, hz, emoji, cue, like-phrase, eat/want-phrase
+  ["píngguǒ", "苹果", "🍎", "apple", "apples", "an apple"],
+  ["xiāngjiāo", "香蕉", "🍌", "banana", "bananas", "a banana"],
+  ["cǎoméi", "草莓", "🍓", "strawberry", "strawberries", "a strawberry"],
+  ["mángguǒ", "芒果", "🥭", "mango", "mangoes", "a mango"],
+  ["pútáo", "葡萄", "🍇", "grapes", "grapes", "grapes"],
+  ["chéngzi", "橙子", "🍊", "orange", "oranges", "an orange"],
+  ["lánméi", "蓝莓", "🫐", "blueberries", "blueberries", "blueberries"],
+  ["táozi", "桃子", "🍑", "peach", "peaches", "a peach"],
+  ["yīngtáo", "樱桃", "🍒", "cherries", "cherries", "cherries"],
+  ["xīguā", "西瓜", "🍉", "watermelon", "watermelon", "watermelon"],
+  ["xīhóngshì", "西红柿", "🍅", "tomato", "tomatoes", "a tomato"],
+  ["miàntiáo", "面条", "🍜", "noodles", "noodles", "noodles"],
+  ["jiǎozi", "饺子", "🥟", "dumplings", "dumplings", "dumplings"],
+  ["bāozi", "包子", "🫓", "steamed bun", "steamed buns", "a steamed bun"],
+  ["shǔtiáo", "薯条", "🍟", "French fries", "French fries", "French fries"],
+  ["hànbǎobāo", "汉堡包", "🍔", "hamburger", "hamburgers", "a hamburger"],
+  ["mǐfàn", "米饭", "🍚", "rice", "rice", "rice"],
+  ["qīngcài", "青菜", "🥬", "green vegetables", "green vegetables", "green vegetables"],
+];
+const SWAP_DRINKS = [
+  ["niúnǎi", "牛奶", "🥛", "milk", "milk", "milk"],
+  ["shuǐ", "水", "💧", "water", "water", "water"],
+];
+const SWAP_THINGS = [
+  // py, hz, emoji, cue, like-phrase, a/an phrase
+  ["shūbāo", "书包", "🎒", "backpack", "backpacks", "a backpack"],
+  ["kèběn", "课本", "📕", "textbook", "textbooks", "a textbook"],
+  ["chǐzi", "尺子", "📏", "ruler", "rulers", "a ruler"],
+  ["xiàngpí", "橡皮", "🩹", "eraser", "erasers", "an eraser"],
+  ["juǎnbǐdāo", "卷笔刀", "🔪", "pencil sharpener", "pencil sharpeners", "a pencil sharpener"],
+  ["làbǐ", "蜡笔", "🖍️", "crayon", "crayons", "a crayon"],
+  ["wánjù", "玩具", "🧸", "toy", "toys", "a toy"],
+  ["jīqìrén", "机器人", "🤖", "robot", "robots", "a robot"],
+];
+const SWAP_MINE = [
+  ...SWAP_THINGS,
+  ["chuáng", "床", "🛏️", "bed", "beds", "a bed"],
+  ["qúnzi", "裙子", "👗", "dress", "dresses", "a dress"],
+  ["chènshān", "衬衫", "👔", "shirt", "shirts", "a shirt"],
+  ["píngguǒ", "苹果", "🍎", "apple", "apples", "an apple"],
+  ["xiǎogǒu", "小狗", "🐶", "puppy", "puppies", "a puppy"],
+  ["xiǎomāo", "小猫", "🐱", "kitten", "kittens", "a kitten"],
+];
+const SWAP_LIKES = [
+  ...SWAP_FOODS,
+  ...SWAP_DRINKS,
+  ...SWAP_THINGS,
+  ["xiǎogǒu", "小狗", "🐶", "puppy", "puppies", "a puppy"],
+  ["xiǎomāo", "小猫", "🐱", "kitten", "kittens", "a kitten"],
+  ["xiǎoniǎo", "小鸟", "🐦", "little bird", "little birds", "a little bird"],
+  ["xióngmāo", "熊猫", "🐼", "panda", "pandas", "a panda"],
+  ["dàxiàng", "大象", "🐘", "elephant", "elephants", "an elephant"],
+  ["tùzi", "兔子", "🐰", "rabbit", "rabbits", "a rabbit"],
+  ["lǎohǔ", "老虎", "🐯", "tiger", "tigers", "a tiger"],
+  ["hóuzi", "猴子", "🐵", "monkey", "monkeys", "a monkey"],
+  ["chángjǐnglù", "长颈鹿", "🦒", "giraffe", "giraffes", "a giraffe"],
+  ["chóngzi", "虫子", "🐛", "bug", "bugs", "a bug"],
+];
+const SWAP_HAS = [
+  ...SWAP_THINGS,
+  ["chóngzi", "虫子", "🐛", "bug", "bugs", "a bug"],
+  ["xiǎogǒu", "小狗", "🐶", "puppy", "puppies", "a puppy"],
+  ["xiǎomāo", "小猫", "🐱", "kitten", "kittens", "a kitten"],
+  ["wàzi", "袜子", "🧦", "socks", "socks", "socks"],
+  ["píngguǒ", "苹果", "🍎", "apple", "apples", "an apple"],
+  ["xiāngjiāo", "香蕉", "🍌", "banana", "bananas", "a banana"],
+];
+
+const swapObj = (row) => ({ py: row[0], hz: row[1], emoji: row[2], cue: row[3], like: row[4], one: row[5] });
+const swapVerb = (p, base, third) => `${p.en} ${p.s3 ? third : base}`;
+
+const SWAP_FRAMES = [
+  {
+    id: "xiangchi", label: "Wǒ xiǎng chī…", en: "I want to eat…",
+    objects: SWAP_FOODS.map(swapObj),
+    say: (p, o) => ({
+      pinyin: `${p.py} xiǎng chī ${o.py}.`,
+      hanzi: `${p.hz}想吃${o.hz}。`,
+      en: `${swapVerb(p, "want", "wants")} to eat ${o.one}.`,
+    }),
+  },
+  {
+    id: "xianghe", label: "Wǒ xiǎng hē…", en: "I want to drink…",
+    objects: SWAP_DRINKS.map(swapObj),
+    say: (p, o) => ({
+      pinyin: `${p.py} xiǎng hē ${o.py}.`,
+      hanzi: `${p.hz}想喝${o.hz}。`,
+      en: `${swapVerb(p, "want", "wants")} to drink ${o.one}.`,
+    }),
+  },
+  {
+    id: "yao", label: "Wǒ yào…", en: "I want…",
+    objects: [...SWAP_THINGS, ...SWAP_FOODS.filter((r) => ["píngguǒ", "xiāngjiāo", "chéngzi", "hànbǎobāo", "jiǎozi", "miàntiáo"].includes(r[0]))].map(swapObj),
+    say: (p, o) => ({
+      pinyin: `${p.py} yào ${o.py}.`,
+      hanzi: `${p.hz}要${o.hz}。`,
+      en: `${swapVerb(p, "want", "wants")} ${o.one}.`,
+    }),
+  },
+  {
+    id: "xihuan", label: "Wǒ xǐhuan…", en: "I like…",
+    objects: SWAP_LIKES.map(swapObj),
+    say: (p, o) => ({
+      pinyin: `${p.py} xǐhuan ${o.py}.`,
+      hanzi: `${p.hz}喜欢${o.hz}。`,
+      en: `${swapVerb(p, "like", "likes")} ${o.like}.`,
+    }),
+  },
+  {
+    id: "zheshi", label: "Zhè shì wǒ de…", en: "This is my…", whoLabel: "whose",
+    objects: SWAP_MINE.map(swapObj),
+    say: (p, o) => ({
+      pinyin: `Zhè shì ${p.py.toLowerCase()} de ${o.py}.`,
+      hanzi: `这是${p.hz}的${o.hz}。`,
+      en: `This is ${p.poss} ${o.cue === "socks" ? "socks" : o.one.replace(/^(a|an) /, "")}.`,
+    }),
+  },
+  {
+    id: "you", label: "Wǒ yǒu…", en: "I have…",
+    objects: SWAP_HAS.map(swapObj),
+    say: (p, o) => ({
+      pinyin: `${p.py} yǒu ${o.py}.`,
+      hanzi: `${p.hz}有${o.hz}。`,
+      en: `${swapVerb(p, "have", "has")} ${o.one}.`,
+    }),
+  },
+];
+
+const SWAP_KEY = "swapOneWord"; // local only (not synced): { frames: {id: {got, helped}}, doneDate, rounds }
+const getSwapProgress = () => {
+  const p = loadLS(SWAP_KEY, null);
+  return p && typeof p === "object" ? { frames: p.frames || {}, doneDate: p.doneDate || "", rounds: p.rounds || 0 } : { frames: {}, doneDate: "", rounds: 0 };
+};
+const swapWhoOpen = (prog, frameId) => ((prog.frames[frameId] || {}).got || 0) >= SWAP_WHO_UNLOCK;
+const swapDoneToday = () => getSwapProgress().doneDate === todayKey();
+
+// Build one round of 5 prompts. Each prompt = a model sentence + ONE swapped word.
+const makeSwapRound = (prog) => {
+  const order = shuffle(SWAP_FRAMES);
+  const picks = [];
+  for (let i = 0; i < SWAP_ROUND_SIZE; i++) picks.push(order[i % order.length]);
+  const me = SWAP_PEOPLE[0];
+  const usedTargets = new Set();
+  return shuffle(picks).map((f) => {
+    const whoOpen = swapWhoOpen(prog, f.id);
+    const doWho = whoOpen && Math.random() < 0.45;
+    for (let tries = 0; tries < 30; tries++) {
+      const objs = shuffle(f.objects);
+      const a = objs[0];
+      if (doWho) {
+        const p = shuffle(SWAP_PEOPLE.slice(1))[0];
+        const target = f.say(p, a);
+        if (usedTargets.has(target.pinyin) && tries < 29) continue;
+        usedTargets.add(target.pinyin);
+        return { frame: f, kind: "who", model: f.say(me, a), target, cue: { emoji: p.emoji, text: p.cue } };
+      }
+      const b = objs[1];
+      const target = f.say(me, b);
+      if (usedTargets.has(target.pinyin) && tries < 29) continue;
+      usedTargets.add(target.pinyin);
+      return { frame: f, kind: "object", model: f.say(me, a), target, cue: { emoji: b.emoji, text: b.cue } };
+    }
+    return null;
+  }).filter(Boolean);
+};
+
+function SwapOneWord({ onHome }) {
+  const [round, setRound] = useState(() => makeSwapRound(getSwapProgress()));
+  const [idx, setIdx] = useState(0);
+  const [stage, setStage] = useState("model"); // model | ask | answer | help | done
+  const [gotCount, setGotCount] = useState(0);
+  const [helpCount, setHelpCount] = useState(0);
+  const [newlyOpen, setNewlyOpen] = useState([]);
+  const q = round[idx];
+
+  // play the model sentence when a new prompt starts
+  useEffect(() => {
+    if (stage === "model" && q) speak({ hanzi: q.model.hanzi, pinyin: q.model.pinyin });
+  }, [idx, stage === "model", round]);
+
+  const startNewRound = () => {
+    setRound(makeSwapRound(getSwapProgress()));
+    setIdx(0); setStage("model"); setGotCount(0); setHelpCount(0); setNewlyOpen([]);
+  };
+
+  const finishPrompt = (gotIt) => {
+    const prog = getSwapProgress();
+    const f = q.frame.id;
+    const before = swapWhoOpen(prog, f);
+    const rec = prog.frames[f] || { got: 0, helped: 0 };
+    if (q.kind === "object") {
+      if (gotIt) rec.got = (rec.got || 0) + 1; else rec.helped = (rec.helped || 0) + 1;
+    }
+    prog.frames[f] = rec;
+    if (!before && swapWhoOpen(prog, f)) setNewlyOpen((n) => [...n, q.frame.label]);
+    recordEffort();   // one point per sentence said, same as the other sentence games
+    if (gotIt) { setGotCount((c) => c + 1); playCorrect(gotCount); } else { setHelpCount((c) => c + 1); }
+    if (idx + 1 >= round.length) {
+      prog.doneDate = todayKey();
+      prog.rounds = (prog.rounds || 0) + 1;
+      saveLS(SWAP_KEY, prog);
+      playApplause();
+      setStage("done");
+      return;
+    }
+    saveLS(SWAP_KEY, prog);
+    setIdx((i) => i + 1);
+    setStage("model");
+  };
+
+  if (!q) return null;
+
+  const backBtn = (
+    <button onClick={onHome} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, marginTop: 14, width: "100%" }}>
+      ⬅ Back to menu
+    </button>
+  );
+
+  if (stage === "done") {
+    return (
+      <Center>
+        <div style={{ fontSize: 64 }}>🎉</div>
+        <h2 style={{ margin: "10px 0 6px", fontSize: 26 }}>Swap One Word done!</h2>
+        <p style={{ color: C.muted, maxWidth: 340, textAlign: "center", fontSize: 16, lineHeight: 1.5 }}>
+          You said {round.length} new sentences today. Great speaking! 🗣️
+        </p>
+        {newlyOpen.length > 0 && (
+          <div style={{ background: "#FFF6CC", border: `2px solid ${C.sun}`, borderRadius: 16, padding: "10px 14px", marginTop: 8, maxWidth: 340, fontWeight: 700, color: "#7A5800" }}>
+            ⭐ Level up! Next time, {newlyOpen.join(", ")} can also swap who is doing it.
+          </div>
+        )}
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%", maxWidth: 320, marginTop: 18 }}>
+          <button onClick={startNewRound} style={{ ...bigBtn, background: C.leaf, width: "100%" }}>🔁 Play again</button>
+          <button onClick={onHome} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, width: "100%" }}>⬅ Back to menu</button>
+        </div>
+      </Center>
+    );
+  }
+
+  const card = {
+    position: "relative",
+    background: "#fff",
+    borderRadius: 26,
+    padding: "30px 18px 22px",
+    margin: "12px 0 16px",
+    border: `4px solid ${C.berry}`,
+    boxShadow: "0 10px 0 rgba(224,82,123,0.25)",
+    textAlign: "center",
+  };
+  const hear = (s) => speak({ hanzi: s.hanzi, pinyin: s.pinyin });
+
+  return (
+    <div>
+      <div style={{ marginBottom: 6 }}>
+        <Progress value={idx} total={round.length} label="🔄 Swap One Word" />
+      </div>
+
+      <div style={card}>
+        <TopicTag text={`Swap One Word · ${q.frame.label}`} />
+
+        {stage === "model" && (
+          <>
+            <div style={{ fontSize: 13, color: "#9a94ad", marginBottom: 8, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.5 }}>
+              Listen and read
+            </div>
+            <div style={{ fontSize: 30, fontWeight: 800, color: C.fox, lineHeight: 1.25 }}>{q.model.pinyin}</div>
+            <div style={{ fontSize: 18, marginTop: 8, fontWeight: 700 }}>{q.model.en}</div>
+            <button onClick={() => hear(q.model)} style={{ ...ghostBtn, marginTop: 14 }}>🔊 Hear it again</button>
+          </>
+        )}
+
+        {stage !== "model" && (
+          <>
+            <div style={{ fontSize: 14, color: C.muted, fontWeight: 700, marginBottom: 6 }}>
+              Now swap one word{q.kind === "who" ? ` — change ${q.frame.whoLabel === "whose" ? "whose it is" : "who"}` : ""}:
+            </div>
+            <div style={{ fontSize: 70, lineHeight: 1.1 }}>{q.cue.emoji}</div>
+            <div style={{ fontSize: 26, fontWeight: 800, marginTop: 4 }}>{q.cue.text}</div>
+            <div style={{ fontSize: 15, color: C.muted, marginTop: 8 }}>
+              Was: <span style={{ fontWeight: 700 }}>{q.model.pinyin}</span>
+            </div>
+            {stage === "ask" && (
+              <div style={{ marginTop: 14, fontSize: 18, fontWeight: 800, color: C.berry }}>
+                🗣️ Say the whole new sentence!
+              </div>
+            )}
+          </>
+        )}
+
+        {(stage === "answer" || stage === "help") && (
+          <div style={{ marginTop: 16, paddingTop: 14, borderTop: `2px dashed ${C.line}` }}>
+            <div style={{ fontSize: 13, color: "#9a94ad", fontWeight: 700 }}>{stage === "help" ? "Listen, then say it with me:" : "The new sentence is:"}</div>
+            <div style={{ fontSize: 28, fontWeight: 800, color: C.fox, marginTop: 4, lineHeight: 1.25 }}>{q.target.pinyin}</div>
+            <div style={{ fontSize: 17, marginTop: 6, fontWeight: 700 }}>{q.target.en}</div>
+            <button onClick={() => hear(q.target)} style={{ ...ghostBtn, marginTop: 12 }}>🔊 Hear it again</button>
+          </div>
+        )}
+      </div>
+
+      {stage === "model" && (
+        <button onClick={() => setStage("ask")} style={{ ...bigBtn, background: C.berry, width: "100%" }}>
+          Swap one word →
+        </button>
+      )}
+      {stage === "ask" && (
+        <button
+          onClick={() => { recordSpoken(); setStage("answer"); hear(q.target); }}
+          style={{ ...bigBtn, background: C.leaf, width: "100%" }}
+        >
+          🗣️ I said it — show answer
+        </button>
+      )}
+      {stage === "answer" && (
+        <div style={{ display: "flex", gap: 12 }}>
+          <button
+            onClick={() => { setStage("help"); hear(q.target); }}
+            style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, flex: 1 }}
+          >
+            🤝 Help me
+          </button>
+          <button onClick={() => finishPrompt(true)} style={{ ...bigBtn, background: C.leaf, flex: 1 }}>
+            ✓ Got it
+          </button>
+        </div>
+      )}
+      {stage === "help" && (
+        <button onClick={() => finishPrompt(false)} style={{ ...bigBtn, background: C.leaf, width: "100%" }}>
+          ✓ I said it too! Next →
+        </button>
+      )}
+      {backBtn}
+    </div>
+  );
+}
 
 function BuildSentence({ sentences, starred, toggleSentence, onHome }) {
   const pickOne = () => {
