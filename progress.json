@@ -2506,6 +2506,13 @@
       "right": 1,
       "wrong": 0,
       "last": 1797952361506
+    },
+    "hǎo péngyou": {
+      "lvl": 1,
+      "seen": 1,
+      "right": 1,
+      "wrong": 0,
+      "last": 1797952364703
     }
   },
   "chipLog": [
@@ -2646,11 +2653,11 @@
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
-  "trouble_at": 1797952306064,
-  "pool_at": 1797952332812,
-  "starredSentences_at": 1797952306064,
+  "trouble_at": 1797952365885,
+  "pool_at": 1797952365882,
+  "starredSentences_at": 1797952365885,
   "hiddenWords_at": 1797952306064,
-  "archived_at": 1797952306064,
+  "archived_at": 1797952365885,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797860345928,
   "chips_at": 0,
