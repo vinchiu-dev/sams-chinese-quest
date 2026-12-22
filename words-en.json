@@ -1,5 +1,5 @@
 {
-  "version": 46,
+  "version": 47,
   "updated": "2026-12-22",
   "lists": [
     {
@@ -4425,6 +4425,36 @@
           "definition": "a shape with a round bottom that narrows to a point at the top, like a party hat",
           "example": "The shock waves spread out behind the jet in the shape of a cone.",
           "emoji": "🍦"
+        },
+        {
+          "word": "shareholder",
+          "definition": "a person who owns one or more shares, or slices, of a company",
+          "example": "As a shareholder, Sam owns a tiny piece of the rocket company.",
+          "emoji": "🍕"
+        },
+        {
+          "word": "ownership",
+          "definition": "the fact of something belonging to you",
+          "example": "Owning a share means ownership of a small part of the company.",
+          "emoji": "🏷️"
+        },
+        {
+          "word": "investor",
+          "definition": "a person who puts money into something, hoping it will grow",
+          "example": "An investor buys shares and hopes the company grows over time.",
+          "emoji": "📈"
+        },
+        {
+          "word": "subscriber",
+          "definition": "a person who pays regularly for a service, like internet",
+          "example": "Each Starlink subscriber pays every month for internet from satellites.",
+          "emoji": "📡"
+        },
+        {
+          "word": "mission",
+          "definition": "an important job or goal that someone works hard to achieve",
+          "example": "SpaceX's mission is to make life multiplanetary.",
+          "emoji": "🎯"
         }
       ]
     }
