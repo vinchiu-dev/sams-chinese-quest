@@ -1312,11 +1312,11 @@
       "last": 1787407281861
     },
     "zhēn": {
-      "lvl": 1,
-      "seen": 6,
+      "lvl": 0,
+      "seen": 7,
       "right": 2,
-      "wrong": 4,
-      "last": 1787753117715
+      "wrong": 5,
+      "last": 1797953027374
     },
     "zài": {
       "lvl": 2,
@@ -2668,11 +2668,11 @@
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
-  "trouble_at": 1797952965794,
-  "pool_at": 1797952965794,
-  "starredSentences_at": 1797952965794,
-  "hiddenWords_at": 1797952965794,
-  "archived_at": 1797952965794,
+  "trouble_at": 1797953025869,
+  "pool_at": 1797953025868,
+  "starredSentences_at": 1797953025869,
+  "hiddenWords_at": 1797953025870,
+  "archived_at": 1797953025869,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797860345928,
   "chips_at": 0,
