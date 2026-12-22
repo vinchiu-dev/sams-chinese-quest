@@ -528,11 +528,11 @@
       "last": 1797952349141
     },
     "shì": {
-      "lvl": 1,
-      "seen": 14,
-      "right": 3,
+      "lvl": 2,
+      "seen": 15,
+      "right": 4,
       "wrong": 11,
-      "last": 1787753102065
+      "last": 1797953113574
     },
     "The alien comes from another planet!": {
       "lvl": 1,
@@ -2607,7 +2607,7 @@
   ],
   "dayCount": {
     "date": "2026-12-22",
-    "n": 2
+    "n": 3
   },
   "spokenCount": {
     "date": "2026-12-22",
