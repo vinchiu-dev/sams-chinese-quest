@@ -1,5 +1,5 @@
 {
-  "version": 48,
+  "version": 49,
   "updated": "2026-12-22",
   "lists": [
     {
@@ -4485,6 +4485,36 @@
           "definition": "living on or involving more than one planet",
           "example": "A multiplanetary future means people living on more than one world.",
           "emoji": "🪐"
+        },
+        {
+          "word": "silicon",
+          "definition": "an element found in sand, used to make computer chips",
+          "example": "Computer chips are made on thin slices of silicon.",
+          "emoji": "💿"
+        },
+        {
+          "word": "wafer",
+          "definition": "a thin, round slice, like the shiny discs that chips are made on",
+          "example": "One silicon wafer can hold hundreds of tiny chips.",
+          "emoji": "🧇"
+        },
+        {
+          "word": "solar",
+          "definition": "having to do with the Sun, like panels that use sunlight",
+          "example": "Solar panels on satellites turn sunlight into electricity.",
+          "emoji": "☀️"
+        },
+        {
+          "word": "swarm",
+          "definition": "a large group of things gathered or moving together",
+          "example": "A swarm of bees buzzed around the flowers.",
+          "emoji": "🐝"
+        },
+        {
+          "word": "abundance",
+          "definition": "a very large amount of something; plenty",
+          "example": "After the harvest, there was an abundance of apples.",
+          "emoji": "🌽"
         }
       ]
     }
