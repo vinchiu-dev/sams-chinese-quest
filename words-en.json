@@ -1,5 +1,5 @@
 {
-  "version": 47,
+  "version": 48,
   "updated": "2026-12-22",
   "lists": [
     {
@@ -4455,6 +4455,36 @@
           "definition": "an important job or goal that someone works hard to achieve",
           "example": "SpaceX's mission is to make life multiplanetary.",
           "emoji": "🎯"
+        },
+        {
+          "word": "backup",
+          "definition": "an extra copy kept safe in case the first one is lost",
+          "example": "I saved a backup of my drawing in another folder.",
+          "emoji": "🫙"
+        },
+        {
+          "word": "reusable",
+          "definition": "able to be used again and again instead of thrown away",
+          "example": "A reusable water bottle can be filled many times.",
+          "emoji": "🔁"
+        },
+        {
+          "word": "radiation",
+          "definition": "energy that travels as waves or tiny particles, like light or harmful rays",
+          "example": "Mars gets more radiation from space because its air is thin.",
+          "emoji": "☢️"
+        },
+        {
+          "word": "exploration",
+          "definition": "traveling to new places to discover what is there",
+          "example": "Exploration of Mars began with robot rovers.",
+          "emoji": "🧭"
+        },
+        {
+          "word": "multiplanetary",
+          "definition": "living on or involving more than one planet",
+          "example": "A multiplanetary future means people living on more than one world.",
+          "emoji": "🪐"
         }
       ]
     }
