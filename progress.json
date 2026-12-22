@@ -2600,7 +2600,7 @@
   ],
   "dayCount": {
     "date": "2026-12-22",
-    "n": 1
+    "n": 2
   },
   "spokenCount": {
     "date": "2026-12-21",
@@ -2668,11 +2668,11 @@
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
-  "trouble_at": 1797952485872,
-  "pool_at": 1797952485872,
-  "starredSentences_at": 1797952485872,
+  "trouble_at": 1797952545951,
+  "pool_at": 1797952545950,
+  "starredSentences_at": 1797952545951,
   "hiddenWords_at": 1797952485872,
-  "archived_at": 1797952485872,
+  "archived_at": 1797952545951,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797860345928,
   "chips_at": 0,
