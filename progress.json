@@ -415,11 +415,11 @@
       "last": 1786237136097
     },
     "hái yǒu": {
-      "lvl": 2,
-      "seen": 2,
-      "right": 2,
+      "lvl": 3,
+      "seen": 3,
+      "right": 3,
       "wrong": 0,
-      "last": 1787406224695
+      "last": 1797952372318
     },
     "hǎochī": {
       "lvl": 0,
@@ -2656,7 +2656,7 @@
   "trouble_at": 1797952365885,
   "pool_at": 1797952365882,
   "starredSentences_at": 1797952365885,
-  "hiddenWords_at": 1797952306064,
+  "hiddenWords_at": 1797952365886,
   "archived_at": 1797952365885,
   "en_starred_at": 1796822108480,
   "math_missed_at": 1797860345928,
