@@ -1,5 +1,5 @@
 {
-  "version": 44,
+  "version": 45,
   "updated": "2026-12-21",
   "lists": [
     {
@@ -4365,6 +4365,36 @@
           "definition": "the fact of being real; that something is there at all",
           "example": "Scientists wonder about the existence of the universe.",
           "emoji": "🌌"
+        },
+        {
+          "word": "centripetal",
+          "definition": "pushing or pulling toward the center; a centripetal force keeps something moving in a circle",
+          "example": "The bucket pushes the water with a centripetal force.",
+          "emoji": "🪣"
+        },
+        {
+          "word": "inverted",
+          "definition": "turned upside down",
+          "example": "At the top of the swing, the bucket is inverted.",
+          "emoji": "🙃"
+        },
+        {
+          "word": "vertical",
+          "definition": "going straight up and down",
+          "example": "The bucket swings in a big vertical circle.",
+          "emoji": "⬆️"
+        },
+        {
+          "word": "astronaut",
+          "definition": "a person trained to travel and work in space",
+          "example": "The astronaut floated inside the space station.",
+          "emoji": "👩‍🚀"
+        },
+        {
+          "word": "centrifuge",
+          "definition": "a machine that spins things very fast to separate heavier parts from lighter parts",
+          "example": "A centrifuge spins very fast to separate heavy bits from light bits.",
+          "emoji": "🌀"
         }
       ]
     }
