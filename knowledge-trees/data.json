@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "weekOf": "2026-12-22",
+  "weekLabel": "Week of Dec 22, 2026",
+  "note": "Edit weeklyFocus.priorities and any node's defaultStatus when Vin updates progress. Status ids: not_started, growing, solid. A branch unlocks when every id in unlockTrunkIds is Solid. Curiosity leaves should point at real pages under readings/.",
+  "statusOrder": ["not_started", "growing", "solid"],
+  "statusMeta": {
+    "not_started": { "label": "Not started", "short": "Not started", "emoji": "🌱" },
+    "growing": { "label": "Growing", "short": "Growing", "emoji": "🌿" },
+    "solid": { "label": "Solid", "short": "Solid", "emoji": "🌳", "hint": "Can do or explain it cold without hints" }
+  },
+  "weeklyFocus": {
+    "priorities": [
+      {
+        "nodeId": "math-make10",
+        "why": "Make-10 and fact families still need daily reps after the Grade 2 placement check."
+      },
+      {
+        "nodeId": "zh-frames",
+        "why": "Swap One Word sentence frames, a little every day, so Chinese stays in sentences."
+      }
+    ]
+  },
+  "trees": [
+    {
+      "id": "math",
+      "title": "Math",
+      "emoji": "🔢",
+      "color": "#7B4FD6",
+      "tint": "#EFEAFF",
+      "blurb": "Number sense first, then bigger operations, then puzzles and stories.",
+      "trunk": [
+        {
+          "id": "math-number-sense",
+          "title": "Number sense & place value",
+          "blurb": "Numbers to 1,000, plus skip-counting by 5s, 10s, and 100s.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Skip Count", "href": "../#skip" },
+            { "label": "Bigger or Smaller", "href": "../#compare" },
+            { "label": "Math home", "href": "../#math" }
+          ]
+        },
+        {
+          "id": "math-make10",
+          "title": "Make-10 & fact-family automaticity",
+          "blurb": "Know the partners of 10 and the matching add/subtract families without counting.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Make-10 cards", "href": "../#make10" },
+            { "label": "Strengthen Weaknesses", "href": "../#weaknesses" },
+            { "label": "G2 worksheet", "href": "../worksheets/grade2-placement-weaknesses.html" }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "math-regrouping",
+          "title": "Regrouping",
+          "blurb": "Add and subtract within 100 and 1,000, with carrying and borrowing.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["math-make10", "math-number-sense"],
+          "links": [
+            { "label": "2-digit facts", "href": "../#math" },
+            { "label": "Strengthen Weaknesses", "href": "../#weaknesses" }
+          ],
+          "leaves": [
+            {
+              "id": "math-word-problems",
+              "title": "One- & two-step word problems within 100",
+              "blurb": "Read the story, pick the operation, and check if the answer makes sense.",
+              "defaultStatus": "growing",
+              "links": [
+                { "label": "Math Quest puzzles", "href": "../games/math-focus-2026-12-17.html" }
+              ]
+            },
+            {
+              "id": "math-puzzles",
+              "title": "Math puzzles",
+              "blurb": "Playful problems that mix facts, patterns, and a little strategy.",
+              "defaultStatus": "growing",
+              "links": [
+                { "label": "Math Quest", "href": "../games/math-focus-2026-12-17.html" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math-muldiv",
+          "title": "Multiplication & division meaning",
+          "blurb": "Arrays and equal groups: what × and ÷ actually mean.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["math-make10"],
+          "links": [
+            { "label": "Times tables", "href": "../#math" },
+            { "label": "Skip Count", "href": "../#skip" }
+          ],
+          "leaves": []
+        },
+        {
+          "id": "math-fractions",
+          "title": "Fractions",
+          "blurb": "Halves, thirds, fourths, and equal parts of a whole.",
+          "defaultStatus": "not_started",
+          "unlockTrunkIds": ["math-number-sense"],
+          "links": [],
+          "leaves": []
+        },
+        {
+          "id": "math-time-money",
+          "title": "Time, money & measurement",
+          "blurb": "Time to 5 minutes, dollars and coins, standard units, and picture/bar graphs.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["math-number-sense"],
+          "links": [
+            { "label": "What Time Is It?", "href": "../#mathclock" }
+          ],
+          "leaves": []
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "title": "English",
+      "emoji": "📘",
+      "color": "#3B6FB8",
+      "tint": "#E8F1FF",
+      "blurb": "Read fluently, spell the patterns, then retell and write.",
+      "trunk": [
+        {
+          "id": "en-fluent-reading",
+          "title": "Fluent reading",
+          "blurb": "Read smoothly, with phrasing, so the story can stay in his head.",
+          "defaultStatus": "solid",
+          "links": [
+            { "label": "Reading library", "href": "../readings/" }
+          ]
+        },
+        {
+          "id": "en-spelling",
+          "title": "Spelling patterns",
+          "blurb": "Hear the chunks and spell the pattern, not just the word.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Spelling", "href": "../#spelling" },
+            { "label": "Car Spelling", "href": "../#carspelling" }
+          ]
+        },
+        {
+          "id": "en-comprehension",
+          "title": "Understanding what he read",
+          "blurb": "Who, what, where, and why after a page or a lesson.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Reading library", "href": "../readings/" }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "en-retelling",
+          "title": "Retelling in his own words",
+          "blurb": "Beginning, middle, end; characters; setting; main idea and key details.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["en-fluent-reading", "en-comprehension"],
+          "links": [
+            { "label": "Reading library", "href": "../readings/" }
+          ],
+          "leaves": [
+            {
+              "id": "en-short-stories",
+              "title": "Writing short stories",
+              "blurb": "A small story with a start, a problem, and an ending.",
+              "defaultStatus": "not_started",
+              "links": []
+            }
+          ]
+        },
+        {
+          "id": "en-writing",
+          "title": "Sentence building & paragraph writing",
+          "blurb": "Topic, details, closing; opinion with because/also; revising a 2nd draft.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["en-comprehension"],
+          "links": [],
+          "leaves": [
+            {
+              "id": "en-how-it-works",
+              "title": "\"How it works\" & pitches",
+              "blurb": "Explain a machine or an idea, then pitch a simple solution.",
+              "defaultStatus": "growing",
+              "links": [
+                { "label": "Elon Musk biography", "href": "../readings/biography-elon-musk.html" },
+                { "label": "Reading library", "href": "../readings/" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-vocab-context",
+          "title": "Vocabulary in context",
+          "blurb": "Prefixes and suffixes, plus comparing two texts.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["en-fluent-reading"],
+          "links": [
+            { "label": "English vocab", "href": "../#enflash" },
+            { "label": "English quiz", "href": "../#enquiz" }
+          ],
+          "leaves": [
+            {
+              "id": "en-biographies",
+              "title": "Biographies of great people",
+              "blurb": "Read a life, then retell the courage, practice, and big ideas.",
+              "defaultStatus": "growing",
+              "links": [
+                { "label": "Bruce Lee", "href": "../readings/biography-bruce-lee.html" },
+                { "label": "Elon Musk", "href": "../readings/biography-elon-musk.html" }
+              ],
+              "curiosities": [
+                {
+                  "id": "read-bruce-lee",
+                  "title": "Bruce Lee – Discipline, Grit and Being Like Water",
+                  "href": "../readings/biography-bruce-lee.html",
+                  "defaultStatus": "growing"
+                },
+                {
+                  "id": "read-elon-musk",
+                  "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
+                  "href": "../readings/biography-elon-musk.html",
+                  "defaultStatus": "growing"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chinese",
+      "title": "Chinese",
+      "emoji": "🦊",
+      "color": "#E8703A",
+      "tint": "#FFEFE0",
+      "blurb": "Words he knows, then frames he can swap, then real talk.",
+      "trunk": [
+        {
+          "id": "zh-words",
+          "title": "High-frequency words",
+          "blurb": "The everyday words from Saturday class, recognized quickly.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Flip Cards", "href": "../#zhflash" },
+            { "label": "Word list", "href": "../#zhwords" },
+            { "label": "Chinese home", "href": "../#chinese" }
+          ]
+        },
+        {
+          "id": "zh-frames",
+          "title": "Core sentence frames",
+          "blurb": "Keep the sentence and swap one word, like Swap One Word.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Swap One Word", "href": "../#swaponeword" },
+            { "label": "Say the Sentence", "href": "../#saysentence" },
+            { "label": "Build a Sentence", "href": "../#buildsentence" }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "zh-topics",
+          "title": "Everyday topics",
+          "blurb": "Food, family, play, and feelings.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["zh-words", "zh-frames"],
+          "links": [
+            { "label": "Say the Sentence", "href": "../#saysentence" },
+            { "label": "Chinese worksheets", "href": "../worksheets/chinese.html" }
+          ],
+          "leaves": [
+            {
+              "id": "zh-readers",
+              "title": "Short readers",
+              "blurb": "Tiny stories that reuse class words in a new order.",
+              "defaultStatus": "not_started",
+              "links": [
+                { "label": "Chinese worksheets", "href": "../worksheets/chinese.html" }
+              ]
+            },
+            {
+              "id": "zh-conversation",
+              "title": "Free conversation",
+              "blurb": "Answer a real question in a full sentence, without a script.",
+              "defaultStatus": "growing",
+              "links": [
+                { "label": "Say the Sentence", "href": "../#saysentence" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-listening",
+          "title": "Listening & tones",
+          "blurb": "Hear the sentence, catch the tone, and know what changed.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["zh-words"],
+          "links": [
+            { "label": "Listening", "href": "../#zhlisten" },
+            { "label": "Car Mode", "href": "../#zhcar" }
+          ],
+          "leaves": []
+        },
+        {
+          "id": "zh-characters",
+          "title": "Character recognition",
+          "blurb": "See a few high-frequency characters and match them to the spoken word.",
+          "defaultStatus": "not_started",
+          "unlockTrunkIds": ["zh-words"],
+          "links": [
+            { "label": "Chinese worksheets", "href": "../worksheets/chinese.html" }
+          ],
+          "leaves": []
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "title": "Science & World",
+      "emoji": "🌍",
+      "color": "#2F7DE1",
+      "tint": "#EAF4FF",
+      "blurb": "How the world works, including trade, maps, and community. Curiosity readings hang on the matching branch.",
+      "trunk": [
+        {
+          "id": "sci-cause",
+          "title": "Cause-and-effect & fair tests",
+          "blurb": "Ask what caused it, change one thing, and check the result.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Why is anything real?", "href": "../readings/why-is-anything-real.html" }
+          ],
+          "curiosities": [
+            {
+              "id": "read-why-real",
+              "title": "Why Is Anything Real? – Grass, the Universe, and Why We Are Here",
+              "href": "../readings/why-is-anything-real.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-why-time",
+              "title": "Why Does Time Exist? – Clocks, Change and Asking the Right Question",
+              "href": "../readings/why-does-time-exist.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-matter",
+          "title": "Matter & forces",
+          "blurb": "Atoms, pushes, pulls, light, sound, and what stuff is made of.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Atomic Theory", "href": "../readings/atomic-theory.html" },
+            { "label": "Weight and Mass", "href": "../readings/why-stuff-has-weight-and-mass.html" }
+          ],
+          "curiosities": [
+            {
+              "id": "read-atomic",
+              "title": "Atomic Theory",
+              "href": "../readings/atomic-theory.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-weight-mass",
+              "title": "Why Stuff Has Weight and Mass",
+              "href": "../readings/why-stuff-has-weight-and-mass.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-wave-particle",
+              "title": "Wave-Particle Duality",
+              "href": "../readings/wave-particle-duality.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-field-theory",
+              "title": "Field Theory",
+              "href": "../readings/field-theory.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-metals",
+              "title": "Metals – From Ore to Everyday Things",
+              "href": "../readings/metals.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-suction",
+              "title": "How Suction Works – Air Pressure and the Bathtub Bucket",
+              "href": "../readings/how-suction-works.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-xylophone",
+              "title": "How a Xylophone Makes Different Sounds",
+              "href": "../readings/how-a-xylophone-makes-different-sounds.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-fader",
+              "title": "Fader – The Fire Dragon and the Science of Fire",
+              "href": "../readings/fader-fire-dragon.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-mirrors",
+              "title": "Mirrors and Light – How Reflections Work",
+              "href": "../readings/mirrors-and-light.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-living",
+          "title": "Living things",
+          "blurb": "Bodies, bugs, animals, and what living things need.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Insect queens", "href": "../readings/queen-insect-colonies.html" }
+          ],
+          "curiosities": [
+            {
+              "id": "read-assault-bike",
+              "title": "Exercise and the Assault Bike – Why Hard Work Makes You Stronger",
+              "href": "../readings/assault-bike-exercise.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-emptiness",
+              "title": "Emptiness and Interdependence",
+              "href": "../readings/emptiness-and-interdependence.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-trade-needs",
+          "title": "How people trade & solve needs",
+          "blurb": "People swap, sell, and invent because someone needs something.",
+          "defaultStatus": "growing",
+          "links": [
+            { "label": "Merchants and Trade", "href": "../readings/merchants-and-trade.html" }
+          ],
+          "curiosities": [
+            {
+              "id": "read-merchants-trunk",
+              "title": "Merchants and Trade – Money, Prices and Profit",
+              "href": "../readings/merchants-and-trade.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "id": "sci-motion",
+          "title": "Motion & energy",
+          "blurb": "Speed, spin, push-back, momentum, and machines that move.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["sci-matter"],
+          "links": [
+            { "label": "Sonic Booms", "href": "../readings/sonic-booms.html" }
+          ],
+          "leaves": [],
+          "curiosities": [
+            {
+              "id": "read-sonic-booms",
+              "title": "Sonic Booms – Shock Waves and Faster-Than-Sound Flight",
+              "href": "../readings/sonic-booms.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-centripetal",
+              "title": "Centripetal Force – Why Water Stays in a Spinning Bucket",
+              "href": "../readings/centripetal-force-spinning-bucket.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-newton3",
+              "title": "Newton's Third Law – Action, Reaction and the Fan Car",
+              "href": "../readings/newtons-third-law.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-fuling",
+              "title": "Fuling Berserker – Momentum and the Mighty Club",
+              "href": "../readings/fuling-berserker.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-wheel",
+              "title": "Wheel and Axle – Why Rolling Beats Dragging",
+              "href": "../readings/wheel-and-axle.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-earth",
+          "title": "Earth & weather",
+          "blurb": "Rocks, soil, water, and weather patterns. Spring 2027 unit.",
+          "defaultStatus": "not_started",
+          "unlockTrunkIds": ["sci-cause", "sci-matter"],
+          "links": [],
+          "leaves": [],
+          "curiosities": [
+            {
+              "id": "read-puddles",
+              "title": "Why Puddles Freeze and the Ground Doesn't",
+              "href": "../readings/why-puddles-freeze-and-the-ground-doesnt.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-kall",
+              "title": "Valheim's Final Boss – Kall Fimbulbringer and the Mighty Winter",
+              "href": "../readings/kall-fimbulbringer.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-habitats",
+          "title": "Habitats & life cycles",
+          "blurb": "Where living things live, and how they grow and change. Spring 2027 unit.",
+          "defaultStatus": "not_started",
+          "unlockTrunkIds": ["sci-living"],
+          "links": [],
+          "leaves": [],
+          "curiosities": [
+            {
+              "id": "read-queen",
+              "title": "The Queen – Insect Queens, Colonies and Scent Messages",
+              "href": "../readings/queen-insect-colonies.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-leviathan",
+              "title": "The Leviathan – Giant Sea Turtles, Shells and Chitin",
+              "href": "../readings/leviathan-sea-turtles.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-space",
+          "title": "Space & engineering",
+          "blurb": "Moon, rockets, orbits, and building things that work.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["sci-matter"],
+          "links": [
+            { "label": "Moon phases", "href": "../readings/moon-phases.html" }
+          ],
+          "leaves": [],
+          "curiosities": [
+            {
+              "id": "read-moon",
+              "title": "Why Does the Moon Change Shape?",
+              "href": "../readings/moon-phases.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-spacex2",
+              "title": "SpaceX Part 2 – Why Become Multi-Planetary?",
+              "href": "../readings/spacex-why-become-multi-planetary.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-spacex3",
+              "title": "SpaceX Part 3 – From Terafab to a Dyson Sphere",
+              "href": "../readings/spacex-terafab-to-dyson-sphere.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-elon-space",
+              "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
+              "href": "../readings/biography-elon-musk.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-business",
+          "title": "Basic business",
+          "blurb": "Money, unmet needs, price, cost, profit, and trade.",
+          "defaultStatus": "growing",
+          "unlockTrunkIds": ["sci-trade-needs"],
+          "links": [
+            { "label": "Reaching customers", "href": "../readings/reaching-the-right-customers.html" }
+          ],
+          "leaves": [],
+          "curiosities": [
+            {
+              "id": "read-merchants",
+              "title": "Merchants and Trade – Money, Prices and Profit",
+              "href": "../readings/merchants-and-trade.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-customers",
+              "title": "Reaching the Right Customers",
+              "href": "../readings/reaching-the-right-customers.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-spacex1",
+              "title": "SpaceX Part 1 – Sam the Part Owner",
+              "href": "../readings/spacex-sam-the-part-owner.html",
+              "defaultStatus": "growing"
+            },
+            {
+              "id": "read-elon-biz",
+              "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
+              "href": "../readings/biography-elon-musk.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        },
+        {
+          "id": "sci-maps",
+          "title": "Maps & community",
+          "blurb": "Landforms, continents, local history, and civics. Spring 2027 unit.",
+          "defaultStatus": "not_started",
+          "unlockTrunkIds": ["sci-trade-needs"],
+          "links": [],
+          "leaves": [],
+          "curiosities": [
+            {
+              "id": "read-religions",
+              "title": "World Religions and Spirituality",
+              "href": "../readings/world-religions-and-spirituality.html",
+              "defaultStatus": "growing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
