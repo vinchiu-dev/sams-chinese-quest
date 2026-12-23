@@ -8550,6 +8550,7 @@ function useLiveSync(applyRemote, setStatus) {
 }
 
 // --- Dec 11: Vin asked to incorporate Reading lessons directly into the app in the same storybook style ---
+// --- Dec 23: Vin asked to scale the readings library; the in-app list now reads readings/library.json (category + audioUrl live there) ---
 let _readingsCache = null;
 function ReadingApp({ onSwitchLang }) {
   const [screen, setScreen] = useState("home"); // home | chips
@@ -8560,37 +8561,69 @@ function ReadingApp({ onSwitchLang }) {
   useEffect(() => {
     if (_readingsCache) return;
     let alive = true;
-    fetch("readings/index.html?t=" + Date.now())
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .then((html) => {
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        const cards = Array.from(doc.querySelectorAll("a.card")).map((a) => {
-          const href = a.getAttribute("href") || "";
-          const styleAttr = a.getAttribute("style") || "";
-          const m = styleAttr.match(/--accent\s*:\s*([^;]+)/i);
-          const accent = m ? m[1].trim() : C.sky;
-          const imgEl = a.querySelector(".thumb img");
-          const thumbEl = a.querySelector(".thumb");
-          const newEl = a.querySelector(".new");
-          const metaEl = a.querySelector(".meta");
-          let metaText = metaEl ? metaEl.textContent.trim() : "";
-          if (newEl) metaText = metaText.replace(newEl.textContent.trim(), "").trim();
-          const h2 = a.querySelector("h2");
-          const hook = a.querySelector(".hook");
-          return {
-            href: href.startsWith("http") || href.startsWith("readings/") ? href : "readings/" + href,
-            accent,
-            img: imgEl ? imgEl.getAttribute("src") : "",
-            thumbEmoji: !imgEl && thumbEl ? thumbEl.textContent.trim() : "",
-            isNew: !!newEl,
-            date: metaText,
-            title: h2 ? h2.textContent.trim() : href,
-            hook: hook ? hook.textContent.trim() : "",
-          };
-        });
+    const fromCatalog = (data) => {
+      const readings = (data && data.readings) || [];
+      return readings.map((r) => {
+        const href = r.href || "";
+        const thumb = r.thumb || "";
+        return {
+          href: href.startsWith("http") || href.startsWith("readings/") ? href : "readings/" + href,
+          accent: r.accent || C.sky,
+          img: thumb ? (thumb.startsWith("readings/") ? thumb : "readings/" + thumb) : "",
+          thumbEmoji: r.thumbEmoji || "",
+          isNew: !!r.newest,
+          date: r.date || "",
+          title: r.title || href,
+          hook: r.hook || "",
+        };
+      });
+    };
+    const fromHtml = (html) => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return Array.from(doc.querySelectorAll("a.card")).map((a) => {
+        const href = a.getAttribute("href") || "";
+        const styleAttr = a.getAttribute("style") || "";
+        const m = styleAttr.match(/--accent\s*:\s*([^;]+)/i);
+        const accent = m ? m[1].trim() : C.sky;
+        const imgEl = a.querySelector(".thumb img");
+        const thumbEl = a.querySelector(".thumb");
+        const newEl = a.querySelector(".new");
+        const metaEl = a.querySelector(".meta");
+        let metaText = metaEl ? metaEl.textContent.trim() : "";
+        if (newEl) metaText = metaText.replace(newEl.textContent.trim(), "").trim();
+        const h2 = a.querySelector("h2");
+        const hook = a.querySelector(".hook");
+        return {
+          href: href.startsWith("http") || href.startsWith("readings/") ? href : "readings/" + href,
+          accent,
+          img: (() => {
+            const src = imgEl ? (imgEl.getAttribute("src") || "") : "";
+            if (!src) return "";
+            return src.startsWith("http") || src.startsWith("readings/") ? src : "readings/" + src;
+          })(),
+          thumbEmoji: !imgEl && thumbEl ? thumbEl.textContent.trim() : "",
+          isNew: !!newEl,
+          date: metaText,
+          title: h2 ? h2.textContent.trim() : href,
+          hook: hook ? hook.textContent.trim() : "",
+        };
+      });
+    };
+    fetch("readings/library.json?t=" + Date.now())
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then((data) => {
+        const cards = fromCatalog(data);
+        if (!cards.length) throw new Error("empty catalog");
         _readingsCache = cards;
         if (alive) { setItems(cards); setLoading(false); }
       })
+      .catch(() => fetch("readings/index.html?t=" + Date.now())
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then((html) => {
+          const cards = fromHtml(html);
+          _readingsCache = cards;
+          if (alive) { setItems(cards); setLoading(false); }
+        }))
       .catch(() => { if (alive) { setErr(true); setLoading(false); } });
     return () => { alive = false; };
   }, []);

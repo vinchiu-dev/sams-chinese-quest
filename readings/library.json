@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "updated": "2026-12-23",
+  "note": "Catalog for Sam's reading library. Add a new lesson by appending one object to readings. category must match a categories.id. audioUrl is optional: paste a NotebookLM Audio Overview share link and the library card plus the lesson page will show a 🎧 Audio Overview pill. worksheet is optional: the printable spelling companion filename.",
+  "categories": [
+    {
+      "id": "biographies",
+      "title": "Biographies",
+      "emoji": "👤",
+      "blurb": "People whose lives teach courage, practice, and big ideas."
+    },
+    {
+      "id": "physics-space",
+      "title": "Physics & Space",
+      "emoji": "🚀",
+      "blurb": "Forces, light, atoms, rockets, and the Moon."
+    },
+    {
+      "id": "everyday-science",
+      "title": "Everyday Science",
+      "emoji": "🔬",
+      "blurb": "Machines, materials, weather, sound, and how everyday things work."
+    },
+    {
+      "id": "nature-animals",
+      "title": "Nature & Animals",
+      "emoji": "🐢",
+      "blurb": "Bugs, turtles, bodies, and living things."
+    },
+    {
+      "id": "business-money",
+      "title": "Business & Money",
+      "emoji": "💰",
+      "blurb": "Trade, customers, shares, and how businesses work."
+    },
+    {
+      "id": "big-questions",
+      "title": "Big Questions",
+      "emoji": "🌌",
+      "blurb": "Time, reality, kindness, and how everything connects."
+    }
+  ],
+  "readings": [
+    {
+      "id": "biography-elon-musk",
+      "href": "biography-elon-musk.html",
+      "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
+      "hook": "A boy who loved books and computers, a founder who kept going after failures, first-principles thinking, and a business challenge to spot a problem and pitch a solution.",
+      "date": "Dec 23, 2026",
+      "accent": "#1F5FBF",
+      "thumb": "thumbs/biography-elon-musk.svg",
+      "thumbAlt": "A tall white reusable rocket booster landing vertically on its legs on a seaside landing pad at dusk, orange engine flame and steam beneath it",
+      "category": "biographies",
+      "keywords": [
+        "elon musk",
+        "biography",
+        "founder",
+        "spacex",
+        "tesla",
+        "first principles",
+        "business",
+        "rockets"
+      ],
+      "worksheet": "biography-elon-musk-spelling.html",
+      "audioUrl": "",
+      "newest": true
+    },
+    {
+      "id": "biography-bruce-lee",
+      "href": "biography-bruce-lee.html",
+      "title": "Bruce Lee – Discipline, Grit and Being Like Water",
+      "hook": "A boy from Hong Kong who practiced every day, stood up for himself and others, created Jeet Kune Do, and taught the world to \"be water.\"",
+      "date": "Dec 23, 2026",
+      "accent": "#B8262A",
+      "thumb": "thumbs/biography-bruce-lee.svg",
+      "thumbAlt": "A martial artist who looks like Bruce Lee in a flying side kick inside a traditional training hall with red pillars and glowing red lanterns, painted with bold ink splashes",
+      "category": "biographies",
+      "keywords": [
+        "bruce lee",
+        "biography",
+        "martial arts",
+        "jeet kune do",
+        "discipline",
+        "grit",
+        "be water"
+      ],
+      "worksheet": "biography-bruce-lee-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "spacex-terafab-to-dyson-sphere",
+      "href": "spacex-terafab-to-dyson-sphere.html",
+      "title": "SpaceX Part 3 – From Terafab to a Dyson Sphere",
+      "hook": "Computer chips and Terafab, solar power in space, the Kardashev scale, and how a Dyson swarm could someday unlock far more energy for people.",
+      "date": "Dec 22, 2026",
+      "accent": "#5B3A9E",
+      "thumb": "thumbs/spacex-terafab-to-dyson-sphere.svg",
+      "thumbAlt": "The bright Sun surrounded by a vast swarm of separate solar-panel satellites in wide rings",
+      "category": "physics-space",
+      "keywords": [
+        "spacex",
+        "terafab",
+        "dyson",
+        "solar",
+        "kardashev",
+        "energy",
+        "chips"
+      ],
+      "worksheet": "spacex-terafab-to-dyson-sphere-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "spacex-why-become-multi-planetary",
+      "href": "spacex-why-become-multi-planetary.html",
+      "title": "SpaceX Part 2 – Why Become Multi-Planetary?",
+      "hook": "Why SpaceX wants life on more than one world, how reusable rockets and Starship could make it possible, why Mars is hard, and why Earth still matters.",
+      "date": "Dec 22, 2026",
+      "accent": "#C4512C",
+      "thumb": "thumbs/spacex-why-become-multi-planetary.svg",
+      "thumbAlt": "Planet Earth and the red planet Mars with a silver Starship spacecraft flying between them across a starfield",
+      "category": "physics-space",
+      "keywords": [
+        "spacex",
+        "mars",
+        "starship",
+        "multiplanetary",
+        "rockets",
+        "earth"
+      ],
+      "worksheet": "spacex-why-become-multi-planetary-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "spacex-sam-the-part-owner",
+      "href": "spacex-sam-the-part-owner.html",
+      "title": "SpaceX Part 1 – Sam the Part Owner",
+      "hook": "What a share and a shareholder are, what owners can and can't do, and how SpaceX earns money from launches and Starlink to work toward its mission.",
+      "date": "Dec 22, 2026",
+      "accent": "#1D3E7A",
+      "thumb": "thumbs/spacex-sam-the-part-owner.svg",
+      "thumbAlt": "A gleaming stainless-steel Starship rocket standing on its launch pad at the Texas coast at sunrise, vapor drifting around its base",
+      "category": "business-money",
+      "keywords": [
+        "spacex",
+        "share",
+        "shareholder",
+        "owner",
+        "starlink",
+        "business",
+        "invest"
+      ],
+      "worksheet": "spacex-sam-the-part-owner-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "sonic-booms",
+      "href": "sonic-booms.html",
+      "title": "Sonic Booms – Shock Waves and Faster-Than-Sound Flight",
+      "hook": "How a jet outruns its own sound, why the boom follows it along the ground, the cone-shaped cloud, and NASA's quiet X-59.",
+      "date": "Dec 22, 2026",
+      "accent": "#B5446E",
+      "thumb": "thumbs/sonic-booms.svg",
+      "thumbAlt": "A silver fighter jet flying at sunset above the clouds, with a translucent cone-shaped shock wave trailing behind it",
+      "category": "physics-space",
+      "keywords": [
+        "sonic boom",
+        "shock wave",
+        "sound",
+        "jet",
+        "x-59",
+        "nasa",
+        "speed"
+      ],
+      "worksheet": "sonic-booms-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "centripetal-force-spinning-bucket",
+      "href": "centripetal-force-spinning-bucket.html",
+      "title": "Centripetal Force – Why Water Stays in a Spinning Bucket",
+      "hook": "A refresher on the inward push, why gravity helps at the top of the loop, and how astronauts fall around the Earth.",
+      "date": "Dec 21, 2026",
+      "accent": "#0B6FA4",
+      "thumb": "thumbs/centripetal-force-spinning-bucket.svg",
+      "thumbAlt": "A metal bucket of water swinging fast in a vertical circle, upside down at the top, with sparkling water and glowing circular motion streaks",
+      "category": "physics-space",
+      "keywords": [
+        "centripetal",
+        "bucket",
+        "gravity",
+        "orbit",
+        "astronaut",
+        "spin"
+      ],
+      "worksheet": "centripetal-force-spinning-bucket-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "why-is-anything-real",
+      "href": "why-is-anything-real.html",
+      "title": "Why Is Anything Real? – Grass, the Universe, and Why We Are Here",
+      "hook": "Why grass and the universe are real, how we test what is real, stardust, and why we are here.",
+      "date": "Dec 21, 2026",
+      "accent": "#0F6B5C",
+      "thumb": "thumbs/why-is-anything-real.svg",
+      "thumbAlt": "Close-up of emerald grass blades covered in sparkling morning dew, with the glowing Milky Way and stars in the night sky above",
+      "category": "big-questions",
+      "keywords": [
+        "real",
+        "universe",
+        "stardust",
+        "grass",
+        "exist",
+        "philosophy"
+      ],
+      "worksheet": "why-is-anything-real-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "why-stuff-has-weight-and-mass",
+      "href": "why-stuff-has-weight-and-mass.html",
+      "title": "Why Stuff Has Weight and Mass",
+      "hook": "Trapped energy inside atoms, the Higgs field, and a weightless bowling ball that still hurts.",
+      "date": "Dec 20, 2026",
+      "accent": "#2B3A8F",
+      "thumb": "thumbs/why-stuff-has-weight-and-mass.svg",
+      "thumbAlt": "A glossy dark bowling ball and a white feather with a glowing golden edge floating side by side above the blue Earth, with the Moon in the starry background",
+      "category": "physics-space",
+      "keywords": [
+        "weight",
+        "mass",
+        "higgs",
+        "atoms",
+        "gravity",
+        "bowling"
+      ],
+      "worksheet": "why-stuff-has-weight-and-mass-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "world-religions-and-spirituality",
+      "href": "world-religions-and-spirituality.html",
+      "title": "World Religions and Spirituality",
+      "hook": "Reverence, community, and kindness across five great traditions.",
+      "date": "Dec 19, 2026",
+      "accent": "#C86A22",
+      "thumb": "thumbs/world-religions-and-spirituality.svg",
+      "thumbAlt": "Five sacred buildings side by side in warm golden morning sunlight: a stone church with a tall steeple, a synagogue, a mosque with a blue dome and minaret, a colorful Hindu temple tower, and a golden Buddhist pagoda",
+      "category": "big-questions",
+      "keywords": [
+        "religion",
+        "spirituality",
+        "kindness",
+        "church",
+        "mosque",
+        "temple",
+        "community"
+      ],
+      "worksheet": "world-religions-and-spirituality-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "atomic-theory",
+      "href": "atomic-theory.html",
+      "title": "Atomic Theory",
+      "hook": "Atoms, protons, neutrons, electrons, and why solid things are mostly empty space.",
+      "date": "Dec 19, 2026",
+      "accent": "#1E6FD9",
+      "thumb": "thumbs/atomic-theory.svg",
+      "thumbAlt": "A glowing atom: a cluster of red and silver spheres forming the nucleus, surrounded by bright blue electron orbits, against a deep navy background",
+      "category": "physics-space",
+      "keywords": [
+        "atom",
+        "proton",
+        "neutron",
+        "electron",
+        "nucleus",
+        "empty space"
+      ],
+      "worksheet": "atomic-theory-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "emptiness-and-interdependence",
+      "href": "emptiness-and-interdependence.html",
+      "title": "Emptiness and Interdependence",
+      "hook": "How atoms and Buddhist ideas show that nothing exists all by itself.",
+      "date": "Dec 19, 2026",
+      "accent": "#2E7D5B",
+      "thumb": "thumbs/emptiness-and-interdependence.svg",
+      "thumbAlt": "A ripe yellow banana on a wooden table connected by glowing golden threads to the sun, a rain cloud, dark soil, a banana plant, a honeybee, and a small red farm truck",
+      "category": "big-questions",
+      "keywords": [
+        "emptiness",
+        "interdependence",
+        "buddhism",
+        "banana",
+        "atoms",
+        "connected"
+      ],
+      "worksheet": "emptiness-and-interdependence-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "wave-particle-duality",
+      "href": "wave-particle-duality.html",
+      "title": "Wave-Particle Duality",
+      "hook": "How light and tiny bits of matter act like both ripples and single dots.",
+      "date": "Dec 19, 2026",
+      "accent": "#0E7C94",
+      "thumb": "thumbs/wave-particle-duality.svg",
+      "thumbAlt": "A glass dish of water with two sets of overlapping circular ripples on a wooden table, beside a screen showing alternating bright and dark vertical stripes",
+      "category": "physics-space",
+      "keywords": [
+        "wave",
+        "particle",
+        "light",
+        "ripples",
+        "quantum",
+        "duality"
+      ],
+      "worksheet": "wave-particle-duality-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "field-theory",
+      "href": "field-theory.html",
+      "title": "Field Theory",
+      "hook": "Gravity, magnetic fields, and the invisible ocean of ripples under everything.",
+      "date": "Dec 19, 2026",
+      "accent": "#3A54B4",
+      "thumb": "thumbs/field-theory.svg",
+      "thumbAlt": "Two red-and-blue bar magnets on white paper surrounded by iron filings and glowing blue lines tracing the looping magnetic field",
+      "category": "physics-space",
+      "keywords": [
+        "field",
+        "magnet",
+        "gravity",
+        "iron filings",
+        "force"
+      ],
+      "worksheet": "field-theory-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "why-puddles-freeze-and-the-ground-doesnt",
+      "href": "why-puddles-freeze-and-the-ground-doesnt.html",
+      "title": "Why Puddles Freeze and the Ground Doesn't",
+      "hook": "Sam's morning question: why a puddle turns to ice on a cold morning while the ground all around it stays the same.",
+      "date": "Dec 18, 2026",
+      "accent": "#1E88B8",
+      "thumb": "thumbs/why-puddles-freeze-and-the-ground-doesnt.svg",
+      "thumbAlt": "A shallow puddle frozen into a sheet of ice covered with delicate feathery frost crystals, beside a gray rock, frosty grass, and fallen brown leaves on a cold morning",
+      "category": "everyday-science",
+      "keywords": [
+        "puddle",
+        "freeze",
+        "ice",
+        "frost",
+        "cold",
+        "water",
+        "ground"
+      ],
+      "worksheet": "why-puddles-freeze-and-the-ground-doesnt-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "how-a-xylophone-makes-different-sounds",
+      "href": "how-a-xylophone-makes-different-sounds.html",
+      "title": "How a Xylophone Makes Different Sounds",
+      "hook": "Why short metal bars sing high, long metal bars boom low, and how invisible air waves carry every note to your ears.",
+      "date": "Dec 17, 2026",
+      "accent": "#3D4DB7",
+      "thumb": "thumbs/how-a-xylophone-makes-different-sounds.svg",
+      "thumbAlt": "A wooden mallet striking a green bar of a colorful rainbow metal-bar xylophone on a sunny wooden table, with glowing golden sound waves rippling outward",
+      "category": "everyday-science",
+      "keywords": [
+        "xylophone",
+        "sound",
+        "pitch",
+        "vibration",
+        "music",
+        "waves"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "reaching-the-right-customers",
+      "href": "reaching-the-right-customers.html",
+      "title": "Reaching the Right Customers",
+      "hook": "Business Day 2: how ads, signs, search and happy customers' referrals help you reach the exact people who have the need.",
+      "date": "Dec 17, 2026",
+      "accent": "#138A94",
+      "thumb": "thumbs/reaching-the-right-customers.svg",
+      "thumbAlt": "A boy and his dad pinning a dog flyer on a bulletin board outside a pet shop",
+      "category": "business-money",
+      "keywords": [
+        "business",
+        "customers",
+        "ads",
+        "signs",
+        "search",
+        "referral",
+        "marketing"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "fuling-berserker",
+      "href": "fuling-berserker.html",
+      "title": "Fuling Berserker – Momentum and the Mighty Club",
+      "hook": "Why the huge green brute of the Plains swings such a heavy club, and why heavy things that get moving are so hard to stop.",
+      "date": "Dec 17, 2026",
+      "accent": "#D9622B",
+      "thumb": "thumbs/fuling-berserker.svg",
+      "thumbAlt": "Fuling Berserker swinging a mighty club",
+      "category": "physics-space",
+      "keywords": [
+        "momentum",
+        "fuling",
+        "valheim",
+        "club",
+        "heavy",
+        "force"
+      ],
+      "worksheet": "fuling-berserker-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "newtons-third-law",
+      "href": "newtons-third-law.html",
+      "title": "Newton's Third Law – Action, Reaction and the Fan Car",
+      "hook": "Why a little fan blowing air backward pushes a toy car forward, how a battery and a circuit make the fan spin, and why every push gets a push back.",
+      "date": "Dec 13, 2026",
+      "accent": "#1E78D2",
+      "thumb": "thumbs/newtons-third-law.svg",
+      "thumbAlt": "A toy fan car demonstrating Newton's third law",
+      "category": "physics-space",
+      "keywords": [
+        "newton",
+        "fan car",
+        "action",
+        "reaction",
+        "push",
+        "circuit"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "queen-insect-colonies",
+      "href": "queen-insect-colonies.html",
+      "title": "The Queen – Insect Queens, Colonies and Scent Messages",
+      "hook": "A giant bug queen in Valheim's misty citadel, the real queen ants, bees and termites behind her, and the invisible smell messages that run a whole colony.",
+      "date": "Dec 12, 2026",
+      "accent": "#4F5D75",
+      "thumb": "thumbs/queen-insect-colonies.svg",
+      "thumbAlt": "Insect queen and colony",
+      "category": "nature-animals",
+      "keywords": [
+        "queen",
+        "insect",
+        "ants",
+        "bees",
+        "termites",
+        "colony",
+        "scent",
+        "valheim",
+        "bugs"
+      ],
+      "worksheet": "queen-insect-colonies-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "leviathan-sea-turtles",
+      "href": "leviathan-sea-turtles.html",
+      "title": "The Leviathan – Giant Sea Turtles, Shells and Chitin",
+      "hook": "A living island you can mine in Valheim, the old sailor legends and the real giant turtles behind it, and the amazing armor made of bone, keratin and chitin.",
+      "date": "Dec 12, 2026",
+      "accent": "#13547A",
+      "thumb": "thumbs/leviathan-sea-turtles.svg",
+      "thumbAlt": "Giant sea turtle leviathan",
+      "category": "nature-animals",
+      "keywords": [
+        "leviathan",
+        "sea turtle",
+        "shell",
+        "chitin",
+        "keratin",
+        "valheim",
+        "ocean"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "why-does-time-exist",
+      "href": "why-does-time-exist.html",
+      "title": "Why Does Time Exist? – Clocks, Change and Asking the Right Question",
+      "hook": "A big question from Sam, how we measure time, why it only goes one way, and why asking the right question can be the smartest thing of all.",
+      "date": "Dec 10, 2026",
+      "accent": "#3B3FA0",
+      "thumb": "thumbs/why-does-time-exist.svg",
+      "thumbAlt": "Clocks and the mystery of time",
+      "category": "big-questions",
+      "keywords": [
+        "time",
+        "clocks",
+        "change",
+        "question",
+        "entropy"
+      ],
+      "worksheet": "why-does-time-exist-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "how-suction-works",
+      "href": "how-suction-works.html",
+      "title": "How Suction Works – Air Pressure and the Bathtub Bucket",
+      "hook": "Why a bucket in the bathtub is so hard to lift, why it goes “shlurp,” and the invisible push of the air that makes suction cups, straws and plungers work.",
+      "date": "Dec 10, 2026",
+      "accent": "#1B9CC4",
+      "thumb": "thumbs/how-suction-works.svg",
+      "thumbAlt": "A bucket in a bathtub showing suction",
+      "category": "everyday-science",
+      "keywords": [
+        "suction",
+        "air pressure",
+        "bucket",
+        "straw",
+        "plunger",
+        "bathtub"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "fader-fire-dragon",
+      "href": "fader-fire-dragon.html",
+      "title": "Fader – The Fire Dragon and the Science of Fire",
+      "hook": "A charred dragon with green fire in his bones, and the real science of how fire works, why flames change color, and how lava turns into rock.",
+      "date": "Dec 10, 2026",
+      "accent": "#D9531E",
+      "thumb": "thumbs/fader-fire-dragon.svg",
+      "thumbAlt": "Fader the fire dragon",
+      "category": "everyday-science",
+      "keywords": [
+        "fire",
+        "fader",
+        "dragon",
+        "flame",
+        "lava",
+        "valheim",
+        "combustion"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "kall-fimbulbringer",
+      "href": "kall-fimbulbringer.html",
+      "title": "Valheim's Final Boss – Kall Fimbulbringer and the Mighty Winter",
+      "hook": "A chained frost giant, a very old Viking story about winter, and the real science of why winter happens.",
+      "date": "Dec 8, 2026",
+      "accent": "#3E7CB1",
+      "thumb": "thumbs/kall-fimbulbringer.svg",
+      "thumbAlt": "Kall Fimbulbringer the frost giant",
+      "category": "everyday-science",
+      "keywords": [
+        "winter",
+        "kall",
+        "valheim",
+        "seasons",
+        "tilt",
+        "frost",
+        "cold"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "assault-bike-exercise",
+      "href": "assault-bike-exercise.html",
+      "title": "Exercise and the Assault Bike – Why Hard Work Makes You Stronger",
+      "hook": "Why the fan bike is so hard, and how hard work makes your body stronger.",
+      "date": "Dec 7, 2026",
+      "accent": "#E0653A",
+      "thumb": "thumbs/assault-bike-exercise.svg",
+      "thumbAlt": "Assault bike exercise",
+      "category": "nature-animals",
+      "keywords": [
+        "exercise",
+        "assault bike",
+        "muscle",
+        "body",
+        "stronger",
+        "oxygen"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "merchants-and-trade",
+      "href": "merchants-and-trade.html",
+      "title": "Merchants and Trade – Money, Prices and Profit",
+      "hook": "How money, prices, saving and profit work, with a little help from Hildir's shop in Valheim.",
+      "date": "Dec 6, 2026",
+      "accent": "#C9962B",
+      "thumb": "thumbs/merchants-and-trade.svg",
+      "thumbAlt": "Merchants and trade",
+      "category": "business-money",
+      "keywords": [
+        "merchant",
+        "trade",
+        "money",
+        "price",
+        "profit",
+        "saving",
+        "valheim",
+        "hildir"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "mirrors-and-light",
+      "href": "mirrors-and-light.html",
+      "title": "Mirrors and Light – How Reflections Work",
+      "hook": "How a mirror works, why a spoon turns you upside down, and how light bounces and bends.",
+      "date": "Dec 5, 2026",
+      "accent": "#7B4FD6",
+      "thumb": "thumbs/mirrors-and-light.svg",
+      "thumbAlt": "Mirrors and light reflections",
+      "category": "physics-space",
+      "keywords": [
+        "mirror",
+        "light",
+        "reflection",
+        "spoon",
+        "bounce",
+        "bend"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "metals",
+      "href": "metals.html",
+      "title": "Metals – From Ore to Everyday Things",
+      "hook": "From ore in the ground to the spoons, wires and coins in your house, and what makes a metal a metal.",
+      "date": "Dec 2, 2026",
+      "accent": "#D4551F",
+      "thumb": "thumbs/metals.svg",
+      "thumbAlt": "A smiling boy in a yellow hard hat and safety glasses holds four lumps of metal ore in front of a glowing mine tunnel",
+      "category": "everyday-science",
+      "keywords": [
+        "metal",
+        "ore",
+        "mine",
+        "copper",
+        "iron",
+        "wire",
+        "coin"
+      ],
+      "worksheet": "metals-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "wheel-and-axle",
+      "href": "wheel-and-axle.html",
+      "title": "Wheel and Axle – Why Rolling Beats Dragging",
+      "hook": "Why rolling beats dragging: from heavy books on pencils to a 5,000-year-old wheel.",
+      "date": "Nov 29, 2026",
+      "accent": "#3FA34D",
+      "thumb": "thumbs/wheel-and-axle.svg",
+      "thumbAlt": "Wheel and axle",
+      "category": "everyday-science",
+      "keywords": [
+        "wheel",
+        "axle",
+        "rolling",
+        "simple machine",
+        "friction"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "moon-phases",
+      "href": "moon-phases.html",
+      "title": "Why Does the Moon Change Shape?",
+      "hook": "The Moon is always the same round ball. Here's the sunny secret behind crescents, half moons and full moons.",
+      "date": "Oct 13, 2026",
+      "accent": "#2F4A8A",
+      "thumb": "",
+      "thumbAlt": "",
+      "thumbEmoji": "🌙",
+      "category": "physics-space",
+      "keywords": [
+        "moon",
+        "phases",
+        "crescent",
+        "full moon",
+        "sunlight",
+        "space"
+      ],
+      "worksheet": "",
+      "audioUrl": ""
+    }
+  ]
+}
