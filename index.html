@@ -1169,9 +1169,22 @@ const recentRealLessonIds = (lessons) =>
 const recentPoolIds = (lessons) =>
   [...new Set(recentRealLessonIds(lessons).concat(["starred-words", "wod-history", ADDED_ID]))];
 
+// --- Dec 23: Vin asked for Knowledge Trees links that open a specific practice screen ---
+const PENDING_SCREEN_KEY = "samquest_pending_screen";
+const takePendingScreen = (allowed) => {
+  try {
+    const s = sessionStorage.getItem(PENDING_SCREEN_KEY);
+    if (s && allowed.indexOf(s) >= 0) {
+      sessionStorage.removeItem(PENDING_SCREEN_KEY);
+      return s;
+    }
+  } catch (e) {}
+  return "home";
+};
+
 function ChineseApp({ onSwitchLang }) {
   const { lessons: LESSONS, tagMap: SENTENCE_TAG_TO_LESSONS, sentences: SENTENCES } = getVocab();
-  const [screen, setScreen] = useState("home");
+  const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "sentence", "swaponeword", "buildsentence", "listen", "wordlist", "car"]));
   useBackToMenu(screen, setScreen); // home | flashcards | sentence | clock | tone | wordlist
   useBackToMenu(screen, setScreen);
   const [slow, setSlow] = useState(() => loadLS("zh_slow", false));
@@ -1609,10 +1622,11 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
 // --- Dec 11: Vin asked to link Reading lessons alongside Chinese, English, and Math in the readings/index.html storybook style ---
 function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   const tabs = [
-    { id: "zh",   emoji: "🦊", label: "Chinese", color: C.fox },
-    { id: "read", emoji: "📖", label: "Reading", color: C.sky },
-    { id: "en",   emoji: "📘", label: "English", color: "#3B6FB8" },
-    { id: "math", emoji: "🔢", label: "Math",    color: "#7B4FD6" },
+    { id: "zh",    emoji: "🦊", label: "Chinese", color: C.fox },
+    { id: "read",  emoji: "📖", label: "Reading", color: C.sky },
+    { id: "en",    emoji: "📘", label: "English", color: "#3B6FB8" },
+    { id: "math",  emoji: "🔢", label: "Math",    color: "#7B4FD6" },
+    { id: "trees", emoji: "🌳", label: "Trees",   color: "#2E7D32" },
   ];
   if (showHome) {
     const cur = tabs.find((t) => t.id === lang) || tabs[0];
@@ -1630,7 +1644,7 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   return (
     <div style={{
       display: "grid",
-      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+      gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
       gap: 6,
       background: "rgba(255,255,255,0.72)",
       border: `3px solid ${C.line}`,
@@ -1652,7 +1666,7 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
               background: active ? t.color : "transparent",
               color: active ? "#fff" : C.muted,
               fontWeight: 800,
-              fontSize: 12,
+              fontSize: 11,
               fontFamily: "inherit",
               cursor: active ? "default" : "pointer",
               display: "flex",
@@ -1670,6 +1684,39 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
         );
       })}
     </div>
+  );
+}
+
+// --- Dec 23: Vin asked for a Knowledge Trees card on the hub ---
+function KnowledgeTreesCard() {
+  return (
+    <a
+      href="knowledge-trees/"
+      style={{
+        ...storyCard("#2E7D32"),
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 12,
+        padding: "14px 16px",
+        marginBottom: 14,
+        textDecoration: "none",
+        color: C.ink,
+      }}
+    >
+      <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span style={{ fontSize: 32 }}>🌳</span>
+        <span>
+          <span style={{ display: "block", fontWeight: 800, fontSize: 17 }}>Knowledge Trees</span>
+          <span style={{ display: "block", fontSize: 12, color: C.muted, marginTop: 2, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+            Trunk, branches, and curiosity leaves · this week's focus
+          </span>
+        </span>
+      </span>
+      <span style={{ background: "#2E7D32", color: "#fff", padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>
+        Open →
+      </span>
+    </a>
   );
 }
 
@@ -2134,6 +2181,7 @@ function Home({
   return (
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent={C.fox} />
+      <KnowledgeTreesCard />
 
       {/* ---- lessons picker: collapsed summary bar ---- */}
       <div
@@ -5334,7 +5382,7 @@ const speakEn = (text) => {
 function EnglishApp({ onSwitchLang }) {
   const { lists: LISTS, patterns: _pats } = getEnglish();
   const PATTERNS = (_pats || []).filter((p) => p && p.words && p.words.length);
-  const [screen, setScreen] = useState("home");
+  const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "quiz", "spelling", "car"]));
   const [focus, setFocusRaw] = useState(() => loadLS("en_focus", "all"));
   const [bigWords, setBigWordsRaw] = useState(() => !!loadLS("en_bigWords", false));
   const setFocus = (id) => { setFocusRaw(id); saveLS("en_focus", id); };
@@ -5536,6 +5584,7 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
   return (
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent="#3B6FB8" />
+      <KnowledgeTreesCard />
       {picker}
 
       {/* ---- Primary games ---- */}
@@ -6446,7 +6495,7 @@ const factsFromMissed = (missed) => {
 try { loadMathMissed(); } catch (e) {}
 
 function MathApp({ onSwitchLang }) {
-  const [screen, setScreen] = useState("home");
+  const [screen, setScreen] = useState(() => takePendingScreen(["weaknesses", "skip", "compare", "clock"]));
   useBackToMenu(screen, setScreen);
   const [sets, setSets] = useState(() => loadLS("math_sets", ["add10"]));
   const [missed, setMissed] = useState(() => new Set(loadMathMissed()));
@@ -6607,6 +6656,7 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0 }) {
   return (
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent="#7C5CE0" />
+      <KnowledgeTreesCard />
 
       {/* ---- Strengthen Weaknesses (G2) card — Dec 21 placement test ---- */}
       {/* --- Dec 23: Vin asked to drop the separate 5–9 home card; Make-10 lives in Strengthen Weaknesses --- */}
@@ -9007,30 +9057,78 @@ function ChipsApp({ onSwitchLang }) {
   );
 }
 
+const rememberPendingScreen = (screen) => {
+  try { sessionStorage.setItem(PENDING_SCREEN_KEY, screen); } catch (e) {}
+};
+const clearHash = () => {
+  try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+};
+// Returns a lang id, "redirect" after sending the browser elsewhere, or null.
+const langFromHash = (hash) => {
+  if (/^#math-?59$/i.test(hash)) {
+    saveLS("math_sets", [BIG59_ID]);
+    clearHash();
+    return "math";
+  }
+  if (/^#read(ing|ings)?$/i.test(hash)) {
+    window.location.replace("readings/");
+    return "redirect";
+  }
+  if (/^#(trees|knowledge-?trees)$/i.test(hash)) {
+    window.location.replace("knowledge-trees/");
+    return "redirect";
+  }
+  if (/^#chips?$/i.test(hash)) {
+    clearHash();
+    return "chips";
+  }
+  if (/^#chinese$/i.test(hash)) {
+    try { saveLS("lang", "zh"); } catch (e) {}
+    clearHash();
+    return "zh";
+  }
+  if (/^#(math|english|en)$/i.test(hash)) {
+    const lang = /^#math$/i.test(hash) ? "math" : "en";
+    clearHash();
+    return lang;
+  }
+  const zhScreens = {
+    "#swaponeword": "swaponeword",
+    "#saysentence": "sentence",
+    "#buildsentence": "buildsentence",
+    "#zhflash": "flashcards",
+    "#zhwords": "wordlist",
+    "#zhlisten": "listen",
+    "#zhcar": "car",
+  };
+  const enScreens = {
+    "#spelling": "spelling",
+    "#carspelling": "car",
+    "#enflash": "flashcards",
+    "#enquiz": "quiz",
+  };
+  const mathScreens = {
+    "#make10": "weaknesses",
+    "#weaknesses": "weaknesses",
+    "#skip": "skip",
+    "#compare": "compare",
+    "#mathclock": "clock",
+  };
+  const key = String(hash || "").toLowerCase();
+  // Keep the practice hash so Back from a Knowledge Trees link returns to the tree.
+  if (zhScreens[key]) { rememberPendingScreen(zhScreens[key]); return "zh"; }
+  if (enScreens[key]) { rememberPendingScreen(enScreens[key]); return "en"; }
+  if (mathScreens[key]) { rememberPendingScreen(mathScreens[key]); return "math"; }
+  return null;
+};
+
 function LanguageShell() {
   const [lang, setLang] = useState(() => {
-    // deep links: #math59, #reading, #chips, #chinese
+    // deep links: #math59, #reading, #chips, #chinese, #trees, plus practice screens
     try {
-      const hash = window.location.hash || "";
-      if (/^#math-?59$/i.test(hash)) {
-        saveLS("math_sets", [BIG59_ID]);
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        return "math";
-      }
-      // Explicit #reading only — never from a saved localStorage tab.
-      if (/^#read(ing|ings)?$/i.test(hash)) {
-        window.location.replace("readings/");
-        return "zh";
-      }
-      if (/^#chips?$/i.test(hash)) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        return "chips";
-      }
-      if (/^#chinese$/i.test(hash)) {
-        try { saveLS("lang", "zh"); } catch (e) {}
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        return "zh";
-      }
+      const fromHash = langFromHash(window.location.hash || "");
+      if (fromHash === "redirect") return "zh";
+      if (fromHash) return fromHash;
     } catch (e) {}
     // A saved "read" tab used to bounce the phone straight back to /readings/.
     // Always open the subject hub; Reading is a separate page, not a sticky tab.
@@ -9049,8 +9147,8 @@ function LanguageShell() {
   useEffect(() => {
     const onHash = () => {
       const hash = window.location.hash || "";
-      if (/^#read(ing|ings)?$/i.test(hash)) window.location.replace("readings/");
-      if (/^#chinese$/i.test(hash)) setLang("zh");
+      const fromHash = langFromHash(hash);
+      if (fromHash && fromHash !== "redirect") setLang(fromHash);
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -9058,6 +9156,7 @@ function LanguageShell() {
   const switchLang = (next) => {
     // Only leave the hub when the Reading tab is tapped. Do not save "read".
     if (next === "read") { window.location.href = "readings/"; return; }
+    if (next === "trees") { window.location.href = "knowledge-trees/"; return; }
     if (next === "zh" || next === "en" || next === "math" || next === "chips") { setLang(next); return; }
     setLang((cur) => (cur === "zh" ? "en" : cur === "en" ? "math" : "zh"));
   };
