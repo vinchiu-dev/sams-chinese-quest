@@ -1017,6 +1017,8 @@ const SYNC_KEYS = {
   // preferences that should follow the child between devices
   math_missed: [],
   math_sets: ["add10"], car_deck: "math", car_gap: 6, car_len: 12, pool: null,
+  // --- Dec 23: Make-10 & fact-family automaticity (Strengthen Weaknesses) ---
+  math_make10: { at: 0, fam: {} },
   soundOn: true, zh_slow: false, freezes: [],
 };
 
@@ -1129,6 +1131,13 @@ const mergeRemoteProgress = (remote) => {
   ["math_sets", "car_deck", "car_gap", "car_len", "soundOn", "zh_slow"].forEach((k) => {
     if (localStorage.getItem(LS_PREFIX + k) === null && remote[k] !== undefined) saveLS(k, remote[k]);
   });
+
+  // Make-10 automaticity: newest snapshot wins so a Fast rating on one device
+  // is not overwritten by a stale copy from another.
+  if (remote.math_make10 && typeof remote.math_make10 === "object") {
+    const mine = loadLS("math_make10", { at: 0, fam: {} }) || { at: 0, fam: {} };
+    if ((remote.math_make10.at || 0) > (mine.at || 0)) saveLS("math_make10", remote.math_make10);
+  }
 };
 
 // ---- Dec 11: Vin asked to unify the whole app with the readings/index.html storybook style ----
@@ -6486,8 +6495,7 @@ function MathApp({ onSwitchLang }) {
 
         {screen === "home" && (
           <MathHome sets={sets} toggleSet={toggleSet} count={facts.length}
-            missedCount={missedFacts.length} go={setScreen}
-            onlyBig59={(then) => { setSets([BIG59_ID]); if (then) setScreen(then); }} />
+            missedCount={missedFacts.length} go={setScreen} />
         )}
         {screen === "car" && (
           <React.Fragment><GameTitle>Car Mode</GameTitle>
@@ -6545,7 +6553,7 @@ function MathApp({ onSwitchLang }) {
 }
 
 // --- Dec 8: Vin asked to simplify Math home (collapsible sets drawer so games sit above the fold) ---
-function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
+function MathHome({ sets, toggleSet, count, go, missedCount = 0 }) {
   const [setsOpen, setSetsOpen] = useState(false);
   const primaryModes = [
     { id:"quick",   emoji:"⚡", name:"Quick Facts",   desc:"Vertical paper format",  color:"#7C5CE0" },
@@ -6569,28 +6577,8 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent="#7C5CE0" />
 
-      {/* ---- Quick-launch focus card (5–9 Add & Subtract) ---- */}
-      <div style={{ background:"linear-gradient(135deg,#FFF6CC 0%,#FFE0C2 100%)", border:"3px solid #E8703A",
-        borderRadius:22, padding:"12px 15px", marginBottom:14, boxShadow:STORY_SHADOW, display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap" }}>
-        <div>
-          <div style={{ fontSize:11, fontWeight:800, color:"#B4501F", textTransform:"uppercase", letterSpacing:0.8 }}>⭐ {BIG59_GROUP}</div>
-          <div style={{ fontWeight:800, fontSize:17, lineHeight:1.15 }}>🚀 5–9 Add &amp; Subtract</div>
-        </div>
-        {onlyBig59 && (
-          <div style={{ display:"flex", gap:6 }}>
-            <button onClick={() => onlyBig59("quick")}
-              style={{ ...chip, borderRadius:999, fontSize:12, padding:"6px 12px", background:"#7B4FD6", color:"#fff", borderColor:"#7B4FD6" }}>
-              ⚡ Play
-            </button>
-            <button onClick={() => onlyBig59("car")}
-              style={{ ...chip, borderRadius:999, fontSize:12, padding:"6px 12px", background:"#1E2433", color:"#fff", borderColor:"#1E2433" }}>
-              🚗 Car
-            </button>
-          </div>
-        )}
-      </div>
-
-            {/* ---- Strengthen Weaknesses (G2) card — Dec 21 placement test ---- */}
+      {/* ---- Strengthen Weaknesses (G2) card — Dec 21 placement test ---- */}
+      {/* --- Dec 23: Vin asked to drop the separate 5–9 home card; Make-10 lives in Strengthen Weaknesses --- */}
       <button onClick={() => go("weaknesses")}
         style={{ width:"100%", background:"linear-gradient(135deg,#EBF4FF 0%,#EFEAFF 100%)", color:C.ink, border:"3px solid #7C5CE0",
           borderRadius:22, padding:"13px 15px", marginBottom:14, boxShadow:STORY_SHADOW,
@@ -6598,7 +6586,7 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0, onlyBig59 }) {
         <div>
           <div style={{ fontSize:11, fontWeight:800, color:"#6843BD", textTransform:"uppercase", letterSpacing:0.8 }}>⭐ Dec 21 Grade 2 Power-Up</div>
           <div style={{ fontWeight:900, fontSize:17, lineHeight:1.15 }}>💪 Strengthen Weaknesses (G2)</div>
-          <div style={{ fontSize:12, color:C.muted, marginTop:2, fontFamily:"Georgia, 'Times New Roman', serif" }}>6 fun mini-games + Mixed Quest + Worksheets</div>
+          <div style={{ fontSize:12, color:C.muted, marginTop:2, fontFamily:"Georgia, 'Times New Roman', serif" }}>Make-10 cards + 6 mini-games + Mixed Quest</div>
         </div>
         <span style={{ display:"inline-block", background:"#7C5CE0", color:"#fff", borderRadius:999, padding:"7px 14px", fontSize:13, fontWeight:800, flexShrink:0 }}>
           Play →
@@ -7346,7 +7334,391 @@ function MathMissing({ facts, onHome, missed, toggleMissed, addMissed }) {
 // ============================================================
 //  STRENGTHEN WEAKNESSES (G2) — Dec 21 Placement Test Power-Up
 //  6 targeted mini-games + 10-question Mixed Weakness Quest
+//  + Make-10 & Fact-Family automaticity cards (Dec 23)
 // ============================================================
+
+// --- Dec 23: Vin asked for Make-10 cards so 5–9 facts become automatic ---
+const MAKE10_FAMILIES = [
+  { id: "doubles", title: "Doubles", hint: "5+5 … 9+9", emoji: "👯", facts: [[5, 5], [6, 6], [7, 7], [8, 8], [9, 9]] },
+  { id: "one", title: "One apart", hint: "5+6 … 8+9", emoji: "①", facts: [[5, 6], [6, 7], [7, 8], [8, 9]] },
+  { id: "two", title: "Two apart", hint: "5+7 … 7+9", emoji: "②", facts: [[5, 7], [6, 8], [7, 9]] },
+  { id: "three", title: "Three apart", hint: "5+8, 6+9", emoji: "③", facts: [[5, 8], [6, 9]] },
+  { id: "four", title: "Four apart", hint: "5+9", emoji: "④", facts: [[5, 9]] },
+];
+const MAKE10_PARTNERS = [[1, 9], [2, 8], [3, 7], [4, 6], [5, 5]];
+const MAKE10_ALL_FACTS = MAKE10_FAMILIES.reduce((acc, f) => acc.concat(f.facts), []);
+
+const loadMake10 = () => {
+  const raw = loadLS("math_make10", { at: 0, fam: {} });
+  if (!raw || typeof raw !== "object") return { at: 0, fam: {} };
+  return { at: raw.at || 0, fam: raw.fam && typeof raw.fam === "object" ? raw.fam : {} };
+};
+const saveMake10 = (data) => {
+  const next = { at: Date.now(), fam: (data && data.fam) || {} };
+  saveLS("math_make10", next);
+  bumpProgress();
+  return next;
+};
+const bumpMake10Fam = (famId, fast) => {
+  const data = loadMake10();
+  const prev = data.fam[famId] || { fast: 0, again: 0, recent: [] };
+  const recent = (Array.isArray(prev.recent) ? prev.recent : []).concat([fast ? 1 : 0]).slice(-10);
+  data.fam[famId] = {
+    fast: (prev.fast || 0) + (fast ? 1 : 0),
+    again: (prev.again || 0) + (fast ? 0 : 1),
+    recent,
+  };
+  return saveMake10(data);
+};
+const make10FamStats = (famId) => loadMake10().fam[famId] || { fast: 0, again: 0, recent: [] };
+const make10FamIsFast = (famId) => {
+  const s = make10FamStats(famId);
+  const r = Array.isArray(s.recent) ? s.recent : [];
+  if (r.length < 5) return false;
+  const hits = r.filter(Boolean).length;
+  return hits >= Math.ceil(r.length * 0.8) && (s.fast || 0) >= 5;
+};
+const make10FamBadge = (famId) => {
+  const s = make10FamStats(famId);
+  if (make10FamIsFast(famId)) return "⚡ Fast";
+  if ((s.fast || 0) + (s.again || 0) > 0) return "🔁 Practicing";
+  return "🌱 New";
+};
+const make10BiggerFirst = (a, b) => (a >= b ? [a, b] : [b, a]);
+const make10FamilyOf = (a, b) => {
+  const lo = Math.min(a, b), hi = Math.max(a, b);
+  const gap = hi - lo;
+  if (gap === 0) return "doubles";
+  if (gap === 1) return "one";
+  if (gap === 2) return "two";
+  if (gap === 3) return "three";
+  return "four";
+};
+const make10BridgeBack = (a, b) => {
+  const [big, small] = make10BiggerFirst(a, b);
+  const ans = big + small;
+  if (big === 5 && small === 5) {
+    return { ans, lines: ["5 needs 5 to make 10", "Partner of 10!"] };
+  }
+  if (big === small) {
+    return { ans, lines: ["👯 Double! " + big + " + " + small + " = " + ans] };
+  }
+  const need = 10 - big;
+  const rest = small - need;
+  return {
+    ans,
+    lines: [
+      big + " needs " + need + " to make 10",
+      small + " = " + need + " + " + rest,
+      "10 + " + rest + " = " + ans,
+    ],
+  };
+};
+const make10SubBack = (sum, sub) => {
+  const ans = sum - sub;
+  const lines = ["What goes with " + sub + " to make " + sum + "?"];
+  if (sum === sub * 2) {
+    lines.push("Doubles come easiest: " + ans + " + " + ans + " = " + sum);
+  }
+  if (sum <= 10) {
+    lines.push("Partner of 10: " + sub + " + " + ans + " = " + sum);
+  } else {
+    const toTen = sum - 10;
+    const rest = sub - toTen;
+    lines.push("Back through 10: take " + toTen + " to get to 10, then " + rest + " more → " + ans);
+  }
+  return { ans, lines };
+};
+
+function Make10Triangle({ top, left, right, hide, reveal }) {
+  const cell = (val, slot) => {
+    const covered = hide === slot && !reveal;
+    return (
+      <div style={{
+        width: 74, height: 74, borderRadius: 18,
+        border: covered ? "3px dashed #E8703A" : "3px solid #2F7DE1",
+        background: covered ? "#FFF5ED" : "#F4F9FF",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontSize: 32, fontWeight: 900, color: covered ? "#E8703A" : C.ink,
+        boxShadow: STORY_SHADOW,
+      }}>{covered ? "?" : val}</div>
+    );
+  };
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, margin: "8px 0 4px" }}>
+      {cell(top, "top")}
+      <svg width="168" height="28" viewBox="0 0 168 28" aria-hidden="true">
+        <line x1="84" y1="0" x2="28" y2="28" stroke="#C9C1B0" strokeWidth="3" />
+        <line x1="84" y1="0" x2="140" y2="28" stroke="#C9C1B0" strokeWidth="3" />
+      </svg>
+      <div style={{ display: "flex", gap: 36 }}>
+        {cell(left, "left")}
+        {cell(right, "right")}
+      </div>
+    </div>
+  );
+}
+
+function MathMake10({ onBack }) {
+  const [deck, setDeck] = useState(null); // partners | bridge | family
+  const [fam, setFam] = useState("all");
+  const [triMode, setTriMode] = useState("add"); // add | sub | mixed
+  const [cards, setCards] = useState([]);
+  const [i, setI] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [fastN, setFastN] = useState(0);
+  const [tick, setTick] = useState(0);
+
+  const familyFacts = (id) => {
+    if (id === "all") return MAKE10_ALL_FACTS;
+    const found = MAKE10_FAMILIES.find((f) => f.id === id);
+    return found ? found.facts : MAKE10_ALL_FACTS;
+  };
+
+  const buildPartners = () => wkShuffle(MAKE10_PARTNERS.map(([a, b]) => {
+    const shown = Math.random() < 0.5 ? a : b;
+    return { kind: "partners", a, b, shown, missing: 10 - shown, famId: "partners",
+      tag: "Partners of 10 · Warm-up", key: "math:bond:10:" + shown };
+  }));
+
+  const buildBridge = (famId) => wkShuffle(familyFacts(famId).map(([a, b]) => {
+    const [big, small] = make10BiggerFirst(a, b);
+    return { kind: "bridge", a: big, b: small, famId: make10FamilyOf(a, b),
+      tag: "Bridge through 10 · " + (MAKE10_FAMILIES.find((f) => f.id === make10FamilyOf(a, b)) || {}).title,
+      key: "math:+:" + big + ":" + small };
+  }));
+
+  const buildFamily = (famId, mode) => wkShuffle(familyFacts(famId).map(([a, b]) => {
+    const [big, small] = make10BiggerFirst(a, b);
+    const sum = big + small;
+    let hide = "top";
+    if (mode === "sub") hide = Math.random() < 0.5 ? "left" : "right";
+    else if (mode === "mixed") hide = wkPick(["top", "left", "right"]);
+    const left = big, right = small;
+    return { kind: "family", a: left, b: right, sum, hide, famId: make10FamilyOf(a, b),
+      tag: "Fact family · " + (MAKE10_FAMILIES.find((f) => f.id === make10FamilyOf(a, b)) || {}).title,
+      key: hide === "top" ? ("math:+:" + left + ":" + right)
+        : hide === "left" ? ("math:-:" + sum + ":" + right)
+        : ("math:-:" + sum + ":" + left) };
+  }));
+
+  const startDeck = (nextDeck, famId, mode) => {
+    const useFam = famId || fam;
+    const useMode = mode || triMode;
+    setDeck(nextDeck);
+    setFam(useFam);
+    setTriMode(useMode);
+    setI(0);
+    setFlipped(false);
+    setFastN(0);
+    if (nextDeck === "partners") setCards(buildPartners());
+    else if (nextDeck === "bridge") setCards(buildBridge(useFam));
+    else setCards(buildFamily(useFam, useMode));
+  };
+
+  const rate = (fast) => {
+    const card = cards[i];
+    if (!card) return;
+    bumpMake10Fam(card.famId, fast);
+    if (card.kind === "family" && card.hide !== "top") bumpMake10Fam("sub-" + card.famId, fast);
+    srsRecord(card.key, !!fast);
+    recordEffort();
+    if (fast) { setFastN((n) => n + 1); playCorrect(fastN); }
+    else playSoftMiss();
+    setTick((t) => t + 1);
+    setFlipped(false);
+    if (i + 1 < cards.length) setI(i + 1);
+    else {
+      setI(0);
+      if (deck === "partners") setCards(buildPartners());
+      else if (deck === "bridge") setCards(buildBridge(fam));
+      else setCards(buildFamily(fam, triMode));
+      setFastN(0);
+    }
+  };
+
+  const doublesFast = make10FamIsFast("doubles");
+  const partnersFast = make10FamIsFast("partners");
+
+  if (!deck) {
+    return (
+      <div>
+        <div style={{ background: "linear-gradient(135deg,#FFF6CC 0%,#FFE8D2 100%)", border: "3px solid #E8703A",
+          borderRadius: 22, padding: "16px 16px 15px", marginBottom: 14, boxShadow: STORY_SHADOW }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: "#B4501F", textTransform: "uppercase", letterSpacing: 0.8 }}>
+            Make-10 automaticity
+          </div>
+          <div style={{ fontWeight: 900, fontSize: 20, marginTop: 2 }}>🔟 Make-10 &amp; Fact Families</div>
+          <div style={{ fontSize: 13, color: C.muted, marginTop: 4, fontFamily: "Georgia, serif" }}>
+            Flip the card, say the answer, then tap Fast! or Practice again. Partners of 10 first, then bridge-through-10, then fact-family triangles.
+          </div>
+        </div>
+
+        {partnersFast && (
+          <div style={{ background: "#E3F6E6", border: "2px solid " + C.leaf, borderRadius: 14, padding: "10px 12px",
+            marginBottom: 12, fontWeight: 800, fontSize: 13, color: "#1E6B32" }}>
+            ⚡ Partners of 10 are getting fast — try Bridge-through-10 next!
+          </div>
+        )}
+        {doublesFast && (
+          <div style={{ background: "#EAF3FF", border: "2px solid #2F7DE1", borderRadius: 14, padding: "10px 12px",
+            marginBottom: 12, fontWeight: 800, fontSize: 13, color: "#1F5CB0" }}>
+            ⚡ Doubles are fast — ready for subtraction? Start with 10−5, 12−6, 14−7, 16−8, 18−9.
+          </div>
+        )}
+
+        <button onClick={() => startDeck("partners")}
+          style={{ ...storyCard("#E8703A"), width: "100%", textAlign: "left", padding: "14px 15px", marginBottom: 10,
+            fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: C.muted }}>{make10FamBadge("partners")}</div>
+          <div style={{ fontWeight: 900, fontSize: 17, marginTop: 2 }}>1️⃣ Partners of 10</div>
+          <div style={{ fontSize: 12.5, color: C.muted, marginTop: 3, fontFamily: "Georgia, serif" }}>
+            Warm-up · 5 cards · 8 + ? = 10
+          </div>
+        </button>
+
+        <button onClick={() => startDeck("bridge", fam === "partners" ? "all" : fam)}
+          style={{ ...storyCard("#7C5CE0"), width: "100%", textAlign: "left", padding: "14px 15px", marginBottom: 10,
+            fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
+          <div style={{ fontWeight: 900, fontSize: 17 }}>2️⃣ Bridge through 10</div>
+          <div style={{ fontSize: 12.5, color: C.muted, marginTop: 3, fontFamily: "Georgia, serif" }}>
+            15 facts · start from the bigger number · 8 + 5
+          </div>
+        </button>
+
+        <button onClick={() => startDeck("family", doublesFast ? "doubles" : fam, doublesFast ? "sub" : "add")}
+          style={{ ...storyCard("#2F7DE1"), width: "100%", textAlign: "left", padding: "14px 15px", marginBottom: 14,
+            fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
+          <div style={{ fontWeight: 900, fontSize: 17 }}>3️⃣ Fact-family triangles</div>
+          <div style={{ fontSize: 12.5, color: C.muted, marginTop: 3, fontFamily: "Georgia, serif" }}>
+            Cover one corner · addition or “what goes with…?”
+          </div>
+        </button>
+
+        <button onClick={onBack} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, width: "100%" }}>
+          ⬅ Back to Weaknesses Hub
+        </button>
+      </div>
+    );
+  }
+
+  const card = cards[i] || cards[0];
+  if (!card) return null;
+
+  const familyChips = (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 10 }}>
+      {MAKE10_FAMILIES.concat([{ id: "all", title: "All 15", emoji: "🔟" }]).map((f) => {
+        const on = fam === f.id;
+        const rec = f.id !== "all" && make10FamIsFast(f.id);
+        return (
+          <button key={f.id} onClick={() => startDeck(deck, f.id, triMode)}
+            style={{ ...chip, borderRadius: 999, background: on ? "#7B4FD6" : "#fff", color: on ? "#fff" : C.ink,
+              borderColor: on ? "#7B4FD6" : (rec ? C.leaf : C.line) }}>
+            {on ? "✓ " : ""}{f.emoji} {f.title}{f.id !== "all" ? " · " + make10FamBadge(f.id) : ""}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  let front = null, back = null, prompt = "Tap the card to flip";
+  if (card.kind === "partners") {
+    front = <div style={{ fontSize: 40, fontWeight: 900 }}>{card.shown} + ? = 10</div>;
+    back = (
+      <div>
+        <div style={{ fontSize: 64, fontWeight: 900, lineHeight: 1 }}>{card.missing}</div>
+        <div style={{ fontSize: 14, fontWeight: 700, color: C.muted, marginTop: 8 }}>
+          {card.shown} + {card.missing} = 10
+        </div>
+      </div>
+    );
+  } else if (card.kind === "bridge") {
+    const info = make10BridgeBack(card.a, card.b);
+    front = <div style={{ fontSize: 44, fontWeight: 900 }}>{card.a} + {card.b}</div>;
+    back = (
+      <div>
+        <div style={{ fontSize: 64, fontWeight: 900, lineHeight: 1 }}>{info.ans}</div>
+        <div style={{ marginTop: 10, fontSize: 14, fontWeight: 700, color: C.muted, lineHeight: 1.45 }}>
+          {info.lines.map((ln) => <div key={ln}>{ln}</div>)}
+        </div>
+      </div>
+    );
+  } else {
+    const hide = card.hide;
+    const missing = hide === "top" ? card.sum : hide === "left" ? card.a : card.b;
+    const shownAddend = hide === "left" ? card.b : card.a;
+    if (hide === "top") prompt = card.a + " + " + card.b + " = ?";
+    else prompt = "What goes with " + shownAddend + " to make " + card.sum + "?";
+    front = (
+      <div>
+        <Make10Triangle top={card.sum} left={card.a} right={card.b} hide={hide} reveal={false} />
+        <div style={{ fontSize: 16, fontWeight: 800, marginTop: 8 }}>{prompt}</div>
+      </div>
+    );
+    const subInfo = hide === "top" ? null : make10SubBack(card.sum, shownAddend);
+    const addInfo = hide === "top" ? make10BridgeBack(card.a, card.b) : null;
+    back = (
+      <div>
+        <Make10Triangle top={card.sum} left={card.a} right={card.b} hide={hide} reveal={true} />
+        <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1, marginTop: 6 }}>{missing}</div>
+        <div style={{ marginTop: 8, fontSize: 14, fontWeight: 700, color: C.muted, lineHeight: 1.45 }}>
+          {(hide === "top" ? addInfo.lines : subInfo.lines).map((ln) => <div key={ln}>{ln}</div>)}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {deck !== "partners" && familyChips}
+      {deck === "family" && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 10 }}>
+          {[["add", "➕ Addition"], ["sub", "➖ Subtraction"], ["mixed", "🔀 Mixed"]].map(([id, label]) => {
+            const on = triMode === id;
+            return (
+              <button key={id} onClick={() => startDeck("family", fam, id)}
+                style={{ ...chip, borderRadius: 999, background: on ? "#2F7DE1" : "#fff", color: on ? "#fff" : C.ink,
+                  borderColor: on ? "#2F7DE1" : C.line }}>
+                {on ? "✓ " : ""}{label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {deck === "family" && triMode !== "add" && fam !== "all" && make10FamIsFast(fam) && !make10FamIsFast("sub-" + fam) && (
+        <div style={{ background: "#EAF3FF", border: "2px solid #2F7DE1", borderRadius: 14, padding: "8px 12px",
+          marginBottom: 10, fontWeight: 800, fontSize: 13, color: "#1F5CB0" }}>
+          This family is fast at adding — subtraction is a good next step.
+        </div>
+      )}
+
+      <Progress value={i} total={cards.length} label={"⚡ " + fastN + " fast · " + (tick >= 0 ? make10FamBadge(card.famId) : "")} />
+
+      <div onClick={() => setFlipped((f) => !f)}
+        style={{ position: "relative", background: "#fff", borderRadius: 28, padding: "36px 16px 28px", margin: "14px 0",
+          minHeight: 240, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center",
+          border: "4px solid #E8703A", boxShadow: "0 10px 0 rgba(232,112,58,0.28)", cursor: "pointer", textAlign: "center" }}>
+        <TopicTag text={card.tag} />
+        {!flipped ? front : back}
+        <div style={{ marginTop: 12, fontSize: 12, fontWeight: 700, color: "#a9a2bb" }}>
+          {flipped ? "Tap to see the question again" : "Tap the card to flip"}
+        </div>
+      </div>
+
+      {flipped && (
+        <div style={{ display: "flex", gap: 12 }}>
+          <button onClick={() => rate(false)} style={{ ...bigBtn, background: "#E6EAF2", color: C.ink, flex: 1 }}>🔁 Practice again</button>
+          <button onClick={() => rate(true)} style={{ ...bigBtn, background: C.leaf, flex: 1 }}>⚡ Fast!</button>
+        </div>
+      )}
+      <button onClick={() => { setDeck(null); setFlipped(false); }}
+        style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, marginTop: 12, width: "100%" }}>
+        ⬅ Back to Make-10 decks
+      </button>
+    </div>
+  );
+}
+
 const WK_MODES = [
   { id: "balance",   emoji: "⚖️", name: "Balance the Sign",    desc: "+ or − to match both sides",  color: "#7C5CE0" },
   { id: "countdown", emoji: "🚀", name: "Countdown & Back",    desc: "Count down & hop backwards",  color: "#E8703A" },
@@ -7710,7 +8082,11 @@ function MathWeaknesses({ onHome }) {
     setDone(0);
     setPicked(null);
     setFinished(false);
-    if (m === "mixed") {
+    if (m === "make10") {
+      setQueue([]);
+      setIdx(0);
+      setQ(null);
+    } else if (m === "mixed") {
       const kinds = wkShuffle(["balance", "countdown", "place", "story", "tallyclk", "pattern", "balance", "countdown", "place", "story"]);
       setQueue(kinds);
       setIdx(0);
@@ -7754,6 +8130,10 @@ function MathWeaknesses({ onHome }) {
     recordEffort();
   };
 
+  if (mode === "make10") {
+    return <MathMake10 onBack={() => setMode(null)} />;
+  }
+
   if (!mode) {
     return (
       <div>
@@ -7771,6 +8151,20 @@ function MathWeaknesses({ onHome }) {
             🚀 Start 10-Question Quest →
           </button>
         </div>
+
+        <button onClick={() => startMode("make10")}
+          style={{ width: "100%", background: "linear-gradient(135deg,#FFF6CC 0%,#FFE8D2 100%)", color: C.ink, border: "3px solid #E8703A",
+            borderRadius: 22, padding: "13px 15px", marginBottom: 14, boxShadow: STORY_SHADOW,
+            display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, textAlign: "left", fontFamily: "inherit", cursor: "pointer" }}>
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#B4501F", textTransform: "uppercase", letterSpacing: 0.8 }}>Automaticity cards</div>
+            <div style={{ fontWeight: 900, fontSize: 17, lineHeight: 1.15 }}>🔟 Make-10 &amp; Fact Families</div>
+            <div style={{ fontSize: 12, color: C.muted, marginTop: 2, fontFamily: "Georgia, serif" }}>Partners of 10 · Bridge through 10 · Triangle families</div>
+          </div>
+          <span style={{ display: "inline-block", background: "#E8703A", color: "#fff", borderRadius: 999, padding: "7px 14px", fontSize: 13, fontWeight: 800, flexShrink: 0 }}>
+            Flip →
+          </span>
+        </button>
 
         <div style={{ fontSize: 12, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 8 }}>
           Or pick 1 skill to power up:
