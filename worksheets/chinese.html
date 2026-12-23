@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sam's Chinese Printable Worksheets</title>
+<style>
+  @page { size: letter portrait; margin: 0.38in 0.42in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #FFEFE0;
+    color: #1E2433;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.28;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #1E2433; color: #fff;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(30,36,51,0.18);
+  }
+  .topbar h1 { margin: 0; font-size: 16px; font-weight: 800; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 999px; padding: 9px 14px;
+    font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
+    font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-print { background: #FFD23F; color: #1E2433; }
+  .btn-key { background: #36405A; color: #fff; }
+  .btn-key.on { background: #3FA34D; color: #fff; }
+  .btn-back { background: #36405A; color: #fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 14px 40px; }
+  .lead {
+    background: #fff; border: 3px solid #E6E1D6; border-radius: 18px;
+    padding: 14px 16px; margin-bottom: 14px;
+  }
+  .lead h2 { margin: 0 0 6px; font-size: 22px; }
+  .lead p { margin: 0; color: #5B6275; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border: 3px solid #E6E1D6; border-top: 7px solid #E8703A;
+    border-radius: 16px; padding: 12px 13px;
+  }
+  .card.recent { border-top-color: #3FA34D; background: #F7FFF8; }
+  .card .kicker { font-size: 11px; font-weight: 800; color: #E8703A; text-transform: uppercase; letter-spacing: 0.6px; }
+  .card.recent .kicker { color: #2F7A3A; }
+  .card h3 { margin: 4px 0 2px; font-size: 16px; }
+  .card .sub { font-size: 12px; color: #5B6275; }
+  .status { text-align: center; padding: 40px 12px; font-weight: 800; }
+  .sheet {
+    width: 7.66in;
+    margin: 16px auto 28px;
+    background: #fff;
+    border: 2px solid #1E2433;
+    padding: 8px 10px 6px;
+  }
+  .sheet-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+    border-bottom: 2.5px solid #1E2433; padding-bottom: 4px; margin-bottom: 5px;
+  }
+  .sheet-title { font-size: 16.5px; font-weight: 900; margin: 0; }
+  .sheet-sub { font-size: 10.5px; color: #1E2433; margin-top: 1px; font-weight: 700; }
+  .meta { font-size: 11.5px; font-weight: 800; text-align: right; white-space: nowrap; }
+  .meta span {
+    display: inline-block; border-bottom: 1.6px solid #1E2433;
+    min-width: 78px; margin-left: 3px; height: 14px;
+  }
+  .sec {
+    border: 1.6px solid #1E2433; border-radius: 7px;
+    padding: 4px 7px 4px; margin-bottom: 5px; background: #fff;
+  }
+  .sec.shade { background: #F3F3F3; }
+  .sec-title {
+    font-size: 12px; font-weight: 900; margin: 0 0 3px;
+    display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+  }
+  .hint { font-size: 10px; font-weight: 700; color: #1E2433; }
+  .q { margin: 0 0 3px; }
+  .q:last-child { margin-bottom: 0; }
+  .prompt { font-size: 12px; font-weight: 800; }
+  .choices { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 1px; }
+  .choice {
+    border: 1.5px solid #1E2433; border-radius: 999px;
+    padding: 1px 8px 1px 6px; font-size: 12.5px; font-weight: 800;
+    background: #fff; min-width: 0;
+  }
+  .choice .han { font-weight: 700; margin-left: 3px; }
+  .choice.correct-on { outline: 2.5px solid #1E2433; background: #E8E8E8; }
+  .sent-choice {
+    display: block; border: 1.4px solid #1E2433; border-radius: 6px;
+    padding: 2px 6px; margin-top: 2px; background: #fff;
+  }
+  .sent-choice .py { font-size: 12.5px; font-weight: 800; }
+  .sent-choice .hz { font-size: 11.5px; font-weight: 700; }
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; }
+  .match-item {
+    border: 1.4px solid #1E2433; border-radius: 6px;
+    padding: 3px 6px; background: #fff;
+  }
+  .match-item .py { font-size: 12.5px; font-weight: 900; }
+  .match-item .hz { font-size: 11.5px; }
+  .blank-line { font-size: 12.5px; font-weight: 800; margin-top: 1px; }
+  .blank {
+    display: inline-block; min-width: 78px; border-bottom: 2px solid #1E2433;
+    height: 14px; vertical-align: baseline;
+  }
+  .bank {
+    display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 3px;
+  }
+  .bank span {
+    border: 1.4px dashed #1E2433; border-radius: 999px;
+    padding: 0 7px; font-size: 12px; font-weight: 800; background: #fff;
+  }
+  .bonus-row { font-size: 12px; font-weight: 800; margin: 2px 0; }
+  .foot {
+    display: flex; justify-content: space-between; gap: 8px;
+    font-size: 10.5px; font-weight: 800; margin-top: 1px;
+  }
+  .keybox {
+    display: none;
+    width: 7.66in; margin: 0 auto 28px; background: #fff;
+    border: 2px solid #1E2433; padding: 10px 12px;
+  }
+  body.show-key .keybox { display: block; }
+  body.show-key .choice.correct, body.show-key .sent-choice.correct {
+    outline: 2.5px solid #1E2433; background: #E8E8E8;
+  }
+  .keybox h2 { margin: 0 0 6px; font-size: 16px; }
+  .keybox ol { margin: 0; padding-left: 20px; }
+  .keybox li { margin-bottom: 3px; font-size: 12.5px; font-weight: 700; }
+  .err { color: #9B1C1C; font-weight: 800; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .sheet, .keybox { width: 100%; min-height: 0; }
+  }
+  @media print {
+    body { background: #fff; }
+    .topbar, .no-print, .wrap.picker { display: none !important; }
+    .sheet, .keybox {
+      width: auto; min-height: 0; margin: 0; padding: 0;
+      border: none;
+    }
+    .sheet { page-break-after: always; }
+    .sec { break-inside: avoid; page-break-inside: avoid; }
+    .sheet-title { font-size: 15.5px; }
+    .prompt, .choice, .sent-choice .py, .match-item .py, .blank-line { font-size: 12px; }
+    .sent-choice .hz, .match-item .hz, .choice .han { font-size: 11px; }
+    body:not(.print-key) .keybox { display: none !important; }
+    body.print-key .keybox { display: block !important; page-break-before: always; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar no-print">
+  <h1 id="barTitle">🖨️ Sam's Chinese Worksheets</h1>
+  <div class="topbar-actions" id="barActions">
+    <a class="btn btn-back" href="../index.html">← Back to app</a>
+  </div>
+</div>
+<div id="app" class="wrap picker"><div class="status">Loading lessons…</div></div>
+
+<script>
+(function () {
+  const SKIP = { "words-we-added": true, "starred-words": true, "wod-history": true, "my-words": true };
+  const RECENT_N = 8;
+
+  const hash32 = (str) => {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+    return h >>> 0;
+  };
+  const mulberry32 = (a) => () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const shuffle = (arr, rnd) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const pickN = (arr, n, rnd) => shuffle(arr, rnd).slice(0, Math.min(n, arr.length));
+  const uniqBy = (arr, keyFn) => {
+    const seen = new Set();
+    return arr.filter((x) => {
+      const k = keyFn(x);
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  };
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const cleanPy = (s) => String(s || "").replace(/[。！？!?.,，、]/g, "").trim();
+  const lowerPy = (s) => cleanPy(s).toLowerCase();
+
+  function videoLessons(vocab) {
+    return (vocab.lessons || []).filter((l) => l && l.id && !SKIP[l.id] && (l.words || []).length);
+  }
+
+  function newestOwner(tag, tagMap, indexOf) {
+    const ids = (tagMap && tagMap[tag]) || [];
+    let best = null, bestI = -1;
+    ids.forEach((id) => {
+      const i = indexOf[id];
+      if (i != null && i > bestI) { bestI = i; best = id; }
+    });
+    return best;
+  }
+
+  function lessonSentences(lesson, vocab, indexOf) {
+    const owned = (vocab.sentences || []).filter((s) => newestOwner(s.tag, vocab.tagMap, indexOf) === lesson.id);
+    const mention = (vocab.sentences || []).filter((s) =>
+      (lesson.words || []).some((w) => w.hanzi && w.hanzi.length >= 2 && (s.hanzi || "").indexOf(w.hanzi) !== -1)
+    );
+    const phrases = [];
+    (lesson.words || []).forEach((w) => {
+      (w.phrases || []).forEach((p) => {
+        if (p && p.en && p.pinyin) phrases.push({ en: p.en, pinyin: p.pinyin, hanzi: p.hanzi || "", tag: "phrase" });
+      });
+    });
+    const all = uniqBy(owned.concat(phrases).concat(mention), (s) => lowerPy(s.pinyin) + "|" + (s.en || "").toLowerCase());
+    all.owned = owned;
+    all.phrases = phrases;
+    return all;
+  }
+
+  function earlierWords(lessons, lessonIndex) {
+    const out = [];
+    for (let i = 0; i < lessonIndex; i++) {
+      (lessons[i].words || []).forEach((w) => {
+        if (w && w.pinyin && w.en) out.push(Object.assign({ from: lessons[i].title, fromId: lessons[i].id }, w));
+      });
+    }
+    return uniqBy(out, (w) => lowerPy(w.pinyin));
+  }
+
+  function distractorWords(correct, pool, n, rnd) {
+    const others = pool.filter((w) => lowerPy(w.pinyin) !== lowerPy(correct.pinyin) && (w.en || "") !== (correct.en || ""));
+    return pickN(others, n, rnd);
+  }
+
+  const PY_CHAR = "A-Za-züÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛ'";
+  function findBlank(sentence, words) {
+    const py = sentence.pinyin || "";
+    const hz = sentence.hanzi || "";
+    const ranked = words.slice().sort((a, b) => (b.pinyin || "").length - (a.pinyin || "").length);
+    for (const w of ranked) {
+      const token = cleanPy(w.pinyin);
+      if (!token) continue;
+      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp("(^|[^" + PY_CHAR + "])(" + escaped + ")(?=$|[^" + PY_CHAR + "])", "i");
+      if (re.test(py)) {
+        const pyBlank = py.replace(re, "$1______");
+        let hzBlank = "";
+        if (w.hanzi && hz.indexOf(w.hanzi) !== -1) hzBlank = hz.replace(w.hanzi, "______");
+        return { word: w, pyBlank, hzBlank };
+      }
+    }
+    return null;
+  }
+
+  function buildWorksheet(vocab, lessonId) {
+    const lessons = videoLessons(vocab);
+    const indexOf = {};
+    (vocab.lessons || []).forEach((l, i) => { indexOf[l.id] = i; });
+    const lessonIndex = lessons.findIndex((l) => l.id === lessonId);
+    if (lessonIndex < 0) return null;
+    const lesson = lessons[lessonIndex];
+    const rnd = mulberry32(hash32("zh-ws|" + lesson.id + "|v1"));
+    const recent = lessonIndex >= lessons.length - RECENT_N;
+    const words = uniqBy((lesson.words || []).filter((w) => w.pinyin && w.en), (w) => lowerPy(w.pinyin));
+    const oldWords = earlierWords(lessons, lessonIndex);
+    const nearby = uniqBy(words.concat(oldWords.slice(-18)).concat(lessons.slice(Math.max(0, lessonIndex - 3), lessonIndex).flatMap((l) => l.words || [])), (w) => lowerPy(w.pinyin));
+    const sentences = lessonSentences(lesson, vocab, indexOf);
+    const spiral = pickN(oldWords, Math.min(2, oldWords.length), rnd);
+
+    const circleWordN = 3;
+    const circleSentN = 2;
+    const matchN = Math.min(4, Math.max(3, words.length >= 4 ? 4 : words.length + Math.min(2, spiral.length)));
+    const fillN = 2;
+
+    const circleWords = pickN(words, Math.min(circleWordN, words.length), rnd).map((w) => {
+      const choices = shuffle([w].concat(distractorWords(w, nearby.length >= 3 ? nearby : words.concat(oldWords), 2, rnd)), rnd);
+      while (choices.length < 3 && oldWords.length) {
+        const extra = oldWords[Math.floor(rnd() * oldWords.length)];
+        if (!choices.some((c) => lowerPy(c.pinyin) === lowerPy(extra.pinyin))) choices.push(extra);
+        else break;
+      }
+      return { prompt: w.en, emoji: w.emoji || "", answer: w, choices: choices.slice(0, 3) };
+    });
+
+    const longEnough = (s) => s.en && s.pinyin && cleanPy(s.pinyin).split(/\s+/).length >= 3;
+    const ownedLong = (sentences.owned || []).filter(longEnough);
+    const sentPoolLong = sentences.filter(longEnough);
+    const sentPool = ownedLong.length >= 2 ? ownedLong : (sentPoolLong.length >= 2 ? sentPoolLong : sentences.filter((s) => s.en && s.pinyin));
+    const circleSents = pickN(sentPool, Math.min(circleSentN, sentPool.length), rnd).map((s) => {
+      const others = sentPool.filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin));
+      let choices = shuffle([s].concat(pickN(others, 2, rnd)), rnd);
+      if (choices.length < 3) {
+        const extraPool = sentences.filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin));
+        choices = shuffle([s].concat(pickN(extraPool, 2, rnd)), rnd);
+      }
+      if (choices.length < 3) {
+        const extraPool = (vocab.sentences || []).filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin));
+        choices = shuffle([s].concat(pickN(extraPool, 2, rnd)), rnd);
+      }
+      return { prompt: s.en, answer: s, choices: choices.slice(0, 3) };
+    });
+
+    const matchLeftPool = words.length >= 3 ? words : words.concat(spiral);
+    const matchLeft = pickN(matchLeftPool, Math.min(matchN, matchLeftPool.length), rnd);
+    const matchRight = shuffle(matchLeft, rnd);
+
+    const fillItems = [];
+    const fillPreferredAll = uniqBy((sentences.owned || []).concat(sentences.phrases || []).concat(sentPool), (s) => lowerPy(s.pinyin));
+    const fillPreferredLong = fillPreferredAll.filter((s) => cleanPy(s.pinyin).split(/\s+/).length >= 3);
+    const fillSources = shuffle(fillPreferredLong.length >= 2 ? fillPreferredLong : fillPreferredAll, rnd);
+    for (const s of fillSources) {
+      if (fillItems.length >= fillN) break;
+      const blank = findBlank(s, words) || findBlank(s, spiral);
+      if (!blank) continue;
+      const bankWords = shuffle(uniqBy([blank.word].concat(distractorWords(blank.word, nearby.concat(words), 6, rnd)), (w) => lowerPy(w.pinyin)), rnd).slice(0, 4);
+      fillItems.push({ sentence: s, blank, bank: bankWords });
+    }
+    if (fillItems.length < fillN) {
+      words.forEach((w) => {
+        if (fillItems.length >= fillN) return;
+        const phrase = (w.phrases || []).find((p) => p.pinyin && findBlank(p, [w]));
+        if (!phrase) return;
+        const blank = findBlank(phrase, [w]);
+        if (!blank) return;
+        if (fillItems.some((f) => lowerPy(f.sentence.pinyin) === lowerPy(phrase.pinyin))) return;
+        const bankWords = shuffle(uniqBy([w].concat(distractorWords(w, nearby.concat(words), 6, rnd)), (x) => lowerPy(x.pinyin)), rnd).slice(0, 4);
+        fillItems.push({ sentence: phrase, blank, bank: bankWords });
+      });
+    }
+
+    const bonus = spiral.map((w) => {
+      const choices = shuffle([w].concat(distractorWords(w, oldWords.concat(words), 2, rnd)), rnd).slice(0, 3);
+      return { prompt: w.en, from: w.from, answer: w, choices };
+    });
+
+    return {
+      lesson, lessonIndex, total: lessons.length, recent,
+      circleWords, circleSents, matchLeft, matchRight, fillItems, bonus,
+    };
+  }
+
+  function choiceHtml(w, correctPy, showHan) {
+    const ok = lowerPy(w.pinyin) === lowerPy(correctPy);
+    return `<span class="choice${ok ? " correct" : ""}">${esc(cleanPy(w.pinyin))}${showHan && w.hanzi ? ` <span class="han">${esc(w.hanzi)}</span>` : ""}</span>`;
+  }
+
+  function renderSheet(ws) {
+    const L = ws.lesson;
+    const num = ws.lessonIndex + 1;
+    let html = `<section class="sheet" id="sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title">🦊 ${esc(L.title)}</h2>
+          <div class="sheet-sub">Chinese worksheet ${num} of ${ws.total}${L.subtitle ? " · " + esc(L.subtitle) : ""} · pinyin + characters</div>
+        </div>
+        <div class="meta">Name: <span></span><br/>Date: <span></span></div>
+      </div>`;
+
+    html += `<div class="sec"><div class="sec-title"><span>A. Circle the correct word</span><span class="hint">Read the English. Circle one.</span></div>`;
+    if (!ws.circleWords.length) html += `<div class="prompt">No words in this lesson yet.</div>`;
+    ws.circleWords.forEach((q, i) => {
+      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(q.emoji)} ${esc(q.prompt)}</div><div class="choices">${q.choices.map((c) => choiceHtml(c, q.answer.pinyin, true)).join("")}</div></div>`;
+    });
+    html += `</div>`;
+
+    html += `<div class="sec shade"><div class="sec-title"><span>B. Circle the correct sentence</span><span class="hint">Which Chinese sentence matches?</span></div>`;
+    if (!ws.circleSents.length) html += `<div class="prompt">Try the phrases in section D.</div>`;
+    ws.circleSents.forEach((q, i) => {
+      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(q.prompt)}</div>`;
+      q.choices.forEach((c) => {
+        const ok = lowerPy(c.pinyin) === lowerPy(q.answer.pinyin);
+        html += `<div class="sent-choice${ok ? " correct" : ""}"><span class="py">${esc(c.pinyin)}</span>${c.hanzi ? ` <span class="hz">${esc(c.hanzi)}</span>` : ""}</div>`;
+      });
+      html += `</div>`;
+    });
+    html += `</div>`;
+
+    html += `<div class="sec"><div class="sec-title"><span>C. Match it</span><span class="hint">Draw a line to the English meaning.</span></div><div class="match"><div>`;
+    ws.matchLeft.forEach((w, i) => {
+      html += `<div class="match-item"><span class="py">${i + 1}. ${esc(w.emoji || "")} ${esc(cleanPy(w.pinyin))}</span>${w.hanzi ? ` <span class="hz">${esc(w.hanzi)}</span>` : ""}</div>`;
+    });
+    html += `</div><div>`;
+    ws.matchRight.forEach((w, i) => {
+      html += `<div class="match-item"><div class="py">${String.fromCharCode(65 + i)}. ${esc(w.en)}</div></div>`;
+    });
+    html += `</div></div></div>`;
+
+    html += `<div class="sec shade"><div class="sec-title"><span>D. Fill in the blank · Swap one word</span><span class="hint">Use the word bank. Write the pinyin.</span></div>`;
+    if (!ws.fillItems.length) html += `<div class="prompt">Write the pinyin for two lesson words on the back if you want extra practice.</div>`;
+    ws.fillItems.forEach((item, i) => {
+      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(item.sentence.en)}</div>
+        <div class="bank">${item.bank.map((w) => `<span>${esc(cleanPy(w.pinyin))}</span>`).join("")}</div>
+        <div class="blank-line">${esc(item.blank.pyBlank)}</div>
+        ${item.blank.hzBlank ? `<div class="blank-line">${esc(item.blank.hzBlank)}</div>` : ""}
+      </div>`;
+    });
+    html += `</div>`;
+
+    html += `<div class="sec"><div class="sec-title"><span>E. Bonus Review · earlier words</span><span class="hint">Keep old words fresh!</span></div>`;
+    if (!ws.bonus.length) html += `<div class="bonus-row">This is one of the first lessons — you're building the foundation. 🌟</div>`;
+    ws.bonus.forEach((q, i) => {
+      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(q.prompt)} <span class="hint">(${esc(q.from)})</span></div><div class="choices">${q.choices.map((c) => choiceHtml(c, q.answer.pinyin, true)).join("")}</div></div>`;
+    });
+    html += `</div>`;
+
+    html += `<div class="foot"><span>Every circle and line is useful practice. Great work, Sam!</span><span>Daddy School · Chinese</span></div></section>`;
+
+    html += `<section class="keybox" id="keybox"><h2>Answer key · ${esc(L.title)}</h2><ol>`;
+    ws.circleWords.forEach((q, i) => html += `<li>A${i + 1}. ${esc(cleanPy(q.answer.pinyin))} ${esc(q.answer.hanzi || "")} = ${esc(q.prompt)}</li>`);
+    ws.circleSents.forEach((q, i) => html += `<li>B${i + 1}. ${esc(q.answer.pinyin)}</li>`);
+    ws.matchLeft.forEach((w, i) => {
+      const letter = String.fromCharCode(65 + ws.matchRight.findIndex((x) => lowerPy(x.pinyin) === lowerPy(w.pinyin)));
+      html += `<li>C${i + 1}. ${esc(cleanPy(w.pinyin))} → ${letter}. ${esc(w.en)}</li>`;
+    });
+    ws.fillItems.forEach((item, i) => html += `<li>D${i + 1}. ${esc(cleanPy(item.blank.word.pinyin))} ${esc(item.blank.word.hanzi || "")}</li>`);
+    ws.bonus.forEach((q, i) => html += `<li>E${i + 1}. ${esc(cleanPy(q.answer.pinyin))} ${esc(q.answer.hanzi || "")} = ${esc(q.prompt)}</li>`);
+    html += `</ol></section>`;
+    return html;
+  }
+
+  function renderPicker(vocab) {
+    const lessons = videoLessons(vocab);
+    const recentIds = new Set(lessons.slice(-RECENT_N).map((l) => l.id));
+    const newestFirst = lessons.slice().reverse();
+    let html = `<div class="lead no-print"><h2>Printable Chinese worksheets</h2>
+      <p>One page per video lesson. Newest lessons are at the top. Each sheet has circle-the-word, circle-the-sentence, matching, fill-in-the-blank, and a bonus review of earlier words. Print on US Letter.</p></div><div class="grid">`;
+    newestFirst.forEach((l) => {
+      const n = lessons.findIndex((x) => x.id === l.id) + 1;
+      const recent = recentIds.has(l.id);
+      html += `<a class="card${recent ? " recent" : ""}" href="#${encodeURIComponent(l.id)}">
+        <div class="kicker">${recent ? "Recent lesson" : "Lesson " + n} · ${(l.words || []).length} words</div>
+        <h3>${esc(l.title)}</h3>
+        <div class="sub">${esc(l.subtitle || "Open worksheet →")}</div>
+      </a>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  function setBar(mode, lesson) {
+    const title = document.getElementById("barTitle");
+    const actions = document.getElementById("barActions");
+    if (mode === "picker") {
+      title.textContent = "🖨️ Sam's Chinese Worksheets";
+      actions.innerHTML = `<a class="btn btn-back" href="../index.html">← Back to app</a>`;
+      return;
+    }
+    title.textContent = "🖨️ " + lesson.title;
+    actions.innerHTML = `
+      <a class="btn btn-back" href="chinese.html">← All lessons</a>
+      <button class="btn btn-key" id="keyBtn" type="button">Show answer key</button>
+      <button class="btn btn-print" id="printBtn" type="button">🖨️ Print</button>`;
+    const keyBtn = document.getElementById("keyBtn");
+    keyBtn.onclick = () => {
+      const on = document.body.classList.toggle("show-key");
+      keyBtn.classList.toggle("on", on);
+      keyBtn.textContent = on ? "Hide answer key" : "Show answer key";
+    };
+    document.getElementById("printBtn").onclick = () => {
+      const withKey = document.body.classList.contains("show-key");
+      document.body.classList.toggle("print-key", withKey);
+      window.print();
+      setTimeout(() => document.body.classList.remove("print-key"), 300);
+    };
+  }
+
+  async function boot() {
+    const app = document.getElementById("app");
+    try {
+      const res = await fetch("../vocab.json?t=" + Date.now());
+      if (!res.ok) throw new Error("Could not load vocab.json");
+      const vocab = await res.json();
+      window.__ZH_WS_VOCAB__ = vocab;
+      window.__ZH_WS_BUILD__ = (id) => buildWorksheet(vocab, id);
+      const hash = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (!hash) {
+        document.body.classList.remove("show-key", "print-key");
+        app.className = "wrap picker";
+        app.innerHTML = renderPicker(vocab);
+        setBar("picker");
+        return;
+      }
+      const ws = buildWorksheet(vocab, hash);
+      if (!ws) {
+        app.className = "wrap picker";
+        app.innerHTML = `<div class="status err">No worksheet for “${esc(hash)}”. <a href="chinese.html">See all lessons</a></div>`;
+        setBar("picker");
+        return;
+      }
+      document.body.classList.remove("show-key", "print-key");
+      app.className = "wrap";
+      app.innerHTML = renderSheet(ws);
+      setBar("sheet", ws.lesson);
+      document.title = ws.lesson.title + " · Chinese worksheet";
+    } catch (e) {
+      app.innerHTML = `<div class="status err">${esc(e.message || e)}</div>`;
+    }
+  }
+
+  window.addEventListener("hashchange", boot);
+  boot();
+})();
+</script>
+</body>
+</html>
