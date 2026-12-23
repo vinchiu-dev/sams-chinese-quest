@@ -34,6 +34,14 @@ Vin's standing instruction: do new lessons without asking.
 6. Commit as `Chinese: <lesson title> (+N words, +M sentences)`; push; verify live.
 7. Make the audio review quiz (section D) if you can produce audio; otherwise tell Vin
    it's still to do.
+8. Make a printable worksheet (Vin, 2026-12-23; every lesson). Copy
+   `tools/worksheets/make_chinese_10.py`, change the number, title and the question lists
+   at the top, write `worksheets/chinese-NN-<slug>.html`, print it to PDF (Chromium
+   `page.pdf`, Letter) and check it is exactly 3 pages: 2 for Sam + an answer key.
+   Pinyin + English only on Sam's pages (he doesn't read characters). Sam likes circling
+   the matching meaning and circling the right sentence; mix the answer letters.
+   Printer is a Brother HL-L2405W: black only, one-sided, so no colour or shaded fills.
+   Give Vin the PDF ("Chinese NN Worksheet — <title>.pdf").
 
 ## B. Define words Sam/Vin typed into the app ("define my words")
 
