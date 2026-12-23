@@ -8550,206 +8550,29 @@ function useLiveSync(applyRemote, setStatus) {
 }
 
 // --- Dec 11: Vin asked to incorporate Reading lessons directly into the app in the same storybook style ---
-let _readingsCache = null;
-function ReadingApp({ onSwitchLang }) {
-  const [screen, setScreen] = useState("home"); // home | chips
-  const [items, setItems] = useState(_readingsCache || []);
-  const [loading, setLoading] = useState(!_readingsCache);
-  const [err, setErr] = useState(false);
-
+// --- Dec 23: Vin asked to replace the in-app readings list (broken thumbs) with the full readings/ library ---
+function ReadingApp() {
   useEffect(() => {
-    if (_readingsCache) return;
-    let alive = true;
-    fetch("readings/index.html?t=" + Date.now())
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .then((html) => {
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        const cards = Array.from(doc.querySelectorAll("a.card")).map((a) => {
-          const href = a.getAttribute("href") || "";
-          const styleAttr = a.getAttribute("style") || "";
-          const m = styleAttr.match(/--accent\s*:\s*([^;]+)/i);
-          const accent = m ? m[1].trim() : C.sky;
-          const imgEl = a.querySelector(".thumb img");
-          const thumbEl = a.querySelector(".thumb");
-          const newEl = a.querySelector(".new");
-          const metaEl = a.querySelector(".meta");
-          let metaText = metaEl ? metaEl.textContent.trim() : "";
-          if (newEl) metaText = metaText.replace(newEl.textContent.trim(), "").trim();
-          const h2 = a.querySelector("h2");
-          const hook = a.querySelector(".hook");
-          return {
-            href: href.startsWith("http") || href.startsWith("readings/") ? href : "readings/" + href,
-            accent,
-            img: imgEl ? imgEl.getAttribute("src") : "",
-            thumbEmoji: !imgEl && thumbEl ? thumbEl.textContent.trim() : "",
-            isNew: !!newEl,
-            date: metaText,
-            title: h2 ? h2.textContent.trim() : href,
-            hook: hook ? hook.textContent.trim() : "",
-          };
-        });
-        _readingsCache = cards;
-        if (alive) { setItems(cards); setLoading(false); }
-      })
-      .catch(() => { if (alive) { setErr(true); setLoading(false); } });
-    return () => { alive = false; };
+    // Don't leave lang=read saved, or Back from the library would bounce here again.
+    try { saveLS("lang", "zh"); } catch (e) {}
+    window.location.replace("readings/");
   }, []);
-
-  const home = () => setScreen("home");
-
   return (
     <div style={{
       minHeight: "100vh",
       background: `linear-gradient(180deg, #EAF4FF 0%, ${C.paper} 380px)`,
       color: C.ink,
       fontFamily: DISPLAY_FONT,
-      padding: "18px 16px 60px",
+      padding: "28px 16px 60px",
+      textAlign: "center",
     }}>
-      <div style={{ maxWidth: 680, margin: "0 auto" }}>
-        <SubjectSwitcher lang="read" onHome={home} showHome={screen !== "home"} onSwitchLang={onSwitchLang} />
-
-        {screen === "chips" ? (
-          <ChipsScreen onDone={home} />
-        ) : (
-          <div>
-            <StreakBar onOpenChips={() => setScreen("chips")} accent={C.sky} />
-
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-              <div style={{
-                background: "#FFF6CC",
-                border: `2px solid ${C.sun}`,
-                borderRadius: 999,
-                padding: "5px 13px",
-                fontWeight: 700,
-                fontSize: 12,
-                color: C.ink,
-              }}>
-                🔊 Tap highlighted words to hear them
-              </div>
-              <a
-                href="readings/"
-                style={{
-                  fontSize: 12,
-                  fontWeight: 800,
-                  color: C.sky,
-                  textDecoration: "none",
-                  padding: "5px 10px",
-                  borderRadius: 999,
-                  background: "#fff",
-                  border: `2px solid ${C.line}`,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Full library ↗
-              </a>
-            </div>
-
-            {loading && (
-              <div style={{ ...storyCard(), padding: 28, textAlign: "center", color: C.muted, fontWeight: 700 }}>
-                📚 Loading Sam's reading lessons…
-              </div>
-            )}
-
-            {!loading && (err || items.length === 0) && (
-              <a
-                href="readings/"
-                className="sq-card"
-                style={{
-                  ...storyCard(C.sky),
-                  display: "block",
-                  padding: 20,
-                  textDecoration: "none",
-                  color: C.ink,
-                  textAlign: "center",
-                }}
-              >
-                <div style={{ fontSize: 38 }}>📚</div>
-                <div style={{ fontWeight: 800, fontSize: 18, marginTop: 6 }}>Open Sam's Reading Library</div>
-                <div style={{ fontSize: 13, color: C.muted, marginTop: 4, fontFamily: "Georgia, 'Times New Roman', serif" }}>
-                  Tap here to browse all illustrated reading lessons.
-                </div>
-              </a>
-            )}
-
-            {!loading && items.length > 0 && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                {items.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="sq-card"
-                    style={{
-                      ...storyCard(item.accent),
-                      display: "grid",
-                      gridTemplateColumns: "112px minmax(0, 1fr)",
-                      overflow: "hidden",
-                      textDecoration: "none",
-                      color: C.ink,
-                    }}
-                  >
-                    {item.img ? (
-                      <div style={{ background: "#f3f0e8", minHeight: 120 }}>
-                        <img
-                          src={item.img}
-                          alt={item.title}
-                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                        />
-                      </div>
-                    ) : (
-                      <div style={{
-                        display: "grid",
-                        placeItems: "center",
-                        background: "radial-gradient(circle at 30% 30%, #2C3E73, #141B3A)",
-                        fontSize: 44,
-                        minHeight: 120,
-                      }}>
-                        {item.thumbEmoji || "📖"}
-                      </div>
-                    )}
-                    <div style={{ padding: "12px 14px", display: "flex", flexDirection: "column", minWidth: 0 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", fontSize: 11, fontWeight: 700, color: C.muted }}>
-                        {item.isNew && (
-                          <span style={{ background: "#FF8A1F", color: "#fff", borderRadius: 999, padding: "1px 8px", fontWeight: 800, fontSize: 10 }}>
-                            NEW
-                          </span>
-                        )}
-                        {item.date && <span>{item.date}</span>}
-                      </div>
-                      <div style={{ fontWeight: 800, fontSize: 16, lineHeight: 1.2, marginTop: 4, color: C.ink }}>
-                        {item.title}
-                      </div>
-                      {item.hook && (
-                        <div style={{
-                          fontSize: 13,
-                          lineHeight: 1.38,
-                          color: C.muted,
-                          marginTop: 4,
-                          marginBottom: 10,
-                          fontFamily: "Georgia, 'Times New Roman', serif",
-                        }}>
-                          {item.hook}
-                        </div>
-                      )}
-                      <span style={{ marginTop: "auto", alignSelf: "flex-start" }}>
-                        <span style={{
-                          display: "inline-block",
-                          background: item.accent,
-                          color: "#fff",
-                          borderRadius: 999,
-                          padding: "4px 13px",
-                          fontSize: 12,
-                          fontWeight: 800,
-                        }}>
-                          Read lesson →
-                        </span>
-                      </span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
+      <div style={{ maxWidth: 420, margin: "40px auto", ...storyCard(C.sky), padding: 24 }}>
+        <div style={{ fontSize: 42 }}>📚</div>
+        <div style={{ fontWeight: 800, fontSize: 20, marginTop: 8 }}>Opening Sam's Reading Library…</div>
+        <a href="readings/" style={{
+          display: "inline-block", marginTop: 16, background: C.sky, color: "#fff",
+          borderRadius: 999, padding: "10px 18px", fontWeight: 800, textDecoration: "none",
+        }}>Open the library →</a>
       </div>
     </div>
   );
@@ -8794,8 +8617,8 @@ function LanguageShell() {
         return "math";
       }
       if (/^#read(ing|ings)?$/i.test(window.location.hash || "")) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        return "read";
+        window.location.replace("readings/");
+        return "zh";
       }
       if (/^#chips?$/i.test(window.location.hash || "")) {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -8805,12 +8628,20 @@ function LanguageShell() {
     return loadLS("lang", "zh");
   });
   useEffect(() => { if (lang !== "chips") saveLS("lang", lang); }, [lang]);
+  useEffect(() => {
+    const onHash = () => {
+      if (/^#read(ing|ings)?$/i.test(window.location.hash || "")) window.location.replace("readings/");
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const switchLang = (next) => {
-    if (next === "zh" || next === "read" || next === "en" || next === "math" || next === "chips") { setLang(next); return; }
-    setLang((cur) => (cur === "zh" ? "read" : cur === "read" ? "en" : cur === "en" ? "math" : "zh"));
+    if (next === "read") { window.location.href = "readings/"; return; }
+    if (next === "zh" || next === "en" || next === "math" || next === "chips") { setLang(next); return; }
+    setLang((cur) => (cur === "zh" ? "en" : cur === "en" ? "math" : "zh"));
   };
   if (lang === "chips") return <ChipsApp onSwitchLang={switchLang} />;
-  if (lang === "read") return <ReadingApp onSwitchLang={switchLang} />;
+  if (lang === "read") return <ReadingApp />;
   if (lang === "en") return <EnglishApp onSwitchLang={switchLang} />;
   if (lang === "math") return <MathApp onSwitchLang={switchLang} />;
   return <ChineseApp onSwitchLang={switchLang} />;

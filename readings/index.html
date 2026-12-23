@@ -8,28 +8,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6; --display:"Grandstander","Trebuchet MS",sans-serif; }
+  :root { --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6; --display:"Grandstander","Trebuchet MS",sans-serif; --sky:#2F7DE1; --sun:#FFD23F; --tangerine:#FF8A1F; }
   * { box-sizing: border-box; }
   body { margin:0; background:linear-gradient(180deg,#EAF4FF 0%, var(--paper) 380px); color:var(--ink); font-family:Georgia,"Times New Roman",serif; -webkit-text-size-adjust:100%; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 60px; }
-  header.top { text-align:center; padding: 18px 0 26px; }
+  header.top { text-align:center; padding: 18px 0 18px; }
   header.top .kicker { font-family:var(--display); font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#2F7DE1; font-size:.95rem; }
   header.top h1 { font-family:var(--display); font-weight:800; font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 6px 0 8px; line-height:1.05; }
   header.top p { margin:0; font-size:1.1rem; color:var(--muted); }
   .tip { display:inline-block; margin-top:14px; background:#FFF6CC; border:2px solid #FFD23F; border-radius:999px; padding:6px 16px; font-family:var(--display); font-weight:600; font-size:1rem; }
+  .toolbar { display:grid; gap:12px; margin: 8px 0 22px; }
+  .search-row { display:flex; gap:8px; align-items:stretch; }
+  .search-row input { flex:1; min-width:0; font-family:var(--display); font-weight:600; font-size:1.05rem; border:3px solid var(--line); border-radius:999px; padding:10px 16px; background:#fff; color:var(--ink); }
+  .search-row input:focus { outline:4px solid #FF8A1F; outline-offset:2px; }
+  .clear-btn, .pill, .view-btn, .read-toggle { font-family:var(--display); font-weight:800; border-radius:999px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .clear-btn { border:3px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px; }
+  .clear-btn[hidden] { display:none; }
+  .pills, .views { display:flex; flex-wrap:wrap; gap:8px; }
+  .pill, .view-btn { border:3px solid var(--line); background:#fff; color:var(--ink); padding:7px 13px; font-size:.92rem; }
+  .pill[aria-pressed="true"], .view-btn[aria-pressed="true"] { background:#2F7DE1; border-color:#2F7DE1; color:#fff; }
+  .count { font-family:var(--display); font-weight:600; color:var(--muted); font-size:.95rem; }
+  .section { margin: 0 0 28px; }
+  .section h2.cat { font-family:var(--display); font-weight:800; font-size:1.45rem; margin: 0 0 6px; }
+  .section .blurb { margin:0 0 12px; color:var(--muted); }
   .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-  .card { display:grid; grid-template-columns: 200px minmax(0,1fr); background:#fff; border:3px solid var(--line); border-radius:22px; overflow:hidden; text-decoration:none; color:inherit; box-shadow: 0 6px 0 rgba(30,36,51,.06); transition: transform .12s ease; -webkit-tap-highlight-color: transparent; }
-  .card:active { transform: scale(.985); }
-  .card:focus-visible { outline: 4px solid #FF8A1F; outline-offset: 3px; }
-  .thumb { background:#f3f0e8; min-height: 170px; }
+  .card { display:grid; grid-template-columns: 200px minmax(0,1fr); background:#fff; border:3px solid var(--line); border-radius:22px; overflow:hidden; color:inherit; box-shadow: 0 6px 0 rgba(30,36,51,.06); }
+  .card.is-read { opacity:.78; }
+  .thumb { background:#f3f0e8; min-height: 170px; display:block; }
   .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-  .thumb.moon { display:grid; place-items:center; background: radial-gradient(circle at 30% 30%, #2C3E73, #141B3A); font-size: 4.5rem; }
-  .body { padding: 16px 18px 16px; border-top: 8px solid var(--accent); display:flex; flex-direction:column; }
-  .meta { display:flex; gap:8px; align-items:center; font-family:var(--display); font-weight:600; font-size:.9rem; color:var(--muted); }
+  .thumb.moon { display:grid; place-items:center; background: radial-gradient(circle at 30% 30%, #2C3E73, #141B3A); font-size: 4.5rem; text-decoration:none; }
+  .body { padding: 16px 18px 16px; border-top: 8px solid var(--accent); display:flex; flex-direction:column; min-width:0; }
+  .meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-family:var(--display); font-weight:600; font-size:.9rem; color:var(--muted); }
   .new { background:#FF8A1F; color:#fff; border-radius:999px; padding:1px 10px; font-weight:800; }
-  .card h2 { font-family:var(--display); font-weight:800; font-size:1.35rem; line-height:1.2; margin: 6px 0 6px; }
+  .cat-chip, .read-chip { border-radius:999px; padding:1px 10px; font-weight:800; }
+  .cat-chip { background:#EAF4FF; color:#2F7DE1; }
+  .read-chip { background:#E3F4E1; color:#2E7D32; }
+  .card h3 { font-family:var(--display); font-weight:800; font-size:1.35rem; line-height:1.2; margin: 6px 0 6px; }
+  .card h3 a { color:inherit; text-decoration:none; }
   .hook { margin:0 0 12px; font-size:1rem; line-height:1.4; }
-  .go { margin-top:auto; align-self:flex-start; font-family:var(--display); font-weight:800; color:#fff; background:var(--accent); border-radius:999px; padding:6px 16px; }
+  .actions { margin-top:auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .go { font-family:var(--display); font-weight:800; color:#fff; background:var(--accent); border-radius:999px; padding:6px 16px; text-decoration:none; }
+  .link-pill { font-family:var(--display); font-weight:800; font-size:.88rem; color:var(--ink); background:#FFFDF7; border:2px solid var(--line); border-radius:999px; padding:5px 12px; text-decoration:none; }
+  .read-toggle { border:2px solid var(--line); background:#fff; color:var(--ink); padding:5px 12px; font-size:.88rem; }
+  .read-toggle[aria-pressed="true"] { background:#E3F4E1; border-color:#3FA34D; }
+  .empty { background:#fff; border:3px dashed var(--line); border-radius:22px; padding:28px 18px; text-align:center; font-family:var(--display); font-weight:700; color:var(--muted); }
   footer { text-align:center; color:var(--muted); font-size:.9rem; margin-top:30px; }
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
@@ -38,9 +60,13 @@
   @media (max-width: 460px) {
     .card { grid-template-columns: 1fr; }
     .thumb { min-height: 0; aspect-ratio: 4 / 3; }
+    .search-row { flex-wrap:wrap; }
+    .clear-btn { width:100%; }
   }
   .back { display:inline-flex; align-items:center; gap:6px; margin-bottom:14px; background:#fff; border:3px solid var(--line); border-radius:999px; padding:7px 16px; font-family:var(--display); font-weight:800; font-size:.95rem; color:var(--ink); text-decoration:none; box-shadow: 0 4px 0 rgba(30,36,51,.06); }
   .back:active { transform: scale(.985); }
+  .card:focus-within { outline: 4px solid #FF8A1F; outline-offset: 3px; }
+  noscript .grid { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -52,98 +78,110 @@
     <p>Pick a lesson and start reading!</p>
     <div class="tip">🔊 Tap any highlighted word to hear it said out loud.</div>
   </header>
-  <main class="grid">
+
+  <div class="toolbar" id="toolbar" hidden>
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Search by title, topic, or keyword…" autocomplete="off" enterkeyhint="search" aria-label="Search reading lessons">
+      <button type="button" class="clear-btn" id="clear-search" hidden>Clear</button>
+    </div>
+    <div class="views" role="group" aria-label="Show readings">
+      <button type="button" class="view-btn" data-view="active" aria-pressed="true">Active</button>
+      <button type="button" class="view-btn" data-view="all" aria-pressed="false">All</button>
+      <button type="button" class="view-btn" data-view="read" aria-pressed="false">Read / Archived</button>
+    </div>
+    <div class="pills" id="category-pills" role="group" aria-label="Filter by topic"></div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+
+  <main id="library">
+    <p class="empty" id="loading">Loading Sam's reading lessons…</p>
+  </main>
+
+  <noscript>
+    <main class="grid">
       <a class="card" href="biography-elon-musk.html" style="--accent:#1F5FBF">
-        <div class="thumb"><img src="thumbs/biography-elon-musk.svg" alt="A tall white reusable rocket booster landing vertically on its legs on a seaside landing pad at dusk, orange engine flame and steam beneath it" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/biography-elon-musk.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 23, 2026</span>
-          <span class="new">Newest</span></div>
+          <div class="meta"><span class="date">Dec 23, 2026</span> <span class="new">Newest</span></div>
           <h2>Elon Musk – Rockets, Electric Cars and Big Ideas</h2>
           <p class="hook">A boy who loved books and computers, a founder who kept going after failures, first-principles thinking, and a business challenge to spot a problem and pitch a solution.</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="biography-bruce-lee.html" style="--accent:#B8262A">
-        <div class="thumb"><img src="thumbs/biography-bruce-lee.svg" alt="A martial artist who looks like Bruce Lee in a flying side kick inside a traditional training hall with red pillars and glowing red lanterns, painted with bold ink splashes" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/biography-bruce-lee.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 23, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 23, 2026</span></div>
           <h2>Bruce Lee – Discipline, Grit and Being Like Water</h2>
-          <p class="hook">A boy from Hong Kong who practiced every day, stood up for himself and others, created Jeet Kune Do, and taught the world to "be water."</p>
+          <p class="hook">A boy from Hong Kong who practiced every day, stood up for himself and others, created Jeet Kune Do, and taught the world to &quot;be water.&quot;</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="spacex-terafab-to-dyson-sphere.html" style="--accent:#5B3A9E">
-        <div class="thumb"><img src="thumbs/spacex-terafab-to-dyson-sphere.svg" alt="The bright Sun surrounded by a vast swarm of separate solar-panel satellites in wide rings" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/spacex-terafab-to-dyson-sphere.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 22, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 22, 2026</span></div>
           <h2>SpaceX Part 3 – From Terafab to a Dyson Sphere</h2>
           <p class="hook">Computer chips and Terafab, solar power in space, the Kardashev scale, and how a Dyson swarm could someday unlock far more energy for people.</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="spacex-why-become-multi-planetary.html" style="--accent:#C4512C">
-        <div class="thumb"><img src="thumbs/spacex-why-become-multi-planetary.svg" alt="Planet Earth and the red planet Mars with a silver Starship spacecraft flying between them across a starfield" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/spacex-why-become-multi-planetary.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 22, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 22, 2026</span></div>
           <h2>SpaceX Part 2 – Why Become Multi-Planetary?</h2>
           <p class="hook">Why SpaceX wants life on more than one world, how reusable rockets and Starship could make it possible, why Mars is hard, and why Earth still matters.</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="spacex-sam-the-part-owner.html" style="--accent:#1D3E7A">
-        <div class="thumb"><img src="thumbs/spacex-sam-the-part-owner.svg" alt="A gleaming stainless-steel Starship rocket standing on its launch pad at the Texas coast at sunrise, vapor drifting around its base" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/spacex-sam-the-part-owner.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 22, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 22, 2026</span></div>
           <h2>SpaceX Part 1 – Sam the Part Owner</h2>
-          <p class="hook">What a share and a shareholder are, what owners can and can't do, and how SpaceX earns money from launches and Starlink to work toward its mission.</p>
+          <p class="hook">What a share and a shareholder are, what owners can and can&#x27;t do, and how SpaceX earns money from launches and Starlink to work toward its mission.</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="sonic-booms.html" style="--accent:#B5446E">
-        <div class="thumb"><img src="thumbs/sonic-booms.svg" alt="A silver fighter jet flying at sunset above the clouds, with a translucent cone-shaped shock wave trailing behind it" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/sonic-booms.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 22, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 22, 2026</span></div>
           <h2>Sonic Booms – Shock Waves and Faster-Than-Sound Flight</h2>
-          <p class="hook">How a jet outruns its own sound, why the boom follows it along the ground, the cone-shaped cloud, and NASA's quiet X-59.</p>
+          <p class="hook">How a jet outruns its own sound, why the boom follows it along the ground, the cone-shaped cloud, and NASA&#x27;s quiet X-59.</p>
           <span class="go">Read →</span>
         </div>
-      </a><a class="card" href="centripetal-force-spinning-bucket.html" style="--accent:#0B6FA4">
-        <div class="thumb"><img src="thumbs/centripetal-force-spinning-bucket.svg" alt="A metal bucket of water swinging fast in a vertical circle, upside down at the top, with sparkling water and glowing circular motion streaks" loading="lazy"></div>
+      </a>
+      <a class="card" href="centripetal-force-spinning-bucket.html" style="--accent:#0B6FA4">
+        <div class="thumb"><img src="thumbs/centripetal-force-spinning-bucket.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 21, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 21, 2026</span></div>
           <h2>Centripetal Force – Why Water Stays in a Spinning Bucket</h2>
           <p class="hook">A refresher on the inward push, why gravity helps at the top of the loop, and how astronauts fall around the Earth.</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="why-is-anything-real.html" style="--accent:#0F6B5C">
-        <div class="thumb"><img src="thumbs/why-is-anything-real.svg" alt="Close-up of emerald grass blades covered in sparkling morning dew, with the glowing Milky Way and stars in the night sky above" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/why-is-anything-real.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 21, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 21, 2026</span></div>
           <h2>Why Is Anything Real? – Grass, the Universe, and Why We Are Here</h2>
           <p class="hook">Why grass and the universe are real, how we test what is real, stardust, and why we are here.</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="why-stuff-has-weight-and-mass.html" style="--accent:#2B3A8F">
-        <div class="thumb"><img src="thumbs/why-stuff-has-weight-and-mass.svg" alt="A glossy dark bowling ball and a white feather with a glowing golden edge floating side by side above the blue Earth, with the Moon in the starry background" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/why-stuff-has-weight-and-mass.svg" alt="" loading="lazy"></div>
         <div class="body">
-          <div class="meta"><span class="date">Dec 20, 2026</span>
-          </div>
+          <div class="meta"><span class="date">Dec 20, 2026</span></div>
           <h2>Why Stuff Has Weight and Mass</h2>
           <p class="hook">Trapped energy inside atoms, the Higgs field, and a weightless bowling ball that still hurts.</p>
           <span class="go">Read →</span>
         </div>
       </a>
       <a class="card" href="world-religions-and-spirituality.html" style="--accent:#C86A22">
-        <div class="thumb"><img src="thumbs/world-religions-and-spirituality.svg" alt="Five sacred buildings side by side in warm golden morning sunlight: a stone church with a tall steeple, a synagogue, a mosque with a blue dome and minaret, a colorful Hindu temple tower, and a golden Buddhist pagoda" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/world-religions-and-spirituality.svg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span class="date">Dec 19, 2026</span></div>
           <h2>World Religions and Spirituality</h2>
@@ -152,7 +190,7 @@
         </div>
       </a>
       <a class="card" href="atomic-theory.html" style="--accent:#1E6FD9">
-        <div class="thumb"><img src="thumbs/atomic-theory.svg" alt="A glowing atom: a cluster of red and silver spheres forming the nucleus, surrounded by bright blue electron orbits, against a deep navy background" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/atomic-theory.svg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span class="date">Dec 19, 2026</span></div>
           <h2>Atomic Theory</h2>
@@ -161,7 +199,7 @@
         </div>
       </a>
       <a class="card" href="emptiness-and-interdependence.html" style="--accent:#2E7D5B">
-        <div class="thumb"><img src="thumbs/emptiness-and-interdependence.svg" alt="A ripe yellow banana on a wooden table connected by glowing golden threads to the sun, a rain cloud, dark soil, a banana plant, a honeybee, and a small red farm truck" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/emptiness-and-interdependence.svg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span class="date">Dec 19, 2026</span></div>
           <h2>Emptiness and Interdependence</h2>
@@ -170,7 +208,7 @@
         </div>
       </a>
       <a class="card" href="wave-particle-duality.html" style="--accent:#0E7C94">
-        <div class="thumb"><img src="thumbs/wave-particle-duality.svg" alt="A glass dish of water with two sets of overlapping circular ripples on a wooden table, beside a screen showing alternating bright and dark vertical stripes" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/wave-particle-duality.svg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span class="date">Dec 19, 2026</span></div>
           <h2>Wave-Particle Duality</h2>
@@ -179,7 +217,7 @@
         </div>
       </a>
       <a class="card" href="field-theory.html" style="--accent:#3A54B4">
-        <div class="thumb"><img src="thumbs/field-theory.svg" alt="Two red-and-blue bar magnets on white paper surrounded by iron filings and glowing blue lines tracing the looping magnetic field" loading="lazy"></div>
+        <div class="thumb"><img src="thumbs/field-theory.svg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span class="date">Dec 19, 2026</span></div>
           <h2>Field Theory</h2>
@@ -187,134 +225,134 @@
           <span class="go">Read →</span>
         </div>
       </a>
-    <a class="card" href="why-puddles-freeze-and-the-ground-doesnt.html" style="--accent:#1E88B8">
-      <div class="thumb"><img src="thumbs/why-puddles-freeze-and-the-ground-doesnt.svg" alt="A shallow puddle frozen into a sheet of ice covered with delicate feathery frost crystals, beside a gray rock, frosty grass, and fallen brown leaves on a cold morning" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 18, 2026</span></div>
-        <h2>Why Puddles Freeze and the Ground Doesn't</h2>
-        <p class="hook">Sam's morning question: why a puddle turns to ice on a cold morning while the ground all around it stays the same.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="how-a-xylophone-makes-different-sounds.html" style="--accent:#3D4DB7">
-      <div class="thumb"><img src="thumbs/how-a-xylophone-makes-different-sounds.svg" alt="A wooden mallet striking a green bar of a colorful rainbow metal-bar xylophone on a sunny wooden table, with glowing golden sound waves rippling outward" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 17, 2026</span></div>
-        <h2>How a Xylophone Makes Different Sounds</h2>
-        <p class="hook">Why short metal bars sing high, long metal bars boom low, and how invisible air waves carry every note to your ears.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="reaching-the-right-customers.html" style="--accent:#138A94">
-      <div class="thumb"><img src="thumbs/reaching-the-right-customers.svg" alt="A boy and his dad pinning a dog flyer on a bulletin board outside a pet shop"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 17, 2026</span></div>
-        <h2>Reaching the Right Customers</h2>
-        <p class="hook">Business Day 2: how ads, signs, search and happy customers' referrals help you reach the exact people who have the need.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="fuling-berserker.html" style="--accent:#D9622B">
-      <div class="thumb"><img src="thumbs/fuling-berserker.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 17, 2026</span></div>
-        <h2>Fuling Berserker – Momentum and the Mighty Club</h2>
-        <p class="hook">Why the huge green brute of the Plains swings such a heavy club, and why heavy things that get moving are so hard to stop.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="newtons-third-law.html" style="--accent:#1E78D2">
-      <div class="thumb"><img src="thumbs/newtons-third-law.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 13, 2026</span></div>
-        <h2>Newton's Third Law – Action, Reaction and the Fan Car</h2>
-        <p class="hook">Why a little fan blowing air backward pushes a toy car forward, how a battery and a circuit make the fan spin, and why every push gets a push back.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="queen-insect-colonies.html" style="--accent:#4F5D75">
-      <div class="thumb"><img src="thumbs/queen-insect-colonies.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 12, 2026</span></div>
-        <h2>The Queen – Insect Queens, Colonies and Scent Messages</h2>
-        <p class="hook">A giant bug queen in Valheim's misty citadel, the real queen ants, bees and termites behind her, and the invisible smell messages that run a whole colony.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="leviathan-sea-turtles.html" style="--accent:#13547A">
-      <div class="thumb"><img src="thumbs/leviathan-sea-turtles.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 12, 2026</span></div>
-        <h2>The Leviathan – Giant Sea Turtles, Shells and Chitin</h2>
-        <p class="hook">A living island you can mine in Valheim, the old sailor legends and the real giant turtles behind it, and the amazing armor made of bone, keratin and chitin.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="why-does-time-exist.html" style="--accent:#3B3FA0">
-      <div class="thumb"><img src="thumbs/why-does-time-exist.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 10, 2026</span></div>
-        <h2>Why Does Time Exist? – Clocks, Change and Asking the Right Question</h2>
-        <p class="hook">A big question from Sam, how we measure time, why it only goes one way, and why asking the right question can be the smartest thing of all.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="how-suction-works.html" style="--accent:#1B9CC4">
-      <div class="thumb"><img src="thumbs/how-suction-works.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 10, 2026</span></div>
-        <h2>How Suction Works – Air Pressure and the Bathtub Bucket</h2>
-        <p class="hook">Why a bucket in the bathtub is so hard to lift, why it goes “shlurp,” and the invisible push of the air that makes suction cups, straws and plungers work.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="fader-fire-dragon.html" style="--accent:#D9531E">
-      <div class="thumb"><img src="thumbs/fader-fire-dragon.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 10, 2026</span></div>
-        <h2>Fader – The Fire Dragon and the Science of Fire</h2>
-        <p class="hook">A charred dragon with green fire in his bones, and the real science of how fire works, why flames change color, and how lava turns into rock.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="kall-fimbulbringer.html" style="--accent:#3E7CB1">
-      <div class="thumb"><img src="thumbs/kall-fimbulbringer.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 8, 2026</span></div>
-        <h2>Valheim's Final Boss – Kall Fimbulbringer and the Mighty Winter</h2>
-        <p class="hook">A chained frost giant, a very old Viking story about winter, and the real science of why winter happens.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="assault-bike-exercise.html" style="--accent:#E0653A">
-      <div class="thumb"><img src="thumbs/assault-bike-exercise.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 7, 2026</span></div>
-        <h2>Exercise and the Assault Bike – Why Hard Work Makes You Stronger</h2>
-        <p class="hook">Why the fan bike is so hard, and how hard work makes your body stronger.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="merchants-and-trade.html" style="--accent:#C9962B">
-      <div class="thumb"><img src="thumbs/merchants-and-trade.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 6, 2026</span></div>
-        <h2>Merchants and Trade – Money, Prices and Profit</h2>
-        <p class="hook">How money, prices, saving and profit work, with a little help from Hildir's shop in Valheim.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="mirrors-and-light.html" style="--accent:#7B4FD6">
-      <div class="thumb"><img src="thumbs/mirrors-and-light.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Dec 5, 2026</span></div>
-        <h2>Mirrors and Light – How Reflections Work</h2>
-        <p class="hook">How a mirror works, why a spoon turns you upside down, and how light bounces and bends.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="metals.html" style="--accent:#D4551F">
-        <div class="thumb"><img src="thumbs/metals.svg" alt="A smiling boy in a yellow hard hat and safety glasses holds four lumps of metal ore in front of a glowing mine tunnel" loading="lazy"></div>
+      <a class="card" href="why-puddles-freeze-and-the-ground-doesnt.html" style="--accent:#1E88B8">
+        <div class="thumb"><img src="thumbs/why-puddles-freeze-and-the-ground-doesnt.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 18, 2026</span></div>
+          <h2>Why Puddles Freeze and the Ground Doesn&#x27;t</h2>
+          <p class="hook">Sam&#x27;s morning question: why a puddle turns to ice on a cold morning while the ground all around it stays the same.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="how-a-xylophone-makes-different-sounds.html" style="--accent:#3D4DB7">
+        <div class="thumb"><img src="thumbs/how-a-xylophone-makes-different-sounds.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 17, 2026</span></div>
+          <h2>How a Xylophone Makes Different Sounds</h2>
+          <p class="hook">Why short metal bars sing high, long metal bars boom low, and how invisible air waves carry every note to your ears.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="reaching-the-right-customers.html" style="--accent:#138A94">
+        <div class="thumb"><img src="thumbs/reaching-the-right-customers.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 17, 2026</span></div>
+          <h2>Reaching the Right Customers</h2>
+          <p class="hook">Business Day 2: how ads, signs, search and happy customers&#x27; referrals help you reach the exact people who have the need.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="fuling-berserker.html" style="--accent:#D9622B">
+        <div class="thumb"><img src="thumbs/fuling-berserker.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 17, 2026</span></div>
+          <h2>Fuling Berserker – Momentum and the Mighty Club</h2>
+          <p class="hook">Why the huge green brute of the Plains swings such a heavy club, and why heavy things that get moving are so hard to stop.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="newtons-third-law.html" style="--accent:#1E78D2">
+        <div class="thumb"><img src="thumbs/newtons-third-law.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 13, 2026</span></div>
+          <h2>Newton&#x27;s Third Law – Action, Reaction and the Fan Car</h2>
+          <p class="hook">Why a little fan blowing air backward pushes a toy car forward, how a battery and a circuit make the fan spin, and why every push gets a push back.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="queen-insect-colonies.html" style="--accent:#4F5D75">
+        <div class="thumb"><img src="thumbs/queen-insect-colonies.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 12, 2026</span></div>
+          <h2>The Queen – Insect Queens, Colonies and Scent Messages</h2>
+          <p class="hook">A giant bug queen in Valheim&#x27;s misty citadel, the real queen ants, bees and termites behind her, and the invisible smell messages that run a whole colony.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="leviathan-sea-turtles.html" style="--accent:#13547A">
+        <div class="thumb"><img src="thumbs/leviathan-sea-turtles.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 12, 2026</span></div>
+          <h2>The Leviathan – Giant Sea Turtles, Shells and Chitin</h2>
+          <p class="hook">A living island you can mine in Valheim, the old sailor legends and the real giant turtles behind it, and the amazing armor made of bone, keratin and chitin.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="why-does-time-exist.html" style="--accent:#3B3FA0">
+        <div class="thumb"><img src="thumbs/why-does-time-exist.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 10, 2026</span></div>
+          <h2>Why Does Time Exist? – Clocks, Change and Asking the Right Question</h2>
+          <p class="hook">A big question from Sam, how we measure time, why it only goes one way, and why asking the right question can be the smartest thing of all.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="how-suction-works.html" style="--accent:#1B9CC4">
+        <div class="thumb"><img src="thumbs/how-suction-works.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 10, 2026</span></div>
+          <h2>How Suction Works – Air Pressure and the Bathtub Bucket</h2>
+          <p class="hook">Why a bucket in the bathtub is so hard to lift, why it goes “shlurp,” and the invisible push of the air that makes suction cups, straws and plungers work.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="fader-fire-dragon.html" style="--accent:#D9531E">
+        <div class="thumb"><img src="thumbs/fader-fire-dragon.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 10, 2026</span></div>
+          <h2>Fader – The Fire Dragon and the Science of Fire</h2>
+          <p class="hook">A charred dragon with green fire in his bones, and the real science of how fire works, why flames change color, and how lava turns into rock.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="kall-fimbulbringer.html" style="--accent:#3E7CB1">
+        <div class="thumb"><img src="thumbs/kall-fimbulbringer.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 8, 2026</span></div>
+          <h2>Valheim&#x27;s Final Boss – Kall Fimbulbringer and the Mighty Winter</h2>
+          <p class="hook">A chained frost giant, a very old Viking story about winter, and the real science of why winter happens.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="assault-bike-exercise.html" style="--accent:#E0653A">
+        <div class="thumb"><img src="thumbs/assault-bike-exercise.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 7, 2026</span></div>
+          <h2>Exercise and the Assault Bike – Why Hard Work Makes You Stronger</h2>
+          <p class="hook">Why the fan bike is so hard, and how hard work makes your body stronger.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="merchants-and-trade.html" style="--accent:#C9962B">
+        <div class="thumb"><img src="thumbs/merchants-and-trade.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 6, 2026</span></div>
+          <h2>Merchants and Trade – Money, Prices and Profit</h2>
+          <p class="hook">How money, prices, saving and profit work, with a little help from Hildir&#x27;s shop in Valheim.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="mirrors-and-light.html" style="--accent:#7B4FD6">
+        <div class="thumb"><img src="thumbs/mirrors-and-light.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Dec 5, 2026</span></div>
+          <h2>Mirrors and Light – How Reflections Work</h2>
+          <p class="hook">How a mirror works, why a spoon turns you upside down, and how light bounces and bends.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="metals.html" style="--accent:#D4551F">
+        <div class="thumb"><img src="thumbs/metals.svg" alt="" loading="lazy"></div>
         <div class="body">
           <div class="meta"><span class="date">Dec 2, 2026</span></div>
           <h2>Metals – From Ore to Everyday Things</h2>
@@ -323,25 +361,239 @@
         </div>
       </a>
       <a class="card" href="wheel-and-axle.html" style="--accent:#3FA34D">
-      <div class="thumb"><img src="thumbs/wheel-and-axle.svg" alt="" loading="lazy"></div>
-      <div class="body">
-        <div class="meta"><span class="date">Nov 29, 2026</span></div>
-        <h2>Wheel and Axle – Why Rolling Beats Dragging</h2>
-        <p class="hook">Why rolling beats dragging: from heavy books on pencils to a 5,000-year-old wheel.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <a class="card" href="moon-phases.html" style="--accent:#2F4A8A">
-      <div class="thumb moon" aria-hidden="true"><span>🌙</span></div>
-      <div class="body">
-        <div class="meta"><span class="date">Oct 13, 2026</span></div>
-        <h2>Why Does the Moon Change Shape?</h2>
-        <p class="hook">The Moon is always the same round ball. Here's the sunny secret behind crescents, half moons and full moons.</p>
-        <span class="go">Read it <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-  </main>
-  <footer>Newest lessons are at the top.</footer>
+        <div class="thumb"><img src="thumbs/wheel-and-axle.svg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="date">Nov 29, 2026</span></div>
+          <h2>Wheel and Axle – Why Rolling Beats Dragging</h2>
+          <p class="hook">Why rolling beats dragging: from heavy books on pencils to a 5,000-year-old wheel.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+      <a class="card" href="moon-phases.html" style="--accent:#2F4A8A">
+        <div class="thumb moon" aria-hidden="true"><span>🌙</span></div>
+        <div class="body">
+          <div class="meta"><span class="date">Oct 13, 2026</span></div>
+          <h2>Why Does the Moon Change Shape?</h2>
+          <p class="hook">The Moon is always the same round ball. Here&#x27;s the sunny secret behind crescents, half moons and full moons.</p>
+          <span class="go">Read →</span>
+        </div>
+      </a>
+    </main>
+    <p>Turn on JavaScript to search, filter by topic, and mark lessons as read. The newest lessons are listed first; older ones are still in the library files.</p>
+  </noscript>
+
+  <footer>Search, pick a topic, or mark finished lessons as read. Newest lessons stay at the top of each section.</footer>
 </div>
+<script>
+(function () {
+  var READ_KEY = "samquest_readings_read";
+  var state = { q: "", view: "active", cat: "all", catalog: null, read: {} };
+
+  function loadRead() {
+    try { return JSON.parse(localStorage.getItem(READ_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function saveRead() {
+    try { localStorage.setItem(READ_KEY, JSON.stringify(state.read)); } catch (e) {}
+  }
+  function catById(id) {
+    var cats = (state.catalog && state.catalog.categories) || [];
+    for (var i = 0; i < cats.length; i++) if (cats[i].id === id) return cats[i];
+    return { id: id, title: id, emoji: "📘", blurb: "" };
+  }
+  function haystack(r) {
+    var cat = catById(r.category);
+    return [r.title, r.hook, r.date, cat.title, r.category, (r.keywords || []).join(" ")].join(" ").toLowerCase();
+  }
+  function matches(r) {
+    var isRead = !!state.read[r.id];
+    if (state.view === "active" && isRead) return false;
+    if (state.view === "read" && !isRead) return false;
+    if (state.cat !== "all" && r.category !== state.cat) return false;
+    if (state.q && haystack(r).indexOf(state.q) === -1) return false;
+    return true;
+  }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (k) {
+      if (k === "className") n.className = attrs[k];
+      else if (k === "text") n.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+      else if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+
+  function cardNode(r) {
+    var isRead = !!state.read[r.id];
+    var cat = catById(r.category);
+    var thumb;
+    if (r.thumb) {
+      thumb = el("a", { className: "thumb", href: r.href }, [
+        el("img", { src: r.thumb, alt: r.thumbAlt || "", loading: "lazy" })
+      ]);
+    } else {
+      thumb = el("a", { className: "thumb moon", href: r.href, "aria-hidden": "true" }, [
+        el("span", { text: r.thumbEmoji || "📖" })
+      ]);
+    }
+    var metaKids = [el("span", { className: "date", text: r.date || "" })];
+    if (r.newest) metaKids.push(el("span", { className: "new", text: "Newest" }));
+    metaKids.push(el("span", { className: "cat-chip", text: (cat.emoji || "") + " " + cat.title }));
+    if (isRead) metaKids.push(el("span", { className: "read-chip", text: "Read" }));
+
+    var actions = [
+      el("a", { className: "go", href: r.href, text: "Read →" })
+    ];
+    if (r.worksheet) {
+      var sheet = r.worksheet + (r.worksheet.indexOf("?") >= 0 ? "&" : "?") + "autoprint=1";
+      actions.push(el("a", { className: "link-pill", href: sheet, text: "🖨️ Worksheet" }));
+    }
+    if (r.audioUrl) {
+      actions.push(el("a", {
+        className: "link-pill",
+        href: r.audioUrl,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: "🎧 Audio Overview"
+      }));
+    }
+    var toggle = el("button", {
+      type: "button",
+      className: "read-toggle",
+      "aria-pressed": isRead ? "true" : "false",
+      text: isRead ? "↩ Mark unread" : "✓ Mark as read"
+    });
+    toggle.addEventListener("click", function () {
+      if (state.read[r.id]) delete state.read[r.id];
+      else state.read[r.id] = true;
+      saveRead();
+      render();
+    });
+    actions.push(toggle);
+
+    var article = el("article", {
+      className: "card" + (isRead ? " is-read" : ""),
+      style: "--accent:" + (r.accent || "#2F7DE1"),
+      "data-id": r.id,
+      "data-category": r.category || "",
+      "data-audio-url": r.audioUrl || ""
+    }, [
+      thumb,
+      el("div", { className: "body" }, [
+        el("div", { className: "meta" }, metaKids),
+        el("h3", {}, [el("a", { href: r.href, text: r.title })]),
+        el("p", { className: "hook", text: r.hook || "" }),
+        el("div", { className: "actions" }, actions)
+      ])
+    ]);
+    return article;
+  }
+
+  function renderPills() {
+    var box = document.getElementById("category-pills");
+    box.innerHTML = "";
+    var allBtn = el("button", { type: "button", className: "pill", "data-cat": "all", "aria-pressed": state.cat === "all" ? "true" : "false", text: "All topics" });
+    allBtn.addEventListener("click", function () { state.cat = "all"; render(); });
+    box.appendChild(allBtn);
+    ((state.catalog && state.catalog.categories) || []).forEach(function (c) {
+      var btn = el("button", {
+        type: "button",
+        className: "pill",
+        "data-cat": c.id,
+        "aria-pressed": state.cat === c.id ? "true" : "false",
+        text: (c.emoji || "") + " " + c.title
+      });
+      btn.addEventListener("click", function () { state.cat = c.id; render(); });
+      box.appendChild(btn);
+    });
+  }
+
+  function emptyMessage() {
+    if (state.view === "read" && !state.q) return "No read lessons here yet. Mark one as read when you finish it!";
+    if (state.cat === "biographies" && !state.q) return "No biography lessons in this view. Try All, or mark one unread.";
+    if (state.q) return "No lessons match that search. Try another word, or tap Clear.";
+    if (state.cat !== "all") return "No lessons in this topic right now.";
+    return "No lessons to show in this view.";
+  }
+
+  function render() {
+    var main = document.getElementById("library");
+    main.innerHTML = "";
+    var readings = ((state.catalog && state.catalog.readings) || []).filter(matches);
+    document.getElementById("count").textContent = readings.length + (readings.length === 1 ? " lesson" : " lessons");
+    document.getElementById("clear-search").hidden = !state.q;
+    document.querySelectorAll(".view-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-view") === state.view ? "true" : "false");
+    });
+    renderPills();
+
+    if (!readings.length) {
+      main.appendChild(el("p", { className: "empty", text: emptyMessage() }));
+      return;
+    }
+
+    var cats = (state.catalog.categories || []).slice();
+    if (state.cat !== "all") cats = cats.filter(function (c) { return c.id === state.cat; });
+    cats.forEach(function (c) {
+      var group = readings.filter(function (r) { return r.category === c.id; });
+      if (!group.length) return;
+      var section = el("section", { className: "section", "data-category": c.id }, [
+        el("h2", { className: "cat", text: (c.emoji || "") + " " + c.title }),
+        el("p", { className: "blurb", text: c.blurb || "" }),
+        el("div", { className: "grid" }, group.map(cardNode))
+      ]);
+      main.appendChild(section);
+    });
+
+    var known = {};
+    cats.forEach(function (c) { known[c.id] = true; });
+    var leftover = readings.filter(function (r) { return !known[r.category]; });
+    if (leftover.length) {
+      main.appendChild(el("section", { className: "section" }, [
+        el("h2", { className: "cat", text: "📘 More lessons" }),
+        el("div", { className: "grid" }, leftover.map(cardNode))
+      ]));
+    }
+  }
+
+  function bindToolbar() {
+    var input = document.getElementById("search");
+    input.addEventListener("input", function () {
+      state.q = input.value.trim().toLowerCase();
+      render();
+    });
+    document.getElementById("clear-search").addEventListener("click", function () {
+      input.value = "";
+      state.q = "";
+      input.focus();
+      render();
+    });
+    document.querySelectorAll(".view-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.view = b.getAttribute("data-view");
+        render();
+      });
+    });
+  }
+
+  function start(catalog) {
+    state.catalog = catalog;
+    state.read = loadRead();
+    document.getElementById("toolbar").hidden = false;
+    bindToolbar();
+    render();
+  }
+
+  fetch("library.json?t=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(start)
+    .catch(function () {
+      document.getElementById("library").innerHTML = "<p class='empty'>Could not load the library list. Open a lesson from the app, or reload this page.</p>";
+    });
+})();
+</script>
 </body>
 </html>
