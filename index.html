@@ -2415,6 +2415,37 @@ function Home({
       {/* ---- Dec 18: Chinese voice switcher (Natural female vs. Robot + optional voice picker) ---- */}
       <ZhVoiceBar />
 
+      {/* --- Dec 23: Vin asked for printable Chinese worksheets, one per video lesson --- */}
+      <a
+        href="worksheets/chinese.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          ...storyCard(C.sun),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+          padding: "14px 16px",
+          marginBottom: 14,
+          textDecoration: "none",
+          color: C.ink,
+        }}
+      >
+        <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{ fontSize: 32 }}>🖨️</span>
+          <span>
+            <span style={{ display: "block", fontWeight: 800, fontSize: 17 }}>Printable Worksheets</span>
+            <span style={{ display: "block", fontSize: 12, color: C.muted, marginTop: 2, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+              One page per video lesson · circle, match, and fill in
+            </span>
+          </span>
+        </span>
+        <span style={{ background: C.sun, color: C.ink, padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0, border: `2px solid ${C.fox}` }}>
+          Open →
+        </span>
+      </a>
+
       {/* ---- Combined single utility bar (Word list + Add word) ---- */}
       <div
         style={{
