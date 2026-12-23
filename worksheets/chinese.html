@@ -442,11 +442,11 @@
     const recentIds = new Set(lessons.slice(-RECENT_N).map((l) => l.id));
     const newestFirst = lessons.slice().reverse();
     let html = `<div class="lead no-print"><h2>Printable Chinese worksheets</h2>
-      <p>One page per video lesson. Newest lessons are at the top. Each sheet has circle-the-word, circle-the-sentence, matching, fill-in-the-blank, and a bonus review of earlier words. Print on US Letter.</p></div><div class="grid">`;
+      <p>One page per video lesson. Newest lessons are at the top. Tap a lesson to open its sheet and print it. Each sheet has circle-the-word, circle-the-sentence, matching, fill-in-the-blank, and a bonus review of earlier words. Print on US Letter.</p></div><div class="grid">`;
     newestFirst.forEach((l) => {
       const n = lessons.findIndex((x) => x.id === l.id) + 1;
       const recent = recentIds.has(l.id);
-      html += `<a class="card${recent ? " recent" : ""}" href="#${encodeURIComponent(l.id)}">
+      html += `<a class="card${recent ? " recent" : ""}" href="?autoprint=1#${encodeURIComponent(l.id)}">
         <div class="kicker">${recent ? "Recent lesson" : "Lesson " + n} · ${(l.words || []).length} words</div>
         <h3>${esc(l.title)}</h3>
         <div class="sub">${esc(l.subtitle || "Open worksheet →")}</div>
@@ -454,6 +454,33 @@
     });
     html += `</div>`;
     return html;
+  }
+
+  function wantsAutoPrint() {
+    try { return new URLSearchParams(location.search).get("autoprint") === "1"; }
+    catch (e) { return /(?:\?|&)autoprint=1(?:&|$)/.test(location.search); }
+  }
+
+  function clearAutoPrintFlag() {
+    if (!wantsAutoPrint()) return;
+    const hash = location.hash || "";
+    history.replaceState(null, "", location.pathname + hash);
+  }
+
+  function triggerPrint() {
+    const btn = document.getElementById("printBtn");
+    if (btn) btn.click();
+    else window.print();
+  }
+
+  function autoPrintWhenReady() {
+    if (!wantsAutoPrint()) return;
+    const go = () => {
+      triggerPrint();
+      clearAutoPrintFlag();
+    };
+    // Wait until the 1-page sheet is in the DOM and laid out, then print.
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 50)));
   }
 
   function setBar(mode, lesson) {
@@ -511,6 +538,7 @@
       app.innerHTML = renderSheet(ws);
       setBar("sheet", ws.lesson);
       document.title = ws.lesson.title + " · Chinese worksheet";
+      autoPrintWhenReady();
     } catch (e) {
       app.innerHTML = `<div class="status err">${esc(e.message || e)}</div>`;
     }
