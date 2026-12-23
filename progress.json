@@ -2596,14 +2596,18 @@
     "breakfast-and-lunch",
     "mika-good-friend"
   ],
+  "math_make10": {
+    "at": 0,
+    "fam": {}
+  },
   "soundOn": true,
   "zh_slow": true,
   "freezes": [],
-  "trouble_at": 1798043071292,
-  "pool_at": 1798043071097,
-  "starredSentences_at": 1798043071292,
-  "hiddenWords_at": 1798043071293,
-  "archived_at": 1798043071292,
+  "trouble_at": 1798045943870,
+  "pool_at": 1798045943557,
+  "starredSentences_at": 1798045943870,
+  "hiddenWords_at": 1798045943557,
+  "archived_at": 1798045943870,
   "en_starred_at": 1798043076764,
   "math_missed_at": 1798034160723,
   "chips_at": 0,
