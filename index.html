@@ -8974,34 +8974,9 @@ function useLiveSync(applyRemote, setStatus) {
   }, [applyRemote, setStatus]);
 }
 
-// --- Dec 11: Vin asked to incorporate Reading lessons directly into the app in the same storybook style ---
-// --- Dec 23: Vin asked to replace the in-app readings list (broken thumbs) with the full readings/ library ---
-function ReadingApp() {
-  useEffect(() => {
-    // Don't leave lang=read saved, or Back from the library would bounce here again.
-    try { saveLS("lang", "zh"); } catch (e) {}
-    window.location.replace("readings/");
-  }, []);
-  return (
-    <div style={{
-      minHeight: "100vh",
-      background: `linear-gradient(180deg, #EAF4FF 0%, ${C.paper} 380px)`,
-      color: C.ink,
-      fontFamily: DISPLAY_FONT,
-      padding: "28px 16px 60px",
-      textAlign: "center",
-    }}>
-      <div style={{ maxWidth: 420, margin: "40px auto", ...storyCard(C.sky), padding: 24 }}>
-        <div style={{ fontSize: 42 }}>📚</div>
-        <div style={{ fontWeight: 800, fontSize: 20, marginTop: 8 }}>Opening Sam's Reading Library…</div>
-        <a href="readings/" style={{
-          display: "inline-block", marginTop: 16, background: C.sky, color: "#fff",
-          borderRadius: 999, padding: "10px 18px", fontWeight: 800, textDecoration: "none",
-        }}>Open the library →</a>
-      </div>
-    </div>
-  );
-}
+// --- Dec 23: Vin reported the phone was trapped on /readings/. Never auto-redirect
+//     index.html from a saved "read" tab; only go to the library on an explicit tap
+//     or a #reading deep link, and never persist "read" as the sticky tab. ---
 
 // --- Dec 11: Direct #chips screen with live sync so Vin can bookmark Money Chips on his phone for wrestling, presentations, etc. ---
 function ChipsApp({ onSwitchLang }) {
@@ -9034,39 +9009,59 @@ function ChipsApp({ onSwitchLang }) {
 
 function LanguageShell() {
   const [lang, setLang] = useState(() => {
-    // deep links: #math59, #reading, #chips
+    // deep links: #math59, #reading, #chips, #chinese
     try {
-      if (/^#math-?59$/i.test(window.location.hash || "")) {
+      const hash = window.location.hash || "";
+      if (/^#math-?59$/i.test(hash)) {
         saveLS("math_sets", [BIG59_ID]);
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         return "math";
       }
-      if (/^#read(ing|ings)?$/i.test(window.location.hash || "")) {
+      // Explicit #reading only — never from a saved localStorage tab.
+      if (/^#read(ing|ings)?$/i.test(hash)) {
         window.location.replace("readings/");
         return "zh";
       }
-      if (/^#chips?$/i.test(window.location.hash || "")) {
+      if (/^#chips?$/i.test(hash)) {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         return "chips";
       }
+      if (/^#chinese$/i.test(hash)) {
+        try { saveLS("lang", "zh"); } catch (e) {}
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        return "zh";
+      }
     } catch (e) {}
-    return loadLS("lang", "zh");
+    // A saved "read" tab used to bounce the phone straight back to /readings/.
+    // Always open the subject hub; Reading is a separate page, not a sticky tab.
+    const saved = loadLS("lang", "zh");
+    if (saved === "read" || saved === "reading") {
+      try { saveLS("lang", "zh"); } catch (e) {}
+      return "zh";
+    }
+    if (saved === "en" || saved === "math") return saved;
+    return "zh";
   });
-  useEffect(() => { if (lang !== "chips") saveLS("lang", lang); }, [lang]);
+  useEffect(() => {
+    // Never persist "read" / "chips": those are visits, not the sticky home tab.
+    if (lang === "zh" || lang === "en" || lang === "math") saveLS("lang", lang);
+  }, [lang]);
   useEffect(() => {
     const onHash = () => {
-      if (/^#read(ing|ings)?$/i.test(window.location.hash || "")) window.location.replace("readings/");
+      const hash = window.location.hash || "";
+      if (/^#read(ing|ings)?$/i.test(hash)) window.location.replace("readings/");
+      if (/^#chinese$/i.test(hash)) setLang("zh");
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   const switchLang = (next) => {
+    // Only leave the hub when the Reading tab is tapped. Do not save "read".
     if (next === "read") { window.location.href = "readings/"; return; }
     if (next === "zh" || next === "en" || next === "math" || next === "chips") { setLang(next); return; }
     setLang((cur) => (cur === "zh" ? "en" : cur === "en" ? "math" : "zh"));
   };
   if (lang === "chips") return <ChipsApp onSwitchLang={switchLang} />;
-  if (lang === "read") return <ReadingApp />;
   if (lang === "en") return <EnglishApp onSwitchLang={switchLang} />;
   if (lang === "math") return <MathApp onSwitchLang={switchLang} />;
   return <ChineseApp onSwitchLang={switchLang} />;
