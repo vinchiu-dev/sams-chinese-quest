@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "updated": "2026-12-19",
+  "version": 13,
+  "updated": "2026-12-23",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -3546,6 +3546,103 @@
           ]
         }
       ]
+    },
+    {
+      "id": "too-busy-to-sleep",
+      "title": "Too Busy to Sleep",
+      "subtitle": "你妈妈真忙！— no time to sleep, so she drinks blue water",
+      "words": [
+        {
+          "hanzi": "时间",
+          "pinyin": "shíjiān",
+          "en": "time",
+          "emoji": "⏳",
+          "phrases": [
+            {
+              "en": "no time",
+              "pinyin": "méiyǒu shíjiān",
+              "hanzi": "没有时间"
+            },
+            {
+              "en": "Do you have time?",
+              "pinyin": "Nǐ yǒu shíjiān ma?",
+              "hanzi": "你有时间吗？"
+            }
+          ]
+        },
+        {
+          "hanzi": "没有",
+          "pinyin": "méiyǒu",
+          "en": "don't have; there isn't",
+          "emoji": "🚫",
+          "phrases": [
+            {
+              "en": "She has no time to sleep.",
+              "pinyin": "Tā méiyǒu shíjiān shuìjiào.",
+              "hanzi": "她没有时间睡觉。"
+            },
+            {
+              "en": "I don't have a puppy.",
+              "pinyin": "Wǒ méiyǒu xiǎogǒu.",
+              "hanzi": "我没有小狗。"
+            }
+          ]
+        },
+        {
+          "hanzi": "不用",
+          "pinyin": "búyòng",
+          "en": "don't need to",
+          "emoji": "🙅",
+          "phrases": [
+            {
+              "en": "no need to sleep",
+              "pinyin": "búyòng shuìjiào",
+              "hanzi": "不用睡觉"
+            },
+            {
+              "en": "You don't need to go.",
+              "pinyin": "Nǐ búyòng qù.",
+              "hanzi": "你不用去。"
+            }
+          ]
+        },
+        {
+          "hanzi": "一下",
+          "pinyin": "yíxià",
+          "en": "(after a verb) a quick…, for a moment",
+          "emoji": "👀",
+          "phrases": [
+            {
+              "en": "have a look",
+              "pinyin": "kàn yíxià",
+              "hanzi": "看一下"
+            },
+            {
+              "en": "take a sip",
+              "pinyin": "hē yíxià",
+              "hanzi": "喝一下"
+            }
+          ]
+        },
+        {
+          "hanzi": "真大",
+          "pinyin": "zhēn dà",
+          "en": "really big!",
+          "emoji": "🎃",
+          "phrases": [
+            {
+              "en": "So many!",
+              "pinyin": "Zhēn duō!",
+              "hanzi": "真多！"
+            },
+            {
+              "en": "Your mom is really busy!",
+              "pinyin": "Nǐ māma zhēn máng!",
+              "hanzi": "你妈妈真忙！"
+            }
+          ]
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -3734,6 +3831,9 @@
     ],
     "busyday": [
       "her-busy-day"
+    ],
+    "notime": [
+      "too-busy-to-sleep"
     ]
   },
   "sentences": [
@@ -6124,6 +6224,48 @@
       "pinyin": "Wǒ de zhīzhū bù máng.",
       "hanzi": "我的蜘蛛不忙。",
       "tag": "busyday"
+    },
+    {
+      "en": "Your mom is really busy!",
+      "pinyin": "Nǐ māma zhēn máng!",
+      "hanzi": "你妈妈真忙！",
+      "tag": "notime"
+    },
+    {
+      "en": "She has no time to sleep.",
+      "pinyin": "Tā méiyǒu shíjiān shuìjiào.",
+      "hanzi": "她没有时间睡觉。",
+      "tag": "notime"
+    },
+    {
+      "en": "She drinks blue water every day, so she doesn't need to sleep.",
+      "pinyin": "Tā měitiān hē lánsè de shuǐ, búyòng shuìjiào.",
+      "hanzi": "她每天喝蓝色的水，不用睡觉。",
+      "tag": "notime"
+    },
+    {
+      "en": "Have a look, there are so many apples!",
+      "pinyin": "Nǐ kàn yíxià, píngguǒ zhēn duō!",
+      "hanzi": "你看一下，苹果真多！",
+      "tag": "notime"
+    },
+    {
+      "en": "I don't have time to play games today.",
+      "pinyin": "Wǒ jīntiān méiyǒu shíjiān wán yóuxì.",
+      "hanzi": "我今天没有时间玩游戏。",
+      "tag": "notime"
+    },
+    {
+      "en": "You don't need to go to school tomorrow.",
+      "pinyin": "Nǐ míngtiān búyòng qù xuéxiào.",
+      "hanzi": "你明天不用去学校。",
+      "tag": "notime"
+    },
+    {
+      "en": "Dad, have a look at my tarantula! It's really big!",
+      "pinyin": "Bàba, nǐ kàn yíxià wǒ de zhīzhū! Zhēn dà!",
+      "hanzi": "爸爸，你看一下我的蜘蛛！真大！",
+      "tag": "notime"
     }
   ]
 }

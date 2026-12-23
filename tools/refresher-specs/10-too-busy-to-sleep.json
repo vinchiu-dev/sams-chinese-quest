@@ -1,0 +1,114 @@
+{
+ "number": "10",
+ "title": "Too Busy to Sleep",
+ "new": [
+  {
+   "en": "time",
+   "zh": "时间",
+   "ex_zh": "我今天没有时间玩。",
+   "ex_en": "I don't have time to play today."
+  },
+  {
+   "en": "don't have",
+   "zh": "没有",
+   "ex_zh": "她没有时间睡觉。",
+   "ex_en": "She has no time to sleep."
+  },
+  {
+   "en": "don't need to go",
+   "zh": "不用去",
+   "ex_zh": "你不用去学校。",
+   "ex_en": "You don't need to go to school."
+  },
+  {
+   "en": "have a look",
+   "zh": "看一下",
+   "ex_zh": "你看一下！",
+   "ex_en": "Have a look!"
+  },
+  {
+   "en": "really big",
+   "zh": "真大",
+   "ex_zh": "这个苹果真大！",
+   "ex_en": "This apple is really big!"
+  },
+  {
+   "en": "so many",
+   "zh": "真多",
+   "ex_zh": "你的朋友真多！",
+   "ex_en": "You have so many friends!"
+  }
+ ],
+ "recent": [
+  {
+   "en": "very busy",
+   "zh": "很忙"
+  },
+  {
+   "en": "work",
+   "zh": "工作"
+  },
+  {
+   "en": "go home",
+   "zh": "回家"
+  },
+  {
+   "en": "sleep",
+   "zh": "睡觉"
+  },
+  {
+   "en": "blue water",
+   "zh": "蓝色的水"
+  },
+  {
+   "en": "I'm very tired",
+   "zh": "我很累"
+  },
+  {
+   "en": "every day",
+   "zh": "每天"
+  },
+  {
+   "en": "good friend",
+   "zh": "好朋友"
+  }
+ ],
+ "older": [
+  {
+   "en": "school",
+   "zh": "学校"
+  },
+  {
+   "en": "tomorrow",
+   "zh": "明天"
+  },
+  {
+   "en": "play games",
+   "zh": "玩游戏"
+  },
+  {
+   "en": "apples are very sweet",
+   "zh": "苹果很甜"
+  },
+  {
+   "en": "little puppy",
+   "zh": "小狗"
+  },
+  {
+   "en": "teacher",
+   "zh": "老师"
+  }
+ ],
+ "check": [
+  "time",
+  "don't need to go",
+  "have a look",
+  "very busy",
+  "blue water",
+  "so many",
+  "sleep",
+  "really big",
+  "go home",
+  "don't have"
+ ]
+}
