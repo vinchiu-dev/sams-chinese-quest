@@ -1,6 +1,6 @@
 {
-  "version": 49,
-  "updated": "2026-12-22",
+  "version": 50,
+  "updated": "2026-12-23",
   "lists": [
     {
       "id": "en-starter-1",
@@ -4515,6 +4515,66 @@
           "definition": "a very large amount of something; plenty",
           "example": "After the harvest, there was an abundance of apples.",
           "emoji": "🌽"
+        },
+        {
+          "word": "biography",
+          "definition": "The story of a real person's life, written by someone.",
+          "example": "We read a biography of Bruce Lee.",
+          "emoji": "📖"
+        },
+        {
+          "word": "founder",
+          "definition": "A person who starts a company, school or organization.",
+          "example": "Elon Musk is a founder of SpaceX.",
+          "emoji": "🏢"
+        },
+        {
+          "word": "ambitious",
+          "definition": "Having big, bold goals and working hard to reach them.",
+          "example": "Her ambitious plan was to build a treehouse.",
+          "emoji": "🚀"
+        },
+        {
+          "word": "persistence",
+          "definition": "Keeping going and trying, even when things are hard.",
+          "example": "With persistence, SpaceX finally reached orbit.",
+          "emoji": "🧗"
+        },
+        {
+          "word": "vision",
+          "definition": "A picture in your mind of what the future could be.",
+          "example": "His vision was to help people live on Mars.",
+          "emoji": "🔭"
+        },
+        {
+          "word": "martial",
+          "definition": "Having to do with fighting or the skills of fighting.",
+          "example": "Jiu-jitsu is a martial art.",
+          "emoji": "🥋"
+        },
+        {
+          "word": "discipline",
+          "definition": "Doing what you need to do, even when you don't feel like it.",
+          "example": "Daily practice takes discipline.",
+          "emoji": "📅"
+        },
+        {
+          "word": "adaptability",
+          "definition": "The ability to change and adjust when things change.",
+          "example": "Water shows adaptability by taking the shape of a cup.",
+          "emoji": "💧"
+        },
+        {
+          "word": "grit",
+          "definition": "Courage and strength to keep going when something is hard.",
+          "example": "She showed grit and finished the long race.",
+          "emoji": "💪"
+        },
+        {
+          "word": "philosophy",
+          "definition": "Thinking deeply about life, ideas, and how to live well.",
+          "example": "Bruce Lee studied philosophy in college.",
+          "emoji": "🤔"
         }
       ]
     }
