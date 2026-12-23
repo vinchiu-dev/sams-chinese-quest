@@ -31,6 +31,8 @@
     font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
   }
   .btn-print { background: #FFD23F; color: #1E2433; }
+  .btn-send { background: #1E2433; color: #fff; }
+  .btn-preview { background: #EAF4FF; color: #1E2433; }
   .btn-key { background: #36405A; color: #fff; }
   .btn-key.on { background: #3FA34D; color: #fff; }
   .btn-back { background: #36405A; color: #fff; }
@@ -47,6 +49,8 @@
     background: #fff; border: 3px solid #E6E1D6; border-top: 7px solid #E8703A;
     border-radius: 16px; padding: 12px 13px;
   }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .card-actions .btn { padding: 8px 12px; font-size: 13px; }
   .card.recent { border-top-color: #3FA34D; background: #F7FFF8; }
   .card .kicker { font-size: 11px; font-weight: 800; color: #E8703A; text-transform: uppercase; letter-spacing: 0.6px; }
   .card.recent .kicker { color: #2F7A3A; }
@@ -166,6 +170,7 @@
 </div>
 <div id="app" class="wrap picker"><div class="status">Loading lessons…</div></div>
 
+<script src="../silent-print.js"></script>
 <script>
 (function () {
   const SKIP = { "words-we-added": true, "starred-words": true, "wod-history": true, "my-words": true };
@@ -363,7 +368,7 @@
     return `<span class="choice${ok ? " correct" : ""}">${esc(cleanPy(w.pinyin))}${showHan && w.hanzi ? ` <span class="han">${esc(w.hanzi)}</span>` : ""}</span>`;
   }
 
-  function renderSheet(ws) {
+  function renderSheet(ws, withKey) {
     const L = ws.lesson;
     const num = ws.lessonIndex + 1;
     let html = `<section class="sheet" id="sheet">
@@ -423,8 +428,13 @@
     html += `</div>`;
 
     html += `<div class="foot"><span>Every circle and line is useful practice. Great work, Sam!</span><span>Daddy School · Chinese</span></div></section>`;
+    if (withKey !== false) html += renderKey(ws);
+    return html;
+  }
 
-    html += `<section class="keybox" id="keybox"><h2>Answer key · ${esc(L.title)}</h2><ol>`;
+  function renderKey(ws) {
+    const L = ws.lesson;
+    let html = `<section class="keybox" id="keybox"><h2>Answer key · ${esc(L.title)}</h2><ol>`;
     ws.circleWords.forEach((q, i) => html += `<li>A${i + 1}. ${esc(cleanPy(q.answer.pinyin))} ${esc(q.answer.hanzi || "")} = ${esc(q.prompt)}</li>`);
     ws.circleSents.forEach((q, i) => html += `<li>B${i + 1}. ${esc(q.answer.pinyin)}</li>`);
     ws.matchLeft.forEach((w, i) => {
@@ -442,18 +452,60 @@
     const recentIds = new Set(lessons.slice(-RECENT_N).map((l) => l.id));
     const newestFirst = lessons.slice().reverse();
     let html = `<div class="lead no-print"><h2>Printable Chinese worksheets</h2>
-      <p>One page per video lesson. Newest lessons are at the top. Tap a lesson to open its sheet and print it. Each sheet has circle-the-word, circle-the-sentence, matching, fill-in-the-blank, and a bonus review of earlier words. Print on US Letter.</p></div><div class="grid">`;
+      <p>One page per video lesson. Newest lessons are at the top. Tap 🖨️ Print to send a sheet straight to the printer, or Preview to look at it first. Each sheet has circle-the-word, circle-the-sentence, matching, fill-in-the-blank, and a bonus review of earlier words. Print on US Letter.</p></div><div class="grid">`;
     newestFirst.forEach((l) => {
       const n = lessons.findIndex((x) => x.id === l.id) + 1;
       const recent = recentIds.has(l.id);
-      html += `<a class="card${recent ? " recent" : ""}" href="?autoprint=1#${encodeURIComponent(l.id)}">
+      const preview = "#" + encodeURIComponent(l.id);
+      html += `<div class="card${recent ? " recent" : ""}" data-lesson-id="${esc(l.id)}">
         <div class="kicker">${recent ? "Recent lesson" : "Lesson " + n} · ${(l.words || []).length} words</div>
         <h3>${esc(l.title)}</h3>
         <div class="sub">${esc(l.subtitle || "Open worksheet →")}</div>
-      </a>`;
+        <div class="card-actions">
+          <button class="btn btn-send zh-print" type="button" data-lesson-id="${esc(l.id)}" data-lesson-title="${esc(l.title)}">🖨️ Print</button>
+          <a class="btn btn-preview" href="${preview}">Preview</a>
+        </div>
+      </div>`;
     });
     html += `</div>`;
     return html;
+  }
+
+  function pageStyles() {
+    const tag = document.querySelector("style");
+    return tag ? tag.textContent : "";
+  }
+
+  function buildStandaloneHtml(ws) {
+    const extra = "body{background:#fff!important} .topbar,.no-print,.wrap.picker,.keybox{display:none!important} .sheet{width:auto;min-height:0;margin:0;padding:0;border:none}";
+    return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<title>" + esc(ws.lesson.title) + " · Chinese worksheet</title><style>" + pageStyles() + extra +
+      "</style></head><body>" + renderSheet(ws, false) + "</body></html>";
+  }
+
+  function silentPrintLesson(btn, lessonId, lessonTitle) {
+    if (!window.SamSilentPrint) return Promise.resolve(null);
+    const vocab = window.__ZH_WS_VOCAB__;
+    const fallback = "chinese.html?autoprint=1#" + encodeURIComponent(lessonId);
+    return window.SamSilentPrint.run(btn, function () {
+      const ws = buildWorksheet(vocab, lessonId);
+      if (!ws) throw new Error("No worksheet for this lesson");
+      return {
+        html: buildStandaloneHtml(ws),
+        title: "Chinese Worksheet - " + (lessonTitle || ws.lesson.title),
+        filename: "chinese-" + lessonId
+      };
+    }, fallback);
+  }
+
+  function bindPickerPrint(vocab) {
+    document.querySelectorAll(".zh-print").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        silentPrintLesson(btn, btn.getAttribute("data-lesson-id"), btn.getAttribute("data-lesson-title")).catch(() => {});
+      });
+    });
   }
 
   function wantsAutoPrint() {
@@ -495,6 +547,7 @@
     actions.innerHTML = `
       <a class="btn btn-back" href="chinese.html">← All lessons</a>
       <button class="btn btn-key" id="keyBtn" type="button">Show answer key</button>
+      <button class="btn btn-send" id="sendBtn" type="button">🖨️ Send to Brother Printer</button>
       <button class="btn btn-print" id="printBtn" type="button">🖨️ Print</button>`;
     const keyBtn = document.getElementById("keyBtn");
     keyBtn.onclick = () => {
@@ -508,6 +561,9 @@
       window.print();
       setTimeout(() => document.body.classList.remove("print-key"), 300);
     };
+    document.getElementById("sendBtn").onclick = () => {
+      silentPrintLesson(document.getElementById("sendBtn"), lesson.id, lesson.title).catch(() => {});
+    };
   }
 
   async function boot() {
@@ -518,12 +574,17 @@
       const vocab = await res.json();
       window.__ZH_WS_VOCAB__ = vocab;
       window.__ZH_WS_BUILD__ = (id) => buildWorksheet(vocab, id);
+      window.__ZH_WS_HTML__ = (id) => {
+        const ws = buildWorksheet(vocab, id);
+        return ws ? buildStandaloneHtml(ws) : "";
+      };
       const hash = decodeURIComponent((location.hash || "").replace(/^#/, ""));
       if (!hash) {
         document.body.classList.remove("show-key", "print-key");
         app.className = "wrap picker";
         app.innerHTML = renderPicker(vocab);
         setBar("picker");
+        bindPickerPrint(vocab);
         return;
       }
       const ws = buildWorksheet(vocab, hash);

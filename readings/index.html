@@ -48,6 +48,8 @@
   .hook { margin:0 0 12px; font-size:1rem; line-height:1.4; }
   .actions { margin-top:auto; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .go { font-family:var(--display); font-weight:800; color:#fff; background:var(--accent); border-radius:999px; padding:6px 16px; text-decoration:none; }
+  .print-btn { font-family:var(--display); font-weight:800; color:#fff; background:#1E2433; border:0; border-radius:999px; padding:6px 16px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .print-btn:disabled { opacity:.72; cursor:wait; }
   .link-pill { font-family:var(--display); font-weight:800; font-size:.88rem; color:var(--ink); background:#FFFDF7; border:2px solid var(--line); border-radius:999px; padding:5px 12px; text-decoration:none; }
   .read-toggle { border:2px solid var(--line); background:#fff; color:var(--ink); padding:5px 12px; font-size:.88rem; }
   .read-toggle[aria-pressed="true"] { background:#E3F4E1; border-color:#3FA34D; }
@@ -76,7 +78,7 @@
     <div class="kicker">📚 Reading library</div>
     <h1>Sam's Reading Lessons</h1>
     <p>Pick a lesson and start reading!</p>
-    <div class="tip">🔊 Tap any highlighted word to hear it said out loud.</div>
+    <div class="tip">🔊 Tap any highlighted word to hear it said out loud. 🖨️ Print sends the worksheet straight to the printer.</div>
   </header>
 
   <div class="toolbar" id="toolbar" hidden>
@@ -384,6 +386,7 @@
 
   <footer>Search, pick a topic, or mark finished lessons as read. Newest lessons stay at the top of each section.</footer>
 </div>
+<script src="../silent-print.js"></script>
 <script>
 (function () {
   var READ_KEY = "samquest_readings_read";
@@ -448,8 +451,28 @@
       el("a", { className: "go", href: r.href, text: "Read →" })
     ];
     if (r.worksheet) {
-      var sheet = r.worksheet + (r.worksheet.indexOf("?") >= 0 ? "&" : "?") + "autoprint=1";
-      actions.push(el("a", { className: "link-pill", href: sheet, text: "🖨️ Worksheet" }));
+      // --- Dec 23: Vin asked for a Print button next to Read that sends the worksheet to the printer ---
+      var printBtn = el("button", {
+        type: "button",
+        className: "print-btn",
+        "data-worksheet": r.worksheet,
+        "data-lesson-id": r.id,
+        text: "🖨️ Print"
+      });
+      printBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!window.SamSilentPrint) return;
+        var pages = window.SamSilentPrint.pagesUrl("readings/" + r.worksheet);
+        var fallback = r.worksheet + (r.worksheet.indexOf("?") >= 0 ? "&" : "?") + "autoprint=1";
+        window.SamSilentPrint.run(printBtn, {
+          url: pages,
+          title: r.title,
+          filename: r.id
+        }, fallback).catch(function () {});
+      });
+      actions.push(printBtn);
+      actions.push(el("a", { className: "link-pill", href: r.worksheet, text: "Worksheet" }));
     }
     if (r.audioUrl) {
       actions.push(el("a", {
