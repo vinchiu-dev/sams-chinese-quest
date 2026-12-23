@@ -43,7 +43,17 @@
     document.head.appendChild(s);
   }
 
+  function markWorksheetLinks() {
+    var links = document.querySelectorAll('a[href*="-spelling.html"]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      if (!href || /[?&]autoprint=1(?:&|$)/.test(href)) continue;
+      links[i].setAttribute("href", href + (href.indexOf("?") >= 0 ? "&" : "?") + "autoprint=1");
+    }
+  }
+
   function init() {
+    markWorksheetLinks();
     var slug = slugFromPath();
     if (!slug) return;
     fetch("library.json?t=" + Date.now())

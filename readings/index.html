@@ -448,7 +448,8 @@
       el("a", { className: "go", href: r.href, text: "Read →" })
     ];
     if (r.worksheet) {
-      actions.push(el("a", { className: "link-pill", href: r.worksheet, text: "🖨️ Worksheet" }));
+      var sheet = r.worksheet + (r.worksheet.indexOf("?") >= 0 ? "&" : "?") + "autoprint=1";
+      actions.push(el("a", { className: "link-pill", href: sheet, text: "🖨️ Worksheet" }));
     }
     if (r.audioUrl) {
       actions.push(el("a", {
