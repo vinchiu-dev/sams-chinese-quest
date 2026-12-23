@@ -31,7 +31,8 @@
   .section { margin: 0 0 28px; }
   .section h2.cat { font-family:var(--display); font-weight:800; font-size:1.45rem; margin: 0 0 6px; }
   .section .blurb { margin:0 0 12px; color:var(--muted); }
-  .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+  /* Dec 23: Vin asked for each reading on its own full-width row again. */
+  .grid { display:grid; grid-template-columns: 1fr; gap: 18px; }
   .card { display:grid; grid-template-columns: 200px minmax(0,1fr); background:#fff; border:3px solid var(--line); border-radius:22px; overflow:hidden; color:inherit; box-shadow: 0 6px 0 rgba(30,36,51,.06); }
   .card.is-read { opacity:.78; }
   .thumb { background:#f3f0e8; min-height: 170px; display:block; }
@@ -56,7 +57,6 @@
   .empty { background:#fff; border:3px dashed var(--line); border-radius:22px; padding:28px 18px; text-align:center; font-family:var(--display); font-weight:700; color:var(--muted); }
   footer { text-align:center; color:var(--muted); font-size:.9rem; margin-top:30px; }
   @media (max-width: 760px) {
-    .grid { grid-template-columns: 1fr; }
     .card { grid-template-columns: 170px minmax(0,1fr); }
   }
   @media (max-width: 460px) {
