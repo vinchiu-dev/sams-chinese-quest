@@ -54,6 +54,11 @@
   .link-pill { font-family:var(--display); font-weight:800; font-size:.88rem; color:var(--ink); background:#FFFDF7; border:2px solid var(--line); border-radius:999px; padding:5px 12px; text-decoration:none; }
   .read-toggle { border:2px solid var(--line); background:#fff; color:var(--ink); padding:5px 12px; font-size:.88rem; }
   .read-toggle[aria-pressed="true"] { background:#E3F4E1; border-color:#3FA34D; }
+  /* Dec 24: 1-tap inline audio player on cards that have an audioFile (compact, iPad/phone friendly). */
+  .audio-inline { display:block; flex:1 1 260px; width:100%; max-width:420px; min-width:0; height:40px; border-radius:999px; }
+  .listen-btn { font-family:var(--display); font-weight:800; font-size:.92rem; color:#fff; background:#E8502F; border:0; border-radius:999px; padding:7px 16px; cursor:pointer; -webkit-tap-highlight-color:transparent; box-shadow:0 3px 0 rgba(30,36,51,.18); }
+  .listen-btn[disabled] { opacity:.75; cursor:progress; }
+  .listen-btn:focus-visible { outline:3px solid var(--tangerine,#E07A16); outline-offset:2px; }
   .empty { background:#fff; border:3px dashed var(--line); border-radius:22px; padding:28px 18px; text-align:center; font-family:var(--display); font-weight:700; color:var(--muted); }
   footer { text-align:center; color:var(--muted); font-size:.9rem; margin-top:30px; }
   @media (max-width: 760px) {
@@ -64,6 +69,7 @@
     .thumb { min-height: 0; aspect-ratio: 4 / 3; }
     .search-row { flex-wrap:wrap; }
     .clear-btn { width:100%; }
+    .audio-inline { flex-basis:100%; max-width:100%; }
   }
   .home-bar { position:sticky; top:0; z-index:20; background:rgba(234,244,255,.96); border-bottom:2px solid var(--line); padding:10px 14px; }
   .back { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:100%; max-width:1040px; margin:0 auto; min-height:48px; background:#fff; border:3px solid var(--line); border-radius:16px; padding:12px 16px; font-family:var(--display); font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; box-shadow: 0 4px 0 rgba(30,36,51,.06); text-align:center; line-height:1.25; }
@@ -510,7 +516,7 @@
         href: r.audioUrl,
         target: "_blank",
         rel: "noopener noreferrer",
-        text: "🎧 Audio Overview"
+        text: "🎧 NotebookLM"
       }));
     }
     var toggle = el("button", {
@@ -526,6 +532,28 @@
       render();
     });
     actions.push(toggle);
+    if (r.audioFile) {
+      // Dec 24: 1-tap inline player so Sam can listen right from the library card.
+      // A ".b64" audioFile is a base64-encoded MP3 stored as plain text: show a compact
+      // "▶ Listen" button that decodes it into a Blob on the first tap and plays inline.
+      if (/\.b64(?:[?#]|$)/i.test(r.audioFile)) {
+        actions.push(makeListenButton(r.audioFile, r.title));
+      } else {
+        var player = el("audio", {
+          className: "audio-inline",
+          controls: "",
+          preload: "none",
+          playsinline: "",
+          src: r.audioFile,
+          "aria-label": "Listen to the audio overview: " + (r.title || "")
+        });
+        player.addEventListener("play", function () {
+          var all = document.querySelectorAll("audio.audio-inline");
+          for (var i = 0; i < all.length; i++) if (all[i] !== player) all[i].pause();
+        });
+        actions.push(player);
+      }
+    }
 
     var article = el("article", {
       className: "card" + (isRead ? " is-read" : ""),
@@ -543,6 +571,80 @@
       ])
     ]);
     return article;
+  }
+
+  // Dec 24: base64 MP3 (".b64") inline player. One tap on "▶ Listen" fetches the text,
+  // decodes it to bytes, wraps them in an audio/mpeg Blob, and swaps in a native
+  // <audio controls autoplay> that starts right away.
+  var LISTEN_LABELS = { "audio/domino-physics.mp3.b64": "3:38" };
+  // 0.1 s of silence: played synchronously inside the tap so iPad Safari unlocks this
+  // <audio> element and still allows play() after the async fetch finishes.
+  var SILENT_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/83DAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAADKQBaWlpaWlpaWlpaWlpaWlpae3t7e3t7e3t7e3t7e3t7e3ucnJycnJycnJycnJycnJycvb29vb29vb29vb29vb29vb3e3t7e3t7e3t7e3t7e3t7e3v////////////////////8AAAAATGF2YzYxLjE5AAAAAAAAAAAAAAAAJAKjAAAAAAAAAymyjycdAAAAAAAAAAAAAAAAAP/zQMQAAAADSAAAAABMQU1FMy4xMDBVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxFsAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==";
+
+  function pauseOtherAudio(keep) {
+    var all = document.querySelectorAll("audio");
+    for (var i = 0; i < all.length; i++) if (all[i] !== keep) all[i].pause();
+  }
+
+  function decodeBase64Audio(text) {
+    var clean = String(text || "").replace(/[^A-Za-z0-9+/=]/g, "");
+    var bin = atob(clean);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function makeListenButton(file, title) {
+    var dur = LISTEN_LABELS[file] ? " (" + LISTEN_LABELS[file] + ")" : "";
+    var label = "▶ Listen" + dur;
+    var btn = el("button", {
+      type: "button",
+      className: "listen-btn",
+      text: label,
+      "aria-label": "Listen to the audio overview" + dur + (title ? ": " + title : "")
+    });
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = "Loading…";
+
+      var audio = el("audio", {
+        className: "audio-inline",
+        controls: "",
+        autoplay: "",
+        playsinline: "",
+        preload: "auto",
+        "aria-label": "Listen to the audio overview: " + (title || "")
+      });
+      audio.addEventListener("play", function () { pauseOtherAudio(audio); });
+      // Unlock playback while we are still inside the tap gesture.
+      try {
+        audio.src = SILENT_MP3;
+        var unlocked = audio.play();
+        if (unlocked && unlocked.catch) unlocked.catch(function () {});
+      } catch (e) {}
+
+      fetch(file)
+        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); })
+        .then(function (text) {
+          var blob = new Blob([decodeBase64Audio(text)], { type: "audio/mpeg" });
+          var url = URL.createObjectURL(blob);
+          audio.pause();
+          audio.src = url;
+          audio.controls = true;
+          audio.autoplay = true;
+          if (btn.parentNode) btn.parentNode.replaceChild(audio, btn);
+          var started = audio.play();
+          if (started && started.catch) started.catch(function () { /* controls are visible: tap play */ });
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = label + " – try again";
+        });
+    });
+    return btn;
   }
 
   function renderPills() {
