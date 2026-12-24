@@ -111,7 +111,9 @@
     "knead",
     "refine",
     "wedge",
-    "slender"
+    "slender",
+    "ripple",
+    "sodium"
   ],
   "en_mastered": [
     "gigantic",
@@ -2646,6 +2648,20 @@
       "right": 0,
       "wrong": 1,
       "last": 1798156588976
+    },
+    "en:ripple": {
+      "lvl": 0,
+      "seen": 1,
+      "right": 0,
+      "wrong": 1,
+      "last": 1798156594543
+    },
+    "en:sodium": {
+      "lvl": 0,
+      "seen": 1,
+      "right": 0,
+      "wrong": 1,
+      "last": 1798156596881
     }
   },
   "chipLog": [
@@ -2808,7 +2824,7 @@
   "starredSentences_at": 1798156349312,
   "hiddenWords_at": 1798156349312,
   "archived_at": 1798156349312,
-  "en_starred_at": 1798156588979,
+  "en_starred_at": 1798156596885,
   "math_missed_at": 1798156504307,
   "chips_at": 1798074505897,
   "chips": 23
