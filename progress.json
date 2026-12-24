@@ -1188,11 +1188,11 @@
       "last": 1791901424301
     },
     "math:+:8:8": {
-      "lvl": 2,
-      "seen": 2,
+      "lvl": 0,
+      "seen": 3,
       "right": 2,
-      "wrong": 0,
-      "last": 1787439137009
+      "wrong": 1,
+      "last": 1798156504306
     },
     "math:+:2:2": {
       "lvl": 2,
@@ -2782,7 +2782,8 @@
     "math:-:6:5",
     "math:-:17:8",
     "math:-:14:6",
-    "math:-:7:5"
+    "math:-:7:5",
+    "math:+:8:8"
   ],
   "math_sets": [
     "big59"
@@ -2811,7 +2812,7 @@
   "hiddenWords_at": 1798156349312,
   "archived_at": 1798156349312,
   "en_starred_at": 1798045948994,
-  "math_missed_at": 1798156479168,
+  "math_missed_at": 1798156504307,
   "chips_at": 1798074505897,
   "chips": 23
 }
