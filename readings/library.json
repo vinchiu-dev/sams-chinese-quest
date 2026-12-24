@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "note": "Catalog for Sam's reading library. Add a new lesson by appending one object to readings. category must match a categories.id. audioUrl is optional: paste a NotebookLM Audio Overview share link and the library card plus the lesson page will show a 🎧 Audio Overview pill. worksheet is optional: the printable spelling companion filename.",
   "categories": [
     {
@@ -42,6 +42,31 @@
   ],
   "readings": [
     {
+      "id": "domino-physics",
+      "href": "domino-physics.html",
+      "title": "Domino Physics – Stored Energy, Chain Reactions and the 1.5× Rule",
+      "hook": "How a standing domino stores energy, how one tiny tap starts a chain reaction, how each domino can knock over one 1.5 times bigger, and a fair-test experiment on spacing and surfaces.",
+      "date": "Dec 24, 2026",
+      "accent": "#E8502F",
+      "thumb": "thumbs/domino-physics.svg",
+      "thumbAlt": "A curving chain of colorful dominoes on a wooden floor, the front dominoes toppling one onto the next while the rest still stand",
+      "category": "physics-space",
+      "keywords": [
+        "domino",
+        "dominoes",
+        "potential energy",
+        "kinetic energy",
+        "chain reaction",
+        "stored energy",
+        "physics",
+        "amplify",
+        "experiment"
+      ],
+      "worksheet": "domino-physics-spelling.html",
+      "audioUrl": "",
+      "newest": true
+    },
+    {
       "id": "biography-elon-musk",
       "href": "biography-elon-musk.html",
       "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
@@ -62,8 +87,7 @@
         "rockets"
       ],
       "worksheet": "biography-elon-musk-spelling.html",
-      "audioUrl": "https://notebook.google.com/notebook/28299058-f274-486d-8fca-55de27fc7272",
-      "newest": true
+      "audioUrl": "https://notebook.google.com/notebook/28299058-f274-486d-8fca-55de27fc7272"
     },
     {
       "id": "biography-bruce-lee",

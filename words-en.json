@@ -1,6 +1,6 @@
 {
-  "version": 50,
-  "updated": "2026-12-23",
+  "version": 51,
+  "updated": "2026-12-24",
   "lists": [
     {
       "id": "en-starter-1",
@@ -4575,6 +4575,30 @@
           "definition": "Thinking deeply about life, ideas, and how to live well.",
           "example": "Bruce Lee studied philosophy in college.",
           "emoji": "🤔"
+        },
+        {
+          "word": "potential energy",
+          "definition": "stored energy that can be released later",
+          "example": "A domino standing on its end holds potential energy.",
+          "emoji": "🔋"
+        },
+        {
+          "word": "kinetic energy",
+          "definition": "the energy something has because it is moving",
+          "example": "A falling domino has kinetic energy.",
+          "emoji": "💨"
+        },
+        {
+          "word": "chain reaction",
+          "definition": "a series of events where each one causes the next",
+          "example": "One tap started a chain reaction of falling dominoes.",
+          "emoji": "🁢"
+        },
+        {
+          "word": "data",
+          "definition": "facts and clues you collect by watching, measuring or testing",
+          "example": "Sam wrote down his data from the domino spacing test.",
+          "emoji": "📊"
         }
       ]
     }
