@@ -2669,6 +2669,13 @@
       "right": 1,
       "wrong": 0,
       "last": 1798156600636
+    },
+    "en:suspend": {
+      "lvl": 1,
+      "seen": 1,
+      "right": 1,
+      "wrong": 0,
+      "last": 1798156620954
     }
   },
   "chipLog": [
