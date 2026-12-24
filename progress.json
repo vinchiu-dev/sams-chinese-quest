@@ -2562,6 +2562,12 @@
   "chipLog": [
     {
       "type": "manual",
+      "amount": 2,
+      "note": "Bonus money chip",
+      "at": 1798074505898
+    },
+    {
+      "type": "manual",
       "amount": 8,
       "note": "Catch-up",
       "at": 1798074492013
@@ -2714,6 +2720,6 @@
   "archived_at": 1798074479962,
   "en_starred_at": 1798045948994,
   "math_missed_at": 1798045953671,
-  "chips_at": 1798074492011,
-  "chips": 21
+  "chips_at": 1798074505897,
+  "chips": 23
 }
