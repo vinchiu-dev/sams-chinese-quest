@@ -107,7 +107,8 @@
     "2026-12-24"
   ],
   "en_starred": [
-    "abundant"
+    "abundant",
+    "knead"
   ],
   "en_mastered": [
     "gigantic",
@@ -2586,6 +2587,13 @@
       "right": 1,
       "wrong": 0,
       "last": 1798156530873
+    },
+    "en:knead": {
+      "lvl": 0,
+      "seen": 1,
+      "right": 0,
+      "wrong": 1,
+      "last": 1798156541672
     }
   },
   "chipLog": [
@@ -2748,7 +2756,7 @@
   "starredSentences_at": 1798156349312,
   "hiddenWords_at": 1798156349312,
   "archived_at": 1798156349312,
-  "en_starred_at": 1798156514283,
+  "en_starred_at": 1798156541679,
   "math_missed_at": 1798156504307,
   "chips_at": 1798074505897,
   "chips": 23
