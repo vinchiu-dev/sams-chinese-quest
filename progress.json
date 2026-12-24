@@ -2561,6 +2561,12 @@
   },
   "chipLog": [
     {
+      "type": "manual",
+      "amount": 8,
+      "note": "Catch-up",
+      "at": 1798074492013
+    },
+    {
       "type": "daily",
       "amount": 1,
       "note": "Daily goal",
@@ -2704,10 +2710,10 @@
   "trouble_at": 1798074479962,
   "pool_at": 1798074479610,
   "starredSentences_at": 1798074479962,
-  "hiddenWords_at": 1798074479611,
+  "hiddenWords_at": 1798074479962,
   "archived_at": 1798074479962,
   "en_starred_at": 1798045948994,
   "math_missed_at": 1798045953671,
-  "chips_at": 0,
-  "chips": 13
+  "chips_at": 1798074492011,
+  "chips": 21
 }
