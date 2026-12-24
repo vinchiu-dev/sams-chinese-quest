@@ -1,0 +1,875 @@
+{
+  "version": 1,
+  "updated": "2026-12-24",
+  "series": "Lanlan & Xiaoji",
+  "episodes": [
+    {
+      "id": "ep01",
+      "number": 1,
+      "title": "Ep. 1: The Snack Robot Broke!",
+      "zhTitle": "第一集：机器人坏了！",
+      "desc": "Lanlan and Xiaoji build a snack-making robot, leading to a watermelon bonk and flying pink dresses!",
+      "thumb": "ep01/s01.jpg",
+      "audio": "ep01/audio.mp3",
+      "duration": 175.4,
+      "scenes": [
+        {
+          "img": "ep01/s01.jpg",
+          "start": 0.0,
+          "end": 9.0
+        },
+        {
+          "img": "ep01/s02.jpg",
+          "start": 9.0,
+          "end": 25.57
+        },
+        {
+          "img": "ep01/s03.jpg",
+          "start": 25.57,
+          "end": 43.23
+        },
+        {
+          "img": "ep01/s04.jpg",
+          "start": 43.23,
+          "end": 63.83
+        },
+        {
+          "img": "ep01/s05.jpg",
+          "start": 63.83,
+          "end": 78.43
+        },
+        {
+          "img": "ep01/s06.jpg",
+          "start": 78.43,
+          "end": 96.1
+        },
+        {
+          "img": "ep01/s07.jpg",
+          "start": 96.1,
+          "end": 117.23
+        },
+        {
+          "img": "ep01/s08.jpg",
+          "start": 117.23,
+          "end": 135.6
+        },
+        {
+          "img": "ep01/s09.jpg",
+          "start": 135.6,
+          "end": 152.77
+        },
+        {
+          "img": "ep01/s10.jpg",
+          "start": 152.77,
+          "end": 175.4
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.11,
+          "end": 5.05,
+          "py": "",
+          "en": "Hello everyone! Welcome to Lanlan and Xiaoji!"
+        },
+        {
+          "start": 5.4,
+          "end": 8.26,
+          "py": "",
+          "en": "Episode 1: The Robot Broke!"
+        },
+        {
+          "start": 9.01,
+          "end": 15.48,
+          "py": "",
+          "en": "Hi everyone! I'm Lanlan! I'm a little bug—I'm not an alien!"
+        },
+        {
+          "start": 15.78,
+          "end": 19.43,
+          "py": "",
+          "en": "This is my best friend, Xiaoji the robot!"
+        },
+        {
+          "start": 19.73,
+          "end": 25.04,
+          "py": "",
+          "en": "Hello everyone! Today is the weekend! What are we doing?"
+        },
+        {
+          "start": 25.59,
+          "end": 30.92,
+          "py": "",
+          "en": "It's 12 o'clock now! My tummy is hungry—I want lunch!"
+        },
+        {
+          "start": 31.22,
+          "end": 37.47,
+          "py": "",
+          "en": "I'm going to build a big toy: a fruit and hamburger robot! So cool!"
+        },
+        {
+          "start": 37.77,
+          "end": 42.7,
+          "py": "",
+          "en": "So cool! Let's try it! Let's try it!"
+        },
+        {
+          "start": 43.25,
+          "end": 48.87,
+          "py": "",
+          "en": "Lanlan uses a ruler, scissors, and crayons. One, two, three!"
+        },
+        {
+          "start": 49.67,
+          "end": 55.72,
+          "py": "",
+          "en": "Blue, yellow, red! We made two super long arms!"
+        },
+        {
+          "start": 56.02,
+          "end": 63.3,
+          "py": "",
+          "en": "Whoa! My hands are so long! I'm so tall! I'm so cool!"
+        },
+        {
+          "start": 63.85,
+          "end": 69.78,
+          "py": "",
+          "en": "Let's go to the kitchen! Xiaoji, I want an apple and a watermelon!"
+        },
+        {
+          "start": 70.08,
+          "end": 73.74,
+          "py": "",
+          "en": "No problem! Let me take a look..."
+        },
+        {
+          "start": 73.94,
+          "end": 77.9,
+          "py": "",
+          "en": "Here are apples! Over there is a giant watermelon!"
+        },
+        {
+          "start": 79.27,
+          "end": 81.94,
+          "py": "",
+          "en": "Ahhh! BONK!"
+        },
+        {
+          "start": 82.14,
+          "end": 85.99,
+          "py": "",
+          "en": "Oh no! Xiaoji, what happened?"
+        },
+        {
+          "start": 86.24,
+          "end": 90.64,
+          "py": "",
+          "en": "There's a sock on the floor! My head hurts a little!"
+        },
+        {
+          "start": 90.89,
+          "end": 95.57,
+          "py": "",
+          "en": "Hahaha! It's okay! Try again!"
+        },
+        {
+          "start": 96.12,
+          "end": 101.12,
+          "py": "",
+          "en": "I want a hamburger and french fries! Try the red button!"
+        },
+        {
+          "start": 102.22,
+          "end": 109.45,
+          "py": "",
+          "en": "Beep beep beep! Blue pants! A pink dress! White shoes!"
+        },
+        {
+          "start": 109.7,
+          "end": 116.64,
+          "py": "",
+          "en": "No, no, no! Stop! I don't eat pants and shoes! The robot is broken!"
+        },
+        {
+          "start": 117.75,
+          "end": 123.71,
+          "py": "",
+          "en": "Oh no! Xiaoji's arm fell off! There's stuff all over the living room!"
+        },
+        {
+          "start": 124.01,
+          "end": 130.16,
+          "py": "",
+          "en": "Sorry, Lanlan! I don't like to cry... but my arm fell off!"
+        },
+        {
+          "start": 130.46,
+          "end": 135.08,
+          "py": "",
+          "en": "It's okay, best friend! Let's fix it together!"
+        },
+        {
+          "start": 136.18,
+          "end": 145.16,
+          "py": "",
+          "en": "All fixed! Doesn't hurt anymore! Look! Strawberries, blueberries, watermelon, and a big hamburger!"
+        },
+        {
+          "start": 145.46,
+          "end": 152.23,
+          "py": "",
+          "en": "Mmm! So delicious! The strawberries are so sweet! Thank you, Xiaoji!"
+        },
+        {
+          "start": 152.78,
+          "end": 157.16,
+          "py": "",
+          "en": "What about this yellow one? Let me try it too!"
+        },
+        {
+          "start": 157.96,
+          "end": 162.19,
+          "py": "",
+          "en": "Ahhh—too sour! Too sour!"
+        },
+        {
+          "start": 162.44,
+          "end": 166.91,
+          "py": "",
+          "en": "Hahaha! Xiaoji, we had so much fun!"
+        },
+        {
+          "start": 167.16,
+          "end": 170.38,
+          "py": "",
+          "en": "Thanks everyone! Goodbye!"
+        },
+        {
+          "start": 170.43,
+          "end": 173.75,
+          "py": "",
+          "en": "Goodbye! See you tomorrow!"
+        }
+      ]
+    },
+    {
+      "id": "ep02",
+      "number": 2,
+      "title": "Ep. 2: The Great Breakfast Delivery!",
+      "zhTitle": "第二集：长颈鹿老师的早饭！",
+      "desc": "Giraffe Teacher forgot her breakfast! Lanlan & Xiaoji try a LEGO catapult and a 3D-printed helicopter.",
+      "thumb": "ep02/s01.jpg",
+      "audio": "ep02/audio.mp3",
+      "duration": 288.3,
+      "scenes": [
+        {
+          "img": "ep02/s01.jpg",
+          "start": 0.0,
+          "end": 9.83
+        },
+        {
+          "img": "ep02/s02.jpg",
+          "start": 9.83,
+          "end": 34.04
+        },
+        {
+          "img": "ep02/s03.jpg",
+          "start": 34.04,
+          "end": 63.83
+        },
+        {
+          "img": "ep02/s04.jpg",
+          "start": 63.83,
+          "end": 94.25
+        },
+        {
+          "img": "ep02/s05.jpg",
+          "start": 94.25,
+          "end": 114.71
+        },
+        {
+          "img": "ep02/s06.jpg",
+          "start": 114.71,
+          "end": 141.67
+        },
+        {
+          "img": "ep02/s07.jpg",
+          "start": 141.67,
+          "end": 168.5
+        },
+        {
+          "img": "ep02/s08.jpg",
+          "start": 168.5,
+          "end": 189.96
+        },
+        {
+          "img": "ep02/s09.jpg",
+          "start": 189.96,
+          "end": 212.67
+        },
+        {
+          "img": "ep02/s10.jpg",
+          "start": 212.67,
+          "end": 232.08
+        },
+        {
+          "img": "ep02/s11.jpg",
+          "start": 232.08,
+          "end": 260.17
+        },
+        {
+          "img": "ep02/s12.jpg",
+          "start": 260.17,
+          "end": 288.25
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.05,
+          "end": 5.16,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán hé Xiǎojī!",
+          "en": "Hello everyone! Welcome to Lanlan and Xiaoji!"
+        },
+        {
+          "start": 5.46,
+          "end": 9.14,
+          "py": "Dì èr jí: Chángjǐnglù lǎoshī de zǎofàn!",
+          "en": "Episode 2: Giraffe Teacher's Breakfast!"
+        },
+        {
+          "start": 9.84,
+          "end": 14.74,
+          "py": "Jīntiān zǎoshang qī diǎn bàn, Lánlán hé Xiǎojī zài chúfáng chī zǎofàn.",
+          "en": "At 7:30 this morning, Lanlan and Xiaoji are eating breakfast in the kitchen."
+        },
+        {
+          "start": 15.04,
+          "end": 21.74,
+          "py": "Zǎoshang hǎo, Xiǎojī! Wǒ hē niúnǎi, chī tián píngguǒ! Nǐ chī shénme?",
+          "en": "Good morning, Xiaoji! I'm drinking milk and eating a sweet apple! What are you eating?"
+        },
+        {
+          "start": 21.99,
+          "end": 27.78,
+          "py": "Wǒ chī mǐfàn, yě hē niúnǎi! Zǎoshang chī zǎofàn zhēn hǎo!",
+          "en": "I'm eating rice, and drinking milk too! Eating breakfast in the morning is great!"
+        },
+        {
+          "start": 28.03,
+          "end": 33.53,
+          "py": "Wǒmen bā diǎn bàn yào qù xuéxiào! Jīntiān Chángjǐnglù lǎoshī jiāo wǒmen!",
+          "en": "We're going to school at 8:30! Today Giraffe Teacher is teaching us!"
+        },
+        {
+          "start": 34.63,
+          "end": 39.82,
+          "py": "Yì zhī lánsè de xiǎoniǎo fēi lái le! Tā kànzhe zhuōzi shàng de dōngxi.",
+          "en": "A little blue bird flies over! It looks at something on the counter."
+        },
+        {
+          "start": 40.07,
+          "end": 45.46,
+          "py": "Kàn! Nàr yǒu yì zhī xiǎoniǎo! Xiǎoniǎo, zěnme le?",
+          "en": "Look! There's a little bird over there! Little bird, what's wrong?"
+        },
+        {
+          "start": 45.71,
+          "end": 51.5,
+          "py": "Tiān na! Wǒ kàn yíxià... zhè shì Chángjǐnglù lǎoshī de zǎofàn!",
+          "en": "Oh no! Let me take a look... This is Giraffe Teacher's breakfast!"
+        },
+        {
+          "start": 51.75,
+          "end": 57.78,
+          "py": "Zhèlǐ yǒu mǐfàn, cǎoméi hé niúnǎi! Tā zǎoshang wàngjì dài zǎofàn le!",
+          "en": "There's rice, strawberries, and milk inside! She forgot to bring her breakfast this morning!"
+        },
+        {
+          "start": 58.03,
+          "end": 63.31,
+          "py": "Tā měitiān dōu bāng wǒmen! Wǒmen bāng tā sòng qù xuéxiào ba!",
+          "en": "She helps us every day! Let's deliver it to school for her!"
+        },
+        {
+          "start": 63.81,
+          "end": 68.95,
+          "py": "Tāmen hěn kuài lái dào xuéxiào. Chángjǐnglù lǎoshī zài èr lóu!",
+          "en": "They quickly arrive at school. Giraffe Teacher is on the second floor!"
+        },
+        {
+          "start": 69.2,
+          "end": 74.54,
+          "py": "Lánlán, Xiǎojī, zǎoshang hǎo! Nǐmen zhème zǎo lái xuéxiào la?",
+          "en": "Lanlan, Xiaoji, good morning! Are you at school so early?"
+        },
+        {
+          "start": 74.79,
+          "end": 80.87,
+          "py": "Lǎoshī, nǐ wàngjì zǎofàn le! Kěshì... nǐ de gèzi tài gāo le!",
+          "en": "Teacher, you forgot your breakfast! But... you are SO tall!"
+        },
+        {
+          "start": 81.12,
+          "end": 87.79,
+          "py": "Wǒ de shǒu hěn cháng, kěshì lǎoshī zài shàngmiàn, wǒ gòu bú dào! Zěnme bàn?",
+          "en": "My arms are very long, but Teacher is way up there—I can't reach! What do we do?"
+        },
+        {
+          "start": 88.04,
+          "end": 93.74,
+          "py": "Bié pà! Wǒ yǒu bànfǎ! Wǒmen huí shūfáng zuò yí ge dà wánjù!",
+          "en": "Don't worry! I have an idea! Let's go back to the workshop and build a big contraption!"
+        },
+        {
+          "start": 94.75,
+          "end": 100.75,
+          "py": "Lánlán hé Xiǎojī yòng Lègāo hé 3D dǎyìnjī, zuò le yí ge chāojí fāshèqì!",
+          "en": "Lanlan and Xiaoji use LEGO bricks and the 3D printer to build a super catapult!"
+        },
+        {
+          "start": 101.0,
+          "end": 107.75,
+          "py": "Kàn zhège! Wǒmen bǎ zǎofàn fàng zài zhèr, ránhòu sòng gěi lǎoshī! Tài kù le!",
+          "en": "Look at this! We put the breakfast right here, then launch it to Teacher! So cool!"
+        },
+        {
+          "start": 108.0,
+          "end": 114.3,
+          "py": "Xiǎoxīn, xiǎoxīn! Yī, èr, sān — shì yí xià!",
+          "en": "Careful, careful! One, two, three — let's try it!"
+        },
+        {
+          "start": 115.37,
+          "end": 120.89,
+          "py": "Wā — fēi de tài gāo le! Zǎofàn fēi dào shù shàng qù le!",
+          "en": "Whoa—it flew way too high! The breakfast flew up into the tree!"
+        },
+        {
+          "start": 121.09,
+          "end": 127.89,
+          "py": "Tiān na! Kàn nàr! Shù shàng yǒu yì zhī xiǎohóuzi, háiyǒu nà zhī xiǎoniǎo!",
+          "en": "Oh no! Look over there! There's a little monkey in the tree, and that little bird!"
+        },
+        {
+          "start": 128.14,
+          "end": 134.34,
+          "py": "Bù bù bù! Xiǎohóuzi, bù kěyǐ chī! Nà shì lǎoshī de zǎofàn!",
+          "en": "No, no, no! Little monkey, don't eat it! That's Teacher's breakfast!"
+        },
+        {
+          "start": 134.59,
+          "end": 141.17,
+          "py": "Xièxie xiǎohóuzi bāng wǒmen ná xiàlái! Āiyā, wǒmen de wánjù huài le!",
+          "en": "Thanks for handing it back down, little monkey! Uh-oh, our catapult broke!"
+        },
+        {
+          "start": 141.67,
+          "end": 148.45,
+          "py": "Tiān na, xiànzài jǐ diǎn le? Bā diǎn shíwǔ fēn le! Bā diǎn bàn yào shàngkè!",
+          "en": "Oh no, what time is it now? It's 8:15! Class starts at 8:30!"
+        },
+        {
+          "start": 148.7,
+          "end": 154.61,
+          "py": "Lǎoshī xiànzài yídìng hěn è! Wǒmen zěnme bàn? Kuài diǎn xiǎng bànfǎ!",
+          "en": "Teacher must be so hungry right now! What do we do? Think fast!"
+        },
+        {
+          "start": 155.36,
+          "end": 161.7,
+          "py": "Děngděng! Lánlán, kàn zhège dōngxi! Wǒ yǒu yí ge hǎo bànfǎ!",
+          "en": "Wait! Lanlan, look at this thing! I have a great idea!"
+        },
+        {
+          "start": 161.95,
+          "end": 168.03,
+          "py": "Yīnwèi lǎoshī de gèzi hěn gāo, suǒyǐ wǒmen kěyǐ dǎyìn yí ge huì fēi de chìbǎng!",
+          "en": "Because Teacher is so tall, we can 3D-print a flying propeller!"
+        },
+        {
+          "start": 169.38,
+          "end": 175.36,
+          "py": "3D dǎyìnjī hěn kuài dǎyìn hǎo le yí ge chéngsè de luóxuánjiǎng, zhuāng zài Xiǎojī de tóu shàng!",
+          "en": "The 3D printer quickly prints an orange propeller and snaps it onto Xiaoji's head!"
+        },
+        {
+          "start": 175.61,
+          "end": 182.19,
+          "py": "Wā! Wǒ huì fēi le! Wǒ fēi qǐlái le! Tài kù le!",
+          "en": "Whoa! I can fly! I'm flying! So cool!"
+        },
+        {
+          "start": 182.44,
+          "end": 189.5,
+          "py": "Nǐ zhēn bàng, hǎo péngyou! Wǒ bǎ zǎofàn fàng jìn lánzi lǐ, wǒmen yìqǐ fēi qù xuéxiào!",
+          "en": "You're awesome, best friend! I put the breakfast in a basket—let's fly to school together!"
+        },
+        {
+          "start": 190.65,
+          "end": 197.02,
+          "py": "Chángjǐnglù lǎoshī, wǒmen lái le! Xiànzài bā diǎn èrshíwǔ fēn, gānghǎo!",
+          "en": "Giraffe Teacher, we're here! It's 8:25—right on time!"
+        },
+        {
+          "start": 197.27,
+          "end": 203.92,
+          "py": "Lǎoshī, xiǎoxīn ná hǎo! Zhè shì nǐ de zǎofàn! Wǒmen chénggōng le!",
+          "en": "Teacher, hold on carefully! Here is your breakfast! We did it!"
+        },
+        {
+          "start": 204.17,
+          "end": 212.19,
+          "py": "Wā! Huì fēi de jīqìrén! Xièxie nǐmen, Lánlán hé Xiǎojī! Nǐmen tài cōngmíng le!",
+          "en": "Whoa! A flying robot! Thank you, Lanlan and Xiaoji! You two are so clever!"
+        },
+        {
+          "start": 212.69,
+          "end": 218.65,
+          "py": "Ńg, niúnǎi zhēn hǎohē! Cǎoméi hěn tián, mǐfàn yě zhēn hǎochī!",
+          "en": "Mmm, the milk is so good! The strawberries are sweet, and the rice is delicious too!"
+        },
+        {
+          "start": 218.9,
+          "end": 225.6,
+          "py": "Méiguānxi, lǎoshī! Yīnwèi nǐ měitiān dōu bāng wǒmen, suǒyǐ wǒmen yě xiǎng bāng nǐ!",
+          "en": "You're welcome, Teacher! Because you help us every day, we wanted to help you too!"
+        },
+        {
+          "start": 225.85,
+          "end": 231.6,
+          "py": "Jīntiān zhōngwǔ shí'èr diǎn bàn, wǒ qǐng nǐmen hé suǒyǒu hǎo péngyou yìqǐ chī wǔfàn!",
+          "en": "Today at 12:30 noon, I'm treating you and all our good friends to lunch together!"
+        },
+        {
+          "start": 232.6,
+          "end": 238.12,
+          "py": "Xiànzài shì zhōngwǔ shí'èr diǎn bàn! Dàjiā yìqǐ zài cǎodì shàng chī wǔfàn!",
+          "en": "Now it's 12:30 at noon! Everyone is eating lunch together on the grass!"
+        },
+        {
+          "start": 238.37,
+          "end": 246.8,
+          "py": "Kàn! Zhèr yǒu hěn duō hǎochī de dōngxi! Yǒu jiǎozi, bāozi, miàntiáo, háiyǒu xīguā!",
+          "en": "Look! There is so much yummy food here! Dumplings, steamed buns, noodles, and watermelon!"
+        },
+        {
+          "start": 247.05,
+          "end": 253.75,
+          "py": "Xiǎomāo yǒu yú, xiǎohóuzi yǒu bāozi, xiǎoniǎo yě lái le! Dàjiā dōu ài chī!",
+          "en": "The kitten has fish, the monkey has buns, and the little bird came too! Everyone loves it!"
+        },
+        {
+          "start": 254.0,
+          "end": 259.7,
+          "py": "Zǎoshang chī zǎofàn, zhōngwǔ chī wǔfàn, hé hǎo péngyou zài yìqǐ zhēn kāixīn!",
+          "en": "Breakfast in the morning, lunch at noon—being together with good friends is so happy!"
+        },
+        {
+          "start": 261.05,
+          "end": 268.97,
+          "py": "Hāhāhā! Āiyā! Wǒ xiào de tài kāixīn, tóu shàng de luóxuánjiǎng yòu zhuàn qǐlái le!",
+          "en": "Hahaha! Whoops! I laughed so hard that the propeller on my head started spinning again!"
+        },
+        {
+          "start": 269.22,
+          "end": 276.09,
+          "py": "Hāhāhā! Yí piàn lǜsè de yèzi diào dào wǒ de màozi shàng le! Tài hǎowán le!",
+          "en": "Hahaha! A green leaf landed right on my hard hat! That's so funny!"
+        },
+        {
+          "start": 276.34,
+          "end": 281.29,
+          "py": "Xièxie dàjiā kàn Lánlán hé Xiǎojī! Wǒmen xiàcì jiàn!",
+          "en": "Thank you everyone for watching Lanlan and Xiaoji! See you next time!"
+        },
+        {
+          "start": 281.39,
+          "end": 283.42,
+          "py": "Zàijiàn!",
+          "en": "Goodbye!"
+        },
+        {
+          "start": 283.42,
+          "end": 286.73,
+          "py": "Míngtiān jiàn! Zàijiàn!",
+          "en": "See you tomorrow! Goodbye!"
+        }
+      ]
+    },
+    {
+      "id": "ep03",
+      "number": 3,
+      "title": "Ep. 3: 100× Noodle Explosion!",
+      "zhTitle": "第三集：一百碗面条大爆炸！",
+      "desc": "Xiaoji sneezes on the 100× button—unleashing a noodle volcano, spaghetti wigs, and a Noodle Monster!",
+      "thumb": "ep03/s01.jpg",
+      "audio": "ep03/audio.mp3",
+      "duration": 240.0,
+      "scenes": [
+        {
+          "img": "ep03/s01.jpg",
+          "start": 0.0,
+          "end": 10.0
+        },
+        {
+          "img": "ep03/s02.jpg",
+          "start": 10.0,
+          "end": 36.41
+        },
+        {
+          "img": "ep03/s03.jpg",
+          "start": 36.41,
+          "end": 58.49
+        },
+        {
+          "img": "ep03/s04.jpg",
+          "start": 58.49,
+          "end": 81.05
+        },
+        {
+          "img": "ep03/s05.jpg",
+          "start": 81.05,
+          "end": 106.42
+        },
+        {
+          "img": "ep03/s06.jpg",
+          "start": 106.42,
+          "end": 135.67
+        },
+        {
+          "img": "ep03/s07.jpg",
+          "start": 135.67,
+          "end": 158.17
+        },
+        {
+          "img": "ep03/s08.jpg",
+          "start": 158.17,
+          "end": 180.37
+        },
+        {
+          "img": "ep03/s09.jpg",
+          "start": 180.37,
+          "end": 207.01
+        },
+        {
+          "img": "ep03/s10.jpg",
+          "start": 207.01,
+          "end": 240.0
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.05,
+          "end": 5.16,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán hé Xiǎojī!",
+          "en": "Hello everyone! Welcome to Lanlan and Xiaoji!"
+        },
+        {
+          "start": 5.46,
+          "end": 9.35,
+          "py": "Dì sān jí: Yìbǎi wǎn miàntiáo dà bàozhà!",
+          "en": "Episode 3: The 100-Bowl Noodle Explosion!"
+        },
+        {
+          "start": 10.0,
+          "end": 15.17,
+          "py": "Jīntiān shíyī diǎn bàn, Lánlán hé Xiǎojī zài chúfáng zhǔnbèi zuò wǔfàn.",
+          "en": "At 11:30 today, Lanlan and Xiaoji are in the kitchen getting ready to cook lunch."
+        },
+        {
+          "start": 15.42,
+          "end": 22.05,
+          "py": "Zhōngwǔ shí'èr diǎn bàn, lǎoshī hé hǎo péngyou dōu lái chīfàn! Jīntiān wǒ zuòfàn!",
+          "en": "At 12:30 noon, Teacher and our best friends are coming to eat! Today I'm the chef!"
+        },
+        {
+          "start": 22.3,
+          "end": 29.58,
+          "py": "Tài kù le! Wǒmen yòng 3D dǎyìnjī zuò miàntiáo ba! Kěshì, xiǎoxīn yìdiǎn!",
+          "en": "So cool! Let's use the 3D printer to make noodles! But be careful!"
+        },
+        {
+          "start": 29.83,
+          "end": 35.91,
+          "py": "Àn nàge lǜsè de, zuò yì wǎn miàntiáo! Qiānwàn bù kěyǐ àn dà hóngsè de!",
+          "en": "Press the green one for ONE bowl of noodles! NEVER press the giant red one!"
+        },
+        {
+          "start": 36.41,
+          "end": 42.82,
+          "py": "Tūrán, chuāng wài xiǎoniǎo de yì gēn lánsè yǔmáo, piāo dào le Xiǎojī de bízi shàng!",
+          "en": "Suddenly, a blue feather from the little bird floats right onto Xiaoji's nose!"
+        },
+        {
+          "start": 43.73,
+          "end": 50.67,
+          "py": "Ā — ātì!! Āiyā! Wǒ de shǒu pèng dào dà hóngsè de ànniǔ le!",
+          "en": "Ah—ACHOO!! Oops! My hand bumped the giant red button!"
+        },
+        {
+          "start": 51.48,
+          "end": 57.99,
+          "py": "Tiān na! Bù bù bù! Nà bú shì yì wǎn miàntiáo — nà shì yìbǎi wǎn miàntiáo!",
+          "en": "Oh no! No, no, no! That's not one bowl of noodles—that's ONE HUNDRED bowls!"
+        },
+        {
+          "start": 59.46,
+          "end": 65.42,
+          "py": "Hōnglóng! 3D dǎyìnjī biànchéng le yí zuò chāojí miàntiáo huǒshān!",
+          "en": "BOOM! The 3D printer turns into a giant noodle volcano!"
+        },
+        {
+          "start": 65.67,
+          "end": 72.9,
+          "py": "Ā! Miàntiáo tài duō le! Chúfáng lǐ dàochù dōu shì miàntiáo! Kuài tíng xiàlái!",
+          "en": "Ahh! Way too many noodles! Noodles are everywhere in the kitchen! Stop it!"
+        },
+        {
+          "start": 73.15,
+          "end": 80.55,
+          "py": "Wāhāhāhā! Kàn wǒ! Wǒ zài miàntiáo shàng chōnglàng ne! Tài hǎowán le!",
+          "en": "Wahahaha! Look at me! I'm surfing on the noodles! This is awesome!"
+        },
+        {
+          "start": 81.8,
+          "end": 88.38,
+          "py": "Miàntiáo dà làng chōng jìn le kètīng! Kètīng lǐ quándōu shì huáliūliū de miàntiáo!",
+          "en": "A giant tidal wave of noodles crashes into the living room! Slippery noodles everywhere!"
+        },
+        {
+          "start": 88.63,
+          "end": 94.47,
+          "py": "Tiān na! Kàn nàr! Dà xióng wánjù zài miàntiáo lǐ yóuyǒng ne!",
+          "en": "Oh my goodness! Look there! The big bear toy is swimming in the noodles!"
+        },
+        {
+          "start": 94.72,
+          "end": 99.86,
+          "py": "Děngděng... wèishénme miàntiáo shàngmiàn yǒu yì zhī fěnsè de chòu wàzi?!",
+          "en": "Wait a second... why is there a stinky pink sock on top of the noodles?!"
+        },
+        {
+          "start": 100.11,
+          "end": 105.92,
+          "py": "Hāhāhā! Nà bú shì wǒ fàng de! Xiànzài zěnme bàn ya?",
+          "en": "Hahaha! I didn't put it there! What do we do now?"
+        },
+        {
+          "start": 107.05,
+          "end": 113.28,
+          "py": "Dōng dōng dōng! Zhōngwǔ shí'èr diǎn bàn dào le! Hǎo péngyou men qiāomén la!",
+          "en": "Knock, knock, knock! It's 12:30 noon! Their best friends are at the door!"
+        },
+        {
+          "start": 113.9,
+          "end": 120.31,
+          "py": "Nǐmen hǎo! Wā — zhè shì shénme? Wǒ de tóu shàng yǒu hǎo duō miàntiáo!",
+          "en": "Hello everyone! Whoa—what is this? There are so many noodles on my head!"
+        },
+        {
+          "start": 120.56,
+          "end": 128.44,
+          "py": "Hāhāhā! Wǒ de bízi hěn cháng, xiànzài wǒ de tóufa yě hěn cháng! Tài hǎoxiào le!",
+          "en": "Hahaha! My nose is long, and now my hair is long too! Too funny!"
+        },
+        {
+          "start": 128.69,
+          "end": 135.17,
+          "py": "Duìbuqǐ, lǎoshī! Duìbuqǐ, dàjiā! Wǒmen de miàntiáo jī huài le!",
+          "en": "Sorry, Teacher! Sorry, everyone! Our noodle machine went crazy!"
+        },
+        {
+          "start": 136.44,
+          "end": 142.02,
+          "py": "Bì bì bì! Wǒ shì láizì Guāguā xīngqiú de miàntiáo wàixīngrén!",
+          "en": "Beep beep beep! I am the Noodle Alien from Guagua Planet!"
+        },
+        {
+          "start": 142.27,
+          "end": 148.63,
+          "py": "Kàn wǒ de xīhóngshì yǎnjing, háiyǒu qīngcài húzi! Wǒ tài kù le!",
+          "en": "Look at my tomato eyes, and my green veggie mustache! I'm so cool!"
+        },
+        {
+          "start": 148.88,
+          "end": 157.67,
+          "py": "Hāhāhā! Xiǎomāo xiào de dùzi dōu téng le! Xiǎojī, nǐ bú shì wàixīngrén, nǐ shì miàntiáo guàiwu!",
+          "en": "Hahaha! The kitten is laughing so hard her tummy hurts! Xiaoji, you're a Noodle Monster!"
+        },
+        {
+          "start": 158.17,
+          "end": 165.76,
+          "py": "Děngděng! Wǒ yǒu hǎo bànfǎ! Wǒmen bǎ gānjìng de miàntiáo bān dào yuànzi lǐ, kāi miàntiáo dà pàiduì!",
+          "en": "Wait! I have a great idea! Let's move the clean noodles outside for a GIANT NOODLE PARTY!"
+        },
+        {
+          "start": 166.76,
+          "end": 174.16,
+          "py": "Kàn wǒ de chāojí cháng bízi! Xīliū — miàntiáo lóngjuǎnfēng! Zhēn hǎochī!",
+          "en": "Watch my super long trunk! SLUUURP—a noodle tornado! So delicious!"
+        },
+        {
+          "start": 174.41,
+          "end": 179.87,
+          "py": "Yīnwèi wǒ de gèzi hěn gāo, suǒyǐ wǒ zhènghǎo kěyǐ chī miàntiáo shān zuì shàngmiàn de!",
+          "en": "Because I'm so tall, I can eat right off the very top of the noodle mountain!"
+        },
+        {
+          "start": 180.37,
+          "end": 185.29,
+          "py": "Zhè zhēn shì shìjiè shàng zuì fēngkuáng, zuì hǎowán de wǔfàn pàiduì!",
+          "en": "This really is the craziest, funniest lunch party in the whole world!"
+        },
+        {
+          "start": 185.54,
+          "end": 191.64,
+          "py": "Kàn nàr! Xiǎohóuzi yòng yì gēn chāo cháng miàntiáo zài shù shàng dàng qiūqiān!",
+          "en": "Look over there! The little monkey is swinging from a tree on a giant noodle!"
+        },
+        {
+          "start": 191.89,
+          "end": 199.1,
+          "py": "Xiǎomāo de miàntiáo shàng yǒu yú, xiǎoniǎo yě yǒu yì gēn xiǎo miàntiáo, lǎoshī hái zài hē niúnǎi!",
+          "en": "The kitten has fish on her noodles, the little bird has one tiny noodle, and Teacher is drinking milk!"
+        },
+        {
+          "start": 199.35,
+          "end": 206.51,
+          "py": "Ńg, bú tài dàn, yě bú tài suān! Zhēn hǎochī! Yìbǎi wǎn miàntiáo yě chī de wán!",
+          "en": "Mmm, not too bland, not too sour! So yummy! Even 100 bowls of noodles will be gone!"
+        },
+        {
+          "start": 207.01,
+          "end": 214.67,
+          "py": "Dàjiā yìqǐ chī, yìbǎi wǎn miàntiáo zhēn de quán chī guāng le! Měi ge rén de dùzi dōu bǎobǎo de!",
+          "en": "Eating together, all 100 bowls of noodles completely disappeared! Everyone's tummy is super full!"
+        },
+        {
+          "start": 215.51,
+          "end": 223.15,
+          "py": "Āiyā! Wǒ tóu shàng de tiānxiàn tán chūlái zuìhòu yì gēn miàntiáo, diào zài Lánlán de màozi shàng le!",
+          "en": "Whoops! One last noodle sprang out of my antenna and landed right on Lanlan's hat!"
+        },
+        {
+          "start": 223.4,
+          "end": 229.21,
+          "py": "Hāhāhā! Xiàcì zuòfàn, qiānwàn zhǐ àn yī, bú àn yìbǎi!",
+          "en": "Hahaha! Next time we cook, ONLY press 1—NEVER 100!"
+        },
+        {
+          "start": 229.41,
+          "end": 233.83,
+          "py": "Hāhā! Zàijiàn, hǎo péngyou men!",
+          "en": "Haha! Goodbye, good friends!"
+        },
+        {
+          "start": 233.88,
+          "end": 238.47,
+          "py": "Xièxie dàjiā! Xiàcì jiàn! Zàijiàn!",
+          "en": "Thanks everyone! See you next time! Goodbye!"
+        }
+      ]
+    }
+  ]
+}

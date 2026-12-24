@@ -1783,6 +1783,39 @@ function KnowledgeTreesCard() {
   );
 }
 
+// --- Dec 24: Vin asked for a Chinese Storytime auto-play TV playlist card ---
+function StorytimeCard() {
+  return (
+    <a
+      href="storytime/"
+      style={{
+        ...storyCard("#1E3A5F"),
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 12,
+        padding: "14px 16px",
+        marginBottom: 14,
+        textDecoration: "none",
+        color: C.ink,
+      }}
+    >
+      <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span style={{ fontSize: 32 }}>📺</span>
+        <span>
+          <span style={{ display: "block", fontWeight: 800, fontSize: 17 }}>Chinese Storytime</span>
+          <span style={{ display: "block", fontSize: 12, color: C.muted, marginTop: 2, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+            Lanlan &amp; Xiaoji · auto-play episodes for TV &amp; Chromecast
+          </span>
+        </span>
+      </span>
+      <span style={{ background: "#1E3A5F", color: "#fff", padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>
+        Watch →
+      </span>
+    </a>
+  );
+}
+
 // --- Dec 8–11: Simple daily money-chip bar in storybook card style ---
 function StreakBar({ onOpenChips, accent }) {
   const done = getDayCount();
@@ -2244,6 +2277,7 @@ function Home({
   return (
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent={C.fox} />
+      <StorytimeCard />
 
       {/* ---- lessons picker: collapsed summary bar ---- */}
       <div
@@ -9225,6 +9259,10 @@ const langFromHash = (hash) => {
   }
   if (/^#(trees|knowledge-?trees)$/i.test(hash)) {
     window.location.replace("knowledge-trees/");
+    return "redirect";
+  }
+  if (/^#storytime$/i.test(hash)) {
+    window.location.replace("storytime/");
     return "redirect";
   }
   if (/^#chips?$/i.test(hash)) {
