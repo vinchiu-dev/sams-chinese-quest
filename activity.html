@@ -194,7 +194,7 @@
       all = recs;
       fillDays();
       var pending = A.pendingCount();
-      $("status").textContent = all.length + " logged events" + (A.hasToken() ? (pending ? " · " + pending + " waiting to sync" : " · synced") : " · this device has no sync link, showing this device only") + " · times in New York time";
+      $("status").textContent = all.length + " logged events" + (A.hasToken() ? (pending ? " · " + pending + " waiting to sync" : " · synced") : " · showing the synced log (this device has no sync link, so it can't upload)") + " · times in New York time";
       render();
     });
   }

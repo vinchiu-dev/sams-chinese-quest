@@ -26,7 +26,7 @@
   .wrap { max-width:1280px; margin:0 auto; padding:14px 14px 60px; }
   header.top { text-align:center; padding:4px 0 10px; }
   header.top .kicker { font-family:var(--display); font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--sky); font-size:.85rem; }
-  header.top h1 { font-family:var(--display); font-weight:800; font-size:clamp(1.8rem,5vw,2.8rem); margin:4px 0 4px; line-height:1.05; }
+  header.top h1 { font-family:var(--display); font-weight:800; font-size:clamp(1.4rem,3.4vw,1.9rem); margin:2px 0 2px; line-height:1.05; }
   header.top p { margin:0; font-size:1rem; color:var(--muted); }
   .tip { display:inline-block; margin-top:8px; background:#FFF6CC; border:2px solid var(--sun); border-radius:999px; padding:5px 14px; font-family:var(--display); font-weight:600; font-size:.9rem; }
 
@@ -87,33 +87,50 @@
   .zoom button.fit { font-size:.8rem; }
   .hint { position:absolute; left:10px; bottom:10px; z-index:5; background:rgba(255,255,255,.85); border:2px solid var(--line); border-radius:999px; padding:3px 10px; font-family:var(--display); font-weight:700; font-size:.78rem; color:var(--muted); pointer-events:none; }
 
-  .nd { position:absolute; border-radius:16px; border:3px solid var(--none-line); background:#fff; padding:6px 8px 6px 10px; display:flex; flex-direction:column; justify-content:center; gap:3px; cursor:pointer; box-shadow:0 3px 0 rgba(30,36,51,.08); user-select:none; -webkit-user-select:none; }
-  .nd > * { flex-shrink:0; }
-  .nd { overflow:hidden; }
-  .nd .k { font-family:var(--display); font-weight:800; font-size:10px; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); line-height:1; }
-  .nd .t { font-family:var(--display); font-weight:800; font-size:14px; line-height:1.15; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .nd .row { display:flex; align-items:center; gap:6px; }
-  .nd .st { font-family:var(--display); font-weight:800; font-size:11px; border-radius:999px; padding:1px 7px; border:2px solid; line-height:1.4; white-space:nowrap; }
-  .nd .chk { margin-left:auto; width:28px; height:28px; border-radius:50%; border:2.5px solid var(--none-line); background:#fff; font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; color:var(--muted); flex:0 0 auto; }
-  .nd.solid { background:var(--solid-bg); border-color:var(--solid-line); }
-  .nd.solid .st { color:#fff; background:var(--solid); border-color:var(--solid); }
-  .nd.solid .chk { background:var(--solid); border-color:var(--solid); color:#fff; }
-  .nd.growing { background:var(--grow-bg); border-color:var(--grow-line); }
-  .nd.growing .st { color:#6B4A00; background:#FFE08A; border-color:var(--grow-line); }
-  .nd.not_started { background:var(--none-bg); border-color:var(--none-line); }
-  .nd.not_started .st { color:var(--none); background:#fff; border-color:var(--none-line); }
-  .nd.curiosity { border-style:dashed; border-radius:22px; }
-  .nd.curiosity .t { font-size:12.5px; font-weight:700; }
-  .nd.trunk { border-width:4px; }
-  .nd.trunk .t { font-size:15px; }
-  .nd.locked { opacity:.92; }
-  .nd.focus-node { box-shadow:0 0 0 4px #FFB38A, 0 3px 0 rgba(30,36,51,.08); }
-  .nd.selected { outline:4px solid var(--sky); outline-offset:2px; }
-  .nd.root { border-radius:28px; border:5px solid var(--bark); background:linear-gradient(180deg,#A0673B,#7A4B27); color:#fff; align-items:center; text-align:center; padding:8px; }
-  .nd.root .t { color:#fff; font-size:20px; -webkit-line-clamp:3; }
-  .nd.root .k { color:#FFE7C7; }
-  .nd.root .sub { font-family:var(--display); font-weight:700; font-size:12px; color:#FFE7C7; }
-  .lvl { position:absolute; font-family:var(--display); font-weight:800; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#8A7A62; white-space:nowrap; pointer-events:none; }
+  /* Dec 25: Vin asked for compact nodes whose colour alone shows progress, so the whole tree fits at a glance. */
+  .nd { position:absolute; border-radius:10px; border:1.5px solid #cbd5e1; background:#f1f5f2; padding:2px 16px 2px 8px; display:flex; align-items:center; cursor:pointer; user-select:none; -webkit-user-select:none; overflow:hidden; opacity:.68; }
+  .nd .t { font-family:var(--display); font-weight:700; font-size:12px; line-height:1.15; color:#64748b; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  .nd .chk { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:11px; height:11px; border-radius:50%; border:1.5px solid #94a3b8; background:rgba(255,255,255,.7); cursor:pointer; padding:0; }
+  .nd.not_started { background:#f1f5f2; border-color:#cbd5e1; opacity:.68; }
+  .nd.not_started .t { color:#64748b; }
+  .nd.growing { background:#ecfccb; border-color:#84cc16; opacity:1; }
+  .nd.growing .t { color:#365314; }
+  .nd.growing .chk { border-color:#65a30d; background:#d9f99d; }
+  .nd.solid { background:#15803d; border-color:#14532d; opacity:1; }
+  .nd.solid .t { color:#ffffff; }
+  .nd.solid .chk { border-color:#ffffff; background:#ffffff; }
+  .nd.solid .chk::after { content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:800; color:#15803d; line-height:1; }
+  .nd.curiosity { border-style:dashed; border-radius:12px; }
+  .world.tb .nd .t { -webkit-line-clamp:3; }
+  .world.tb .nd.curiosity .t { font-size:11.5px; }
+  .nd.curiosity.solid { border-style:solid; }
+  /* trunk concepts: same ramp, stronger presence with a warm bark edge */
+  .nd.trunk { border-width:3px; border-left-width:6px; border-radius:9px; }
+  .nd.trunk .t { font-weight:800; font-size:12.5px; }
+  .nd.trunk.not_started { background:#f5f2ec; border-color:#d6cfc4; border-left-color:#b8a894; opacity:.8; }
+  .nd.trunk.not_started .t { color:#78716c; }
+  .nd.trunk.growing { background:#d9f99d; border-color:#a3b84a; border-left-color:#a16207; opacity:1; }
+  .nd.trunk.growing .t { color:#3f6212; }
+  .nd.trunk.solid { background:#14532d; border-color:#166534; border-left-color:#78350f; opacity:1; }
+  .nd.trunk.solid .t { color:#ffffff; }
+  .nd.focus-node { outline:2px solid #fb923c; outline-offset:2px; box-shadow:0 0 8px 1px rgba(251,146,60,.55); }
+  .nd.selected { outline:3px solid var(--sky); outline-offset:2px; }
+  .nd.root { border-radius:16px; border:4px solid #5A3519; background:linear-gradient(180deg,#A0673B,#7A4B27); align-items:center; justify-content:center; text-align:center; padding:4px 6px; opacity:1; }
+  .nd.root .t { color:#fff; font-size:15px; font-weight:800; -webkit-line-clamp:2; text-align:center; }
+  .lvl { display:none; }
+  .legend .sw { width:18px; height:11px; border-radius:4px; display:inline-block; border:1.5px solid; }
+  .legend .sw.n { background:#f1f5f2; border-color:#cbd5e1; opacity:.68; }
+  .legend .sw.g { background:#ecfccb; border-color:#84cc16; }
+  .legend .sw.s { background:#15803d; border-color:#14532d; }
+  .legend .sw.tn { background:#f5f2ec; border-color:#d6cfc4; border-left:4px solid #b8a894; opacity:.8; }
+  .legend .sw.tg { background:#d9f99d; border-color:#a3b84a; border-left:4px solid #a16207; }
+  .legend .sw.ts { background:#14532d; border-color:#166534; border-left:4px solid #78350f; }
+  .legend .sw.f { background:#fff; border-color:#fb923c; box-shadow:0 0 5px rgba(251,146,60,.7); }
+  .legend .sep { color:#C9C1B2; }
+  details.focus-details { margin-top:12px; }
+  details.focus-details > summary { cursor:pointer; font-family:var(--display); font-weight:700; color:var(--muted); font-size:.9rem; padding:4px 0; }
+  details.focus-details .focus { margin-top:6px; }
+  .stage { height:calc(100vh - 250px); height:calc(100dvh - 250px); min-height:420px; }
 
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 6px; align-items:center; }
   .btn { font-family:var(--display); font-weight:800; border-radius:999px; border:3px solid var(--line); background:#fff; color:var(--ink); padding:7px 14px; cursor:pointer; min-height:44px; }
@@ -159,6 +176,19 @@
   .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-family:var(--display); font-weight:700; opacity:0; pointer-events:none; transition:.2s; z-index:80; max-width:90vw; text-align:center; }
   .toast.on { opacity:1; transform:translate(-50%, 0); }
   .empty { text-align:center; color:var(--muted); padding:30px; }
+  /* Dec 25: compact page chrome so the tree stage fills the desktop viewport */
+  .home-bar { padding:5px 14px; }
+  .back { min-height:36px; padding:4px 14px; font-size:.92rem; border-width:2px; }
+  .wrap { padding:8px 14px 40px; }
+  header.top { padding:0 0 4px; }
+  header.top .kicker { font-size:.75rem; }
+  .tabs { margin:0 0 6px; gap:6px; }
+  .tab { min-height:36px; padding:4px 12px; border-width:2px; }
+  .treebar { margin:0 0 4px; }
+  .treebar h2 { font-size:1.15rem; }
+  .seg button { min-height:34px; }
+  .stage { height:calc(100vh - 206px); height:calc(100dvh - 206px); min-height:420px; }
+  @media (max-width: 860px) { .stage { height:calc(100vh - 250px); height:calc(100dvh - 250px); } }
 </style>
 </head>
 <body>
@@ -167,10 +197,15 @@
   <header class="top">
     <div class="kicker">Foundations first · trunk → branches → twigs</div>
     <h1>Sam's Knowledge Trees</h1>
-    <p>Each tree grows from its trunk (foundations) out to major branches and then twigs. Tap any node to see details or check it off.</p>
-    <div class="tip">✓ on a node = mark Solid · tap the node for Not started / Growing / Solid</div>
   </header>
 
+
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Choose a knowledge tree"></div>
+
+  <main id="app"><p class="empty">Loading Sam's knowledge trees…</p></main>
+
+  <details class="focus-details"><summary>🌱 This week's trunk focus</summary>
   <section class="focus" id="focus" aria-live="polite">
     <div class="focus-head"><h2>🌱 Trunk focus this week</h2><p class="week" id="week-label">Loading this week's plan…</p></div>
     <div class="focus-grid">
@@ -179,10 +214,7 @@
       <div class="focus-col"><h3>✓ Solid now</h3><ul id="focus-solid"><li class="muted">Loading…</li></ul></div>
     </div>
   </section>
-
-  <div class="tabs" id="tabs" role="tablist" aria-label="Choose a knowledge tree"></div>
-
-  <main id="app"><p class="empty">Loading Sam's knowledge trees…</p></main>
+  </details>
 
   <div class="actions">
     <button type="button" class="btn primary" id="copy-summary">Copy progress summary</button>
@@ -244,10 +276,16 @@
   function b64decode(b64) { return decodeURIComponent(escape(atob(String(b64).replace(/\n/g, "")))); }
   function takeSyncTokenFromLink() {
     try {
+      // Dec 25: also accept ?sync=<token>
       var m = (location.hash || "").match(/^#sync=([A-Za-z0-9_]+)$/);
-      if (!m) return;
-      writeJSON("samquest_gh_token", m[1]);
-      history.replaceState(null, "", location.pathname + location.search);
+      var q = new URLSearchParams(location.search || "");
+      var qt = q.get("sync");
+      var tok = m ? m[1] : (qt && /^[A-Za-z0-9_]+$/.test(qt) ? qt : "");
+      if (!tok) return;
+      writeJSON("samquest_gh_token", tok);
+      if (qt) q.delete("sync");
+      var search = q.toString();
+      history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + (m ? "" : location.hash));
     } catch (e) {}
   }
   function setSyncState(txt) { var el = document.getElementById("sync-state"); if (el) el.textContent = txt; }
@@ -282,8 +320,18 @@
       return rs !== state.meta[id].s && (state.meta[id].t || 0) >= (Number(r.t) || 0);
     });
   }
+  // Dec 25: every device, even without the sync link, reads the public check-off file.
+  async function pullPublic() {
+    var c = ghConf();
+    try {
+      var r = await fetch("https://raw.githubusercontent.com/" + c.owner + "/" + c.repo + "/" + GH.branch + "/" + GH.path + "?cb=" + Date.now(), { cache: "no-store" });
+      if (r.status === 404) return { statuses: {} };
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) { return null; }
+  }
   async function pullRemote() {
-    if (!ghOn()) return null;
+    if (!ghOn()) return pullPublic();
     var c = ghConf();
     try {
       var r = await fetch(GH.api + "/repos/" + c.owner + "/" + c.repo + "/contents/" + GH.path + "?ref=" + GH.branch + "&t=" + Date.now(), { headers: ghHeaders(c.token), cache: "no-store" });
@@ -368,80 +416,180 @@
 
   // ---------- layout ----------
   var SIZE = {
-    lr: { root: [170, 124], trunk: [220, 100], branch: [220, 100], leaf: [230, 96], curiosity: [250, 104] },
-    tb: { root: [210, 108], trunk: [200, 108], branch: [200, 108], leaf: [200, 104], curiosity: [210, 112] }
+    lr: { root: [118, 50], trunk: [160, 42], branch: [156, 38], leaf: [156, 38], curiosity: [164, 38] },
+    tb: { root: [130, 46], trunk: [156, 50], branch: [152, 50], leaf: [152, 50], curiosity: [156, 50] }
   };
-  var GAP = { lr: { sib: 14, level: 96 }, tb: { sib: 18, level: 110 } };
+  var GAP = { lr: { sib: 6, level: 40 }, tb: { sib: 10, level: 34, stack: 7 } };
   function nodeSize(row, mode) { return SIZE[mode][row.kind] || SIZE[mode].leaf; }
 
   function layoutTree(tree, mode) {
     var root = tree._root;
     var pos = {}; // id -> {x,y,w,h,depth}
     var items = [];
+    var maxW = [], maxCols = [];
     if (mode === "lr") {
-      var maxW = [];
-      (function scan(r) { var s = nodeSize(r, mode); maxW[r.depth] = Math.max(maxW[r.depth] || 0, s[0]); r.children.forEach(scan); })(root);
-      var colX = [40];
-      for (var d = 1; d < maxW.length; d++) colX[d] = colX[d - 1] + maxW[d - 1] + GAP.lr.level;
-      var cursor = 40;
-      (function place(r) {
-        var s = nodeSize(r, mode), top;
-        if (!r.children.length) { top = cursor; cursor += s[1] + GAP.lr.sib; }
+      // Dec 25: compact mind map. Twigs (leaves / readings with nothing growing from them) are
+      // packed into up to 2 sub-columns, so the big Science & World tree fits on screen at a glance.
+      var SUBGAP = 8;
+      var isTwig = function (r) { return !r.children.length && r.kind !== "root"; };
+      var groups = {};
+      (function scan(r) {
+        var twigs = r.children.filter(isTwig);
+        if (twigs.length) {
+          var d = twigs[0].depth;
+          var cols = twigs.length >= 2 ? 2 : 1;
+          var w = Math.max.apply(null, twigs.map(function (t) { return nodeSize(t, mode)[0]; }));
+          groups[r.id] = { cols: cols, w: w, depth: d };
+          maxCols[d] = Math.max(maxCols[d] || 1, cols);
+          maxW[d] = Math.max(maxW[d] || 0, w);
+        }
+        r.children.forEach(function (c) {
+          if (!isTwig(c)) { var s = nodeSize(c, mode); maxW[c.depth] = Math.max(maxW[c.depth] || 0, s[0]); }
+          scan(c);
+        });
+      })(root);
+      var rs = nodeSize(root, mode); maxW[0] = rs[0];
+      var depthN = Math.max(maxW.length, maxCols.length);
+      var colX = [36], colSpan = [];
+      for (var d = 0; d < depthN; d++) {
+        var mc = maxCols[d] || 1;
+        colSpan[d] = mc * (maxW[d] || 0) + (mc - 1) * SUBGAP;
+        if (d > 0) colX[d] = colX[d - 1] + colSpan[d - 1] + GAP.lr.level;
+      }
+      var cursor = 24;
+      var placeTwigs = function (twigs) {
+        var g = groups[twigs[0].parent.id];
+        var cols = g.cols;
+        var rowH = Math.max.apply(null, twigs.map(function (t) { return nodeSize(t, mode)[1]; }));
+        var rows = Math.ceil(twigs.length / cols);
+        twigs.forEach(function (t, i) {
+          var s = nodeSize(t, mode);
+          var c = i % cols, rr = Math.floor(i / cols);
+          // a last odd twig stays in the first sub-column
+          pos[t.id] = { x: colX[t.depth] + c * (g.w + SUBGAP) + (g.w - s[0]) / 2, y: cursor + rr * (rowH + GAP.lr.sib) + (rowH - s[1]) / 2, w: s[0], h: s[1], depth: t.depth };
+        });
+        cursor += rows * rowH + (rows - 1) * GAP.lr.sib + GAP.lr.sib;
+      };
+      var place = function (r) {
+        var s = nodeSize(r, mode);
+        var kids = r.children;
+        var firstY = cursor, i = 0;
+        while (i < kids.length) {
+          if (isTwig(kids[i])) {
+            var run = [];
+            while (i < kids.length && isTwig(kids[i])) { run.push(kids[i]); i++; }
+            placeTwigs(run);
+          } else { place(kids[i]); i++; }
+        }
+        var top;
+        if (!kids.length) { top = cursor; cursor += s[1] + GAP.lr.sib; }
         else {
-          r.children.forEach(place);
-          var a = pos[r.children[0].id], b = pos[r.children[r.children.length - 1].id];
-          var mid = (a.y + a.h / 2 + b.y + b.h / 2) / 2;
+          var a0 = pos[kids[0].id], b0 = pos[kids[kids.length - 1].id];
+          var mid = (a0.y + a0.h / 2 + b0.y + b0.h / 2) / 2;
           top = mid - s[1] / 2;
         }
-        pos[r.id] = { x: colX[r.depth], y: top, w: s[0], h: s[1], depth: r.depth };
-      })(root);
-      // Resolve any overlap inside a column by pushing later nodes down (keeps order).
-      for (var pass = 0; pass < 3; pass++) {
-        var cols = {};
-        Object.keys(pos).forEach(function (id) { var p = pos[id]; (cols[p.depth] = cols[p.depth] || []).push(p); });
-        Object.keys(cols).forEach(function (k) {
-          var arr = cols[k].sort(function (p, q) { return p.y - q.y; });
-          for (var i = 1; i < arr.length; i++) {
-            var need = arr[i - 1].y + arr[i - 1].h + GAP.lr.sib;
-            if (arr[i].y < need) arr[i].y = need;
-          }
+        var span = r.kind === "root" ? s[0] : s[0];
+        pos[r.id] = { x: colX[r.depth] + ((colSpan[r.depth] || s[0]) - s[0]) / 2 * (r.depth === 0 ? 0 : 1), y: top, w: s[0], h: s[1], depth: r.depth };
+      };
+      // place root's children (trunks) — root itself is centred afterwards
+      var kidsR = root.children, ii = 0;
+      while (ii < kidsR.length) {
+        if (isTwig(kidsR[ii])) { var run2 = []; while (ii < kidsR.length && isTwig(kidsR[ii])) { run2.push(kidsR[ii]); ii++; } placeTwigs(run2); }
+        else { place(kidsR[ii]); ii++; }
+      }
+      // resolve overlaps within each depth (non-twig nodes can drift into each other)
+      for (var pass = 0; pass < 4; pass++) {
+        var cols2 = {};
+        Object.keys(pos).forEach(function (id) { var p = pos[id]; if (state.index[id] && isTwig(state.index[id])) return; (cols2[p.depth] = cols2[p.depth] || []).push(p); });
+        Object.keys(cols2).forEach(function (k) {
+          var arr = cols2[k].sort(function (p, q) { return p.y - q.y; });
+          for (var q = 1; q < arr.length; q++) { var need = arr[q - 1].y + arr[q - 1].h + GAP.lr.sib; if (arr[q].y < need) arr[q].y = need; }
         });
       }
+      var spanKids = kidsR.length ? [pos[kidsR[0].id], pos[kidsR[kidsR.length - 1].id]] : null;
+      pos[root.id] = { x: colX[0], y: spanKids ? (spanKids[0].y + spanKids[0].h / 2 + spanKids[1].y + spanKids[1].h / 2) / 2 - rs[1] / 2 : 24, w: rs[0], h: rs[1], depth: 0 };
       var maxY = 0, maxX = 0;
       Object.keys(pos).forEach(function (id) { var p = pos[id]; maxY = Math.max(maxY, p.y + p.h); maxX = Math.max(maxX, p.x + p.w); });
-      return { pos: pos, w: maxX + 40, h: maxY + 40, colX: colX, mode: mode };
+      return { pos: pos, w: maxX + 36, h: maxY + 24, colX: colX, mode: mode };
     }
-    // bottom-up: depth grows upward, siblings spread left-to-right
-    var maxH = [];
-    (function scan2(r) { var s = nodeSize(r, mode); maxH[r.depth] = Math.max(maxH[r.depth] || 0, s[1]); r.children.forEach(scan2); })(root);
-    var cursorX = 40;
-    (function place2(r) {
-      var s = nodeSize(r, mode), left;
-      if (!r.children.length) { left = cursorX; cursorX += s[0] + GAP.tb.sib; }
-      else {
-        r.children.forEach(place2);
-        var a = pos[r.children[0].id], b = pos[r.children[r.children.length - 1].id];
-        var mid = (a.x + a.w / 2 + b.x + b.w / 2) / 2;
-        left = mid - s[0] / 2;
-        if (left < 40) left = 40;
-      }
-      pos[r.id] = { x: left, y: 0, w: s[0], h: s[1], depth: r.depth };
-    })(root);
-    var depthCount = maxH.length;
-    var levelY = [], yAcc = 60;
-    for (var dd = depthCount - 1; dd >= 0; dd--) { levelY[dd] = yAcc; yAcc += maxH[dd] + GAP.tb.level; }
-    Object.keys(pos).forEach(function (id) { var p = pos[id]; p.y = levelY[p.depth] + (maxH[p.depth] - p.h) / 2; });
-    for (var pass2 = 0; pass2 < 3; pass2++) {
-      var rowsByDepth = {};
-      Object.keys(pos).forEach(function (id) { var p = pos[id]; (rowsByDepth[p.depth] = rowsByDepth[p.depth] || []).push(p); });
-      Object.keys(rowsByDepth).forEach(function (k) {
-        var arr = rowsByDepth[k].sort(function (p, q) { return p.x - q.x; });
-        for (var i = 1; i < arr.length; i++) { var need = arr[i - 1].x + arr[i - 1].w + GAP.tb.sib; if (arr[i].x < need) arr[i].x = need; }
+    // Dec 25: bottom-up "Growing up" layout. Each branch owns a column with its twigs stacked
+    // above it; readings that hang straight off a trunk get their own stacked column(s), so even
+    // the big Science & World tree stays narrow enough to fit at a glance.
+    var sz = function (r) { return nodeSize(r, "tb"); };
+    var colW = Math.max(SIZE.tb.leaf[0], SIZE.tb.curiosity[0], SIZE.tb.branch[0], SIZE.tb.trunk[0]);
+    var columns = [];
+    var trunkCols = [];
+    var descendants = function (r) { var out = []; (function w(x) { x.children.forEach(function (c) { out.push(c); w(c); }); })(r); return out; };
+    var addTrunk = function (trunk) {
+      var cols = [];
+      var kids = trunk ? trunk.children : [];
+      var twigBuf = [];
+      var flush = function () {
+        if (!twigBuf.length) return;
+        var per = Math.ceil(twigBuf.length / Math.ceil(twigBuf.length / 6));
+        for (var k = 0; k < twigBuf.length; k += per) {
+          var c = { branch: null, leaves: twigBuf.slice(k, k + per), trunk: trunk, trunkTwigs: true };
+          cols.push(c); columns.push(c);
+        }
+        twigBuf = [];
+      };
+      kids.forEach(function (ch) {
+        if (ch.kind === "branch") { flush(); var c = { branch: ch, leaves: descendants(ch), trunk: trunk }; cols.push(c); columns.push(c); }
+        else twigBuf.push(ch);
       });
-    }
-    var mX = 0;
-    Object.keys(pos).forEach(function (id) { mX = Math.max(mX, pos[id].x + pos[id].w); });
-    return { pos: pos, w: mX + 40, h: yAcc - GAP.tb.level + 70, levelY: levelY, maxH: maxH, mode: mode };
+      flush();
+      if (!cols.length) { var c0 = { branch: null, leaves: [], trunk: trunk }; cols.push(c0); columns.push(c0); }
+      trunkCols.push({ trunk: trunk, cols: cols });
+    };
+    root.children.forEach(function (ch) { if (ch.kind === "trunk") addTrunk(ch); });
+    var looseBranches = root.children.filter(function (ch) { return ch.kind !== "trunk"; });
+    looseBranches.forEach(function (b) {
+      if (b.kind === "branch") { var c = { branch: b, leaves: descendants(b), trunk: null }; columns.push(c); trunkCols.push({ trunk: null, cols: [c] }); }
+    });
+    var maxStack = 0;
+    columns.forEach(function (c) { maxStack = Math.max(maxStack, c.leaves.length); });
+    var leafH = SIZE.tb.curiosity[1];
+    var stackH = maxStack ? maxStack * leafH + (maxStack - 1) * GAP.tb.stack : 0;
+    var topPad = 16;
+    var leafBottom = topPad + stackH;
+    var branchY = leafBottom + (maxStack ? GAP.tb.level : 0);
+    var trunkY = branchY + SIZE.tb.branch[1] + GAP.tb.level;
+    var rootY = trunkY + SIZE.tb.trunk[1] + GAP.tb.level + 10;
+    columns.forEach(function (c, i) {
+      var cx = 30 + i * (colW + GAP.tb.sib) + colW / 2;
+      c.cx = cx;
+      if (c.branch) { var sb = sz(c.branch); pos[c.branch.id] = { x: cx - sb[0] / 2, y: branchY, w: sb[0], h: sb[1], depth: c.branch.depth }; }
+      var n = c.leaves.length;
+      if (c.trunkTwigs) {
+        // trunk readings sit in the branch row and stack upward
+        var bottom = branchY + SIZE.tb.branch[1];
+        c.leaves.forEach(function (l, j) {
+          var sl = sz(l);
+          var yBottom = bottom - (n - 1 - j) * (leafH + GAP.tb.stack);
+          pos[l.id] = { x: cx - sl[0] / 2, y: yBottom - sl[1] - (leafH - sl[1]) / 2, w: sl[0], h: sl[1], depth: l.depth };
+        });
+      } else {
+        var stackTop = leafBottom - (n * leafH + Math.max(0, n - 1) * GAP.tb.stack);
+        c.leaves.forEach(function (l, j) {
+          var sl = sz(l);
+          pos[l.id] = { x: cx - sl[0] / 2, y: stackTop + j * (leafH + GAP.tb.stack) + (leafH - sl[1]) / 2, w: sl[0], h: sl[1], depth: l.depth };
+        });
+      }
+    });
+    trunkCols.forEach(function (tc) {
+      if (!tc.trunk) return;
+      var xs = tc.cols.map(function (c) { return c.cx; });
+      var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+      var st = sz(tc.trunk);
+      pos[tc.trunk.id] = { x: cx - st[0] / 2, y: trunkY + (SIZE.tb.trunk[1] - st[1]) / 2, w: st[0], h: st[1], depth: 1 };
+    });
+    var trunks = trunkCols.filter(function (t) { return t.trunk; }).map(function (t) { return pos[t.trunk.id]; }).sort(function (p, q) { return p.x - q.x; });
+    for (var ti = 1; ti < trunks.length; ti++) { var needT = trunks[ti - 1].x + trunks[ti - 1].w + GAP.tb.sib; if (trunks[ti].x < needT) trunks[ti].x = needT; }
+    var totalW = 30 + columns.length * (colW + GAP.tb.sib) - GAP.tb.sib + 30;
+    trunks.forEach(function (p) { totalW = Math.max(totalW, p.x + p.w + 30); });
+    var sr = sz(root);
+    pos[root.id] = { x: totalW / 2 - sr[0] / 2, y: rootY, w: sr[0], h: sr[1], depth: 0 };
+    return { pos: pos, w: totalW, h: rootY + sr[1] + 60, levelY: {}, maxH: [], mode: mode, cols: columns };
   }
 
   function branchPath(p, c, mode) {
@@ -452,29 +600,33 @@
     var bx1 = p.x + p.w / 2, by1 = p.y, bx2 = c.x + c.w / 2, by2 = c.y + c.h, dy = (by1 - by2) * 0.55;
     return "M" + bx1 + "," + by1 + " C" + bx1 + "," + (by1 - dy) + " " + bx2 + "," + (by2 + dy) + " " + bx2 + "," + by2;
   }
-  function strokeFor(childKind) { return childKind === "trunk" ? 22 : childKind === "branch" ? 11 : childKind === "leaf" ? 5.5 : 3.5; }
+  function strokeFor(childKind) { return childKind === "trunk" ? 12 : childKind === "branch" ? 6 : childKind === "leaf" ? 3.5 : 2.5; }
   function linkColor(parent, child) {
     var s = statusOf(child.id);
     if (child.kind === "trunk" || parent.kind === "root") return "#8A5A33";
-    if (s === "solid") return "#5DBB7E";
-    if (s === "growing") return "#D9A441";
-    return "#B9B2A4";
+    if (s === "solid") return "#15803d";
+    if (s === "growing") return "#a3e635";
+    return "#D5DAD6";
   }
 
+  function shortTitle(row) {
+    var t = String(row.node.title || "");
+    if (row.kind === "curiosity") {
+      var cut = t.split(" – ")[0].trim();
+      if (cut.length >= 3) return cut;
+    }
+    return t;
+  }
   function nodeHtml(row, p) {
     var style = "left:" + p.x + "px;top:" + p.y + "px;width:" + p.w + "px;height:" + p.h + "px;";
     if (row.kind === "root") {
-      var st = treeStats(row.tree);
-      return '<div class="nd root" style="' + style + '" data-tree="' + esc(row.tree.id) + '"><div class="k">Trunk base</div><div class="t">' + esc(row.tree.emoji || "") + " " + esc(row.tree.title) + '</div><div class="sub">Foundations · ' + st.pct + '% grown</div></div>';
+      return '<div class="nd root" style="' + style + '" data-tree="' + esc(row.tree.id) + '"><div class="t">' + esc(row.tree.emoji || "") + " " + esc(row.tree.title) + "</div></div>";
     }
     var s = statusOf(row.id);
-    var locked = row.kind === "branch" && !trunkSolid(row.node.unlockTrunkIds);
-    var cls = "nd " + row.kind + " " + s + (locked ? " locked" : "") + (isFocus(row.id) ? " focus-node" : "") + (state.selected === row.id ? " selected" : "");
-    var kindTxt = row.kind === "trunk" ? "Trunk" : row.kind === "branch" ? (locked ? "Branch · 🔒" : "Branch") : row.kind === "leaf" ? "Twig" : "📖 Reading";
-    if (isFocus(row.id)) kindTxt += " · ⭐ focus";
+    var cls = "nd " + row.kind + " " + s + (isFocus(row.id) ? " focus-node" : "") + (state.selected === row.id ? " selected" : "");
     return '<div class="' + cls + '" style="' + style + '" data-node="' + esc(row.id) + '" role="button" tabindex="0" aria-label="' + esc(row.node.title) + ", " + LABEL[s] + '">' +
-      '<div class="k">' + kindTxt + '</div><div class="t">' + esc(row.node.title) + '</div>' +
-      '<div class="row"><span class="st">' + ICON[s] + " " + LABEL[s] + '</span><button type="button" class="chk" data-check="' + esc(row.id) + '" aria-label="' + (s === "solid" ? "Solid. Tap to set back to Growing" : "Mark Solid") + '" title="' + (s === "solid" ? "Solid — tap to undo" : "Mark Solid") + '">' + (s === "solid" ? "✓" : "") + "</button></div></div>";
+      '<div class="t" title="' + esc(row.node.title) + '">' + esc(shortTitle(row)) + '</div>' +
+      '<button type="button" class="chk" data-check="' + esc(row.id) + '" tabindex="-1" aria-label="' + (s === "solid" ? "Solid. Tap to set back to Growing" : "Mark Solid") + '" title="' + (s === "solid" ? "Solid — tap to undo" : "Mark Solid") + '"></button></div>';
   }
 
   function renderTreeCanvas(tree) {
@@ -503,17 +655,8 @@
       });
     });
     html.push(nodeHtml(root, L.pos[root.id]));
-    // level labels
-    var labels = { 0: "", 1: "Trunk · foundations", 2: "Major branches", 3: "Twigs · skills & readings", 4: "Twigs · readings" };
-    var maxDepth = 0; Object.keys(L.pos).forEach(function (id) { maxDepth = Math.max(maxDepth, L.pos[id].depth); });
-    if (mode === "lr") {
-      for (var d = 1; d <= maxDepth; d++) if (L.colX[d] != null) html.push('<div class="lvl" style="left:' + L.colX[d] + 'px;top:10px;">' + labels[d] + "</div>");
-    } else {
-      for (var d2 = 1; d2 <= maxDepth; d2++) if (L.levelY[d2] != null) html.push('<div class="lvl" style="left:8px;top:' + (L.levelY[d2] - 24) + 'px;">' + labels[d2] + "</div>");
-      html.push('<div class="lvl" style="left:8px;top:' + (L.levelY[0] + L.maxH[0] + 8) + 'px;">Roots · daily practice</div>');
-    }
     state.lastLayout = L;
-    return '<div class="world" id="world" style="width:' + L.w + "px;height:" + L.h + 'px"><svg class="links" width="' + L.w + '" height="' + L.h + '" viewBox="0 0 ' + L.w + " " + L.h + '">' + svg.join("") + "</svg>" + html.join("") + "</div>";
+    return '<div class="world' + (mode === "tb" ? " tb" : "") + '" id="world" style="width:' + L.w + "px;height:" + L.h + 'px"><svg class="links" width="' + L.w + '" height="' + L.h + '" viewBox="0 0 ' + L.w + " " + L.h + '">' + svg.join("") + "</svg>" + html.join("") + "</div>";
   }
 
   // ---------- mini trees for overview ----------
@@ -528,7 +671,7 @@
     })(tree._root);
     state.rows.filter(function (r) { return r.tree === tree; }).forEach(function (r) {
       var p = L.pos[r.id], s = statusOf(r.id);
-      var fill = s === "solid" ? "#1F9D55" : s === "growing" ? "#F2B705" : "#CBD2DC";
+      var fill = s === "solid" ? "#15803d" : s === "growing" ? "#bef264" : "#DDE3DF";
       parts.push('<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="18" fill="' + fill + '"' + (isFocus(r.id) ? ' stroke="#E8703A" stroke-width="10"' : "") + "/>");
     });
     var rp = L.pos[tree._root.id];
@@ -573,7 +716,7 @@
     var st = treeStats(tree);
     return '<div class="treebar"><h2>' + (tree.emoji || "") + " " + esc(tree.title) + '</h2><span class="blurb">' + esc(tree.blurb || "") + " · " + st.pct + "% grown</span>" +
       '<div class="seg" role="group" aria-label="Tree layout"><button type="button" data-layout="lr" aria-pressed="' + (state.layout === "lr") + '">Mind map →</button><button type="button" data-layout="tb" aria-pressed="' + (state.layout === "tb") + '">Growing up ↑</button></div></div>' +
-      '<div class="legend" style="margin-bottom:8px"><span><i class="dot solid"></i>✓ Solid</span><span><i class="dot growing"></i>🌱 Growing</span><span><i class="dot not_started"></i>○ Not started</span><span><i class="dot focus"></i>⭐ This week\'s focus</span><span class="muted">dashed line = also needs another trunk part</span></div>' +
+      '<div class="legend" style="margin-bottom:6px"><span><i class="sw n"></i>Not yet</span><span><i class="sw g"></i>Budding</span><span><i class="sw s"></i>Proficient</span><span class="sep">|</span><span><i class="sw tn"></i><i class="sw tg"></i><i class="sw ts"></i>Trunk</span><span><i class="sw f"></i>This week</span></div>' +
       '<div class="stage-wrap"><div class="stage" id="stage">' + renderTreeCanvas(tree) +
       '<div class="zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit" class="fit" aria-label="Fit to screen">Fit</button></div>' +
       '<div class="hint">Drag to pan · pinch or scroll to zoom</div></div></div>';
@@ -597,25 +740,8 @@
     if (!stage || !L) return;
     var sw = stage.clientWidth, sh = stage.clientHeight;
     var fitAll = Math.min((sw - 16) / L.w, (sh - 16) / L.h);
-    var tree = (state.data.trees || []).filter(function (t) { return t.id === state.view; })[0];
-    var rp = tree && L.pos[tree._root.id];
-    if (!initial || fitAll >= 0.7) {
-      var k = Math.max(0.1, Math.min(1.2, fitAll));
-      view.k = k; view.x = (sw - L.w * k) / 2; view.y = (sh - L.h * k) / 2;
-      applyView(); return;
-    }
-    // Too big to fit readably: start at a readable scale anchored on the trunk; pan to see the rest.
-    var k2;
-    if (state.layout === "lr") {
-      k2 = Math.max(0.72, Math.min(1, (sw - 16) / L.w));
-      view.k = k2; view.x = 8;
-      view.y = L.h * k2 <= sh ? (sh - L.h * k2) / 2 : sh / 2 - (rp ? rp.y + rp.h / 2 : L.h / 2) * k2;
-    } else {
-      k2 = 0.72;
-      view.k = k2;
-      view.x = sw / 2 - (rp ? rp.x + rp.w / 2 : L.w / 2) * k2;
-      view.y = sh - 8 - (rp ? rp.y + rp.h + 40 : L.h) * k2;
-    }
+    var k = Math.max(0.1, Math.min(1.25, fitAll));
+    view.k = k; view.x = (sw - L.w * k) / 2; view.y = (sh - L.h * k) / 2;
     applyView();
   }
   function zoomAt(factor, cx, cy) {
@@ -820,16 +946,16 @@
     if (hash && (hash === "all" || (data.trees || []).some(function (t) { return t.id === hash; }))) state.view = hash;
     else if (window.innerWidth >= 760) state.view = "all";
     render();
-    if (ghOn()) {
-      setSyncState("Checking synced check-offs…");
-      var remote = await pullRemote();
-      if (remote) {
-        var changed = mergeRemote(remote);
-        if (changed) { saveLocal(); render(); }
+    setSyncState("Checking synced check-offs…");
+    var remote = await pullRemote();
+    if (remote) {
+      var changed = mergeRemote(remote);
+      if (changed) { saveLocal(); render(); }
+      if (ghOn()) {
         if (!GH.sha || localNewerThan(remote)) schedulePush();
         else setSyncState("Synced across devices ✓");
-      }
-    } else setSyncState("Saved on this device · sync not set up here");
+      } else setSyncState("Showing synced check-offs · this device has no sync link, so changes stay here");
+    } else setSyncState(ghOn() ? "Sync unavailable · saved on this device" : "Saved on this device");
   }).catch(function (err) {
     document.getElementById("app").innerHTML = '<p class="empty">Could not load the knowledge trees. ' + esc(err && err.message ? err.message : err) + "</p>";
   });

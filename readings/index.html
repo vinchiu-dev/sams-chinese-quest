@@ -477,6 +477,104 @@
   function saveRead() {
     try { localStorage.setItem(READ_KEY, JSON.stringify(state.read)); } catch (e) {}
   }
+
+  // ---------- Dec 25: Vin asked for read / archived check-offs to sync across devices ----------
+  // Timestamped copy: samquest_readings_read_v2 = { id: { read: bool, t: ms } }. Newest t per lesson wins.
+  // Synced to readings-status.json on the public "progress" branch (same device token as the app).
+  // Every device reads the public file on load; only a device opened with the sync link can write.
+  var META_KEY = "samquest_readings_read_v2";
+  var RS = { path: "readings-status.json", sha: null, timer: null, dirty: false, busy: false };
+  function lsJSON(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function loadMeta() {
+    var meta = lsJSON(META_KEY, null);
+    if (!meta || typeof meta !== "object") {
+      meta = {};
+      var legacy = loadRead();
+      Object.keys(legacy).forEach(function (id) { if (legacy[id]) meta[id] = { read: true, t: 1 }; });
+    }
+    return meta;
+  }
+  var meta = {};
+  function applyMeta() {
+    var flat = {};
+    Object.keys(meta).forEach(function (id) { if (meta[id] && meta[id].read) flat[id] = true; });
+    state.read = flat;
+    try { localStorage.setItem(META_KEY, JSON.stringify(meta)); localStorage.setItem(READ_KEY, JSON.stringify(flat)); } catch (e) {}
+  }
+  function rsToken() { var t = lsJSON("samquest_gh_token", ""); return typeof t === "string" ? t : ""; }
+  function rsDoc() {
+    var items = {};
+    Object.keys(meta).sort().forEach(function (id) { items[id] = { read: !!meta[id].read, t: meta[id].t || 0 }; });
+    return { version: 1, updatedAt: new Date().toISOString(), note: "Sam's reading library read/archived check-offs. items[lessonId] = {read: bool, t: ms}. Newest t per lesson wins. Lesson ids match readings/library.json on main.", items: items };
+  }
+  function mergeRemoteRead(doc) {
+    if (!doc || typeof doc !== "object") return false;
+    var src = doc.items && typeof doc.items === "object" ? doc.items : {};
+    var changed = false;
+    Object.keys(src).forEach(function (id) {
+      var v = src[id]; if (!v || typeof v !== "object") return;
+      var t = Number(v.t) || 0;
+      var cur = meta[id];
+      if (!cur || t > (cur.t || 0)) { meta[id] = { read: !!v.read, t: t }; changed = true; }
+    });
+    return changed;
+  }
+  function localReadNewerThan(doc) {
+    var src = doc && doc.items ? doc.items : {};
+    return Object.keys(meta).some(function (id) {
+      var r = src[id];
+      if (!r) return !!meta[id].read || (meta[id].t || 0) > 0;
+      return (!!r.read !== !!meta[id].read) && (meta[id].t || 0) >= (Number(r.t) || 0);
+    });
+  }
+  function pullPublicRead() {
+    return fetch("https://raw.githubusercontent.com/vinchiu-dev/sams-chinese-quest/progress/" + RS.path + "?cb=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (r.status === 404) return { missing: true, items: {} }; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .catch(function () { return null; });
+  }
+  function ghReadApi(auth) {
+    var h = { Accept: "application/vnd.github+json" };
+    if (auth) h.Authorization = "Bearer " + rsToken();
+    return fetch("https://api.github.com/repos/vinchiu-dev/sams-chinese-quest/contents/" + RS.path + "?ref=progress&t=" + Date.now(), { headers: h, cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) { RS.sha = null; return { missing: true, items: {} }; }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json().then(function (d) { RS.sha = d.sha; return JSON.parse(decodeURIComponent(escape(atob(String(d.content).replace(/\n/g, ""))))); });
+      });
+  }
+  function pushRead(retried) {
+    if (!rsToken() || RS.busy) return Promise.resolve();
+    RS.busy = true;
+    return ghReadApi(true).then(function (remote) {
+      if (remote && mergeRemoteRead(remote)) { applyMeta(); render(); }
+      var body = { message: "Update Sam reading check-offs", content: btoa(unescape(encodeURIComponent(JSON.stringify(rsDoc(), null, 2)))), branch: "progress" };
+      if (RS.sha) body.sha = RS.sha;
+      return fetch("https://api.github.com/repos/vinchiu-dev/sams-chinese-quest/contents/" + RS.path, {
+        method: "PUT", headers: { Authorization: "Bearer " + rsToken(), Accept: "application/vnd.github+json", "Content-Type": "application/json" }, body: JSON.stringify(body)
+      }).then(function (r) {
+        if ((r.status === 409 || r.status === 422) && !retried) { RS.busy = false; return pushRead(true); }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json().then(function (d) { RS.sha = d.content && d.content.sha; RS.dirty = false; });
+      });
+    }).catch(function () { RS.dirty = true; }).then(function () { RS.busy = false; });
+  }
+  function scheduleReadPush() {
+    if (!rsToken()) return;
+    RS.dirty = true;
+    clearTimeout(RS.timer);
+    RS.timer = setTimeout(function () { pushRead(false); }, 1200);
+  }
+  function syncReadOnLoad() {
+    return pullPublicRead().then(function (remote) {
+      if (!remote) return;
+      if (mergeRemoteRead(remote)) { applyMeta(); render(); }
+      if (rsToken() && (remote.missing ? Object.keys(meta).length > 0 : localReadNewerThan(remote))) scheduleReadPush();
+    });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { if (RS.dirty && rsToken()) { clearTimeout(RS.timer); pushRead(false); } }
+    else syncReadOnLoad();
+  });
   function catById(id) {
     var cats = (state.catalog && state.catalog.categories) || [];
     for (var i = 0; i < cats.length; i++) if (cats[i].id === id) return cats[i];
@@ -573,7 +671,9 @@
       else { state.read[r.id] = true; nowRead = true; }
       // Dec 24: activity log — record "marked read" / "marked unread"
       try { if (window.SamActivity) window.SamActivity.log({ kind: nowRead ? "reading_done" : "reading_unread", subject: "reading", game: "reading-library", item: r.id, prompt: r.title, skill: "reading" }); } catch (e) {}
-      saveRead();
+      meta[r.id] = { read: nowRead, t: Date.now() };
+      applyMeta();
+      scheduleReadPush();
       render();
     });
     actions.push(toggle);
@@ -781,10 +881,12 @@
 
   function start(catalog) {
     state.catalog = catalog;
-    state.read = loadRead();
+    meta = loadMeta();
+    applyMeta();
     document.getElementById("toolbar").hidden = false;
     bindToolbar();
     render();
+    syncReadOnLoad();
   }
 
   fetch("library.json?t=" + Date.now())

@@ -21,6 +21,25 @@
   var TZ = "America/New_York";
   var SLOW_MS = 15000, STUCK_MS = 30000;
   var MAX_LOCAL = 6000;
+  var RAW = "https://raw.githubusercontent.com/";
+
+  // ---------- Dec 25: sync link on every page ----------
+  // Vin asked for all progress to sync across devices. Any page that loads this file
+  // accepts the sync link as #sync=<token> or ?sync=<token>, stores it in the same
+  // localStorage key the app uses (samquest_gh_token), and wipes it from the address bar.
+  (function takeSyncTokenFromLink() {
+    try {
+      var m = (location.hash || "").match(/^#sync=([A-Za-z0-9_]+)$/);
+      var q = new URLSearchParams(location.search || "");
+      var qt = q.get("sync");
+      var tok = m ? m[1] : (qt && /^[A-Za-z0-9_]+$/.test(qt) ? qt : "");
+      if (!tok) return;
+      lsSet(LS_TOKEN, tok);
+      if (qt) q.delete("sync");
+      var search = q.toString();
+      history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + (m ? "" : location.hash));
+    } catch (e) {}
+  })();
   var FOCUS_SECONDS = 28;
 
   // ---------- helpers ----------
@@ -349,6 +368,35 @@
   }
   function uniq(a) { var s = {}, o = []; a.forEach(function (x) { if (x != null && !s[x]) { s[x] = 1; o.push(x); } }); return o; }
 
+  // Public read (no token needed): the progress branch is public.
+  function rawText(path) {
+    return fetch(RAW + OWNER + "/" + REPO + "/" + BRANCH + "/" + path + "?cb=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error("raw " + r.status); return r.text(); });
+  }
+  function candidateMonths() {
+    var set = {};
+    loadLog().forEach(function (r) { var m = String(r.date || "").slice(0, 7); if (/^\d{4}-\d{2}$/.test(m)) set[m] = 1; });
+    var now = new Date();
+    for (var i = 0; i < 14; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      set[d.getFullYear() + "-" + pad(d.getMonth() + 1)] = 1;
+    }
+    return Object.keys(set).sort();
+  }
+  function listMonthsPublic() {
+    return fetch(API + "/repos/" + OWNER + "/" + REPO + "/contents/activity?ref=" + BRANCH + "&t=" + Date.now(), { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) return [];
+        if (!r.ok) throw new Error("list " + r.status);
+        return r.json().then(function (d) { return Array.isArray(d) ? d.map(function (f) { return f.name; }).filter(function (n) { return /^\d{4}-\d{2}\.jsonl$/.test(n); }).sort() : []; });
+      })
+      .catch(function () { return candidateMonths().map(function (m) { return m + ".jsonl"; }); });
+  }
+  function fetchRemotePublic() {
+    return listMonthsPublic().then(function (files) {
+      return Promise.all(files.map(function (n) { return rawText("activity/" + n).then(function (t) { return t ? parseJsonl(t) : []; }).catch(function () { return []; }); }));
+    }).then(function (arrs) { return mergeRecords([].concat.apply([], arrs), []); });
+  }
   function listMonths(auth) {
     return ghGet("activity", auth).then(function (d) {
       if (d.missing || !d.list) return [];
@@ -362,7 +410,9 @@
   }
   // All records visible here: remote monthly files + this device's local queue.
   function loadAll() {
-    return fetchRemote(true).catch(function () { return []; }).then(function (remote) {
+    // Dec 25: read the synced log even on devices without the sync link.
+    var remoteP = token() ? fetchRemote(true).catch(function () { return fetchRemotePublic(); }) : fetchRemotePublic();
+    return remoteP.catch(function () { return []; }).then(function (remote) {
       return mergeRecords(remote, loadLog());
     });
   }

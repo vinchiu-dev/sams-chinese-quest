@@ -219,3 +219,20 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", logReadingActivity);
   else logReadingActivity();
 })();
+
+/* Dec 25: Vin asked for all progress to sync across devices. A lesson page opened
+   with the sync link (#sync=<token> or ?sync=<token>) links this device too, using
+   the same localStorage key as the app (samquest_gh_token). */
+(function () {
+  try {
+    var m = (location.hash || "").match(/^#sync=([A-Za-z0-9_]+)$/);
+    var q = new URLSearchParams(location.search || "");
+    var qt = q.get("sync");
+    var tok = m ? m[1] : (qt && /^[A-Za-z0-9_]+$/.test(qt) ? qt : "");
+    if (!tok) return;
+    localStorage.setItem("samquest_gh_token", JSON.stringify(tok));
+    if (qt) q.delete("sync");
+    var search = q.toString();
+    history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + (m ? "" : location.hash));
+  } catch (e) {}
+})();
