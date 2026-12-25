@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T01:21:00.576Z",
+  "note": "Sam's Knowledge Tree check-offs. statuses[nodeId] = {s: not_started|growing|solid, t: ms timestamp}. Newest t per node wins. Node ids match knowledge-trees/data.json on main.",
+  "statuses": {
+    "en-biographies": {
+      "s": "growing",
+      "t": 0,
+      "title": "Biographies of great people",
+      "tree": "english"
+    },
+    "en-comprehension": {
+      "s": "growing",
+      "t": 0,
+      "title": "Understanding what he read",
+      "tree": "english"
+    },
+    "en-fluent-reading": {
+      "s": "solid",
+      "t": 0,
+      "title": "Fluent reading",
+      "tree": "english"
+    },
+    "en-how-it-works": {
+      "s": "growing",
+      "t": 0,
+      "title": "\"How it works\" & pitches",
+      "tree": "english"
+    },
+    "en-retelling": {
+      "s": "growing",
+      "t": 0,
+      "title": "Retelling in his own words",
+      "tree": "english"
+    },
+    "en-short-stories": {
+      "s": "not_started",
+      "t": 0,
+      "title": "Writing short stories",
+      "tree": "english"
+    },
+    "en-spelling": {
+      "s": "growing",
+      "t": 0,
+      "title": "Spelling patterns",
+      "tree": "english"
+    },
+    "en-vocab-context": {
+      "s": "growing",
+      "t": 0,
+      "title": "Vocabulary in context",
+      "tree": "english"
+    },
+    "en-writing": {
+      "s": "growing",
+      "t": 0,
+      "title": "Sentence building & paragraph writing",
+      "tree": "english"
+    },
+    "math-fractions": {
+      "s": "not_started",
+      "t": 0,
+      "title": "Fractions",
+      "tree": "math"
+    },
+    "math-make10": {
+      "s": "growing",
+      "t": 0,
+      "title": "Make-10 & fact-family automaticity",
+      "tree": "math"
+    },
+    "math-muldiv": {
+      "s": "growing",
+      "t": 0,
+      "title": "Multiplication & division meaning",
+      "tree": "math"
+    },
+    "math-number-sense": {
+      "s": "growing",
+      "t": 0,
+      "title": "Number sense & place value",
+      "tree": "math"
+    },
+    "math-puzzles": {
+      "s": "growing",
+      "t": 0,
+      "title": "Math puzzles",
+      "tree": "math"
+    },
+    "math-regrouping": {
+      "s": "growing",
+      "t": 0,
+      "title": "Regrouping",
+      "tree": "math"
+    },
+    "math-time-money": {
+      "s": "growing",
+      "t": 0,
+      "title": "Time, money & measurement",
+      "tree": "math"
+    },
+    "math-word-problems": {
+      "s": "growing",
+      "t": 0,
+      "title": "One- & two-step word problems within 100",
+      "tree": "math"
+    },
+    "read-assault-bike": {
+      "s": "growing",
+      "t": 0,
+      "title": "Exercise and the Assault Bike – Why Hard Work Makes You Stronger",
+      "tree": "science"
+    },
+    "read-atomic": {
+      "s": "growing",
+      "t": 0,
+      "title": "Atomic Theory",
+      "tree": "science"
+    },
+    "read-bruce-lee": {
+      "s": "growing",
+      "t": 0,
+      "title": "Bruce Lee – Discipline, Grit and Being Like Water",
+      "tree": "english"
+    },
+    "read-centripetal": {
+      "s": "growing",
+      "t": 0,
+      "title": "Centripetal Force – Why Water Stays in a Spinning Bucket",
+      "tree": "science"
+    },
+    "read-customers": {
+      "s": "growing",
+      "t": 0,
+      "title": "Reaching the Right Customers",
+      "tree": "science"
+    },
+    "read-elon-biz": {
+      "s": "growing",
+      "t": 0,
+      "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
+      "tree": "science"
+    },
+    "read-elon-musk": {
+      "s": "growing",
+      "t": 0,
+      "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
+      "tree": "english"
+    },
+    "read-elon-space": {
+      "s": "growing",
+      "t": 0,
+      "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
+      "tree": "science"
+    },
+    "read-emptiness": {
+      "s": "growing",
+      "t": 0,
+      "title": "Emptiness and Interdependence",
+      "tree": "science"
+    },
+    "read-fader": {
+      "s": "growing",
+      "t": 0,
+      "title": "Fader – The Fire Dragon and the Science of Fire",
+      "tree": "science"
+    },
+    "read-field-theory": {
+      "s": "growing",
+      "t": 0,
+      "title": "Field Theory",
+      "tree": "science"
+    },
+    "read-fuling": {
+      "s": "growing",
+      "t": 0,
+      "title": "Fuling Berserker – Momentum and the Mighty Club",
+      "tree": "science"
+    },
+    "read-kall": {
+      "s": "growing",
+      "t": 0,
+      "title": "Valheim's Final Boss – Kall Fimbulbringer and the Mighty Winter",
+      "tree": "science"
+    },
+    "read-leviathan": {
+      "s": "growing",
+      "t": 0,
+      "title": "The Leviathan – Giant Sea Turtles, Shells and Chitin",
+      "tree": "science"
+    },
+    "read-merchants": {
+      "s": "growing",
+      "t": 0,
+      "title": "Merchants and Trade – Money, Prices and Profit",
+      "tree": "science"
+    },
+    "read-merchants-trunk": {
+      "s": "growing",
+      "t": 0,
+      "title": "Merchants and Trade – Money, Prices and Profit",
+      "tree": "science"
+    },
+    "read-metals": {
+      "s": "growing",
+      "t": 0,
+      "title": "Metals – From Ore to Everyday Things",
+      "tree": "science"
+    },
+    "read-mirrors": {
+      "s": "growing",
+      "t": 0,
+      "title": "Mirrors and Light – How Reflections Work",
+      "tree": "science"
+    },
+    "read-moon": {
+      "s": "growing",
+      "t": 0,
+      "title": "Why Does the Moon Change Shape?",
+      "tree": "science"
+    },
+    "read-newton3": {
+      "s": "growing",
+      "t": 0,
+      "title": "Newton's Third Law – Action, Reaction and the Fan Car",
+      "tree": "science"
+    },
+    "read-puddles": {
+      "s": "growing",
+      "t": 0,
+      "title": "Why Puddles Freeze and the Ground Doesn't",
+      "tree": "science"
+    },
+    "read-queen": {
+      "s": "growing",
+      "t": 0,
+      "title": "The Queen – Insect Queens, Colonies and Scent Messages",
+      "tree": "science"
+    },
+    "read-religions": {
+      "s": "growing",
+      "t": 0,
+      "title": "World Religions and Spirituality",
+      "tree": "science"
+    },
+    "read-sonic-booms": {
+      "s": "growing",
+      "t": 0,
+      "title": "Sonic Booms – Shock Waves and Faster-Than-Sound Flight",
+      "tree": "science"
+    },
+    "read-spacex1": {
+      "s": "growing",
+      "t": 0,
+      "title": "SpaceX Part 1 – Sam the Part Owner",
+      "tree": "science"
+    },
+    "read-spacex2": {
+      "s": "growing",
+      "t": 0,
+      "title": "SpaceX Part 2 – Why Become Multi-Planetary?",
+      "tree": "science"
+    },
+    "read-spacex3": {
+      "s": "growing",
+      "t": 0,
+      "title": "SpaceX Part 3 – From Terafab to a Dyson Sphere",
+      "tree": "science"
+    },
+    "read-suction": {
+      "s": "growing",
+      "t": 0,
+      "title": "How Suction Works – Air Pressure and the Bathtub Bucket",
+      "tree": "science"
+    },
+    "read-wave-particle": {
+      "s": "growing",
+      "t": 0,
+      "title": "Wave-Particle Duality",
+      "tree": "science"
+    },
+    "read-weight-mass": {
+      "s": "growing",
+      "t": 0,
+      "title": "Why Stuff Has Weight and Mass",
+      "tree": "science"
+    },
+    "read-wheel": {
+      "s": "growing",
+      "t": 0,
+      "title": "Wheel and Axle – Why Rolling Beats Dragging",
+      "tree": "science"
+    },
+    "read-why-real": {
+      "s": "growing",
+      "t": 0,
+      "title": "Why Is Anything Real? – Grass, the Universe, and Why We Are Here",
+      "tree": "science"
+    },
+    "read-why-time": {
+      "s": "growing",
+      "t": 0,
+      "title": "Why Does Time Exist? – Clocks, Change and Asking the Right Question",
+      "tree": "science"
+    },
+    "read-xylophone": {
+      "s": "growing",
+      "t": 0,
+      "title": "How a Xylophone Makes Different Sounds",
+      "tree": "science"
+    },
+    "sci-business": {
+      "s": "growing",
+      "t": 0,
+      "title": "Basic business",
+      "tree": "science"
+    },
+    "sci-cause": {
+      "s": "growing",
+      "t": 0,
+      "title": "Cause-and-effect & fair tests",
+      "tree": "science"
+    },
+    "sci-earth": {
+      "s": "not_started",
+      "t": 0,
+      "title": "Earth & weather",
+      "tree": "science"
+    },
+    "sci-habitats": {
+      "s": "not_started",
+      "t": 0,
+      "title": "Habitats & life cycles",
+      "tree": "science"
+    },
+    "sci-living": {
+      "s": "growing",
+      "t": 0,
+      "title": "Living things",
+      "tree": "science"
+    },
+    "sci-maps": {
+      "s": "not_started",
+      "t": 0,
+      "title": "Maps & community",
+      "tree": "science"
+    },
+    "sci-matter": {
+      "s": "growing",
+      "t": 0,
+      "title": "Matter & forces",
+      "tree": "science"
+    },
+    "sci-motion": {
+      "s": "growing",
+      "t": 0,
+      "title": "Motion & energy",
+      "tree": "science"
+    },
+    "sci-space": {
+      "s": "growing",
+      "t": 0,
+      "title": "Space & engineering",
+      "tree": "science"
+    },
+    "sci-trade-needs": {
+      "s": "growing",
+      "t": 0,
+      "title": "How people trade & solve needs",
+      "tree": "science"
+    },
+    "zh-characters": {
+      "s": "not_started",
+      "t": 0,
+      "title": "Character recognition",
+      "tree": "chinese"
+    },
+    "zh-conversation": {
+      "s": "growing",
+      "t": 0,
+      "title": "Free conversation",
+      "tree": "chinese"
+    },
+    "zh-frames": {
+      "s": "growing",
+      "t": 0,
+      "title": "Core sentence frames",
+      "tree": "chinese"
+    },
+    "zh-listening": {
+      "s": "growing",
+      "t": 0,
+      "title": "Listening & tones",
+      "tree": "chinese"
+    },
+    "zh-readers": {
+      "s": "not_started",
+      "t": 0,
+      "title": "Short readers",
+      "tree": "chinese"
+    },
+    "zh-topics": {
+      "s": "growing",
+      "t": 0,
+      "title": "Everyday topics",
+      "tree": "chinese"
+    },
+    "zh-words": {
+      "s": "growing",
+      "t": 0,
+      "title": "High-frequency words",
+      "tree": "chinese"
+    }
+  }
+}
