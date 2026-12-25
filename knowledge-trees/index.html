@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Sam's Knowledge Trees</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,376 +11,831 @@
   :root {
     --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6;
     --display:"Grandstander","Trebuchet MS",sans-serif;
-    --sky:#2F7DE1; --sun:#FFD23F; --leaf:#3FA34D; --fox:#E8703A; --tangerine:#FF8A1F;
-    --soil:#8A5A33; --bark:#6B4426;
+    --sky:#2F7DE1; --sun:#FFD23F; --leaf:#3FA34D; --fox:#E8703A;
+    --solid:#1F9D55; --solid-bg:#E3F7EA; --solid-line:#1F9D55;
+    --grow:#C98A00; --grow-bg:#FFF3CC; --grow-line:#E0A800;
+    --none:#64748B; --none-bg:#F1F3F6; --none-line:#B8C0CC;
+    --bark:#7A4B27; --bark-dark:#5A3519;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin:0; background:linear-gradient(180deg,#EAF4FF 0%, var(--paper) 380px); color:var(--ink); font-family:Georgia,"Times New Roman",serif; -webkit-text-size-adjust:100%; }
-  .home-bar { position:sticky; top:0; z-index:20; background:rgba(234,244,255,.96); border-bottom:2px solid var(--line); padding:10px 14px; }
-  .back { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:100%; max-width:1040px; margin:0 auto; min-height:48px; background:#fff; border:3px solid var(--line); border-radius:16px; padding:12px 16px; font-family:var(--display); font-weight:800; font-size:1.05rem; color:var(--ink); text-decoration:none; box-shadow: 0 4px 0 rgba(30,36,51,.06); text-align:center; line-height:1.25; }
-  .back:active { transform: scale(.985); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 22px 16px 70px; }
-  header.top { text-align:center; padding: 8px 0 16px; }
-  header.top .kicker { font-family:var(--display); font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--sky); font-size:.95rem; }
-  header.top h1 { font-family:var(--display); font-weight:800; font-size: clamp(2rem, 6vw, 3.2rem); margin: 6px 0 8px; line-height:1.05; }
-  header.top p { margin:0; font-size:1.05rem; color:var(--muted); }
-  .tip { display:inline-block; margin-top:12px; background:#FFF6CC; border:2px solid var(--sun); border-radius:999px; padding:6px 16px; font-family:var(--display); font-weight:600; font-size:.95rem; }
-  .focus { background:#fff; border:3px solid var(--line); border-top:8px solid var(--fox); border-radius:22px; padding:16px 16px 14px; box-shadow:0 6px 0 rgba(30,36,51,.06); margin-bottom:16px; }
-  .focus h2 { font-family:var(--display); font-weight:800; font-size:1.35rem; margin:0 0 8px; }
-  .focus .week { font-family:var(--display); font-weight:700; color:var(--muted); font-size:.92rem; margin:0 0 10px; }
-  .focus-grid { display:grid; gap:10px; align-items:start; }
-  @media (min-width: 760px) { .focus-grid { grid-template-columns: 1fr 1fr 1fr; } }
-  .focus-col { background:#FFFDF7; border:2px solid var(--line); border-radius:16px; padding:10px 12px; }
-  .focus-col h3 { font-family:var(--display); font-size:.95rem; margin:0 0 6px; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; }
+  body { background:linear-gradient(180deg,#EAF4FF 0%, var(--paper) 420px); color:var(--ink); font-family:Georgia,"Times New Roman",serif; -webkit-text-size-adjust:100%; }
+  button { font:inherit; }
+  .home-bar { position:sticky; top:0; z-index:40; background:rgba(234,244,255,.96); border-bottom:2px solid var(--line); padding:8px 14px; }
+  .back { display:flex; align-items:center; justify-content:center; width:100%; max-width:1280px; margin:0 auto; min-height:44px; background:#fff; border:3px solid var(--line); border-radius:16px; padding:8px 16px; font-family:var(--display); font-weight:800; font-size:1rem; color:var(--ink); text-decoration:none; box-shadow:0 4px 0 rgba(30,36,51,.06); }
+  .wrap { max-width:1280px; margin:0 auto; padding:14px 14px 60px; }
+  header.top { text-align:center; padding:4px 0 10px; }
+  header.top .kicker { font-family:var(--display); font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--sky); font-size:.85rem; }
+  header.top h1 { font-family:var(--display); font-weight:800; font-size:clamp(1.8rem,5vw,2.8rem); margin:4px 0 4px; line-height:1.05; }
+  header.top p { margin:0; font-size:1rem; color:var(--muted); }
+  .tip { display:inline-block; margin-top:8px; background:#FFF6CC; border:2px solid var(--sun); border-radius:999px; padding:5px 14px; font-family:var(--display); font-weight:600; font-size:.9rem; }
+
+  .focus { background:#fff; border:3px solid var(--line); border-top:8px solid var(--fox); border-radius:20px; padding:12px 14px; box-shadow:0 5px 0 rgba(30,36,51,.06); margin-bottom:12px; }
+  .focus-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .focus h2 { font-family:var(--display); font-weight:800; font-size:1.2rem; margin:0; }
+  .focus .week { font-family:var(--display); font-weight:700; color:var(--muted); font-size:.9rem; margin:0; }
+  .focus-grid { display:grid; gap:8px; margin-top:8px; }
+  @media (min-width: 820px) { .focus-grid { grid-template-columns: 1.1fr 1.3fr 1fr; } }
+  .focus-col { background:#FFFDF7; border:2px solid var(--line); border-radius:14px; padding:8px 10px; }
+  .focus-col h3 { font-family:var(--display); font-size:.9rem; margin:0 0 4px; }
   .focus-col ul { margin:0; padding-left:18px; }
-  .focus-col li { margin:0 0 4px; font-size:.95rem; line-height:1.35; }
+  .focus-col li { margin:0 0 3px; font-size:.9rem; line-height:1.3; }
   .muted { color:var(--muted); }
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 16px; }
-  .tab { font-family:var(--display); font-weight:800; border:3px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:8px 14px; cursor:pointer; min-height:44px; }
+  .linklike { background:none; border:0; padding:0; color:var(--sky); text-decoration:underline; cursor:pointer; font:inherit; text-align:left; }
+
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; }
+  .tab { font-family:var(--display); font-weight:800; border:3px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:7px 14px; cursor:pointer; min-height:44px; }
   .tab[aria-pressed="true"] { background:var(--sky); border-color:var(--sky); color:#fff; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 18px; }
-  .btn { font-family:var(--display); font-weight:800; border-radius:999px; border:3px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px; cursor:pointer; min-height:44px; }
+
+  .overview { display:grid; gap:12px; grid-template-columns:1fr; align-items:start; }
+  @media (min-width: 640px) { .overview { grid-template-columns:1fr 1fr; } }
+  @media (min-width: 1080px) { .overview { grid-template-columns:repeat(4,1fr); } }
+  .ov-card { text-align:left; background:#fff; border:3px solid var(--line); border-radius:20px; padding:10px 12px 12px; cursor:pointer; box-shadow:0 5px 0 rgba(30,36,51,.06); color:var(--ink); display:flex; flex-direction:column; gap:6px; }
+  .ov-card:hover { border-color:var(--sky); }
+  .ov-card h2 { font-family:var(--display); font-weight:800; font-size:1.2rem; margin:0; }
+  .ov-card p { margin:0; font-size:.88rem; color:var(--muted); line-height:1.3; }
+  .mini { width:100%; height:auto; display:block; background:linear-gradient(180deg,#F4FAFF,#FFFDF7); border-radius:14px; }
+  .stack { display:flex; height:12px; border-radius:999px; overflow:hidden; background:var(--none-bg); border:1px solid var(--line); }
+  .stack i { display:block; height:100%; }
+  .counts { display:flex; flex-wrap:wrap; gap:4px 10px; font-family:var(--display); font-weight:700; font-size:.85rem; }
+  .counts .s { color:var(--solid); } .counts .g { color:var(--grow); } .counts .n { color:var(--none); }
+  .ov-open { font-family:var(--display); font-weight:800; color:var(--sky); font-size:.9rem; }
+
+  .treebar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 8px; }
+  .treebar h2 { font-family:var(--display); font-weight:800; margin:0; font-size:1.35rem; }
+  .treebar .blurb { color:var(--muted); font-size:.92rem; flex:1 1 220px; }
+  .seg { display:inline-flex; border:3px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .seg button { border:0; background:#fff; padding:6px 12px; min-height:40px; font-family:var(--display); font-weight:800; cursor:pointer; color:var(--ink); }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-family:var(--display); font-weight:700; font-size:.85rem; align-items:center; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; }
+  .dot { width:14px; height:14px; border-radius:50%; display:inline-block; border:2px solid; }
+  .dot.solid { background:var(--solid-bg); border-color:var(--solid-line); }
+  .dot.growing { background:var(--grow-bg); border-color:var(--grow-line); }
+  .dot.not_started { background:var(--none-bg); border-color:var(--none-line); }
+  .dot.focus { background:#fff; border-color:var(--fox); box-shadow:0 0 0 2px #FFD9C7; }
+
+  .stage-wrap { position:relative; border:3px solid var(--line); border-radius:22px; overflow:hidden; background:
+      radial-gradient(circle at 20% 10%, #F3FAFF 0, transparent 55%),
+      linear-gradient(180deg,#F7FCFF 0%, #FFFDF7 70%, #F6EFE2 100%); box-shadow:0 6px 0 rgba(30,36,51,.06); }
+  .stage { position:relative; width:100%; height:min(84vh, 900px); min-height:460px; touch-action:none; cursor:grab; overflow:hidden; }
+  .stage.dragging { cursor:grabbing; }
+  .world { position:absolute; left:0; top:0; transform-origin:0 0; }
+  .world svg.links { position:absolute; left:0; top:0; overflow:visible; pointer-events:none; }
+  .zoom { position:absolute; right:10px; bottom:10px; display:flex; flex-direction:column; gap:6px; z-index:5; }
+  .zoom button { width:44px; height:44px; border-radius:14px; border:3px solid var(--line); background:#fff; font-family:var(--display); font-weight:800; font-size:1.1rem; cursor:pointer; box-shadow:0 3px 0 rgba(30,36,51,.08); }
+  .zoom button.fit { font-size:.8rem; }
+  .hint { position:absolute; left:10px; bottom:10px; z-index:5; background:rgba(255,255,255,.85); border:2px solid var(--line); border-radius:999px; padding:3px 10px; font-family:var(--display); font-weight:700; font-size:.78rem; color:var(--muted); pointer-events:none; }
+
+  .nd { position:absolute; border-radius:16px; border:3px solid var(--none-line); background:#fff; padding:6px 8px 6px 10px; display:flex; flex-direction:column; justify-content:center; gap:3px; cursor:pointer; box-shadow:0 3px 0 rgba(30,36,51,.08); user-select:none; -webkit-user-select:none; }
+  .nd > * { flex-shrink:0; }
+  .nd { overflow:hidden; }
+  .nd .k { font-family:var(--display); font-weight:800; font-size:10px; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); line-height:1; }
+  .nd .t { font-family:var(--display); font-weight:800; font-size:14px; line-height:1.15; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .nd .row { display:flex; align-items:center; gap:6px; }
+  .nd .st { font-family:var(--display); font-weight:800; font-size:11px; border-radius:999px; padding:1px 7px; border:2px solid; line-height:1.4; white-space:nowrap; }
+  .nd .chk { margin-left:auto; width:28px; height:28px; border-radius:50%; border:2.5px solid var(--none-line); background:#fff; font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; color:var(--muted); flex:0 0 auto; }
+  .nd.solid { background:var(--solid-bg); border-color:var(--solid-line); }
+  .nd.solid .st { color:#fff; background:var(--solid); border-color:var(--solid); }
+  .nd.solid .chk { background:var(--solid); border-color:var(--solid); color:#fff; }
+  .nd.growing { background:var(--grow-bg); border-color:var(--grow-line); }
+  .nd.growing .st { color:#6B4A00; background:#FFE08A; border-color:var(--grow-line); }
+  .nd.not_started { background:var(--none-bg); border-color:var(--none-line); }
+  .nd.not_started .st { color:var(--none); background:#fff; border-color:var(--none-line); }
+  .nd.curiosity { border-style:dashed; border-radius:22px; }
+  .nd.curiosity .t { font-size:12.5px; font-weight:700; }
+  .nd.trunk { border-width:4px; }
+  .nd.trunk .t { font-size:15px; }
+  .nd.locked { opacity:.92; }
+  .nd.focus-node { box-shadow:0 0 0 4px #FFB38A, 0 3px 0 rgba(30,36,51,.08); }
+  .nd.selected { outline:4px solid var(--sky); outline-offset:2px; }
+  .nd.root { border-radius:28px; border:5px solid var(--bark); background:linear-gradient(180deg,#A0673B,#7A4B27); color:#fff; align-items:center; text-align:center; padding:8px; }
+  .nd.root .t { color:#fff; font-size:20px; -webkit-line-clamp:3; }
+  .nd.root .k { color:#FFE7C7; }
+  .nd.root .sub { font-family:var(--display); font-weight:700; font-size:12px; color:#FFE7C7; }
+  .lvl { position:absolute; font-family:var(--display); font-weight:800; font-size:13px; letter-spacing:1px; text-transform:uppercase; color:#8A7A62; white-space:nowrap; pointer-events:none; }
+
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 6px; align-items:center; }
+  .btn { font-family:var(--display); font-weight:800; border-radius:999px; border:3px solid var(--line); background:#fff; color:var(--ink); padding:7px 14px; cursor:pointer; min-height:44px; }
   .btn.primary { background:var(--leaf); border-color:var(--leaf); color:#fff; }
-  .overview { display:grid; gap:12px; }
-  @media (min-width: 760px) { .overview { grid-template-columns: 1fr 1fr; } }
-  .ov-card { display:block; width:100%; text-align:left; background:#fff; border:3px solid var(--line); border-radius:22px; padding:14px 16px; box-shadow:0 6px 0 rgba(30,36,51,.06); cursor:pointer; font-family:inherit; color:inherit; }
-  .ov-card h2 { font-family:var(--display); margin:0 0 4px; font-size:1.3rem; }
-  .ov-card p { margin:0 0 10px; color:var(--muted); }
-  .bar { height:12px; border-radius:999px; background:#EFE8D8; overflow:hidden; }
-  .bar > span { display:block; height:100%; border-radius:999px; }
-  .counts { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; font-family:var(--display); font-weight:700; font-size:.88rem; color:var(--muted); }
-  .tree-panel { display:none; }
-  .tree-panel.on { display:block; }
-  .tree-head { margin: 0 0 12px; }
-  .tree-head h2 { font-family:var(--display); font-size:1.6rem; margin:0 0 4px; }
-  .tree-head p { margin:0; color:var(--muted); }
-  .tree-visual { background: linear-gradient(180deg, #F4FBFF 0%, #F7F1E4 100%); border:3px solid var(--line); border-radius:26px; padding:16px 12px 18px; box-shadow:0 6px 0 rgba(30,36,51,.06); }
-  .band-label { font-family:var(--display); font-weight:800; letter-spacing:1px; text-transform:uppercase; font-size:.78rem; color:var(--muted); margin: 4px 4px 8px; }
-  .trunk-row, .branch-grid, .leaf-grid { display:grid; gap:10px; }
-  @media (min-width: 720px) {
-    .trunk-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .branch-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .sync-state { font-family:var(--display); font-weight:700; font-size:.88rem; color:var(--muted); }
+  footer { color:var(--muted); font-size:.85rem; margin-top:8px; line-height:1.4; }
+  code { font-size:.85em; }
+
+  .scrim { position:fixed; inset:0; background:rgba(30,36,51,.28); z-index:50; opacity:0; pointer-events:none; transition:opacity .18s; }
+  .scrim.on { opacity:1; pointer-events:auto; }
+  .drawer { position:fixed; z-index:60; background:#fff; border:3px solid var(--line); box-shadow:0 10px 30px rgba(30,36,51,.2); transition:transform .2s ease; overflow:auto; -webkit-overflow-scrolling:touch;
+    top:0; right:0; bottom:0; width:min(420px, 100vw); border-radius:22px 0 0 22px; transform:translateX(105%); padding:16px 16px 28px; }
+  .drawer.on { transform:translateX(0); }
+  @media (max-width: 700px) {
+    .drawer { top:auto; left:0; right:0; bottom:0; width:auto; max-height:82vh; border-radius:22px 22px 0 0; transform:translateY(105%); }
+    .drawer.on { transform:translateY(0); }
   }
-  .join { height:28px; display:flex; justify-content:center; }
-  .join span { width:10px; background: linear-gradient(#C4A574, var(--bark)); border-radius:8px; }
-  .soil { margin-top:12px; background: linear-gradient(180deg, #C4A574, #8A5A33); color:#fff; border-radius:16px; padding:10px 12px; text-align:center; font-family:var(--display); font-weight:800; }
-  .node { background:#fff; border:3px solid var(--line); border-radius:18px; padding:12px; box-shadow:0 4px 0 rgba(30,36,51,.05); }
-  .node.trunk { border-top:8px solid var(--bark); }
-  .node.branch { border-top:8px solid var(--sky); }
-  .node.leaf, .node.curiosity { border-top:8px solid var(--leaf); }
-  .node.locked { opacity:.92; background:#FBF8F1; }
-  .node-top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
-  .node h3 { font-family:var(--display); font-size:1.05rem; margin:0; line-height:1.2; }
-  .node p { margin:6px 0 0; font-size:.95rem; line-height:1.35; color:#2A3144; }
-  .kind { font-family:var(--display); font-weight:800; font-size:.72rem; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); }
-  .pill { font-family:var(--display); font-weight:800; border-radius:999px; border:2px solid var(--line); padding:6px 10px; cursor:pointer; min-height:40px; white-space:nowrap; background:#fff; color:var(--ink); }
-  .pill.not_started { background:#F3F0E8; }
-  .pill.growing { background:#FFF3C4; border-color:#E2C14A; }
-  .pill.solid { background:#DDF3D8; border-color:#3FA34D; }
-  .unlock { display:inline-block; margin-top:8px; font-family:var(--display); font-weight:800; font-size:.8rem; border-radius:999px; padding:3px 10px; }
-  .unlock.yes { background:#E3F4E1; color:#246B2A; }
-  .unlock.no { background:#F8E8D8; color:#8A4B12; }
-  .links { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-  .links a { font-family:var(--display); font-weight:800; font-size:.82rem; color:var(--ink); background:#FFFDF7; border:2px solid var(--line); border-radius:999px; padding:5px 10px; text-decoration:none; }
-  .nest { margin-top:10px; padding-top:8px; border-top:2px dashed var(--line); display:grid; gap:8px; }
-  .empty { background:#fff; border:3px dashed var(--line); border-radius:22px; padding:24px 16px; text-align:center; font-family:var(--display); font-weight:700; color:var(--muted); }
-  footer { text-align:center; color:var(--muted); font-size:.9rem; margin-top:24px; }
-  .toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:#1E2433; color:#fff; font-family:var(--display); font-weight:800; border-radius:999px; padding:8px 16px; display:none; z-index:30; }
-  .toast.on { display:block; }
+  .drawer .close { position:absolute; top:10px; right:10px; width:44px; height:44px; border-radius:50%; border:3px solid var(--line); background:#fff; font-size:1.2rem; cursor:pointer; }
+  .drawer .kind { font-family:var(--display); font-weight:800; font-size:.8rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+  .drawer h2 { font-family:var(--display); font-weight:800; font-size:1.45rem; margin:4px 44px 6px 0; line-height:1.15; }
+  .drawer .path { font-size:.88rem; color:var(--muted); margin:0 0 8px; }
+  .drawer p { line-height:1.4; margin:6px 0; }
+  .drawer h3 { font-family:var(--display); font-size:.95rem; margin:14px 0 6px; }
+  .status-pick { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+  .status-pick button { min-height:52px; border-radius:14px; border:3px solid var(--line); background:#fff; font-family:var(--display); font-weight:800; font-size:.85rem; cursor:pointer; padding:4px; }
+  .status-pick button[aria-pressed="true"].not_started { background:var(--none-bg); border-color:var(--none); }
+  .status-pick button[aria-pressed="true"].growing { background:var(--grow-bg); border-color:var(--grow-line); }
+  .status-pick button[aria-pressed="true"].solid { background:var(--solid-bg); border-color:var(--solid); }
+  .checkoff { width:100%; margin-top:8px; min-height:50px; border-radius:14px; border:3px solid var(--solid); background:var(--solid); color:#fff; font-family:var(--display); font-weight:800; font-size:1.05rem; cursor:pointer; }
+  .checkoff.undo { background:#fff; color:var(--solid); }
+  .why { background:#FFFDF7; border:2px solid var(--line); border-radius:14px; padding:8px 10px; font-size:.92rem; }
+  .unlock { border-radius:12px; padding:6px 10px; font-family:var(--display); font-weight:700; font-size:.88rem; margin-top:8px; }
+  .unlock.yes { background:var(--solid-bg); color:#166534; }
+  .unlock.no { background:#FFF1E8; color:#9A4A1C; }
+  .links { display:flex; flex-wrap:wrap; gap:6px; }
+  .links a, .kids button { display:inline-flex; align-items:center; min-height:38px; border:2px solid var(--line); border-radius:999px; padding:4px 12px; text-decoration:none; color:var(--sky); background:#fff; font-family:var(--display); font-weight:700; font-size:.9rem; cursor:pointer; }
+  .kids { display:flex; flex-direction:column; gap:6px; }
+  .kids button { justify-content:space-between; text-align:left; color:var(--ink); border-radius:12px; }
+  .kids button .badge { font-size:.8rem; white-space:nowrap; margin-left:8px; }
+  .kids button.solid .badge { color:var(--solid); } .kids button.growing .badge { color:var(--grow); } .kids button.not_started .badge { color:var(--none); }
+  .focus-note { background:#FFF1E8; border:2px solid #FFB38A; border-radius:12px; padding:6px 10px; font-size:.92rem; }
+
+  .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px; font-family:var(--display); font-weight:700; opacity:0; pointer-events:none; transition:.2s; z-index:80; max-width:90vw; text-align:center; }
+  .toast.on { opacity:1; transform:translate(-50%, 0); }
+  .empty { text-align:center; color:var(--muted); padding:30px; }
 </style>
 </head>
 <body>
-<!-- Dec 23: Vin asked for a Knowledge Trees page linked from the learning app hub. -->
-<div class="home-bar">
-  <a class="back" id="back-home" href="../#chinese">← Back to Home<br>(Chinese · English · Math)</a>
-</div>
+<div class="home-bar"><a class="back" id="back-home" href="../">← Back to Sam's Quest home</a></div>
 <div class="wrap">
   <header class="top">
-    <div class="kicker">🌳 Trunk first, then branches, then leaves</div>
+    <div class="kicker">Foundations first · trunk → branches → twigs</div>
     <h1>Sam's Knowledge Trees</h1>
-    <p>See what is solid, what is growing, and which curiosity readings belong on each branch.</p>
-    <div class="tip">Tap a status pill to change Not started → Growing → Solid. Solid means he can do or explain it cold, without hints.</div>
+    <p>Each tree grows from its trunk (foundations) out to major branches and then twigs. Tap any node to see details or check it off.</p>
+    <div class="tip">✓ on a node = mark Solid · tap the node for Not started / Growing / Solid</div>
   </header>
 
   <section class="focus" id="focus" aria-live="polite">
-    <h2>This Week's Focus</h2>
-    <p class="week" id="week-label">Loading this week's plan…</p>
+    <div class="focus-head"><h2>🌱 Trunk focus this week</h2><p class="week" id="week-label">Loading this week's plan…</p></div>
     <div class="focus-grid">
-      <div class="focus-col">
-        <h3>🌳 Solid now</h3>
-        <ul id="focus-solid"><li class="muted">Loading…</li></ul>
-      </div>
-      <div class="focus-col">
-        <h3>🔓 Branches ready to grow</h3>
-        <ul id="focus-unlocked"><li class="muted">Loading…</li></ul>
-      </div>
-      <div class="focus-col">
-        <h3>⭐ This week's priorities</h3>
-        <ul id="focus-priorities"><li class="muted">Loading…</li></ul>
-      </div>
+      <div class="focus-col"><h3>⭐ This week's priorities</h3><ul id="focus-priorities"><li class="muted">Loading…</li></ul></div>
+      <div class="focus-col"><h3>🔓 Branches ready to grow</h3><ul id="focus-unlocked"><li class="muted">Loading…</li></ul></div>
+      <div class="focus-col"><h3>✓ Solid now</h3><ul id="focus-solid"><li class="muted">Loading…</li></ul></div>
     </div>
   </section>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="Choose a knowledge tree"></div>
+
+  <main id="app"><p class="empty">Loading Sam's knowledge trees…</p></main>
+
   <div class="actions">
     <button type="button" class="btn primary" id="copy-summary">Copy progress summary</button>
+    <button type="button" class="btn" id="export-json">Export / copy JSON</button>
     <button type="button" class="btn" id="reset-defaults">Reset to defaults</button>
+    <span class="sync-state" id="sync-state">Saved on this device</span>
   </div>
-
-  <main id="app">
-    <p class="empty" id="loading">Loading Sam's knowledge trees…</p>
-  </main>
-  <footer>Weekly progress lives on this device. Edit <code>knowledge-trees/data.json</code> to change the trees or this week's priorities.</footer>
+  <footer>Check-offs are saved on this device. On a device set up for Sam's Quest sync, they also sync to <code>trees-status.json</code> on the <code>progress</code> branch, where agents can read them. Tree structure and weekly priorities live in <code>knowledge-trees/data.json</code>.</footer>
 </div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true"></aside>
 <div class="toast" id="toast" role="status"></div>
+
 <script>
 (function () {
-  var STATUS_KEY = "samquest_kt_status";
+  "use strict";
+  var STATUS_KEY = "samquest_kt_status";        // legacy flat map {id: status} (kept in sync for compatibility)
+  var META_KEY = "samquest_kt_status_v2";       // {id: {s: status, t: ms}} for cross-device merge
+  var VIEW_KEY = "samquest_kt_layout";
   var ORDER = ["not_started", "growing", "solid"];
-  var state = { data: null, status: {}, view: "all" };
+  var LABEL = { not_started: "Not started", growing: "Growing", solid: "Solid" };
+  var ICON = { not_started: "○", growing: "🌱", solid: "✓" };
+  var KIND_LABEL = { root: "Tree", trunk: "Trunk · foundation", branch: "Major branch", leaf: "Twig · skill", curiosity: "Twig · curiosity reading" };
 
-  function loadSaved() {
-    try { return JSON.parse(localStorage.getItem(STATUS_KEY) || "{}") || {}; }
-    catch (e) { return {}; }
+  var state = { data: null, meta: {}, view: "all", layout: "lr", selected: null, index: {}, rows: [] };
+
+  // ---------- storage ----------
+  function readJSON(key, fallback) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
+  function writeJSON(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function loadLocalMeta() {
+    var meta = readJSON(META_KEY, null);
+    var legacy = readJSON(STATUS_KEY, {}) || {};
+    if (!meta || typeof meta !== "object") {
+      meta = {};
+      Object.keys(legacy).forEach(function (id) { if (ORDER.indexOf(legacy[id]) >= 0) meta[id] = { s: legacy[id], t: 1 }; });
+    }
+    return meta;
   }
-  function saveSaved() {
-    try { localStorage.setItem(STATUS_KEY, JSON.stringify(state.status)); } catch (e) {}
+  function saveLocal() {
+    writeJSON(META_KEY, state.meta);
+    var flat = {};
+    Object.keys(state.meta).forEach(function (id) { flat[id] = state.meta[id].s; });
+    writeJSON(STATUS_KEY, flat);
   }
-  function toast(msg) {
-    var el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("on");
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.classList.remove("on"); }, 1800);
+
+  // ---------- GitHub sync (same device token as Sam's Quest; separate file so progress.json is never touched) ----------
+  var GH = { api: "https://api.github.com", branch: "progress", path: "trees-status.json", sha: null, timer: null, busy: false, dirty: false };
+  function ghConf() {
+    return {
+      owner: readJSON("samquest_gh_owner", "") || "vinchiu-dev",
+      repo: readJSON("samquest_gh_repo", "") || "sams-chinese-quest",
+      token: readJSON("samquest_gh_token", "") || ""
+    };
   }
-  function meta(id) {
-    return (state.data.statusMeta && state.data.statusMeta[id]) || { label: id, emoji: "🌱" };
+  function ghOn() { return !!ghConf().token; }
+  function ghHeaders(token) { return { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" }; }
+  function b64encode(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function b64decode(b64) { return decodeURIComponent(escape(atob(String(b64).replace(/\n/g, "")))); }
+  function takeSyncTokenFromLink() {
+    try {
+      var m = (location.hash || "").match(/^#sync=([A-Za-z0-9_]+)$/);
+      if (!m) return;
+      writeJSON("samquest_gh_token", m[1]);
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
   }
-  function allNodes() {
-    var out = [];
-    (state.data.trees || []).forEach(function (tree) {
-      function add(node, kind, parentTitle) {
-        out.push({ node: node, kind: kind, tree: tree, parentTitle: parentTitle || "" });
-        (node.curiosities || []).forEach(function (c) { add(c, "curiosity", node.title); });
-        (node.leaves || []).forEach(function (leaf) { add(leaf, "leaf", node.title); });
-      }
-      (tree.trunk || []).forEach(function (n) { add(n, "trunk"); });
-      (tree.branches || []).forEach(function (n) { add(n, "branch"); });
+  function setSyncState(txt) { var el = document.getElementById("sync-state"); if (el) el.textContent = txt; }
+  function remoteDoc() {
+    var out = { version: 1, updatedAt: new Date().toISOString(), note: "Sam's Knowledge Tree check-offs. statuses[nodeId] = {s: not_started|growing|solid, t: ms timestamp}. Newest t per node wins. Node ids match knowledge-trees/data.json on main.", statuses: {} };
+    Object.keys(state.meta).sort().forEach(function (id) {
+      var row = state.index[id];
+      out.statuses[id] = { s: state.meta[id].s, t: state.meta[id].t || 0, title: row ? row.node.title : undefined, tree: row ? row.tree.id : undefined };
     });
     return out;
   }
-  function defaultMap() {
-    var map = {};
-    allNodes().forEach(function (row) {
-      map[row.node.id] = row.node.defaultStatus || "not_started";
+  function mergeRemote(doc) {
+    if (!doc || typeof doc !== "object") return false;
+    var src = doc.statuses && typeof doc.statuses === "object" ? doc.statuses : doc;
+    var changed = false;
+    Object.keys(src).forEach(function (id) {
+      var v = src[id];
+      var s = typeof v === "string" ? v : v && v.s;
+      var t = typeof v === "object" && v ? Number(v.t) || 0 : 0;
+      if (ORDER.indexOf(s) < 0 || !state.index[id]) return;
+      var cur = state.meta[id];
+      if (!cur || t > (cur.t || 0)) { state.meta[id] = { s: s, t: t }; changed = true; }
     });
-    return map;
+    return changed;
   }
-  function statusOf(id, fallback) {
-    return state.status[id] || fallback || "not_started";
-  }
-  function cycle(id, fallback) {
-    var cur = statusOf(id, fallback);
-    var i = ORDER.indexOf(cur);
-    var next = ORDER[(i + 1) % ORDER.length];
-    state.status[id] = next;
-    saveSaved();
-    render();
-  }
-  function trunkSolid(tree, ids) {
-    return (ids || []).every(function (id) { return statusOf(id, findDefault(id)) === "solid"; });
-  }
-  function findDefault(id) {
-    var found = "not_started";
-    allNodes().forEach(function (row) { if (row.node.id === id) found = row.node.defaultStatus || "not_started"; });
-    return found;
-  }
-  function findNode(id) {
-    var hit = null;
-    allNodes().forEach(function (row) { if (row.node.id === id) hit = row; });
-    return hit;
-  }
-  function scoreStatus(s) { return s === "solid" ? 1 : s === "growing" ? 0.5 : 0; }
-  function treeStats(tree) {
-    var rows = allNodes().filter(function (r) { return r.tree.id === tree.id; });
-    var solid = 0, growing = 0, none = 0, sum = 0;
-    rows.forEach(function (r) {
-      var s = statusOf(r.node.id, r.node.defaultStatus);
-      sum += scoreStatus(s);
-      if (s === "solid") solid++;
-      else if (s === "growing") growing++;
-      else none++;
-    });
-    return { total: rows.length, solid: solid, growing: growing, none: none, pct: rows.length ? Math.round((sum / rows.length) * 100) : 0 };
-  }
-  function escapeHtml(s) {
-    return String(s || "").replace(/[&<>"']/g, function (ch) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+  function localNewerThan(doc) {
+    var src = doc && doc.statuses ? doc.statuses : {};
+    return Object.keys(state.meta).some(function (id) {
+      var r = src[id];
+      if (!r) return (state.meta[id].t || 0) > 1;
+      var rs = typeof r === "string" ? r : r.s;
+      return rs !== state.meta[id].s && (state.meta[id].t || 0) >= (Number(r.t) || 0);
     });
   }
-  function pillHtml(node) {
-    var s = statusOf(node.id, node.defaultStatus);
-    var m = meta(s);
-    return '<button type="button" class="pill ' + s + '" data-cycle="' + escapeHtml(node.id) + '" data-default="' + escapeHtml(node.defaultStatus || "not_started") + '" aria-label="Status for ' + escapeHtml(node.title) + ': ' + escapeHtml(m.label) + '. Tap to change.">' + m.emoji + " " + escapeHtml(m.label) + "</button>";
+  async function pullRemote() {
+    if (!ghOn()) return null;
+    var c = ghConf();
+    try {
+      var r = await fetch(GH.api + "/repos/" + c.owner + "/" + c.repo + "/contents/" + GH.path + "?ref=" + GH.branch + "&t=" + Date.now(), { headers: ghHeaders(c.token), cache: "no-store" });
+      if (r.status === 404) { GH.sha = null; return { statuses: {} }; }
+      if (!r.ok) { setSyncState("Sync unavailable (" + r.status + ") · saved on this device"); return null; }
+      var data = await r.json();
+      GH.sha = data.sha;
+      return JSON.parse(b64decode(data.content));
+    } catch (e) { setSyncState("Sync offline · saved on this device"); return null; }
   }
-  function linksHtml(links) {
-    if (!links || !links.length) return "";
-    return '<div class="links">' + links.map(function (l) {
-      return '<a href="' + escapeHtml(l.href) + '">' + escapeHtml(l.label) + " →</a>";
-    }).join("") + "</div>";
+  async function pushRemote(retried) {
+    if (!ghOn()) return;
+    var c = ghConf();
+    GH.busy = true;
+    setSyncState("Syncing…");
+    try {
+      // Re-read first so another device's newer check-offs are merged, not overwritten.
+      var remote = await pullRemote();
+      if (remote && mergeRemote(remote)) { saveLocal(); render(); refreshDrawer(); }
+      var body = { message: "Update Sam knowledge tree check-offs", content: b64encode(JSON.stringify(remoteDoc(), null, 2)), branch: GH.branch };
+      if (GH.sha) body.sha = GH.sha;
+      var r = await fetch(GH.api + "/repos/" + c.owner + "/" + c.repo + "/contents/" + GH.path, { method: "PUT", headers: ghHeaders(c.token), body: JSON.stringify(body) });
+      if ((r.status === 409 || r.status === 422) && !retried) { GH.busy = false; return pushRemote(true); }
+      if (!r.ok) { setSyncState("Sync failed (" + r.status + ") · saved on this device"); GH.dirty = true; return; }
+      var d = await r.json();
+      GH.sha = d.content && d.content.sha;
+      GH.dirty = false;
+      setSyncState("Synced across devices ✓ " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
+    } catch (e) { setSyncState("Sync offline · saved on this device"); GH.dirty = true; }
+    finally { GH.busy = false; }
   }
-  function curiosityHtml(list) {
-    if (!list || !list.length) return "";
-    return '<div class="nest">' + list.map(function (c) {
-      return '<article class="node curiosity"><div class="kind">Curiosity leaf</div><div class="node-top"><h3>' + escapeHtml(c.title) + "</h3>" + pillHtml(c) + '</div><div class="links"><a href="' + escapeHtml(c.href) + '">Read lesson →</a></div></article>';
-    }).join("") + "</div>";
+  function schedulePush() {
+    if (!ghOn()) { setSyncState("Saved on this device · sync not set up here"); return; }
+    GH.dirty = true;
+    clearTimeout(GH.timer);
+    GH.timer = setTimeout(function () { pushRemote(false); }, 1500);
   }
-  function leafHtml(leaf) {
-    return '<article class="node leaf"><div class="kind">Leaf</div><div class="node-top"><h3>' + escapeHtml(leaf.title) + "</h3>" + pillHtml(leaf) + "</div><p>" + escapeHtml(leaf.blurb || "") + "</p>" + linksHtml(leaf.links) + curiosityHtml(leaf.curiosities) + "</article>";
-  }
-  function nodeCard(node, kind, extra) {
-    return '<article class="node ' + kind + (extra && extra.locked ? " locked" : "") + '"><div class="kind">' + escapeHtml(kind === "trunk" ? "Trunk" : kind === "branch" ? "Major branch" : kind) + '</div><div class="node-top"><h3>' + escapeHtml(node.title) + "</h3>" + pillHtml(node) + "</div><p>" + escapeHtml(node.blurb || "") + "</p>" + (extra && extra.unlockHtml ? extra.unlockHtml : "") + linksHtml(node.links) + curiosityHtml(node.curiosities) + ((node.leaves && node.leaves.length) ? '<div class="nest">' + node.leaves.map(leafHtml).join("") + "</div>" : "") + "</article>";
-  }
-  function renderFocus() {
-    var solids = allNodes().filter(function (r) { return statusOf(r.node.id, r.node.defaultStatus) === "solid"; });
-    var unlocked = [];
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" && GH.dirty && ghOn()) { clearTimeout(GH.timer); pushRemote(false); }
+  });
+
+  // ---------- data model ----------
+  function buildIndex() {
+    state.index = {}; state.rows = [];
     (state.data.trees || []).forEach(function (tree) {
+      function add(node, kind, parent, depth) {
+        var row = { node: node, id: node.id, kind: kind, tree: tree, parent: parent, depth: depth, children: [] };
+        state.index[node.id] = row; state.rows.push(row);
+        if (parent) parent.children.push(row);
+        (node.leaves || []).forEach(function (l) { add(l, "leaf", row, depth + 1); });
+        (node.curiosities || []).forEach(function (c) { add(c, "curiosity", row, depth + 1); });
+        return row;
+      }
+      var root = { node: { id: "root-" + tree.id, title: tree.title }, id: "root-" + tree.id, kind: "root", tree: tree, parent: null, depth: 0, children: [] };
+      tree._root = root;
+      (tree.trunk || []).forEach(function (n) { add(n, "trunk", root, 1); });
       (tree.branches || []).forEach(function (b) {
-        if (trunkSolid(tree, b.unlockTrunkIds)) unlocked.push(tree.title + ": " + b.title);
+        var pid = (b.unlockTrunkIds || [])[0];
+        var parent = (pid && state.index[pid] && state.index[pid].tree === tree) ? state.index[pid] : root;
+        add(b, "branch", parent, parent.depth + 1);
       });
     });
-    var solidEl = document.getElementById("focus-solid");
-    var unlockedEl = document.getElementById("focus-unlocked");
-    var priEl = document.getElementById("focus-priorities");
+  }
+  function defOf(id) { var r = state.index[id]; return (r && r.node.defaultStatus) || "not_started"; }
+  function statusOf(id) { var m = state.meta[id]; return m && ORDER.indexOf(m.s) >= 0 ? m.s : defOf(id); }
+  function setStatus(id, s) {
+    if (ORDER.indexOf(s) < 0 || !state.index[id]) return;
+    state.meta[id] = { s: s, t: Date.now() };
+    saveLocal(); schedulePush(); render(); refreshDrawer();
+  }
+  function isFocus(id) { return (((state.data.weeklyFocus || {}).priorities) || []).some(function (p) { return p.nodeId === id; }); }
+  function trunkSolid(ids) { return (ids || []).every(function (id) { return statusOf(id) === "solid"; }); }
+  function scoreStatus(s) { return s === "solid" ? 1 : s === "growing" ? 0.5 : 0; }
+  function treeStats(tree) {
+    var rows = state.rows.filter(function (r) { return r.tree === tree; });
+    var solid = 0, growing = 0, none = 0, sum = 0;
+    rows.forEach(function (r) { var s = statusOf(r.id); sum += scoreStatus(s); if (s === "solid") solid++; else if (s === "growing") growing++; else none++; });
+    return { total: rows.length, solid: solid, growing: growing, none: none, pct: rows.length ? Math.round(sum / rows.length * 100) : 0 };
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[ch]; }); }
+  function toast(msg) { var el = document.getElementById("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("on"); }, 2000); }
+
+  // ---------- layout ----------
+  var SIZE = {
+    lr: { root: [170, 124], trunk: [220, 100], branch: [220, 100], leaf: [230, 96], curiosity: [250, 104] },
+    tb: { root: [210, 108], trunk: [200, 108], branch: [200, 108], leaf: [200, 104], curiosity: [210, 112] }
+  };
+  var GAP = { lr: { sib: 14, level: 96 }, tb: { sib: 18, level: 110 } };
+  function nodeSize(row, mode) { return SIZE[mode][row.kind] || SIZE[mode].leaf; }
+
+  function layoutTree(tree, mode) {
+    var root = tree._root;
+    var pos = {}; // id -> {x,y,w,h,depth}
+    var items = [];
+    if (mode === "lr") {
+      var maxW = [];
+      (function scan(r) { var s = nodeSize(r, mode); maxW[r.depth] = Math.max(maxW[r.depth] || 0, s[0]); r.children.forEach(scan); })(root);
+      var colX = [40];
+      for (var d = 1; d < maxW.length; d++) colX[d] = colX[d - 1] + maxW[d - 1] + GAP.lr.level;
+      var cursor = 40;
+      (function place(r) {
+        var s = nodeSize(r, mode), top;
+        if (!r.children.length) { top = cursor; cursor += s[1] + GAP.lr.sib; }
+        else {
+          r.children.forEach(place);
+          var a = pos[r.children[0].id], b = pos[r.children[r.children.length - 1].id];
+          var mid = (a.y + a.h / 2 + b.y + b.h / 2) / 2;
+          top = mid - s[1] / 2;
+        }
+        pos[r.id] = { x: colX[r.depth], y: top, w: s[0], h: s[1], depth: r.depth };
+      })(root);
+      // Resolve any overlap inside a column by pushing later nodes down (keeps order).
+      for (var pass = 0; pass < 3; pass++) {
+        var cols = {};
+        Object.keys(pos).forEach(function (id) { var p = pos[id]; (cols[p.depth] = cols[p.depth] || []).push(p); });
+        Object.keys(cols).forEach(function (k) {
+          var arr = cols[k].sort(function (p, q) { return p.y - q.y; });
+          for (var i = 1; i < arr.length; i++) {
+            var need = arr[i - 1].y + arr[i - 1].h + GAP.lr.sib;
+            if (arr[i].y < need) arr[i].y = need;
+          }
+        });
+      }
+      var maxY = 0, maxX = 0;
+      Object.keys(pos).forEach(function (id) { var p = pos[id]; maxY = Math.max(maxY, p.y + p.h); maxX = Math.max(maxX, p.x + p.w); });
+      return { pos: pos, w: maxX + 40, h: maxY + 40, colX: colX, mode: mode };
+    }
+    // bottom-up: depth grows upward, siblings spread left-to-right
+    var maxH = [];
+    (function scan2(r) { var s = nodeSize(r, mode); maxH[r.depth] = Math.max(maxH[r.depth] || 0, s[1]); r.children.forEach(scan2); })(root);
+    var cursorX = 40;
+    (function place2(r) {
+      var s = nodeSize(r, mode), left;
+      if (!r.children.length) { left = cursorX; cursorX += s[0] + GAP.tb.sib; }
+      else {
+        r.children.forEach(place2);
+        var a = pos[r.children[0].id], b = pos[r.children[r.children.length - 1].id];
+        var mid = (a.x + a.w / 2 + b.x + b.w / 2) / 2;
+        left = mid - s[0] / 2;
+        if (left < 40) left = 40;
+      }
+      pos[r.id] = { x: left, y: 0, w: s[0], h: s[1], depth: r.depth };
+    })(root);
+    var depthCount = maxH.length;
+    var levelY = [], yAcc = 60;
+    for (var dd = depthCount - 1; dd >= 0; dd--) { levelY[dd] = yAcc; yAcc += maxH[dd] + GAP.tb.level; }
+    Object.keys(pos).forEach(function (id) { var p = pos[id]; p.y = levelY[p.depth] + (maxH[p.depth] - p.h) / 2; });
+    for (var pass2 = 0; pass2 < 3; pass2++) {
+      var rowsByDepth = {};
+      Object.keys(pos).forEach(function (id) { var p = pos[id]; (rowsByDepth[p.depth] = rowsByDepth[p.depth] || []).push(p); });
+      Object.keys(rowsByDepth).forEach(function (k) {
+        var arr = rowsByDepth[k].sort(function (p, q) { return p.x - q.x; });
+        for (var i = 1; i < arr.length; i++) { var need = arr[i - 1].x + arr[i - 1].w + GAP.tb.sib; if (arr[i].x < need) arr[i].x = need; }
+      });
+    }
+    var mX = 0;
+    Object.keys(pos).forEach(function (id) { mX = Math.max(mX, pos[id].x + pos[id].w); });
+    return { pos: pos, w: mX + 40, h: yAcc - GAP.tb.level + 70, levelY: levelY, maxH: maxH, mode: mode };
+  }
+
+  function branchPath(p, c, mode) {
+    if (mode === "lr") {
+      var x1 = p.x + p.w, y1 = p.y + p.h / 2, x2 = c.x, y2 = c.y + c.h / 2, dx = (x2 - x1) * 0.55;
+      return "M" + x1 + "," + y1 + " C" + (x1 + dx) + "," + y1 + " " + (x2 - dx) + "," + y2 + " " + x2 + "," + y2;
+    }
+    var bx1 = p.x + p.w / 2, by1 = p.y, bx2 = c.x + c.w / 2, by2 = c.y + c.h, dy = (by1 - by2) * 0.55;
+    return "M" + bx1 + "," + by1 + " C" + bx1 + "," + (by1 - dy) + " " + bx2 + "," + (by2 + dy) + " " + bx2 + "," + by2;
+  }
+  function strokeFor(childKind) { return childKind === "trunk" ? 22 : childKind === "branch" ? 11 : childKind === "leaf" ? 5.5 : 3.5; }
+  function linkColor(parent, child) {
+    var s = statusOf(child.id);
+    if (child.kind === "trunk" || parent.kind === "root") return "#8A5A33";
+    if (s === "solid") return "#5DBB7E";
+    if (s === "growing") return "#D9A441";
+    return "#B9B2A4";
+  }
+
+  function nodeHtml(row, p) {
+    var style = "left:" + p.x + "px;top:" + p.y + "px;width:" + p.w + "px;height:" + p.h + "px;";
+    if (row.kind === "root") {
+      var st = treeStats(row.tree);
+      return '<div class="nd root" style="' + style + '" data-tree="' + esc(row.tree.id) + '"><div class="k">Trunk base</div><div class="t">' + esc(row.tree.emoji || "") + " " + esc(row.tree.title) + '</div><div class="sub">Foundations · ' + st.pct + '% grown</div></div>';
+    }
+    var s = statusOf(row.id);
+    var locked = row.kind === "branch" && !trunkSolid(row.node.unlockTrunkIds);
+    var cls = "nd " + row.kind + " " + s + (locked ? " locked" : "") + (isFocus(row.id) ? " focus-node" : "") + (state.selected === row.id ? " selected" : "");
+    var kindTxt = row.kind === "trunk" ? "Trunk" : row.kind === "branch" ? (locked ? "Branch · 🔒" : "Branch") : row.kind === "leaf" ? "Twig" : "📖 Reading";
+    if (isFocus(row.id)) kindTxt += " · ⭐ focus";
+    return '<div class="' + cls + '" style="' + style + '" data-node="' + esc(row.id) + '" role="button" tabindex="0" aria-label="' + esc(row.node.title) + ", " + LABEL[s] + '">' +
+      '<div class="k">' + kindTxt + '</div><div class="t">' + esc(row.node.title) + '</div>' +
+      '<div class="row"><span class="st">' + ICON[s] + " " + LABEL[s] + '</span><button type="button" class="chk" data-check="' + esc(row.id) + '" aria-label="' + (s === "solid" ? "Solid. Tap to set back to Growing" : "Mark Solid") + '" title="' + (s === "solid" ? "Solid — tap to undo" : "Mark Solid") + '">' + (s === "solid" ? "✓" : "") + "</button></div></div>";
+  }
+
+  function renderTreeCanvas(tree) {
+    var mode = state.layout;
+    var L = layoutTree(tree, mode);
+    var svg = [], html = [];
+    var root = tree._root;
+    // ground / soil
+    if (mode === "tb") {
+      svg.push('<ellipse cx="' + (L.w / 2) + '" cy="' + (L.h - 34) + '" rx="' + Math.min(L.w / 2 - 10, 520) + '" ry="26" fill="#8A5A33" opacity=".28"/>');
+    }
+    (function walk(r) {
+      r.children.forEach(function (c) {
+        var p = L.pos[r.id], q = L.pos[c.id];
+        var d = branchPath(p, q, mode);
+        svg.push('<path d="' + d + '" fill="none" stroke="' + linkColor(r, c) + '" stroke-width="' + strokeFor(c.kind) + '" stroke-linecap="round" opacity="' + (c.kind === "curiosity" ? ".9" : "1") + '"/>');
+        html.push(nodeHtml(c, q));
+        walk(c);
+      });
+    })(root);
+    // secondary unlock links (branch depends on more than one trunk node)
+    (tree.branches || []).forEach(function (b) {
+      (b.unlockTrunkIds || []).slice(1).forEach(function (pid) {
+        var p = L.pos[pid], q = L.pos[b.id];
+        if (p && q) svg.push('<path d="' + branchPath(p, q, mode) + '" fill="none" stroke="#8A5A33" stroke-width="4" stroke-dasharray="8 8" opacity=".55" stroke-linecap="round"/>');
+      });
+    });
+    html.push(nodeHtml(root, L.pos[root.id]));
+    // level labels
+    var labels = { 0: "", 1: "Trunk · foundations", 2: "Major branches", 3: "Twigs · skills & readings", 4: "Twigs · readings" };
+    var maxDepth = 0; Object.keys(L.pos).forEach(function (id) { maxDepth = Math.max(maxDepth, L.pos[id].depth); });
+    if (mode === "lr") {
+      for (var d = 1; d <= maxDepth; d++) if (L.colX[d] != null) html.push('<div class="lvl" style="left:' + L.colX[d] + 'px;top:10px;">' + labels[d] + "</div>");
+    } else {
+      for (var d2 = 1; d2 <= maxDepth; d2++) if (L.levelY[d2] != null) html.push('<div class="lvl" style="left:8px;top:' + (L.levelY[d2] - 24) + 'px;">' + labels[d2] + "</div>");
+      html.push('<div class="lvl" style="left:8px;top:' + (L.levelY[0] + L.maxH[0] + 8) + 'px;">Roots · daily practice</div>');
+    }
+    state.lastLayout = L;
+    return '<div class="world" id="world" style="width:' + L.w + "px;height:" + L.h + 'px"><svg class="links" width="' + L.w + '" height="' + L.h + '" viewBox="0 0 ' + L.w + " " + L.h + '">' + svg.join("") + "</svg>" + html.join("") + "</div>";
+  }
+
+  // ---------- mini trees for overview ----------
+  function miniSvg(tree) {
+    var L = layoutTree(tree, "lr");
+    var parts = [];
+    (function walk(r) {
+      r.children.forEach(function (c) {
+        parts.push('<path d="' + branchPath(L.pos[r.id], L.pos[c.id], "lr") + '" fill="none" stroke="' + linkColor(r, c) + '" stroke-width="' + (strokeFor(c.kind) * 1.3) + '" stroke-linecap="round"/>');
+        walk(c);
+      });
+    })(tree._root);
+    state.rows.filter(function (r) { return r.tree === tree; }).forEach(function (r) {
+      var p = L.pos[r.id], s = statusOf(r.id);
+      var fill = s === "solid" ? "#1F9D55" : s === "growing" ? "#F2B705" : "#CBD2DC";
+      parts.push('<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="18" fill="' + fill + '"' + (isFocus(r.id) ? ' stroke="#E8703A" stroke-width="10"' : "") + "/>");
+    });
+    var rp = L.pos[tree._root.id];
+    parts.push('<rect x="' + rp.x + '" y="' + rp.y + '" width="' + rp.w + '" height="' + rp.h + '" rx="30" fill="#7A4B27"/>');
+    return '<svg class="mini" viewBox="0 0 ' + L.w + " " + L.h + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + parts.join("") + "</svg>";
+  }
+
+  // ---------- render ----------
+  function renderFocus() {
+    var solids = state.rows.filter(function (r) { return statusOf(r.id) === "solid"; });
+    var unlocked = [];
+    (state.data.trees || []).forEach(function (tree) { (tree.branches || []).forEach(function (b) { if (trunkSolid(b.unlockTrunkIds)) unlocked.push({ tree: tree, b: b }); }); });
     document.getElementById("week-label").textContent = state.data.weekLabel || "This week";
-    solidEl.innerHTML = solids.length ? solids.slice(0, 8).map(function (r) { return "<li>" + escapeHtml(r.tree.title + ": " + r.node.title) + "</li>"; }).join("") + (solids.length > 8 ? "<li class='muted'>+" + (solids.length - 8) + " more</li>" : "") : "<li class='muted'>None solid yet — keep growing the trunk.</li>";
-    unlockedEl.innerHTML = unlocked.length ? unlocked.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") : "<li class='muted'>No branch is unlocked yet. Make a trunk node Solid first.</li>";
+    document.getElementById("focus-solid").innerHTML = solids.length ? solids.slice(0, 8).map(function (r) { return '<li><button type="button" class="linklike" data-goto="' + esc(r.id) + '">' + esc(r.tree.title + ": " + r.node.title) + "</button></li>"; }).join("") + (solids.length > 8 ? "<li class='muted'>+" + (solids.length - 8) + " more</li>" : "") : "<li class='muted'>None solid yet — keep growing the trunk.</li>";
+    document.getElementById("focus-unlocked").innerHTML = unlocked.length ? unlocked.map(function (u) { return '<li><button type="button" class="linklike" data-goto="' + esc(u.b.id) + '">' + esc(u.tree.title + ": " + u.b.title) + "</button> <span class='muted'>(" + LABEL[statusOf(u.b.id)] + ")</span></li>"; }).join("") : "<li class='muted'>No branch is unlocked yet. Make a trunk node Solid first.</li>";
     var pris = ((state.data.weeklyFocus || {}).priorities) || [];
-    priEl.innerHTML = pris.length ? pris.map(function (p) {
-      var hit = findNode(p.nodeId);
+    document.getElementById("focus-priorities").innerHTML = pris.length ? pris.map(function (p) {
+      var hit = state.index[p.nodeId];
       var title = hit ? hit.tree.title + ": " + hit.node.title : p.nodeId;
-      return "<li><strong>" + escapeHtml(title) + "</strong> — " + escapeHtml(p.why || "") + "</li>";
+      return '<li><button type="button" class="linklike" data-goto="' + esc(p.nodeId) + '"><strong>' + esc(title) + "</strong></button> — " + esc(p.why || "") + (hit ? " <span class='muted'>(" + LABEL[statusOf(hit.id)] + ")</span>" : "") + "</li>";
     }).join("") : "<li class='muted'>No priorities listed in the data file.</li>";
   }
   function renderTabs() {
-    var tabs = [{ id: "all", label: "All 4 Trees", emoji: "🗺️" }].concat((state.data.trees || []).map(function (t) {
-      return { id: t.id, label: t.title, emoji: t.emoji };
-    }));
+    var tabs = [{ id: "all", label: "All 4 Trees", emoji: "🗺️" }].concat((state.data.trees || []).map(function (t) { return { id: t.id, label: t.title, emoji: t.emoji }; }));
     document.getElementById("tabs").innerHTML = tabs.map(function (t) {
-      return '<button type="button" class="tab" role="tab" data-view="' + t.id + '" aria-pressed="' + (state.view === t.id ? "true" : "false") + '">' + t.emoji + " " + escapeHtml(t.label) + "</button>";
+      var tree = (state.data.trees || []).filter(function (x) { return x.id === t.id; })[0];
+      var extra = tree ? " · " + treeStats(tree).pct + "%" : "";
+      return '<button type="button" class="tab" role="tab" data-view="' + t.id + '" aria-pressed="' + (state.view === t.id ? "true" : "false") + '">' + (t.emoji || "") + " " + esc(t.label) + extra + "</button>";
     }).join("");
   }
   function renderOverview() {
     return '<div class="overview">' + (state.data.trees || []).map(function (tree) {
       var st = treeStats(tree);
-      return '<button type="button" class="ov-card" data-view="' + tree.id + '"><h2>' + tree.emoji + " " + escapeHtml(tree.title) + "</h2><p>" + escapeHtml(tree.blurb) + '</p><div class="bar"><span style="width:' + st.pct + "%;background:" + tree.color + '"></span></div><div class="counts"><span>' + st.pct + '% grown</span><span>🌳 ' + st.solid + " solid</span><span>🌿 " + st.growing + " growing</span><span>🌱 " + st.none + " not started</span></div></button>";
+      var tot = st.total || 1;
+      return '<button type="button" class="ov-card" data-view="' + tree.id + '"><h2>' + (tree.emoji || "") + " " + esc(tree.title) + "</h2>" + miniSvg(tree) +
+        '<div class="stack" aria-hidden="true"><i style="width:' + (st.solid / tot * 100) + '%;background:#1F9D55"></i><i style="width:' + (st.growing / tot * 100) + '%;background:#F2B705"></i><i style="width:' + (st.none / tot * 100) + '%;background:#CBD2DC"></i></div>' +
+        '<div class="counts"><span>' + st.pct + '% grown</span><span class="s">✓ ' + st.solid + ' solid</span><span class="g">🌱 ' + st.growing + ' growing</span><span class="n">○ ' + st.none + " not started</span></div>" +
+        "<p>" + esc(tree.blurb || "") + '</p><span class="ov-open">Open tree →</span></button>';
     }).join("") + "</div>";
   }
-  function renderTree(tree) {
-    var branches = (tree.branches || []).map(function (b) {
-      var open = trunkSolid(tree, b.unlockTrunkIds);
-      var parents = (b.unlockTrunkIds || []).map(function (id) {
-        var hit = findNode(id);
-        return hit ? hit.node.title : id;
-      }).join(" + ");
-      var unlockHtml = '<div class="unlock ' + (open ? "yes" : "no") + '">' + (open ? "Unlocked — trunk is solid" : "Building trunk first: " + parents) + "</div>";
-      return nodeCard(b, "branch", { locked: !open, unlockHtml: unlockHtml });
-    }).join("");
-    var leafCount = 0;
-    (tree.branches || []).forEach(function (b) { leafCount += (b.leaves || []).length + (b.curiosities || []).length; });
-    (tree.trunk || []).forEach(function (t) { leafCount += (t.curiosities || []).length; });
-    return '<section class="tree-panel on"><div class="tree-head"><h2>' + tree.emoji + " " + escapeHtml(tree.title) + "</h2><p>" + escapeHtml(tree.blurb) + '</p></div><div class="tree-visual"><div class="band-label">Leaves · curiosity readings and stretch goals</div><p class="muted" style="margin:0 4px 10px;font-size:.92rem">Leaves sit on their parent branch. A branch unlocks when its trunk is Solid.</p><div class="branch-grid">' + branches + '</div><div class="join" aria-hidden="true"><span></span></div><div class="band-label">Trunk · foundation first</div><div class="trunk-row">' + (tree.trunk || []).map(function (n) { return nodeCard(n, "trunk"); }).join("") + '</div><div class="soil">Roots in daily practice · ' + leafCount + " connected leaves on this tree</div></div></section>";
+  function renderTreePanel(tree) {
+    var st = treeStats(tree);
+    return '<div class="treebar"><h2>' + (tree.emoji || "") + " " + esc(tree.title) + '</h2><span class="blurb">' + esc(tree.blurb || "") + " · " + st.pct + "% grown</span>" +
+      '<div class="seg" role="group" aria-label="Tree layout"><button type="button" data-layout="lr" aria-pressed="' + (state.layout === "lr") + '">Mind map →</button><button type="button" data-layout="tb" aria-pressed="' + (state.layout === "tb") + '">Growing up ↑</button></div></div>' +
+      '<div class="legend" style="margin-bottom:8px"><span><i class="dot solid"></i>✓ Solid</span><span><i class="dot growing"></i>🌱 Growing</span><span><i class="dot not_started"></i>○ Not started</span><span><i class="dot focus"></i>⭐ This week\'s focus</span><span class="muted">dashed line = also needs another trunk part</span></div>' +
+      '<div class="stage-wrap"><div class="stage" id="stage">' + renderTreeCanvas(tree) +
+      '<div class="zoom"><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="fit" class="fit" aria-label="Fit to screen">Fit</button></div>' +
+      '<div class="hint">Drag to pan · pinch or scroll to zoom</div></div></div>';
   }
   function render() {
     if (!state.data) return;
-    renderFocus();
-    renderTabs();
+    renderFocus(); renderTabs();
     var app = document.getElementById("app");
-    if (state.view === "all") app.innerHTML = renderOverview();
-    else {
-      var tree = (state.data.trees || []).filter(function (t) { return t.id === state.view; })[0];
-      app.innerHTML = tree ? renderTree(tree) : renderOverview();
-    }
+    var tree = (state.data.trees || []).filter(function (t) { return t.id === state.view; })[0];
+    app.innerHTML = tree ? renderTreePanel(tree) : renderOverview();
+    if (tree) { setupStage(); fitView(true); }
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + state.view); } catch (e) {}
   }
+
+  // ---------- pan / zoom ----------
+  var view = { k: 1, x: 0, y: 0 };
+  var pointers = {};
+  function applyView() { var w = document.getElementById("world"); if (w) w.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.k + ")"; }
+  function fitView(initial) {
+    var stage = document.getElementById("stage"), L = state.lastLayout;
+    if (!stage || !L) return;
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var fitAll = Math.min((sw - 16) / L.w, (sh - 16) / L.h);
+    var tree = (state.data.trees || []).filter(function (t) { return t.id === state.view; })[0];
+    var rp = tree && L.pos[tree._root.id];
+    if (!initial || fitAll >= 0.7) {
+      var k = Math.max(0.1, Math.min(1.2, fitAll));
+      view.k = k; view.x = (sw - L.w * k) / 2; view.y = (sh - L.h * k) / 2;
+      applyView(); return;
+    }
+    // Too big to fit readably: start at a readable scale anchored on the trunk; pan to see the rest.
+    var k2;
+    if (state.layout === "lr") {
+      k2 = Math.max(0.72, Math.min(1, (sw - 16) / L.w));
+      view.k = k2; view.x = 8;
+      view.y = L.h * k2 <= sh ? (sh - L.h * k2) / 2 : sh / 2 - (rp ? rp.y + rp.h / 2 : L.h / 2) * k2;
+    } else {
+      k2 = 0.72;
+      view.k = k2;
+      view.x = sw / 2 - (rp ? rp.x + rp.w / 2 : L.w / 2) * k2;
+      view.y = sh - 8 - (rp ? rp.y + rp.h + 40 : L.h) * k2;
+    }
+    applyView();
+  }
+  function zoomAt(factor, cx, cy) {
+    var nk = Math.max(0.12, Math.min(2.5, view.k * factor));
+    var f = nk / view.k;
+    view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k = nk;
+    applyView();
+  }
+  function setupStage() {
+    var stage = document.getElementById("stage");
+    if (!stage) return;
+    var moved = false, start = null, pinch = null;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".zoom")) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pointers);
+      if (ids.length === 1) { moved = false; start = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, onNode: !!e.target.closest(".nd") }; }
+      if (ids.length === 2) { var a = pointers[ids[0]], b = pointers[ids[1]]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: view.k }; }
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pointers);
+      if (ids.length === 2 && pinch) {
+        var a = pointers[ids[0]], b = pointers[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        var rect = stage.getBoundingClientRect();
+        var cx = (a.x + b.x) / 2 - rect.left, cy = (a.y + b.y) / 2 - rect.top;
+        var target = Math.max(0.12, Math.min(2.5, pinch.k * d / pinch.d));
+        zoomAt(target / view.k, cx, cy); moved = true; return;
+      }
+      if (ids.length === 1 && start) {
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!moved && Math.hypot(dx, dy) < 6) return;
+        moved = true; stage.classList.add("dragging");
+        view.x = start.vx + dx; view.y = start.vy + dy; applyView();
+      }
+    });
+    function up(e) {
+      delete pointers[e.pointerId];
+      if (Object.keys(pointers).length < 2) pinch = null;
+      stage.classList.remove("dragging");
+      if (start && !moved && e.type === "pointerup") {
+        var chk = e.target.closest("[data-check]");
+        var nd = e.target.closest("[data-node]");
+        if (chk) { var id = chk.getAttribute("data-check"); setStatus(id, statusOf(id) === "solid" ? "growing" : "solid"); toast(statusOf(id) === "solid" ? "Checked off as Solid ✓" : "Set back to Growing"); }
+        else if (nd) openDrawer(nd.getAttribute("data-node"));
+      }
+      if (!Object.keys(pointers).length) start = null;
+    }
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", function (e) { delete pointers[e.pointerId]; start = null; pinch = null; });
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var rect = stage.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+    stage.addEventListener("keydown", function (e) {
+      var nd = e.target.closest && e.target.closest("[data-node]");
+      if (nd && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDrawer(nd.getAttribute("data-node")); }
+    });
+  }
+  window.addEventListener("resize", function () { if (document.getElementById("stage")) fitView(false); });
+
+  // ---------- drawer ----------
+  function pathOf(row) {
+    var parts = [], r = row.parent;
+    while (r) { parts.unshift(r.kind === "root" ? r.tree.title + " tree" : r.node.title); r = r.parent; }
+    return parts.join(" › ");
+  }
+  function whyText(row) {
+    if (row.kind === "trunk") return "This is part of the trunk: a foundation. Branches that grow from it unlock once the trunk is Solid.";
+    if (row.kind === "branch") {
+      var names = (row.node.unlockTrunkIds || []).map(function (id) { return state.index[id] ? state.index[id].node.title : id; });
+      return "A major branch growing out of the trunk" + (names.length ? " (" + names.join(" + ") + ")" : "") + ". It unlocks when " + (names.length > 1 ? "those trunk parts are" : "that trunk part is") + " Solid.";
+    }
+    if (row.kind === "leaf") return "A twig: a specific skill that grows from " + (row.parent && row.parent.kind !== "root" ? row.parent.node.title : "this tree") + ".";
+    return "A curiosity reading twig on " + (row.parent && row.parent.kind !== "root" ? row.parent.node.title : "this tree") + ". Reading it builds the branch it hangs from.";
+  }
+  function drawerHtml(row) {
+    var s = statusOf(row.id), n = row.node;
+    var links = (n.links || []).slice();
+    if (n.href) links.push({ label: "Read lesson", href: n.href });
+    var kids = row.children;
+    var unlock = "";
+    if (row.kind === "branch") {
+      var open = trunkSolid(n.unlockTrunkIds);
+      var parents = (n.unlockTrunkIds || []).map(function (id) { return state.index[id] ? state.index[id].node.title : id; }).join(" + ");
+      unlock = '<div class="unlock ' + (open ? "yes" : "no") + '">' + (open ? "🔓 Unlocked — trunk is solid" : "🔒 Building trunk first: " + esc(parents)) + "</div>";
+    }
+    var feeds = state.rows.filter(function (r) { return r.kind === "branch" && (r.node.unlockTrunkIds || []).indexOf(row.id) >= 0; });
+    var pri = (((state.data.weeklyFocus || {}).priorities) || []).filter(function (p) { return p.nodeId === row.id; })[0];
+    return '<button type="button" class="close" data-close aria-label="Close">✕</button>' +
+      '<div class="kind">' + esc(row.tree.title) + " · " + KIND_LABEL[row.kind] + "</div>" +
+      '<h2 id="drawer-title">' + esc(n.title) + "</h2>" +
+      '<p class="path">' + esc(pathOf(row)) + "</p>" +
+      (pri ? '<div class="focus-note">⭐ This week\'s focus: ' + esc(pri.why || "") + "</div>" : "") +
+      (n.blurb ? "<p>" + esc(n.blurb) + "</p>" : "") +
+      '<h3>Status</h3><div class="status-pick">' + ORDER.map(function (o) { return '<button type="button" class="' + o + '" data-set="' + o + '" data-id="' + esc(row.id) + '" aria-pressed="' + (s === o) + '">' + ICON[o] + "<br>" + LABEL[o] + "</button>"; }).join("") + "</div>" +
+      '<button type="button" class="checkoff' + (s === "solid" ? " undo" : "") + '" data-checkoff="' + esc(row.id) + '">' + (s === "solid" ? "✓ Solid — tap to undo" : "✓ Check off as Solid") + "</button>" +
+      unlock +
+      '<h3>Where it sits</h3><div class="why">' + esc(whyText(row)) + "</div>" +
+      (feeds.length ? '<h3>Branches that grow from here</h3><div class="kids">' + feeds.map(kidBtn).join("") + "</div>" : "") +
+      (links.length ? '<h3>Practice & lessons</h3><div class="links">' + links.map(function (l) { return '<a href="' + esc(l.href) + '">' + esc(l.label) + " →</a>"; }).join("") + "</div>" : "") +
+      (kids.length ? '<h3>Grows into</h3><div class="kids">' + kids.map(kidBtn).join("") + "</div>" : "");
+  }
+  function kidBtn(r) { var s = statusOf(r.id); return '<button type="button" class="' + s + '" data-goto="' + esc(r.id) + '"><span>' + (r.kind === "curiosity" ? "📖 " : "") + esc(r.node.title) + '</span><span class="badge">' + ICON[s] + " " + LABEL[s] + "</span></button>"; }
+  function openDrawer(id) {
+    var row = state.index[id]; if (!row) return;
+    state.selected = id;
+    var d = document.getElementById("drawer");
+    d.innerHTML = drawerHtml(row); d.classList.add("on"); d.setAttribute("aria-hidden", "false");
+    document.getElementById("scrim").classList.add("on");
+    document.querySelectorAll(".nd.selected").forEach(function (el) { el.classList.remove("selected"); });
+    var el = document.querySelector('.nd[data-node="' + id.replace(/"/g, "") + '"]'); if (el) el.classList.add("selected");
+  }
+  function refreshDrawer() {
+    if (!state.selected) return;
+    var d = document.getElementById("drawer");
+    if (!d.classList.contains("on")) return;
+    var top = d.scrollTop; d.innerHTML = drawerHtml(state.index[state.selected]); d.scrollTop = top;
+  }
+  function closeDrawer() {
+    state.selected = null;
+    document.getElementById("drawer").classList.remove("on");
+    document.getElementById("drawer").setAttribute("aria-hidden", "true");
+    document.getElementById("scrim").classList.remove("on");
+    document.querySelectorAll(".nd.selected").forEach(function (el) { el.classList.remove("selected"); });
+  }
+  function gotoNode(id) {
+    var row = state.index[id]; if (!row) return;
+    if (state.view !== row.tree.id) { state.view = row.tree.id; render(); }
+    openDrawer(id);
+    centerOn(id);
+  }
+  function centerOn(id) {
+    var stage = document.getElementById("stage"), L = state.lastLayout;
+    if (!stage || !L || !L.pos[id]) return;
+    var p = L.pos[id];
+    if (view.k < 0.7) view.k = 0.7;
+    view.x = stage.clientWidth / 2 - (p.x + p.w / 2) * view.k;
+    view.y = stage.clientHeight / 2 - (p.y + p.h / 2) * view.k;
+    applyView();
+  }
+
+  // ---------- summaries / export ----------
   function summaryText() {
     var lines = ["Sam's Knowledge Trees — " + (state.data.weekLabel || state.data.updated), ""];
-    (state.data.trees || []).forEach(function (tree) {
-      var st = treeStats(tree);
-      lines.push(tree.title + ": " + st.pct + "% grown · " + st.solid + " solid, " + st.growing + " growing, " + st.none + " not started");
-    });
-    lines.push("");
-    lines.push("Solid:");
-    var solids = allNodes().filter(function (r) { return statusOf(r.node.id, r.node.defaultStatus) === "solid"; });
+    (state.data.trees || []).forEach(function (tree) { var st = treeStats(tree); lines.push(tree.title + ": " + st.pct + "% grown · " + st.solid + " solid, " + st.growing + " growing, " + st.none + " not started"); });
+    lines.push("", "Solid:");
+    var solids = state.rows.filter(function (r) { return statusOf(r.id) === "solid"; });
     if (!solids.length) lines.push("- none yet");
     solids.forEach(function (r) { lines.push("- " + r.tree.title + ": " + r.node.title); });
-    lines.push("");
-    lines.push("This week's priorities:");
-    (((state.data.weeklyFocus || {}).priorities) || []).forEach(function (p) {
-      var hit = findNode(p.nodeId);
-      lines.push("- " + (hit ? hit.node.title : p.nodeId) + ": " + (p.why || ""));
-    });
+    lines.push("", "This week's priorities:");
+    (((state.data.weeklyFocus || {}).priorities) || []).forEach(function (p) { var hit = state.index[p.nodeId]; lines.push("- " + (hit ? hit.node.title : p.nodeId) + ": " + (p.why || "")); });
     return lines.join("\n");
   }
+  function copyText(txt, ok) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(ok); }).catch(function () { window.prompt("Copy:", txt); });
+    else window.prompt("Copy:", txt);
+  }
 
-  document.getElementById("tabs").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-view]");
-    if (!btn) return;
-    state.view = btn.getAttribute("data-view");
-    render();
+  // ---------- events ----------
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var viewBtn = t.closest("[data-view]");
+    if (viewBtn && !viewBtn.closest(".drawer")) { state.view = viewBtn.getAttribute("data-view"); closeDrawer(); render(); return; }
+    var lay = t.closest("[data-layout]");
+    if (lay) { state.layout = lay.getAttribute("data-layout"); writeJSON(VIEW_KEY, state.layout); render(); return; }
+    var z = t.closest("[data-zoom]");
+    if (z) { var stage = document.getElementById("stage"); var k = z.getAttribute("data-zoom"); if (k === "fit") fitView(false); else zoomAt(k === "in" ? 1.25 : 0.8, stage.clientWidth / 2, stage.clientHeight / 2); return; }
+    var set = t.closest("[data-set]");
+    if (set) { setStatus(set.getAttribute("data-id"), set.getAttribute("data-set")); return; }
+    var co = t.closest("[data-checkoff]");
+    if (co) { var cid = co.getAttribute("data-checkoff"); setStatus(cid, statusOf(cid) === "solid" ? "growing" : "solid"); return; }
+    var go = t.closest("[data-goto]");
+    if (go) { gotoNode(go.getAttribute("data-goto")); return; }
+    if (t.closest("[data-close]") || t.id === "scrim") { closeDrawer(); }
   });
-  document.getElementById("app").addEventListener("click", function (e) {
-    var cycleBtn = e.target.closest("[data-cycle]");
-    if (cycleBtn) {
-      cycle(cycleBtn.getAttribute("data-cycle"), cycleBtn.getAttribute("data-default"));
-      return;
-    }
-    var viewBtn = e.target.closest("[data-view]");
-    if (viewBtn) {
-      state.view = viewBtn.getAttribute("data-view");
-      render();
-    }
-  });
-  document.getElementById("copy-summary").addEventListener("click", function () {
-    var txt = summaryText();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { toast("Progress summary copied"); }).catch(function () { window.prompt("Copy this summary:", txt); });
-    } else {
-      window.prompt("Copy this summary:", txt);
-    }
-  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+  document.getElementById("copy-summary").addEventListener("click", function () { copyText(summaryText(), "Progress summary copied"); });
+  document.getElementById("export-json").addEventListener("click", function () { copyText(JSON.stringify(remoteDoc(), null, 2), "Check-off JSON copied"); });
   document.getElementById("reset-defaults").addEventListener("click", function () {
     if (!window.confirm("Reset every Knowledge Tree status to the starting defaults?")) return;
-    state.status = defaultMap();
-    saveSaved();
-    render();
-    toast("Reset to defaults");
+    var now = Date.now();
+    state.rows.forEach(function (r) { state.meta[r.id] = { s: r.node.defaultStatus || "not_started", t: now }; });
+    saveLocal(); schedulePush(); render(); refreshDrawer(); toast("Reset to defaults");
   });
   document.getElementById("back-home").addEventListener("click", function () {
-    try {
-      var raw = localStorage.getItem("samquest_lang");
-      var saved = raw ? JSON.parse(raw) : null;
-      if (saved === "read" || saved === "reading") localStorage.setItem("samquest_lang", JSON.stringify("zh"));
-    } catch (e) {}
+    try { var saved = JSON.parse(localStorage.getItem("samquest_lang")); if (saved === "read" || saved === "reading") localStorage.setItem("samquest_lang", JSON.stringify("zh")); } catch (e) {}
   });
 
-  fetch("data.json?t=" + Date.now()).then(function (r) {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
-  }).then(function (data) {
+  // ---------- boot ----------
+  takeSyncTokenFromLink();
+  try { var lv = readJSON(VIEW_KEY, "lr"); if (lv === "tb" || lv === "lr") state.layout = lv; } catch (e) {}
+  fetch("data.json?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(async function (data) {
     state.data = data;
-    var defaults = defaultMap();
-    var saved = loadSaved();
-    state.status = {};
-    Object.keys(defaults).forEach(function (id) {
-      state.status[id] = ORDER.indexOf(saved[id]) >= 0 ? saved[id] : defaults[id];
-    });
-    saveSaved();
+    buildIndex();
+    state.meta = loadLocalMeta();
+    state.rows.forEach(function (r) { if (!state.meta[r.id]) state.meta[r.id] = { s: r.node.defaultStatus || "not_started", t: 0 }; });
     var hash = (location.hash || "").replace("#", "");
     if (hash && (hash === "all" || (data.trees || []).some(function (t) { return t.id === hash; }))) state.view = hash;
+    else if (window.innerWidth >= 760) state.view = "all";
     render();
+    if (ghOn()) {
+      setSyncState("Checking synced check-offs…");
+      var remote = await pullRemote();
+      if (remote) {
+        var changed = mergeRemote(remote);
+        if (changed) { saveLocal(); render(); }
+        if (!GH.sha || localNewerThan(remote)) schedulePush();
+        else setSyncState("Synced across devices ✓");
+      }
+    } else setSyncState("Saved on this device · sync not set up here");
   }).catch(function (err) {
-    document.getElementById("app").innerHTML = '<p class="empty">Could not load the knowledge trees. ' + escapeHtml(err && err.message ? err.message : err) + "</p>";
+    document.getElementById("app").innerHTML = '<p class="empty">Could not load the knowledge trees. ' + esc(err && err.message ? err.message : err) + "</p>";
   });
+
+  // exposed for automated layout checks
+  window.__KT__ = { layoutTree: function (id, mode) { var t = state.data.trees.filter(function (x) { return x.id === id; })[0]; return layoutTree(t, mode); }, rows: function () { return state.rows.map(function (r) { return r.id; }); } };
 })();
 </script>
 </body>
