@@ -5,37 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sam's Activity Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-tokens.css" />
 <style>
   :root { --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6; --display:"Grandstander","Trebuchet MS",sans-serif; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--display), system-ui, sans-serif; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 60px; }
-  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 6px 0 4px; }
-  h2 { font-size: 1.3rem; margin: 26px 0 10px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-sans), system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: var(--space-225) var(--space-175) var(--space-800); }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: var(--space-075) 0 var(--space-050); }
+  h2 { font-size: 1.3rem; margin: var(--space-300) 0 var(--space-125); }
   .muted { color: var(--muted); }
-  .back { display:inline-block; text-decoration:none; color:var(--ink); font-weight:800; border:3px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; }
-  .card { background:#fff; border:3px solid var(--line); border-radius:20px; padding:14px 16px; box-shadow:0 5px 0 rgba(30,36,51,.06); margin-bottom:12px; }
-  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0; }
-  select, button.btn { font: inherit; font-weight:800; border:2px solid var(--line); border-radius:999px; padding:6px 12px; background:#fff; color:var(--ink); }
+  .back { display:inline-block; text-decoration:none; color:var(--ink); font-weight:800; border:3px solid var(--line); background:var(--color-surface); border-radius: var(--radius-pill); padding: var(--space-075) var(--space-175); }
+  .card { background:var(--color-surface); border:3px solid var(--line); border-radius: var(--radius-xl); padding: var(--space-175) var(--space-200); box-shadow:var(--shadow-lg); margin-bottom: var(--space-150); }
+  .controls { display:flex; flex-wrap:wrap; gap: var(--space-100); align-items:center; margin: var(--space-150) 0; }
+  select, button.btn { font: inherit; font-weight:800; border:2px solid var(--line); border-radius: var(--radius-pill); padding: var(--space-075) var(--space-150); background:var(--color-surface); color:var(--ink); }
   table { width:100%; border-collapse: collapse; font-size: .95rem; }
-  th, td { text-align:left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th, td { text-align:left; padding: var(--space-075) var(--space-100); border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
   .scroll { overflow-x:auto; }
   tr.slow td { background:#FFF4D6; }
   tr.stuck td { background:#FBE0D6; }
   tr.fast td.res { color:#2E7D32; font-weight:800; }
-  .pill { display:inline-block; border-radius:999px; padding:2px 10px; font-weight:800; font-size:.82rem; }
+  .pill { display:inline-block; border-radius: var(--radius-pill); padding: var(--space-025) var(--space-125); font-weight:800; font-size:.82rem; }
   .proficient { background:#E3F4E1; color:#2E7D32; }
   .developing { background:#FFF4D6; color:#8A5A00; }
   .needs_focus { background:#FBE0D6; color:#B23A1B; }
   .not_enough_data { background:#EEEAE2; color:#5B6275; }
-  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
-  .kpi { background:#fff; border:3px solid var(--line); border-radius:16px; padding:10px 12px; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-125); }
+  .kpi { background:var(--color-surface); border:3px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-125) var(--space-150); }
   .kpi b { display:block; font-size:1.5rem; }
   .focus { background:#FFF6CC; border-color:#F2B33D; }
   .day { cursor:pointer; }
   .day:hover td { background:#F6F2E8; }
   .small { font-size:.85rem; }
   code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; }
+  /* Dec 25: touch targets >= 44px (Apple HIG) */
+  .back, select, button.btn { min-height: var(--touch-min); }
+  .back { display:inline-flex; align-items:center; }
+  .controls label { display:inline-flex; align-items:center; gap: var(--space-075); min-height: var(--touch-min); }
+  .controls input[type="checkbox"] { width: 20px; height: 20px; }
 </style>
 </head>
 <body>

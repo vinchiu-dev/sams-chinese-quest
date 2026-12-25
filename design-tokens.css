@@ -1,0 +1,115 @@
+/* design-tokens.css — unified Design Tokens for Sam's Learning Quest
+   Source of truth: DESIGN.md. Primary system: Apple HIG + Material Design 3.
+   Spacing follows a strict 4px/8px scale (Atlassian space-token discipline).
+   Every page links this file BEFORE its own <style>; pages must use these
+   variables instead of hard-coding spacing, radii, font sizes or colours. */
+:root {
+  /* ---- Spacing (4px base, 8px rhythm) ---- */
+  --space-0: 0;
+  --space-012: 1px;   /* chip vertical padding */
+  --space-025: 2px;   /* hairline gaps inside compact chips / tree nodes */
+  --space-050: 4px;
+  --space-075: 6px;
+  --space-100: 8px;   /* base unit */
+  --space-125: 10px;  /* half-step: compact component padding */
+  --space-150: 12px;
+  --space-175: 14px;  /* half-step: card padding */
+  --space-200: 16px;  /* default phone page margin (M3 compact) */
+  --space-225: 18px;  /* half-step: roomy card padding */
+  --space-250: 20px;
+  --space-300: 24px;
+  --space-350: 28px;  /* section spacing */  /* default tablet/desktop page margin (M3 medium+) */
+  --space-400: 32px;
+  --space-500: 40px;
+  --space-600: 48px;
+  --space-800: 64px;
+  --space-1000: 80px;
+
+  /* ---- Corner radii ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-node: 9px;     /* compact knowledge-tree trunk nodes */
+  --radius-node-lg: 10px; /* compact knowledge-tree nodes */
+  --radius-md: 12px;
+  --radius-md-lg: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-card: 22px;    /* storybook cards */
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---- Typography ---- */
+  --font-sans: "Grandstander", "Trebuchet MS", system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  --text-xs: 0.75rem;    /* 12px — captions, quiet parent links */
+  --text-sm: 0.875rem;   /* 14px — secondary labels */
+  --text-md: 1rem;       /* 16px — body */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px — card titles */
+  --text-2xl: 1.5rem;    /* 24px — section headings */
+  --text-3xl: 2rem;      /* 32px — page titles */
+  --text-display: 2.5rem;/* 40px — hero titles */
+
+  /* ---- Colour & surfaces (storybook palette) ---- */
+  --color-bg: #FFFDF7;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #F6F2E8;
+  --color-text: #1E2433;
+  --color-muted: #5B6275;
+  --color-quiet: #8A90A0;       /* parent-only links */
+  --color-border: #E6E1D6;
+  --color-accent: #2F7DE1;      /* sky blue */
+  --color-accent-warm: #E8703A; /* fox orange */
+  --color-success: #3FA34D;
+  --color-highlight: #FFD23F;
+  --color-focus-ring: #FF8A1F;
+  --color-sky-tint: #EAF4FF;
+
+  /* Knowledge-tree progress ramp (colour alone shows progress) */
+  --tree-none-bg: #f1f5f2;   --tree-none-line: #cbd5e1;   --tree-none-text: #64748b;
+  --tree-grow-bg: #ecfccb;   --tree-grow-line: #84cc16;   --tree-grow-text: #365314;
+  --tree-solid-bg: #15803d;  --tree-solid-line: #14532d;  --tree-solid-text: #ffffff;
+  --tree-trunk-none-bg: #f5f2ec;  --tree-trunk-none-line: #d6cfc4;  --tree-trunk-none-bark: #b8a894;
+  --tree-trunk-grow-bg: #d9f99d;  --tree-trunk-grow-line: #a3b84a;  --tree-trunk-grow-bark: #a16207;
+  --tree-trunk-solid-bg: #14532d; --tree-trunk-solid-line: #166534; --tree-trunk-solid-bark: #78350f;
+  --tree-root-bark: #5A3519;
+  --tree-focus: #fb923c;
+
+  /* ---- Elevation (storybook "sticker" shadows) ---- */
+  --shadow-sm: 0 3px 0 rgba(30, 36, 51, .08);
+  --shadow-md: 0 4px 0 rgba(30, 36, 51, .06);
+  --shadow-lg: 0 5px 0 rgba(30, 36, 51, .06);
+  --shadow-card: 0 6px 0 rgba(30, 36, 51, .06);
+  --shadow-drawer: 0 10px 30px rgba(30, 36, 51, .2);
+
+  /* ---- Touch & layout ---- */
+  --touch-min: 44px;          /* Apple HIG 44x44pt; above M3 48dp only where compact chrome requires it */
+  --border-card: 3px;
+  --content-max: 1040px;      /* reading / learning pages */
+  --content-max-wide: 1280px; /* trees & dashboards */
+  --page-gutter: var(--space-200);
+
+  /* ---- Breakpoints (Material 3 window size classes) ----
+     compact <600 | medium 600–839 | expanded 840–1199 | large 1200–1599 | extra-large >=1600
+     (CSS custom properties can't be used inside @media; use the literal px values.) */
+
+  /* ---- Stacking ---- */
+  --z-stage-controls: 5;
+  --z-sticky: 40;
+  --z-scrim: 50;
+  --z-drawer: 60;
+  --z-toast: 80;
+
+  /* ---- Legacy aliases used by existing page CSS (kept so older rules resolve to the same tokens) ---- */
+  --ink: var(--color-text);
+  --muted: var(--color-muted);
+  --paper: var(--color-bg);
+  --line: var(--color-border);
+  --display: var(--font-sans);
+  --sky: var(--color-accent);
+  --sun: var(--color-highlight);
+  --leaf: var(--color-success);
+  --fox: var(--color-accent-warm);
+  --tangerine: var(--color-focus-ring);
+}
