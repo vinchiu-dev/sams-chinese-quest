@@ -62,6 +62,8 @@
   .listen-btn:focus-visible { outline:3px solid var(--tangerine,#E07A16); outline-offset:2px; }
   .empty { background:var(--color-surface); border:3px dashed var(--line); border-radius: var(--radius-card); padding: var(--space-350) var(--space-225); text-align:center; font-family:var(--font-sans); font-weight:700; color:var(--muted); }
   footer { text-align:center; color:var(--muted); font-size:.9rem; margin-top: var(--space-350); }
+  /* Dec 25: quiet parent sync line (Google Sign-In) */
+  .sync-foot { text-align:center; color:var(--color-quiet); font-size:var(--text-xs); margin: var(--space-150) 0 0; }
   @media (max-width: 760px) {
     .card { grid-template-columns: 170px minmax(0,1fr); }
   }
@@ -410,6 +412,7 @@
   </noscript>
 
   <footer>Search, pick a topic, or mark finished lessons as read. Newest lessons stay at the top of each section.</footer>
+  <p class="sync-foot"><span class="sam-sync-auth" id="sync-state">Sync: auto</span></p>
 </div>
 <script src="../silent-print.js"></script>
 <script src="../sync-client.js"></script>
@@ -559,6 +562,15 @@
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") syncReadOnLoad();
   });
+  // Dec 25: after Sign in with Google on this device, pull + merge read check-offs right away.
+  window.addEventListener("sam-sync-auth", function (ev) {
+    if (ev && ev.detail && ev.detail.signedIn === false) return;
+    syncReadOnLoad();
+  });
+  (function mountSyncUi() {
+    var el = document.getElementById("sync-state");
+    if (el && window.SamSync && window.SamSync.mountAuthUI) { el.textContent = ""; window.SamSync.mountAuthUI(el); }
+  })();
   function catById(id) {
     var cats = (state.catalog && state.catalog.categories) || [];
     for (var i = 0; i < cats.length; i++) if (cats[i].id === id) return cats[i];

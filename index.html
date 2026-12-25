@@ -210,6 +210,11 @@ const saveLS = (k, v) => { try { localStorage.setItem(LS_PREFIX + k, JSON.string
 // the app from another device and have the data sync automatically". Progress now
 // syncs through the Google Apps Script endpoint in sync-client.js (Drive folder
 // "Sam's Quest Sync"). Every device reads AND writes; no token or #sync= link.
+window.addEventListener("sam-sync-auth", (ev) => {
+  if (ev && ev.detail && ev.detail.signedIn === false) return;
+  pullRemoteProgress().then((remote) => { mergeRemoteProgress(remote); if (remote) { markPulled(remote); bumpProgress(); } });
+});
+
 async function pullRemoteProgress() {
   try {
     const remote = await window.SamSync.get("progress");
@@ -319,9 +324,9 @@ function ActivityLogCard() {
 // Quiet parent-tools line at the very bottom of each home screen.
 function ParentTools() {
   const [focusOn, setFocusOn] = useState(() => { try { return !window.SamActivity || window.SamActivity.focus.enabled(); } catch (e) { return true; } });
-  const [syncLabel, setSyncLabel] = useState(() => { try { return window.SamSync ? window.SamSync.label() : "Sync: auto"; } catch (e) { return "Sync: auto"; } });
+  const authRef = useRef(null);
   useEffect(() => {
-    try { return window.SamSync ? window.SamSync.onStatus((st, lbl) => setSyncLabel(lbl)) : undefined; } catch (e) { return undefined; }
+    try { if (authRef.current && window.SamSync && window.SamSync.mountAuthUI) window.SamSync.mountAuthUI(authRef.current); } catch (e) {}
   }, []);
   const linkStyle = { color: "#8A90A0", textDecoration: "underline", textUnderlineOffset: 2 };
   return (
@@ -334,8 +339,7 @@ function ParentTools() {
       <button type="button" onClick={() => { const on = !focusOn; setFocusOn(on); try { window.SamActivity && window.SamActivity.focus.setEnabled(on); } catch (e) {} }} style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "#8A90A0", textDecoration: "underline", textUnderlineOffset: 2, cursor: "pointer" }}>
         Focus timer: {focusOn ? "on" : "off"}
       </button>
-      <span> · </span>
-      <span title="Progress syncs automatically on every device">{syncLabel}</span>
+      <span className="sam-sync-group" style={{ display: "inline-flex", alignItems: "center", whiteSpace: "nowrap", maxWidth: "100%" }}><span aria-hidden="true">·&nbsp;</span><span ref={authRef} className="sam-sync-auth" /></span>
     </div>
   );
 }
@@ -9150,9 +9154,12 @@ function useLiveSync(applyRemote, setStatus) {
       if (document.visibilityState === "visible") pull();
       else flushSync();          // leaving: push now, don't wait out the debounce
     };
+    // Dec 25: after Sign in with Google on this device, pull + merge right away.
+    const onAuth = (ev) => { if (!ev || !ev.detail || ev.detail.signedIn) pull(); };
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("focus", pull);
     window.addEventListener("pagehide", flushSync);
+    window.addEventListener("sam-sync-auth", onAuth);
     const poll = setInterval(() => {
       if (document.visibilityState === "visible") pull();
     }, 60000);                   // and a quiet re-check once a minute
@@ -9160,6 +9167,7 @@ function useLiveSync(applyRemote, setStatus) {
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("focus", pull);
       window.removeEventListener("pagehide", flushSync);
+      window.removeEventListener("sam-sync-auth", onAuth);
       clearInterval(poll);
     };
   }, [applyRemote, setStatus]);

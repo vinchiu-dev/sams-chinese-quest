@@ -40,6 +40,9 @@
   /* Dec 25: touch targets >= 44px (Apple HIG) */
   .back, select, button.btn { min-height: var(--touch-min); }
   .back { display:inline-flex; align-items:center; }
+  /* Dec 25: quiet parent sync line (Google Sign-In) */
+  .sync-foot { color:var(--color-quiet); font-size:var(--text-xs); margin: var(--space-050) 0 var(--space-150); }
+  .sync-foot .sam-sync-auth { justify-content:flex-start; }
   .controls label { display:inline-flex; align-items:center; gap: var(--space-075); min-height: var(--touch-min); }
   .controls input[type="checkbox"] { width: 20px; height: 20px; }
 </style>
@@ -49,6 +52,7 @@
   <a class="back" href="./">⬅ Back to Sam's Quest</a>
   <h1>📊 Sam's Activity Log</h1>
   <p class="muted" id="status">Loading…</p>
+  <p class="sync-foot"><span class="sam-sync-auth" id="sync-state">Sync: auto</span></p>
 
   <div class="controls">
     <label>Day: <select id="day"></select></label>
@@ -201,8 +205,7 @@
       all = recs;
       fillDays();
       var pending = A.pendingCount();
-      var syncLbl = window.SamSync ? window.SamSync.label() : "Sync: auto";
-      $("status").textContent = all.length + " logged events" + (pending ? " · " + pending + " waiting to sync" : "") + " · " + syncLbl + " · times in New York time";
+      $("status").textContent = all.length + " logged events" + (pending ? " · " + pending + " waiting to sync" : "") + " · times in New York time";
       render();
     });
   }
@@ -212,6 +215,11 @@
   $("focusToggle").checked = A.focus.enabled();
   $("focusToggle").addEventListener("change", function () { A.focus.setEnabled($("focusToggle").checked); });
   load();
+  (function mountSyncUi() {
+    var el = document.getElementById("sync-state");
+    if (el && window.SamSync && window.SamSync.mountAuthUI) { el.textContent = ""; window.SamSync.mountAuthUI(el); }
+  })();
+  window.addEventListener("sam-sync-auth", function () { load(); });
 })();
 </script>
 </body>

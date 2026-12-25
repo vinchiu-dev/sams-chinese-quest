@@ -472,6 +472,11 @@
   window.addEventListener("pagehide", flush);
   document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); });
   window.addEventListener("online", function () { scheduleSync(1000); });
+  // Dec 25: after Sign in with Google, upload records queued while signed out.
+  window.addEventListener("sam-sync-auth", function (ev) {
+    if (ev && ev.detail && ev.detail.signedIn === false) return;
+    scheduleSync(500);
+  });
   setTimeout(function () { scheduleSync(3000); }, 0);
 
   window.SamActivity = {

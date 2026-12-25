@@ -228,7 +228,7 @@
     <button type="button" class="btn primary" id="copy-summary">Copy progress summary</button>
     <button type="button" class="btn" id="export-json">Export / copy JSON</button>
     <button type="button" class="btn" id="reset-defaults">Reset to defaults</button>
-    <span class="sync-state" id="sync-state">Sync: auto</span>
+    <span class="sync-state sam-sync-auth" id="sync-state">Sync: auto</span>
   </div>
   <footer>Check-offs sync automatically on every device (saved as <code>trees-status.json</code> in the Drive folder "Sam's Quest Sync", where agents can read them). Tree structure and weekly priorities live in <code>knowledge-trees/data.json</code>.</footer>
 </div>
@@ -274,7 +274,17 @@
   // Check-offs go through the Google Apps Script endpoint in ../sync-client.js
   // (Drive folder "Sam's Quest Sync"). No token or #sync= link needed.
   var SY = { dirty: false, pulled: false };
-  function setSyncState(txt) { var el = document.getElementById("sync-state"); if (el) el.textContent = txt; }
+  var syncUiMounted = false;
+  function setSyncState(txt) {
+    var el = document.getElementById("sync-state");
+    if (!el) return;
+    // Signed-in / signed-out UI (label + Sign out / Sign in with Google) is drawn by sync-client.js.
+    if (window.SamSync && window.SamSync.mountAuthUI) {
+      if (!syncUiMounted) { syncUiMounted = true; el.textContent = ""; window.SamSync.mountAuthUI(el); }
+      return;
+    }
+    el.textContent = txt;
+  }
   function showSyncStatus() {
     if (!window.SamSync) { setSyncState("Sync: offline"); return; }
     setSyncState(SY.dirty ? (window.SamSync.status() === "offline" ? "Sync: offline" : "Saving…") : window.SamSync.label());
@@ -353,6 +363,11 @@
     if (document.visibilityState === "visible" && state.data) refreshRemote();
   });
   setInterval(function () { if (document.visibilityState === "visible" && state.data && !SY.dirty) refreshRemote(); }, 60000);
+  // Dec 25: after Sign in with Google on this device, pull + merge check-offs right away.
+  window.addEventListener("sam-sync-auth", function (ev) {
+    if (ev && ev.detail && ev.detail.signedIn === false) { showSyncStatus(); return; }
+    if (state.data) refreshRemote();
+  });
 
   // ---------- data model ----------
   function buildIndex() {
