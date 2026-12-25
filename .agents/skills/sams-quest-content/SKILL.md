@@ -41,7 +41,19 @@ Vin's standing instruction: do new lessons without asking.
    Pinyin + English only on Sam's pages (he doesn't read characters). Sam likes circling
    the matching meaning and circling the right sentence; mix the answer letters.
    Printer is a Brother HL-L2405W: black only, one-sided, so no colour or shaded fills.
-   Give Vin the PDF ("Chinese NN Worksheet — <title>.pdf").
+   **Auto-print immediately (Vin, 2026-12-25):** POST the worksheet straight to the
+   silent-print endpoint in `silent-print.js` so it prints automatically on his Brother
+   printer, and also link/deliver the worksheet.
+9. Make a new **Chinese Storytime** episode (Vin, 2026-12-24/25; every lesson): a
+   coherent, silly/absurd ~4–5 min **Lanlan & Xiaoji** episode spotlighting the new
+   lesson's words (75–85% `vocab.json` + common everyday Mandarin words, multi-voice
+   Mandarin narration + cartoon SFX, stacked tone-marked yellow Pinyin + white English
+   subtitles, crisp static 1080p panels + 0.35s crossfades — **no `zoompan` jitter**).
+   Keep the 1080p H.264 Main + 48 kHz stereo AAC MP4 under **50 MB** (`-tune stillimage -crf 25`),
+   verify 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`), upload it to Google Drive
+   `Daddy School → Chinese Storytime` (`1V4PDG2azhgnYLx4QFLaCxSLXOP4FxR0y`) so
+   `YouTube_Auto_Uploader.gs` syncs it to his Unlisted YouTube playlist, and add its
+   lightweight web assets (`1280×720` JPEGs + 96 kbps MP3 + cues) to `storytime/episodes.json`.
 
 ## B. Define words Sam/Vin typed into the app ("define my words")
 

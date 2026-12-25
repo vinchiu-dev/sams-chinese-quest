@@ -34,6 +34,7 @@ comment for usage).
 | `words-en.json` | English word lists + spelling pattern groups | content skill |
 | `dict/` | Offline Chinese dictionary shards (CC-CEDICT) and English/pinyin lookup shards | rarely; never by hand |
 | `readings/`, `readings-img/<slug>/` | Images/HTML for Daddy School reading lessons (shown in Google Docs, hosted here) | reading-lesson workflow |
+| `storytime/` | Fullscreen auto-play Chinese Storytime TV player (`index.html`, `episodes.json`, `epNN/`) | content skill |
 | `progress.json` on the **`progress` branch** | Sam's stars, missed facts, words he typed in | **only the app itself. Never edit, never commit.** |
 | `progress.json` on `main` | Frozen 2026-10-13 snapshot | ignore; don't read, don't touch |
 | `tools/` | Validation, deploy-check and content helper scripts | you, carefully |
