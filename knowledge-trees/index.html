@@ -228,15 +228,16 @@
     <button type="button" class="btn primary" id="copy-summary">Copy progress summary</button>
     <button type="button" class="btn" id="export-json">Export / copy JSON</button>
     <button type="button" class="btn" id="reset-defaults">Reset to defaults</button>
-    <span class="sync-state" id="sync-state">Saved on this device</span>
+    <span class="sync-state" id="sync-state">Sync: auto</span>
   </div>
-  <footer>Check-offs are saved on this device. On a device set up for Sam's Quest sync, they also sync to <code>trees-status.json</code> on the <code>progress</code> branch, where agents can read them. Tree structure and weekly priorities live in <code>knowledge-trees/data.json</code>.</footer>
+  <footer>Check-offs sync automatically on every device (saved as <code>trees-status.json</code> in the Drive folder "Sam's Quest Sync", where agents can read them). Tree structure and weekly priorities live in <code>knowledge-trees/data.json</code>.</footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true"></aside>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="../sync-client.js"></script>
 <script>
 (function () {
   "use strict";
@@ -269,34 +270,15 @@
     writeJSON(STATUS_KEY, flat);
   }
 
-  // ---------- GitHub sync (same device token as Sam's Quest; separate file so progress.json is never touched) ----------
-  var GH = { api: "https://api.github.com", branch: "progress", path: "trees-status.json", sha: null, timer: null, busy: false, dirty: false };
-  function ghConf() {
-    return {
-      owner: readJSON("samquest_gh_owner", "") || "vinchiu-dev",
-      repo: readJSON("samquest_gh_repo", "") || "sams-chinese-quest",
-      token: readJSON("samquest_gh_token", "") || ""
-    };
-  }
-  function ghOn() { return !!ghConf().token; }
-  function ghHeaders(token) { return { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" }; }
-  function b64encode(str) { return btoa(unescape(encodeURIComponent(str))); }
-  function b64decode(b64) { return decodeURIComponent(escape(atob(String(b64).replace(/\n/g, "")))); }
-  function takeSyncTokenFromLink() {
-    try {
-      // Dec 25: also accept ?sync=<token>
-      var m = (location.hash || "").match(/^#sync=([A-Za-z0-9_]+)$/);
-      var q = new URLSearchParams(location.search || "");
-      var qt = q.get("sync");
-      var tok = m ? m[1] : (qt && /^[A-Za-z0-9_]+$/.test(qt) ? qt : "");
-      if (!tok) return;
-      writeJSON("samquest_gh_token", tok);
-      if (qt) q.delete("sync");
-      var search = q.toString();
-      history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + (m ? "" : location.hash));
-    } catch (e) {}
-  }
+  // ---------- Zero-config sync (Dec 25: every device reads and writes automatically) ----------
+  // Check-offs go through the Google Apps Script endpoint in ../sync-client.js
+  // (Drive folder "Sam's Quest Sync"). No token or #sync= link needed.
+  var SY = { dirty: false, pulled: false };
   function setSyncState(txt) { var el = document.getElementById("sync-state"); if (el) el.textContent = txt; }
+  function showSyncStatus() {
+    if (!window.SamSync) { setSyncState("Sync: offline"); return; }
+    setSyncState(SY.dirty ? (window.SamSync.status() === "offline" ? "Sync: offline" : "Saving…") : window.SamSync.label());
+  }
   function remoteDoc() {
     var out = { version: 1, updatedAt: new Date().toISOString(), note: "Sam's Knowledge Tree check-offs. statuses[nodeId] = {s: not_started|growing|solid, t: ms timestamp}. Newest t per node wins. Node ids match knowledge-trees/data.json on main.", statuses: {} };
     Object.keys(state.meta).sort().forEach(function (id) {
@@ -307,7 +289,7 @@
   }
   function mergeRemote(doc) {
     if (!doc || typeof doc !== "object") return false;
-    var src = doc.statuses && typeof doc.statuses === "object" ? doc.statuses : doc;
+    var src = doc.statuses && typeof doc.statuses === "object" ? doc.statuses : (doc.data && doc.data.statuses) || doc;
     var changed = false;
     Object.keys(src).forEach(function (id) {
       var v = src[id];
@@ -315,7 +297,9 @@
       var t = typeof v === "object" && v ? Number(v.t) || 0 : 0;
       if (ORDER.indexOf(s) < 0 || !state.index[id]) return;
       var cur = state.meta[id];
-      if (!cur || t > (cur.t || 0)) { state.meta[id] = { s: s, t: t }; changed = true; }
+      // A local entry with t = 0 was never changed on this device (a default), so the
+      // synced copy wins even when it also carries t = 0 (the seeded check-offs do).
+      if (!cur || t > (cur.t || 0) || ((cur.t || 0) === 0 && cur.s !== s)) { state.meta[id] = { s: s, t: t }; changed = true; }
     });
     return changed;
   }
@@ -323,63 +307,52 @@
     var src = doc && doc.statuses ? doc.statuses : {};
     return Object.keys(state.meta).some(function (id) {
       var r = src[id];
-      if (!r) return (state.meta[id].t || 0) > 1;
+      if (!r) return (state.meta[id].t || 0) > 0;
       var rs = typeof r === "string" ? r : r.s;
-      return rs !== state.meta[id].s && (state.meta[id].t || 0) >= (Number(r.t) || 0);
+      return rs !== state.meta[id].s && (state.meta[id].t || 0) > (Number(r.t) || 0);
     });
   }
-  // Dec 25: every device, even without the sync link, reads the public check-off file.
-  async function pullPublic() {
-    var c = ghConf();
-    try {
-      var r = await fetch("https://raw.githubusercontent.com/" + c.owner + "/" + c.repo + "/" + GH.branch + "/" + GH.path + "?cb=" + Date.now(), { cache: "no-store" });
-      if (r.status === 404) return { statuses: {} };
-      if (!r.ok) return null;
-      return await r.json();
-    } catch (e) { return null; }
+  function setupSyncChannel() {
+    if (!window.SamSync || SY.registered) return;
+    SY.registered = true;
+    window.SamSync.register("trees", {
+      delay: 1200,
+      getData: function () { return { store: "trees", data: { statuses: remoteDoc().statuses } }; },
+      onMerged: function (res) {
+        SY.dirty = false;
+        if (res && res.data && mergeRemote(res.data)) { saveLocal(); render(); refreshDrawer(); }
+        showSyncStatus();
+      }
+    });
+    window.SamSync.onStatus(function () { showSyncStatus(); });
   }
   async function pullRemote() {
-    if (!ghOn()) return pullPublic();
-    var c = ghConf();
-    try {
-      var r = await fetch(GH.api + "/repos/" + c.owner + "/" + c.repo + "/contents/" + GH.path + "?ref=" + GH.branch + "&t=" + Date.now(), { headers: ghHeaders(c.token), cache: "no-store" });
-      if (r.status === 404) { GH.sha = null; return { statuses: {} }; }
-      if (!r.ok) { setSyncState("Sync unavailable (" + r.status + ") · saved on this device"); return null; }
-      var data = await r.json();
-      GH.sha = data.sha;
-      return JSON.parse(b64decode(data.content));
-    } catch (e) { setSyncState("Sync offline · saved on this device"); return null; }
-  }
-  async function pushRemote(retried) {
-    if (!ghOn()) return;
-    var c = ghConf();
-    GH.busy = true;
-    setSyncState("Syncing…");
-    try {
-      // Re-read first so another device's newer check-offs are merged, not overwritten.
-      var remote = await pullRemote();
-      if (remote && mergeRemote(remote)) { saveLocal(); render(); refreshDrawer(); }
-      var body = { message: "Update Sam knowledge tree check-offs", content: b64encode(JSON.stringify(remoteDoc(), null, 2)), branch: GH.branch };
-      if (GH.sha) body.sha = GH.sha;
-      var r = await fetch(GH.api + "/repos/" + c.owner + "/" + c.repo + "/contents/" + GH.path, { method: "PUT", headers: ghHeaders(c.token), body: JSON.stringify(body) });
-      if ((r.status === 409 || r.status === 422) && !retried) { GH.busy = false; return pushRemote(true); }
-      if (!r.ok) { setSyncState("Sync failed (" + r.status + ") · saved on this device"); GH.dirty = true; return; }
-      var d = await r.json();
-      GH.sha = d.content && d.content.sha;
-      GH.dirty = false;
-      setSyncState("Synced across devices ✓ " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
-    } catch (e) { setSyncState("Sync offline · saved on this device"); GH.dirty = true; }
-    finally { GH.busy = false; }
+    if (!window.SamSync) return null;
+    try { return await window.SamSync.get("trees"); }
+    catch (e) { return null; }
   }
   function schedulePush() {
-    if (!ghOn()) { setSyncState("Saved on this device · sync not set up here"); return; }
-    GH.dirty = true;
-    clearTimeout(GH.timer);
-    GH.timer = setTimeout(function () { pushRemote(false); }, 1500);
+    setupSyncChannel();
+    if (!window.SamSync) { setSyncState("Sync: offline"); return; }
+    SY.dirty = true;
+    window.SamSync.schedule("trees");
+    showSyncStatus();
+  }
+  // Pull the latest check-offs (on load, when the tab becomes visible, once a minute).
+  async function refreshRemote() {
+    var remote = await pullRemote();
+    if (!remote) { showSyncStatus(); return null; }
+    var changed = mergeRemote(remote);
+    if (changed) { saveLocal(); render(); refreshDrawer(); }
+    SY.pulled = true;
+    if (localNewerThan(remote) || (window.SamSync && window.SamSync.isPending("trees"))) schedulePush();
+    else showSyncStatus();
+    return remote;
   }
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden" && GH.dirty && ghOn()) { clearTimeout(GH.timer); pushRemote(false); }
+    if (document.visibilityState === "visible" && state.data) refreshRemote();
   });
+  setInterval(function () { if (document.visibilityState === "visible" && state.data && !SY.dirty) refreshRemote(); }, 60000);
 
   // ---------- data model ----------
   function buildIndex() {
@@ -943,7 +916,6 @@
   });
 
   // ---------- boot ----------
-  takeSyncTokenFromLink();
   try { var lv = readJSON(VIEW_KEY, "lr"); if (lv === "tb" || lv === "lr") state.layout = lv; } catch (e) {}
   fetch("data.json?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(async function (data) {
     state.data = data;
@@ -954,16 +926,9 @@
     if (hash && (hash === "all" || (data.trees || []).some(function (t) { return t.id === hash; }))) state.view = hash;
     else if (window.innerWidth >= 760) state.view = "all";
     render();
-    setSyncState("Checking synced check-offs…");
-    var remote = await pullRemote();
-    if (remote) {
-      var changed = mergeRemote(remote);
-      if (changed) { saveLocal(); render(); }
-      if (ghOn()) {
-        if (!GH.sha || localNewerThan(remote)) schedulePush();
-        else setSyncState("Synced across devices ✓");
-      } else setSyncState("Showing synced check-offs · this device has no sync link, so changes stay here");
-    } else setSyncState(ghOn() ? "Sync unavailable · saved on this device" : "Saved on this device");
+    setupSyncChannel();
+    setSyncState("Sync: auto");
+    await refreshRemote();
   }).catch(function (err) {
     document.getElementById("app").innerHTML = '<p class="empty">Could not load the knowledge trees. ' + esc(err && err.message ? err.message : err) + "</p>";
   });

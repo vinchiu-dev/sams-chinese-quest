@@ -21,6 +21,7 @@
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="sync-client.js"></script>
 <script src="activity-log.js"></script>
 <script>
 // Force the CLASSIC JSX runtime (React.createElement). Without this, Babel's
@@ -205,117 +206,69 @@ const loadLS = (k, fallback) => {
 };
 const saveLS = (k, v) => { try { localStorage.setItem(LS_PREFIX + k, JSON.stringify(v)); } catch (e) {} };
 
-// GitHub sync settings. The token is NOT in this file any more (the page is
-// public, so anything here can be read by anyone). Each device gets the token
-// once by opening the app with a link ending in  #sync=<token> ; it is saved in
-// this device's localStorage and the link is wiped from the address bar.
-// Without a token the app still works fully; progress just stays on the device.
-const _GH_DEFAULTS = { owner: "vinchiu-dev", repo: "sams-chinese-quest" };
-(function takeSyncTokenFromLink() {
-  try {
-    // Dec 25: also accept ?sync=<token> (some chat apps drop the # part of a link).
-    const m = (window.location.hash || "").match(/^#sync=([A-Za-z0-9_]+)$/);
-    const q = new URLSearchParams(window.location.search || "");
-    const qt = q.get("sync");
-    const tok = m ? m[1] : (qt && /^[A-Za-z0-9_]+$/.test(qt) ? qt : "");
-    if (!tok) return;
-    saveLS("gh_token", tok);
-    if (qt) q.delete("sync");
-    const search = q.toString();
-    window.history.replaceState(null, "", window.location.pathname + (search ? "?" + search : "") + (m ? "" : window.location.hash));
-  } catch (e) {}
-})();
-const getGH = () => ({
-  owner: loadLS("gh_owner", "") || _GH_DEFAULTS.owner,
-  repo: loadLS("gh_repo", "") || _GH_DEFAULTS.repo,
-  token: loadLS("gh_token", ""),
-});
-const ghConfigured = () => !!getGH().token;
-
-const GH_API = "https://api.github.com";
-// Progress lives on its own branch. Committing it to main restarted the GitHub
-// Pages build every few seconds while Sam played, so app updates never deployed.
-const PROGRESS_BRANCH = "progress";
-const ghHeaders = (token) => ({
-  Authorization: "Bearer " + token,
-  Accept: "application/vnd.github+json",
-  "Content-Type": "application/json",
-});
-
-// UTF-8-safe base64 (btoa alone breaks on Chinese characters)
-const b64encode = (str) => btoa(unescape(encodeURIComponent(str)));
-const b64decode = (b64) => decodeURIComponent(escape(atob(b64.replace(/\n/g, ""))));
-
-// Dec 25: Vin asked for all progress to sync across devices. A device without the
-// sync link can still READ the public progress file, so it shows the latest synced
-// progress; only devices with the link can write.
-async function pullPublicProgress() {
-  const { owner, repo } = getGH();
-  try {
-    const r = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${PROGRESS_BRANCH}/progress.json?cb=${Date.now()}`, { cache: "no-store" });
-    if (r.status === 404) return {};
-    if (!r.ok) return null;
-    return await r.json();
-  } catch (e) { return null; }
-}
-
+// Dec 25: Vin asked for cross-device sync with ZERO setup — "i just want to open
+// the app from another device and have the data sync automatically". Progress now
+// syncs through the Google Apps Script endpoint in sync-client.js (Drive folder
+// "Sam's Quest Sync"). Every device reads AND writes; no token or #sync= link.
 async function pullRemoteProgress() {
-  if (!ghConfigured()) return pullPublicProgress();
-  const { owner, repo, token } = getGH();
   try {
-    const r = await fetch(`${GH_API}/repos/${owner}/${repo}/contents/progress.json?ref=${PROGRESS_BRANCH}`, { headers: ghHeaders(token), cache: "no-store" });
-    if (r.status === 404) return {}; // no progress file yet — fine
-    if (!r.ok) return null;
-    const data = await r.json();
-    window.__PROGRESS_SHA__ = data.sha;
-    return JSON.parse(b64decode(data.content));
+    const remote = await window.SamSync.get("progress");
+    return remote && typeof remote === "object" ? remote : {};
   } catch (e) { return null; }
 }
+
+// Preferences have no timestamps on the server (the newest writer wins), so a
+// device only sends a preference it has actually stored.
+const PREF_SYNC_KEYS = ["math_sets", "car_deck", "car_gap", "car_len", "soundOn", "zh_slow"];
+const syncPayload = () => {
+  const out = collectProgress();
+  PREF_SYNC_KEYS.forEach((k) => {
+    try { if (localStorage.getItem(LS_PREFIX + k) === null) delete out[k]; } catch (e) {}
+  });
+  return out;
+};
 
 let syncTimer = null;
+let syncRegistered = false;
+function ensureSyncChannel() {
+  if (syncRegistered || !window.SamSync) return;
+  syncRegistered = true;
+  window.SamSync.register("progress", {
+    delay: 2500,
+    getData: () => ({ store: "progress", data: syncPayload() }),
+    onMerged: (res) => {
+      if (res && res.data) {
+        mergeRemoteProgress(res.data);
+      }
+    },
+  });
+}
 function scheduleSync(progress, setStatus) {
-  if (!ghConfigured()) return;
+  if (!window.SamSync) return;
+  ensureSyncChannel();
   clearTimeout(syncTimer);
-  window.__PENDING_PROGRESS__ = progress;
+  window.__PENDING_PROGRESS__ = progress || true;
+  window.SamSync.setPending("progress", true);
   syncTimer = setTimeout(() => {
     window.__PENDING_PROGRESS__ = null;
-    pushProgress(progress, setStatus);
+    pushProgress(null, setStatus);
   }, 2500);
 }
 
 // Push straight away — used when the tab is being hidden or closed, so a
 // change made a second before switching devices isn't lost.
 function flushSync() {
-  const pending = window.__PENDING_PROGRESS__;
-  if (!pending) return;
+  if (!window.__PENDING_PROGRESS__ && !(window.SamSync && window.SamSync.isPending("progress"))) return;
   clearTimeout(syncTimer);
   window.__PENDING_PROGRESS__ = null;
-  try { pushProgress(pending); } catch (e) {}
+  try { ensureSyncChannel(); window.SamSync.flush("progress", true); } catch (e) {}
 }
 
-async function pushProgress(progress, setStatus, retried) {
-  if (!ghConfigured()) return;
-  const { owner, repo, token } = getGH();
-  try {
-    const body = {
-      message: "Update Sam progress",
-      content: b64encode(JSON.stringify(progress, null, 2)),
-      branch: PROGRESS_BRANCH,
-    };
-    if (window.__PROGRESS_SHA__) body.sha = window.__PROGRESS_SHA__;
-    const r = await fetch(`${GH_API}/repos/${owner}/${repo}/contents/progress.json`, {
-      method: "PUT", headers: ghHeaders(token), body: JSON.stringify(body),
-    });
-    if (r.status === 409 && !retried) {
-      // sha out of date (another device pushed) — refetch sha and retry once
-      await pullRemoteProgress();
-      return pushProgress(progress, setStatus, true);
-    }
-    if (!r.ok) { setStatus && setStatus("error"); return; }
-    const data = await r.json();
-    window.__PROGRESS_SHA__ = data.content && data.content.sha;
-    setStatus && setStatus("synced");
-  } catch (e) { setStatus && setStatus("error"); }
+async function pushProgress(progress, setStatus) {
+  if (!window.SamSync) return;
+  ensureSyncChannel();
+  const res = await window.SamSync.push("progress");
+  setStatus && setStatus(res ? "synced" : "error");
 }
 
 // ⚙️ one-time-per-device sync setup screen
@@ -366,19 +319,11 @@ function ActivityLogCard() {
 // Quiet parent-tools line at the very bottom of each home screen.
 function ParentTools() {
   const [focusOn, setFocusOn] = useState(() => { try { return !window.SamActivity || window.SamActivity.focus.enabled(); } catch (e) { return true; } });
-  const [copied, setCopied] = useState(false);
-  const linked = ghConfigured();
+  const [syncLabel, setSyncLabel] = useState(() => { try { return window.SamSync ? window.SamSync.label() : "Sync: auto"; } catch (e) { return "Sync: auto"; } });
+  useEffect(() => {
+    try { return window.SamSync ? window.SamSync.onStatus((st, lbl) => setSyncLabel(lbl)) : undefined; } catch (e) { return undefined; }
+  }, []);
   const linkStyle = { color: "#8A90A0", textDecoration: "underline", textUnderlineOffset: 2 };
-  const copySyncLink = () => {
-    const tok = getGH().token;
-    if (!tok) return;
-    const url = window.location.origin + window.location.pathname + "#sync=" + tok;
-    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2500); };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => { window.prompt("Copy this sync link and open it on the other device:", url); });
-      else window.prompt("Copy this sync link and open it on the other device:", url);
-    } catch (e) { window.prompt("Copy this sync link and open it on the other device:", url); }
-  };
   return (
     <div className="parent-tools" style={{ marginTop: 26, paddingTop: 10, borderTop: `1px solid ${C.line}`, textAlign: "center", fontSize: 12, color: "#8A90A0", lineHeight: 1.8 }}>
       <span>Parent tools: </span>
@@ -390,13 +335,7 @@ function ParentTools() {
         Focus timer: {focusOn ? "on" : "off"}
       </button>
       <span> · </span>
-      {linked ? (
-        <button type="button" onClick={copySyncLink} title="Copy a link that turns on sync on another device" style={{ background: "none", border: 0, padding: 0, font: "inherit", color: "#8A90A0", textDecoration: "underline", textUnderlineOffset: 2, cursor: "pointer" }}>
-          {copied ? "Sync link copied ✓" : "Sync: on ✓ (copy link for another device)"}
-        </button>
-      ) : (
-        <span title="Open this app once with the sync link to turn on syncing from this device">Sync: view only on this device</span>
-      )}
+      <span title="Progress syncs automatically on every device">{syncLabel}</span>
     </div>
   );
 }
@@ -1141,7 +1080,18 @@ const bumpProgress = () => { _progressListeners.forEach((f) => { try { f(); } ca
 // timestamp and the most recently changed device wins the whole set.
 const TIMED_KEYS = ["trouble", "pool", "starredSentences", "hiddenWords", "archived", "en_starred", "math_missed", "chips"];
 const stampKey = (k) => k + "_at";
-const saveTimed = (k, v) => { saveLS(k, v); saveLS(stampKey(k), Date.now()); };
+// Dec 25 (zero-config sync): every device now writes, so a fresh device must not
+// stamp its untouched defaults with "now" — that would beat Sam's synced copy and
+// wipe it. Unchanged values keep their timestamp; a value written for the first
+// time on this device (mount defaults) gets t = 0 so the synced copy wins.
+const saveTimed = (k, v) => {
+  let prev = null;
+  try { prev = localStorage.getItem(LS_PREFIX + k); } catch (e) {}
+  const next = JSON.stringify(v);
+  if (prev === next) return;
+  saveLS(k, v);
+  saveLS(stampKey(k), prev === null ? 0 : Date.now());
+};
 const timedAt = (k) => loadLS(stampKey(k), 0);
 
 const collectProgress = () => {
@@ -1153,7 +1103,13 @@ const collectProgress = () => {
 };
 
 let _pulledOnce = false;
-const markPulled = () => { _pulledOnce = true; };
+const markPulled = (remote) => {
+  const first = !_pulledOnce;
+  _pulledOnce = true;
+  // After the first successful pull, upload this device's merged copy once so
+  // changes made offline (or before sync existed) reach the other devices.
+  if (first && remote) scheduleSync(collectProgress());
+};
 const syncAll = (setStatus) => {
   // never push before we've merged what's already in the cloud
   if (!_pulledOnce) return;
@@ -6651,7 +6607,12 @@ function MathApp({ onSwitchLang }) {
   const [missed, setMissed] = useState(() => new Set(loadMathMissed()));
   const [syncStatus, setSyncStatus] = useState("");
 
-  useEffect(() => { saveLS("math_sets", sets); syncAll(setSyncStatus); }, [sets]);
+  const setsMounted = useRef(false);
+  useEffect(() => {
+    // skip the mount run so a fresh device doesn't store (and later upload) the default sets
+    if (!setsMounted.current) { setsMounted.current = true; syncAll(setSyncStatus); return; }
+    saveLS("math_sets", sets); syncAll(setSyncStatus);
+  }, [sets]);
   useEffect(() => { saveTimed("math_missed", [...missed]); syncAll(setSyncStatus); }, [missed]);
   useEffect(() => onProgressChange(() => syncAll(setSyncStatus)), []);
 
@@ -8774,9 +8735,12 @@ function CarMode({ facts, onHome, carWords, carSentences, starredFacts = [], sta
   const skipRef = useRef(false);
   const [skipHint, setSkipHint] = useState(false);
   useEffect(() => { pauseRef.current = paused; }, [paused]);
-  useEffect(() => { saveLS("car_deck", deck); }, [deck]);
-  useEffect(() => { saveLS("car_gap", gap); }, [gap]);
-  useEffect(() => { saveLS("car_len", len); }, [len]);
+  const deckMounted = useRef(false);
+  useEffect(() => { if (!deckMounted.current) { deckMounted.current = true; return; } saveLS("car_deck", deck); }, [deck]);
+  const gapMounted = useRef(false);
+  useEffect(() => { if (!gapMounted.current) { gapMounted.current = true; return; } saveLS("car_gap", gap); }, [gap]);
+  const lenMounted = useRef(false);
+  useEffect(() => { if (!lenMounted.current) { lenMounted.current = true; return; } saveLS("car_len", len); }, [len]);
   useEffect(() => () => { cancelRef.current = true; try { window.speechSynthesis.cancel(); } catch (e) {} }, []);
 
   useEffect(() => {
