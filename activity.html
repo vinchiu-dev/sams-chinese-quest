@@ -80,6 +80,7 @@
 
   <p class="small muted">For agents: machine-readable files on the <code>progress</code> branch — <code>activity/YYYY-MM.jsonl</code> (one record per line) and <code>activity/summary.json</code>.</p>
 </div>
+<script src="sync-client.js"></script>
 <script src="activity-log.js"></script>
 <script>
 (function () {
@@ -200,7 +201,8 @@
       all = recs;
       fillDays();
       var pending = A.pendingCount();
-      $("status").textContent = all.length + " logged events" + (A.hasToken() ? (pending ? " · " + pending + " waiting to sync" : " · synced") : " · showing the synced log (this device has no sync link, so it can't upload)") + " · times in New York time";
+      var syncLbl = window.SamSync ? window.SamSync.label() : "Sync: auto";
+      $("status").textContent = all.length + " logged events" + (pending ? " · " + pending + " waiting to sync" : "") + " · " + syncLbl + " · times in New York time";
       render();
     });
   }

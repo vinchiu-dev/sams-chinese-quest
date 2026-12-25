@@ -412,6 +412,7 @@
   <footer>Search, pick a topic, or mark finished lessons as read. Newest lessons stay at the top of each section.</footer>
 </div>
 <script src="../silent-print.js"></script>
+<script src="../sync-client.js"></script>
 <script src="../activity-log.js"></script>
 <script>
 /* Dec 24: activity log — audio overview plays started from a library card */
@@ -485,8 +486,9 @@
 
   // ---------- Dec 25: Vin asked for read / archived check-offs to sync across devices ----------
   // Timestamped copy: samquest_readings_read_v2 = { id: { read: bool, t: ms } }. Newest t per lesson wins.
-  // Synced to readings-status.json on the public "progress" branch (same device token as the app).
-  // Every device reads the public file on load; only a device opened with the sync link can write.
+  // Dec 25: synced through the Google Apps Script endpoint in ../sync-client.js
+  // (Drive folder "Sam's Quest Sync"). Every device reads AND writes automatically;
+  // no token or sync link is needed.
   var META_KEY = "samquest_readings_read_v2";
   var RS = { path: "readings-status.json", sha: null, timer: null, dirty: false, busy: false };
   function lsJSON(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
@@ -506,11 +508,10 @@
     state.read = flat;
     try { localStorage.setItem(META_KEY, JSON.stringify(meta)); localStorage.setItem(READ_KEY, JSON.stringify(flat)); } catch (e) {}
   }
-  function rsToken() { var t = lsJSON("samquest_gh_token", ""); return typeof t === "string" ? t : ""; }
   function rsDoc() {
     var items = {};
     Object.keys(meta).sort().forEach(function (id) { items[id] = { read: !!meta[id].read, t: meta[id].t || 0 }; });
-    return { version: 1, updatedAt: new Date().toISOString(), note: "Sam's reading library read/archived check-offs. items[lessonId] = {read: bool, t: ms}. Newest t per lesson wins. Lesson ids match readings/library.json on main.", items: items };
+    return { version: 1, updatedAt: new Date().toISOString(), items: items };
   }
   function mergeRemoteRead(doc) {
     if (!doc || typeof doc !== "object") return false;
@@ -529,56 +530,34 @@
     return Object.keys(meta).some(function (id) {
       var r = src[id];
       if (!r) return !!meta[id].read || (meta[id].t || 0) > 0;
-      return (!!r.read !== !!meta[id].read) && (meta[id].t || 0) >= (Number(r.t) || 0);
+      return (!!r.read !== !!meta[id].read) && (meta[id].t || 0) > (Number(r.t) || 0);
     });
   }
-  function pullPublicRead() {
-    return fetch("https://raw.githubusercontent.com/vinchiu-dev/sams-chinese-quest/progress/" + RS.path + "?cb=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (r.status === 404) return { missing: true, items: {} }; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .catch(function () { return null; });
-  }
-  function ghReadApi(auth) {
-    var h = { Accept: "application/vnd.github+json" };
-    if (auth) h.Authorization = "Bearer " + rsToken();
-    return fetch("https://api.github.com/repos/vinchiu-dev/sams-chinese-quest/contents/" + RS.path + "?ref=progress&t=" + Date.now(), { headers: h, cache: "no-store" })
-      .then(function (r) {
-        if (r.status === 404) { RS.sha = null; return { missing: true, items: {} }; }
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json().then(function (d) { RS.sha = d.sha; return JSON.parse(decodeURIComponent(escape(atob(String(d.content).replace(/\n/g, ""))))); });
-      });
-  }
-  function pushRead(retried) {
-    if (!rsToken() || RS.busy) return Promise.resolve();
-    RS.busy = true;
-    return ghReadApi(true).then(function (remote) {
-      if (remote && mergeRemoteRead(remote)) { applyMeta(); render(); }
-      var body = { message: "Update Sam reading check-offs", content: btoa(unescape(encodeURIComponent(JSON.stringify(rsDoc(), null, 2)))), branch: "progress" };
-      if (RS.sha) body.sha = RS.sha;
-      return fetch("https://api.github.com/repos/vinchiu-dev/sams-chinese-quest/contents/" + RS.path, {
-        method: "PUT", headers: { Authorization: "Bearer " + rsToken(), Accept: "application/vnd.github+json", "Content-Type": "application/json" }, body: JSON.stringify(body)
-      }).then(function (r) {
-        if ((r.status === 409 || r.status === 422) && !retried) { RS.busy = false; return pushRead(true); }
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json().then(function (d) { RS.sha = d.content && d.content.sha; RS.dirty = false; });
-      });
-    }).catch(function () { RS.dirty = true; }).then(function () { RS.busy = false; });
+  var RS = { registered: false };
+  function setupReadChannel() {
+    if (RS.registered || !window.SamSync) return;
+    RS.registered = true;
+    window.SamSync.register("readings", {
+      delay: 1200,
+      getData: function () { return { store: "readings", data: { items: rsDoc().items } }; },
+      onMerged: function (res) { if (res && res.data && mergeRemoteRead(res.data)) { applyMeta(); render(); } }
+    });
   }
   function scheduleReadPush() {
-    if (!rsToken()) return;
-    RS.dirty = true;
-    clearTimeout(RS.timer);
-    RS.timer = setTimeout(function () { pushRead(false); }, 1200);
+    setupReadChannel();
+    if (window.SamSync) window.SamSync.schedule("readings");
   }
   function syncReadOnLoad() {
-    return pullPublicRead().then(function (remote) {
+    setupReadChannel();
+    if (!window.SamSync) return Promise.resolve();
+    return window.SamSync.get("readings").then(function (remote) {
       if (!remote) return;
       if (mergeRemoteRead(remote)) { applyMeta(); render(); }
-      if (rsToken() && (remote.missing ? Object.keys(meta).length > 0 : localReadNewerThan(remote))) scheduleReadPush();
-    });
+      if (localReadNewerThan(remote) || window.SamSync.isPending("readings")) scheduleReadPush();
+    }).catch(function () {});
   }
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") { if (RS.dirty && rsToken()) { clearTimeout(RS.timer); pushRead(false); } }
-    else syncReadOnLoad();
+    if (document.visibilityState === "visible") syncReadOnLoad();
   });
   function catById(id) {
     var cats = (state.catalog && state.catalog.categories) || [];

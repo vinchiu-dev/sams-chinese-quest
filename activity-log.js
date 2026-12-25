@@ -4,9 +4,9 @@
 
    Plain script (no React). Loaded by index.html, activity.html and the reading pages.
    - Every attempt is appended to localStorage "samquest_activity_v1" (a queue).
-   - If this device has the app's sync token (samquest_gh_token), queued records are
-     merged into activity/YYYY-MM.jsonl on the "progress" branch, and
-     activity/summary.json is recomputed. progress.json is never touched.
+   - Dec 25: every device (zero setup) uploads queued records through the Google
+     Apps Script endpoint in sync-client.js into activity-YYYY-MM.json in the Drive
+     folder "Sam's Quest Sync", and activity-summary.json is recomputed.
    - Also hosts the optional, gentle Focus Timer (never marks anything wrong). */
 (function () {
   "use strict";
@@ -41,6 +41,23 @@
     } catch (e) {}
   })();
   var FOCUS_SECONDS = 28;
+
+  // Make sure the shared sync client is available (reading lesson pages load this
+  // file dynamically and don't include sync-client.js themselves).
+  var syncClientReady = null;
+  function ensureSyncClient() {
+    if (window.SamSync) return Promise.resolve(window.SamSync);
+    if (syncClientReady) return syncClientReady;
+    syncClientReady = new Promise(function (resolve) {
+      var inReadings = /\/readings\//.test(location.pathname);
+      var s = document.createElement("script");
+      s.src = (inReadings ? "../" : "") + "sync-client.js";
+      s.onload = function () { resolve(window.SamSync || null); };
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+    return syncClientReady;
+  }
 
   // ---------- helpers ----------
   function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
@@ -173,47 +190,11 @@
     } catch (err) { return null; }
   }
 
-  // ---------- GitHub sync (progress branch) ----------
+  // ---------- Zero-config sync (Google Apps Script + Drive) ----------
   var syncTimer = null, syncing = false, syncAgain = false;
   function scheduleSync(delay) {
-    if (!token()) return;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(syncNow, delay == null ? 4000 : delay);
-  }
-  function headers(auth) {
-    var h = { Accept: "application/vnd.github+json" };
-    if (auth && token()) h.Authorization = "Bearer " + token();
-    return h;
-  }
-  function ghGet(path, auth) {
-    return fetch(API + "/repos/" + OWNER + "/" + REPO + "/contents/" + path + "?ref=" + BRANCH + "&t=" + Date.now(), { headers: headers(auth), cache: "no-store" })
-      .then(function (r) {
-        if (r.status === 404) return { missing: true };
-        if (!r.ok) throw new Error("GET " + path + " " + r.status);
-        return r.json().then(function (d) {
-          if (Array.isArray(d)) return { list: d };
-          if (d.content && d.encoding === "base64") return { text: b64decode(d.content), sha: d.sha };
-          // >1 MB files come back without content: use the blob API
-          return fetch(API + "/repos/" + OWNER + "/" + REPO + "/git/blobs/" + d.sha, { headers: headers(auth) })
-            .then(function (b) { return b.json(); })
-            .then(function (b) { return { text: b64decode(b.content), sha: d.sha }; });
-        });
-      });
-  }
-  function ghPut(path, text, sha, message) {
-    var body = { message: message, content: b64encode(text), branch: BRANCH };
-    if (sha) body.sha = sha;
-    var h = headers(true); h["Content-Type"] = "application/json";
-    return fetch(API + "/repos/" + OWNER + "/" + REPO + "/contents/" + path, { method: "PUT", headers: h, body: JSON.stringify(body) })
-      .then(function (r) { return r; });
-  }
-  function parseJsonl(text) {
-    return String(text || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
-      try { return JSON.parse(s); } catch (e) { return null; }
-    }).filter(function (x) { return x && x.id; });
-  }
-  function toJsonl(arr) {
-    return arr.map(function (r) { return JSON.stringify(r); }).join("\n") + (arr.length ? "\n" : "");
   }
   function mergeRecords(a, b) {
     var seen = {}, out = [];
@@ -222,46 +203,33 @@
     return out;
   }
 
-  // Merge this device's queue into the monthly files. Resolves to all remote records seen.
+  // Upload this device's unsynced records (the server de-duplicates by id) and
+  // refresh the summary. Resolves to the server's merged records for the months sent.
   function syncNow() {
-    if (!token()) return Promise.resolve(null);
     if (syncing) { syncAgain = true; return Promise.resolve(null); }
     syncing = true;
-    var local = loadLog();
-    var pending = local.filter(function (r) { return !r._s; });
-    var months = {};
-    pending.forEach(function (r) { var m = String(r.date || "").slice(0, 7); if (m) (months[m] = months[m] || []).push(r); });
-    var monthKeys = Object.keys(months);
-    var syncedIds = {};
-    var chain = Promise.resolve();
-    monthKeys.forEach(function (m) {
-      chain = chain.then(function () { return pushMonth(m, months[m], syncedIds, 0); });
-    });
-    return chain.then(function () {
-      if (Object.keys(syncedIds).length) {
+    return ensureSyncClient().then(function (S) {
+      if (!S) throw new Error("sync client unavailable");
+      var local = loadLog();
+      var pending = local.filter(function (r) { return !r._s; });
+      if (!pending.length) return null;
+      var ids = {};
+      pending.forEach(function (r) { ids[r.id] = 1; });
+      var body = { store: "activity", records: pending.map(clean) };
+      return S.post(body).then(function (res) {
         var l = loadLog();
-        l.forEach(function (r) { if (syncedIds[r.id]) r._s = 1; });
+        l.forEach(function (r) { if (ids[r.id]) r._s = 1; });
         saveLog(l);
-      }
-      if (monthKeys.length) return writeSummary();
-    }).catch(function () { /* offline or API error: keep queue, retry later */ })
-      .then(function () {
-        syncing = false;
-        if (syncAgain) { syncAgain = false; scheduleSync(2000); }
+        S.setPending("activity", false);
+        return writeSummary(S).then(function () { return res; });
       });
-  }
-  function pushMonth(m, recs, syncedIds, tries) {
-    var path = "activity/" + m + ".jsonl";
-    return ghGet(path, true).then(function (rem) {
-      var remote = rem.missing ? [] : parseJsonl(rem.text);
-      var merged = mergeRecords(remote, recs);
-      var done = function () { recs.forEach(function (r) { syncedIds[r.id] = 1; }); };
-      if (!rem.missing && merged.length === remote.length) { done(); return; }
-      return ghPut(path, toJsonl(merged), rem.sha, "Activity log " + m).then(function (r) {
-        if ((r.status === 409 || r.status === 422) && tries < 3) return pushMonth(m, recs, syncedIds, tries + 1);
-        if (!r.ok) throw new Error("PUT " + path + " " + r.status);
-        done();
-      });
+    }).catch(function () {
+      try { if (window.SamSync) window.SamSync.setPending("activity", true); } catch (e) {}
+      return null; /* offline: keep queue, retry later */
+    }).then(function (res) {
+      syncing = false;
+      if (syncAgain) { syncAgain = false; scheduleSync(2000); }
+      return res;
     });
   }
 
@@ -369,66 +337,36 @@
   function uniq(a) { var s = {}, o = []; a.forEach(function (x) { if (x != null && !s[x]) { s[x] = 1; o.push(x); } }); return o; }
 
   // Public read (no token needed): the progress branch is public.
-  function rawText(path) {
-    return fetch(RAW + OWNER + "/" + REPO + "/" + BRANCH + "/" + path + "?cb=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error("raw " + r.status); return r.text(); });
-  }
-  function candidateMonths() {
+  // Months that may hold records: those listed by the server plus months seen locally.
+  function remoteMonths(S, listed) {
     var set = {};
+    (listed || []).forEach(function (m) { if (/^\d{4}-\d{2}$/.test(m)) set[m] = 1; });
     loadLog().forEach(function (r) { var m = String(r.date || "").slice(0, 7); if (/^\d{4}-\d{2}$/.test(m)) set[m] = 1; });
-    var now = new Date();
-    for (var i = 0; i < 14; i++) {
-      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      set[d.getFullYear() + "-" + pad(d.getMonth() + 1)] = 1;
-    }
     return Object.keys(set).sort();
   }
-  function listMonthsPublic() {
-    return fetch(API + "/repos/" + OWNER + "/" + REPO + "/contents/activity?ref=" + BRANCH + "&t=" + Date.now(), { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })
-      .then(function (r) {
-        if (r.status === 404) return [];
-        if (!r.ok) throw new Error("list " + r.status);
-        return r.json().then(function (d) { return Array.isArray(d) ? d.map(function (f) { return f.name; }).filter(function (n) { return /^\d{4}-\d{2}\.jsonl$/.test(n); }).sort() : []; });
-      })
-      .catch(function () { return candidateMonths().map(function (m) { return m + ".jsonl"; }); });
+  function fetchRemoteAll() {
+    return ensureSyncClient().then(function (S) {
+      if (!S) return [];
+      return S.get("all").then(function (all) {
+        var months = remoteMonths(S, all && all.activityMonths);
+        return Promise.all(months.map(function (m) {
+          return S.get("activity", { month: m }).then(function (d) { return d && Array.isArray(d.records) ? d.records : []; }).catch(function () { return []; });
+        }));
+      }).then(function (arrs) { return mergeRecords([].concat.apply([], arrs), []); });
+    });
   }
-  function fetchRemotePublic() {
-    return listMonthsPublic().then(function (files) {
-      return Promise.all(files.map(function (n) { return rawText("activity/" + n).then(function (t) { return t ? parseJsonl(t) : []; }).catch(function () { return []; }); }));
-    }).then(function (arrs) { return mergeRecords([].concat.apply([], arrs), []); });
-  }
-  function listMonths(auth) {
-    return ghGet("activity", auth).then(function (d) {
-      if (d.missing || !d.list) return [];
-      return d.list.map(function (f) { return f.name; }).filter(function (n) { return /^\d{4}-\d{2}\.jsonl$/.test(n); }).sort();
-    }).catch(function () { return []; });
-  }
-  function fetchRemote(auth) {
-    return listMonths(auth).then(function (files) {
-      return Promise.all(files.map(function (n) { return ghGet("activity/" + n, auth).then(function (d) { return d.missing ? [] : parseJsonl(d.text); }).catch(function () { return []; }); }));
-    }).then(function (arrs) { return mergeRecords([].concat.apply([], arrs), []); });
-  }
-  // All records visible here: remote monthly files + this device's local queue.
   function loadAll() {
-    // Dec 25: read the synced log even on devices without the sync link.
-    var remoteP = token() ? fetchRemote(true).catch(function () { return fetchRemotePublic(); }) : fetchRemotePublic();
-    return remoteP.catch(function () { return []; }).then(function (remote) {
+    return fetchRemoteAll().catch(function () { return []; }).then(function (remote) {
       return mergeRecords(remote, loadLog());
     });
   }
-  function writeSummary(tries) {
-    tries = tries || 0;
-    return fetchRemote(true).then(function (remote) {
+  function writeSummary(S) {
+    return fetchRemoteAll().then(function (remote) {
       var all = mergeRecords(remote, loadLog());
-      var text = JSON.stringify(summarize(all), null, 2) + "\n";
-      return ghGet("activity/summary.json", true).then(function (rem) {
-        return ghPut("activity/summary.json", text, rem.sha, "Activity summary").then(function (r) {
-          if ((r.status === 409 || r.status === 422) && tries < 3) return writeSummary(tries + 1);
-        });
-      });
-    });
+      var summary = summarize(all);
+      return S.post({ store: "summary", data: summary }).then(function () { return summary; });
+    }).catch(function () { return null; });
   }
-
   // ---------- focus timer (gentle, never marks wrong) ----------
   var focus = {
     nudged: false, left: FOCUS_SECONDS, tick: null, meta: null, el: null,
@@ -520,7 +458,17 @@
   function mountReenable() {}
 
   // ---------- lifecycle ----------
-  function flush() { if (token()) { clearTimeout(syncTimer); syncNow(); } }
+  function flush() {
+    clearTimeout(syncTimer);
+    var pending = loadLog().filter(function (r) { return !r._s; });
+    if (!pending.length) return;
+    // keepalive write so records logged just before closing the tab still arrive;
+    // anything unconfirmed stays queued (_s unset) and is re-sent on the next open.
+    try {
+      if (window.SamSync) { window.SamSync.setPending("activity", true); window.SamSync.postBeacon({ store: "activity", records: pending.map(clean) }); return; }
+    } catch (e) {}
+    syncNow();
+  }
   window.addEventListener("pagehide", flush);
   document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); });
   window.addEventListener("online", function () { scheduleSync(1000); });
@@ -535,7 +483,7 @@
     summarize: summarize,
     syncNow: syncNow,
     pendingCount: function () { return loadLog().filter(function (r) { return !r._s; }).length; },
-    hasToken: function () { return !!token(); },
+    hasToken: function () { return true; }, // zero-config sync: every device can upload
     focus: focus,
     skillFor: skillFor,
     nyDate: nyDate,
