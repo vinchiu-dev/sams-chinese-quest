@@ -7,15 +7,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦊</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="design-tokens.css" />
 <style>
   :root { --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6; --display:"Grandstander","Trebuchet MS",system-ui,sans-serif; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: #FFFDF7; color: #1E2433; -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; background:var(--color-bg); color: var(--color-text); -webkit-text-size-adjust: 100%; }
   #root { min-height: 100vh; }
   button, .sq-card { transition: transform .12s ease; }
   button:active:not(:disabled), .sq-card:active { transform: scale(.985); }
-  button:focus-visible, a:focus-visible { outline: 3px solid #FF8A1F; outline-offset: 2px; }
-  .loading { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-family: var(--display); color:#1E2433; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+  .loading { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-family: var(--display); color:var(--color-text); }
 </style>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
@@ -1243,24 +1244,25 @@ const mergeRemoteProgress = (remote) => {
 };
 
 // ---- Dec 11: Vin asked to unify the whole app with the readings/index.html storybook style ----
-const DISPLAY_FONT = "'Grandstander','Trebuchet MS',system-ui,sans-serif";
+// Dec 25: shared root styles read the unified tokens in design-tokens.css (see DESIGN.md).
+const DISPLAY_FONT = "var(--font-sans)";
 const C = {
-  paper: "#FFFDF7",
-  ink: "#1E2433",
-  muted: "#5B6275",
-  line: "#E6E1D6",
-  fox: "#E8703A",   // little-fox orange
-  leaf: "#3FA34D",  // crisp storybook green
-  sky: "#2F7DE1",   // reading-library blue
+  paper: "var(--color-bg)",
+  ink: "var(--color-text)",
+  muted: "var(--color-muted)",
+  line: "var(--color-border)",
+  fox: "var(--color-accent-warm)",   // little-fox orange
+  leaf: "var(--color-success)",  // crisp storybook green
+  sky: "var(--color-accent)",   // reading-library blue
   berry: "#E0527B",
-  sun: "#FFD23F",
+  sun: "var(--color-highlight)",
 };
-const STORY_SHADOW = "0 6px 0 rgba(30,36,51,0.06)";
+const STORY_SHADOW = "var(--shadow-card)";
 const storyCard = (accent) => ({
   background: "#fff",
   border: `3px solid ${C.line}`,
   ...(accent ? { borderTop: `8px solid ${accent}` } : {}),
-  borderRadius: 22,
+  borderRadius: "var(--radius-card)",
   boxShadow: STORY_SHADOW,
 });
 
@@ -2519,6 +2521,7 @@ function Home({
             background: "transparent",
             border: "none",
             padding: "2px 4px 8px",
+            minHeight: 44,
             cursor: "pointer",
             fontFamily: "inherit",
             fontSize: 12,
@@ -2615,7 +2618,7 @@ function Home({
             fontWeight: 800,
             fontSize: 13,
             color: C.ink,
-            cursor: "pointer",
+            cursor: "pointer", minHeight: 44,
           }}
         >
           📖 Word list <span style={{ color: C.muted, fontWeight: 700 }}>({totalCount})</span>
@@ -2631,7 +2634,7 @@ function Home({
             fontWeight: 800,
             fontSize: 13,
             color: addOpen ? "#fff" : "#247032",
-            cursor: "pointer",
+            cursor: "pointer", minHeight: 44,
           }}
         >
           {addOpen ? "✕ Close" : "➕ Add word"}
@@ -2724,6 +2727,7 @@ function ZhVoiceBar() {
     fontSize: 12,
     cursor: "pointer",
     whiteSpace: "nowrap",
+    minHeight: 44,
   });
 
   return (
@@ -2755,6 +2759,8 @@ function ZhVoiceBar() {
               fontSize: 12,
               color: open ? C.fox : C.muted,
               cursor: "pointer",
+              minWidth: 44,
+              minHeight: 44,
             }}
           >
             {open ? "Done" : "⚙️"}
@@ -5771,11 +5777,11 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
       {/* ---- Combined single utility bar (Word list + Add word) ---- */}
       <div style={{ ...storyCard(), padding:6, display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
         <button onClick={() => go("wordlist")}
-          style={{ background:"transparent", border:"none", borderRadius:14, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color:C.ink, cursor:"pointer" }}>
+          style={{ background:"transparent", border:"none", borderRadius:14, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color:C.ink, cursor:"pointer", minHeight:44 }}>
           📖 Word list <span style={{ color:C.muted, fontWeight:700 }}>({totalCount})</span>
         </button>
         <button onClick={() => setAddOpen((o) => !o)}
-          style={{ background: addOpen ? C.leaf : "#EAF7EE", border:"none", borderRadius:14, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color: addOpen ? "#fff" : "#247032", cursor:"pointer" }}>
+          style={{ background: addOpen ? C.leaf : "#EAF7EE", border:"none", borderRadius:14, padding:"9px 8px", fontFamily:"inherit", fontWeight:800, fontSize:13, color: addOpen ? "#fff" : "#247032", cursor:"pointer", minHeight:44 }}>
           {addOpen ? "✕ Close" : "➕ Add word"}
         </button>
       </div>
