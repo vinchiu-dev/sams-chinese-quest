@@ -363,7 +363,7 @@
     rows.forEach(function (r) { var s = statusOf(r.id); sum += scoreStatus(s); if (s === "solid") solid++; else if (s === "growing") growing++; else none++; });
     return { total: rows.length, solid: solid, growing: growing, none: none, pct: rows.length ? Math.round(sum / rows.length * 100) : 0 };
   }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[ch]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&" + "amp;", "<": "&" + "lt;", ">": "&" + "gt;", '"': "&" + "quot;", "'": "&" + "#39;" }[ch]; }); }
   function toast(msg) { var el = document.getElementById("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("on"); }, 2000); }
 
   // ---------- layout ----------
