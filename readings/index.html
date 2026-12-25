@@ -407,6 +407,48 @@
   <footer>Search, pick a topic, or mark finished lessons as read. Newest lessons stay at the top of each section.</footer>
 </div>
 <script src="../silent-print.js"></script>
+<script src="../activity-log.js"></script>
+<script>
+/* Dec 24: activity log — audio overview plays started from a library card */
+(function () {
+  var seen = [];
+  function watch(audio) {
+    if (seen.indexOf(audio) >= 0) return;
+    seen.push(audio);
+    var card = audio.closest ? audio.closest("[data-id]") : null;
+    var slug = card ? card.getAttribute("data-id") : "unknown";
+    var titleEl = card ? card.querySelector("h3") : null;
+    var title = titleEl ? titleEl.textContent.trim() : slug;
+    var listened = 0, last = null, playLogged = false;
+    audio.addEventListener("play", function () {
+      last = audio.currentTime;
+      if (!playLogged && window.SamActivity) { playLogged = true; window.SamActivity.log({ kind: "audio_play", subject: "reading", game: "audio-overview", item: slug, prompt: title, skill: "audio overview" }); }
+    });
+    audio.addEventListener("timeupdate", function () {
+      if (last != null && !audio.paused) { var d = audio.currentTime - last; if (d > 0 && d < 2) listened += d; }
+      last = audio.currentTime;
+    });
+    audio.addEventListener("ended", function () {
+      if (window.SamActivity) window.SamActivity.log({ kind: "audio_done", subject: "reading", game: "audio-overview", item: slug, prompt: title, skill: "audio overview", extra: { listenedSec: Math.round(listened) } });
+      playLogged = false;
+    });
+  }
+  function scan() { var l = document.querySelectorAll("audio"); for (var i = 0; i < l.length; i++) watch(l[i]); }
+  function init() {
+    scan();
+    try { new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="notebook"]') : null;
+      if (!a || !window.SamActivity) return;
+      var card = a.closest("[data-id]");
+      var slug = card ? card.getAttribute("data-id") : "unknown";
+      var t = card && card.querySelector("h3") ? card.querySelector("h3").textContent.trim() : slug;
+      window.SamActivity.log({ kind: "audio_play", subject: "reading", game: "audio-overview-link", item: slug, prompt: t, skill: "audio overview" });
+    }, true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
 <script>
 (function () {
   // Clear a sticky "read" tab so returning to the app cannot bounce back here.
@@ -526,8 +568,11 @@
       text: isRead ? "↩ Mark unread" : "✓ Mark as read"
     });
     toggle.addEventListener("click", function () {
-      if (state.read[r.id]) delete state.read[r.id];
-      else state.read[r.id] = true;
+      var nowRead;
+      if (state.read[r.id]) { delete state.read[r.id]; nowRead = false; }
+      else { state.read[r.id] = true; nowRead = true; }
+      // Dec 24: activity log — record "marked read" / "marked unread"
+      try { if (window.SamActivity) window.SamActivity.log({ kind: nowRead ? "reading_done" : "reading_unread", subject: "reading", game: "reading-library", item: r.id, prompt: r.title, skill: "reading" }); } catch (e) {}
       saveRead();
       render();
     });

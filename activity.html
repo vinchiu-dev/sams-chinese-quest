@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam's Activity Log</title>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6; --display:"Grandstander","Trebuchet MS",sans-serif; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--display), system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 60px; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 6px 0 4px; }
+  h2 { font-size: 1.3rem; margin: 26px 0 10px; }
+  .muted { color: var(--muted); }
+  .back { display:inline-block; text-decoration:none; color:var(--ink); font-weight:800; border:3px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; }
+  .card { background:#fff; border:3px solid var(--line); border-radius:20px; padding:14px 16px; box-shadow:0 5px 0 rgba(30,36,51,.06); margin-bottom:12px; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0; }
+  select, button.btn { font: inherit; font-weight:800; border:2px solid var(--line); border-radius:999px; padding:6px 12px; background:#fff; color:var(--ink); }
+  table { width:100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align:left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .scroll { overflow-x:auto; }
+  tr.slow td { background:#FFF4D6; }
+  tr.stuck td { background:#FBE0D6; }
+  tr.fast td.res { color:#2E7D32; font-weight:800; }
+  .pill { display:inline-block; border-radius:999px; padding:2px 10px; font-weight:800; font-size:.82rem; }
+  .proficient { background:#E3F4E1; color:#2E7D32; }
+  .developing { background:#FFF4D6; color:#8A5A00; }
+  .needs_focus { background:#FBE0D6; color:#B23A1B; }
+  .not_enough_data { background:#EEEAE2; color:#5B6275; }
+  .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+  .kpi { background:#fff; border:3px solid var(--line); border-radius:16px; padding:10px 12px; }
+  .kpi b { display:block; font-size:1.5rem; }
+  .focus { background:#FFF6CC; border-color:#F2B33D; }
+  .day { cursor:pointer; }
+  .day:hover td { background:#F6F2E8; }
+  .small { font-size:.85rem; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">⬅ Back to Sam's Quest</a>
+  <h1>📊 Sam's Activity Log</h1>
+  <p class="muted" id="status">Loading…</p>
+
+  <div class="controls">
+    <label>Day: <select id="day"></select></label>
+    <label>Subject: <select id="subject"><option value="">All</option><option value="chinese">Chinese</option><option value="english">English</option><option value="math">Math</option><option value="reading">Reading</option></select></label>
+    <button class="btn" id="refresh" type="button">↻ Refresh</button>
+    <label class="small"><input type="checkbox" id="focusToggle"> ⏱️ Gentle focus timer in games</label>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>🎯 Suggested next focus</h2>
+  <div class="card focus" id="suggest"></div>
+
+  <h2>📅 Day by day</h2>
+  <div class="card scroll"><table id="days"></table></div>
+
+  <h2>🧠 Proficiency by skill <span class="small muted">(last 14 days)</span></h2>
+  <div class="card scroll"><table id="skills"></table></div>
+
+  <h2>🕹️ By game <span class="small muted">(last 14 days)</span></h2>
+  <div class="card scroll"><table id="games"></table></div>
+
+  <h2>📝 Attempts <span class="small muted" id="attLabel"></span></h2>
+  <p class="small muted">🟩 fast &amp; correct (≤15s) · 🟨 slow (15–30s) · 🟥 stuck (&gt;30s). Times run from when the question appeared to when Sam answered.</p>
+  <div class="card scroll"><table id="attempts"></table></div>
+
+  <h2>📖 Readings &amp; audio</h2>
+  <div class="card scroll"><table id="reads"></table></div>
+
+  <p class="small muted">For agents: machine-readable files on the <code>progress</code> branch — <code>activity/YYYY-MM.jsonl</code> (one record per line) and <code>activity/summary.json</code>.</p>
+</div>
+<script src="activity-log.js"></script>
+<script>
+(function () {
+  var A = window.SamActivity;
+  var SLOW = 15000, STUCK = 30000;
+  var all = [];
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pct(x) { return x == null ? "–" : Math.round(x * 100) + "%"; }
+  function secs(x) { return x == null ? "–" : (Math.round(x * 10) / 10) + "s"; }
+  function tierLabel(t) { return { proficient: "🟩 Fast & solid", developing: "🟨 Developing", needs_focus: "🟥 Needs focus", not_enough_data: "· not enough data" }[t] || t; }
+  function timeOf(r) { return (r.ts || "").slice(11, 19); }
+
+  function render() {
+    var day = $("day").value, subj = $("subject").value;
+    var recs = all.filter(function (r) { return (!subj || r.subject === subj); });
+    var dayRecs = recs.filter(function (r) { return !day || r.date === day; });
+    var S = A.summarize(recs);
+    var D = day ? A.summarize(dayRecs) : S;
+    var ds = day ? (D.days[day] || {}) : null;
+
+    // KPIs
+    var k = day ? ds : null;
+    var att = dayRecs.filter(function (r) { return (r.kind || "attempt") === "attempt"; });
+    var graded = att.filter(function (r) { return r.ok === true || r.ok === false; });
+    var corr = graded.filter(function (r) { return r.ok; }).length;
+    var times = att.map(function (r) { return r.ms || 0; }).sort(function (a, b) { return a - b; });
+    var avg = times.length ? times.reduce(function (a, b) { return a + b; }, 0) / times.length / 1000 : null;
+    var med = times.length ? times[Math.floor(times.length / 2)] / 1000 : null;
+    var slow = att.filter(function (r) { return r.ms > SLOW; }).length;
+    $("kpis").innerHTML = [
+      ["Questions", att.length],
+      ["Accuracy", graded.length ? Math.round(corr / graded.length * 100) + "%" : "–"],
+      ["Avg time", secs(avg)],
+      ["Median time", secs(med)],
+      ["Slow / stuck", slow],
+    ].map(function (x) { return '<div class="kpi"><span class="muted small">' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join("");
+
+    // suggestions (recent 14 days, filtered by subject)
+    var sug = (S.suggestedNextFocus || []).filter(function (s) { return !subj || s.skill.indexOf(subj + " / ") === 0; });
+    var prof = (S.proficientSkills || []).filter(function (s) { return !subj || s.indexOf(subj + " / ") === 0; });
+    $("suggest").innerHTML = (sug.length ? "<ol>" + sug.map(function (s) {
+      return "<li><b>" + esc(s.skill) + "</b> — " + esc(tierLabel(s.tier)) + " (" + esc(s.reason) + ")" +
+        (s.missed && s.missed.length ? '<div class="small">Missed: ' + esc(s.missed.join("; ")) + "</div>" : "") +
+        (s.slow && s.slow.length ? '<div class="small">Slow: ' + esc(s.slow.join("; ")) + "</div>" : "") + "</li>";
+    }).join("") + "</ol>" : "<p>Nothing flagged yet — either not enough logged practice in the last 14 days, or everything is fast and solid. 🎉</p>") +
+      (prof.length ? '<p class="small"><b>Proficient:</b> ' + esc(prof.join(", ")) + "</p>" : "");
+
+    // days
+    var days = Object.keys(S.days).sort().reverse();
+    $("days").innerHTML = "<tr><th>Day</th><th>Questions</th><th>Accuracy</th><th>Avg</th><th>Median</th><th>Slow</th><th>Stuck</th><th>Chinese / English / Math</th><th>Readings / audio</th></tr>" +
+      (days.map(function (d) {
+        var x = S.days[d], bs = x.bySubject || {};
+        var sub = ["chinese", "english", "math"].map(function (s) { return bs[s] ? bs[s].attempts + " (" + pct(bs[s].accuracy) + ")" : "–"; }).join(" / ");
+        var rd = (x.readingsOpened || []).length + " opened, " + (x.readingsMarkedRead || []).length + " read, " + (x.audioPlayed || []).length + " audio";
+        return '<tr class="day" data-day="' + d + '"><td><b>' + d + "</b></td><td>" + x.attempts + "</td><td>" + pct(x.accuracy) + "</td><td>" + secs(x.avgSec) + "</td><td>" + secs(x.medianSec) + "</td><td>" + x.slow + "</td><td>" + x.stuck + "</td><td>" + sub + "</td><td>" + rd + "</td></tr>";
+      }).join("") || '<tr><td colspan="9" class="muted">No activity logged yet.</td></tr>');
+    Array.prototype.forEach.call($("days").querySelectorAll("tr.day"), function (tr) {
+      tr.addEventListener("click", function () { $("day").value = tr.getAttribute("data-day"); render(); });
+    });
+
+    // skills / games over last 14 days
+    var cutoff = Date.now() - 14 * 86400000;
+    var recent = recs.filter(function (r) { return (r.t || 0) >= cutoff; });
+    var R = A.summarize(recent);
+    function table(obj, label) {
+      var keys = Object.keys(obj).sort(function (a, b) {
+        var rank = { needs_focus: 0, developing: 1, not_enough_data: 2, proficient: 3 };
+        return rank[obj[a].tier] - rank[obj[b].tier] || a.localeCompare(b);
+      });
+      return "<tr><th>" + label + "</th><th>Level</th><th>Questions</th><th>Accuracy</th><th>Median</th><th>Avg</th><th>Slow</th><th>Stuck</th><th>Last</th></tr>" +
+        (keys.map(function (key) { var x = obj[key];
+          return "<tr><td>" + esc(key) + '</td><td><span class="pill ' + x.tier + '">' + tierLabel(x.tier) + "</span></td><td>" + x.attempts + "</td><td>" + pct(x.accuracy) + "</td><td>" + secs(x.medianSec) + "</td><td>" + secs(x.avgSec) + "</td><td>" + x.slow + "</td><td>" + x.stuck + "</td><td>" + esc(x.lastDate) + "</td></tr>";
+        }).join("") || '<tr><td colspan="9" class="muted">No attempts in the last 14 days.</td></tr>');
+    }
+    $("skills").innerHTML = table(R.skills, "Subject / skill");
+    $("games").innerHTML = table(R.games, "Subject / game");
+
+    // attempts
+    var atts = dayRecs.filter(function (r) { return (r.kind || "attempt") === "attempt"; }).sort(function (a, b) { return b.t - a.t; });
+    $("attLabel").textContent = day ? "on " + day : "(all days, latest 300)";
+    $("attempts").innerHTML = "<tr><th>Time</th><th>Subject</th><th>Game</th><th>Question</th><th>Result</th><th>Took</th><th>Notes</th></tr>" +
+      (atts.slice(0, 300).map(function (r) {
+        var cls = r.ms > STUCK ? "stuck" : r.ms > SLOW ? "slow" : (r.ok ? "fast" : "");
+        var res = r.ok === true ? "✓ right" : r.ok === false ? "✗ wrong" : "–";
+        var notes = [];
+        if (r.self) notes.push("self-checked");
+        if (r.mode === "car") notes.push("car mode (includes listening time)");
+        if (r.hintUsed) notes.push("used help");
+        if (r.nudged) notes.push("focus-timer hint shown");
+        if (r.answer) notes.push("typed: " + r.answer);
+        return '<tr class="' + cls + '"><td>' + (day ? "" : esc(r.date) + " ") + esc(timeOf(r)) + "</td><td>" + esc(r.subject) + "</td><td>" + esc(r.game) + "</td><td>" + esc(r.prompt || r.item) + '</td><td class="res">' + res + "</td><td>" + secs((r.ms || 0) / 1000) + "</td><td class=\"small\">" + esc(notes.join(", ")) + "</td></tr>";
+      }).join("") || '<tr><td colspan="7" class="muted">No attempts for this selection.</td></tr>');
+
+    // readings
+    var reads = dayRecs.filter(function (r) { return /^(reading|audio)_/.test(r.kind || ""); }).sort(function (a, b) { return b.t - a.t; });
+    var kindLabel = { reading_open: "📖 opened", reading_done: "✅ marked read", reading_unread: "↩ marked unread", audio_play: "🎧 audio played", audio_done: "🎧 audio finished" };
+    $("reads").innerHTML = "<tr><th>Time</th><th>Event</th><th>Lesson</th><th>Detail</th></tr>" +
+      (reads.slice(0, 200).map(function (r) {
+        return "<tr><td>" + esc(r.date) + " " + esc(timeOf(r)) + "</td><td>" + esc(kindLabel[r.kind] || r.kind) + "</td><td>" + esc(r.prompt || r.item) + "</td><td class=\"small\">" + (r.listenedSec != null ? "listened ~" + r.listenedSec + "s" : "") + "</td></tr>";
+      }).join("") || '<tr><td colspan="4" class="muted">No reading or audio activity for this selection.</td></tr>');
+  }
+
+  function fillDays() {
+    var days = [];
+    all.forEach(function (r) { if (r.date && days.indexOf(r.date) < 0) days.push(r.date); });
+    days.sort().reverse();
+    var today = A.nyDate(new Date());
+    if (days.indexOf(today) < 0) days.unshift(today);
+    var cur = $("day").value;
+    $("day").innerHTML = '<option value="">All days</option>' + days.map(function (d) { return '<option value="' + d + '">' + d + (d === today ? " (today)" : "") + "</option>"; }).join("");
+    $("day").value = cur && days.indexOf(cur) >= 0 ? cur : today;
+  }
+
+  function load() {
+    $("status").textContent = "Loading…";
+    A.loadAll().then(function (recs) {
+      all = recs;
+      fillDays();
+      var pending = A.pendingCount();
+      $("status").textContent = all.length + " logged events" + (A.hasToken() ? (pending ? " · " + pending + " waiting to sync" : " · synced") : " · this device has no sync link, showing this device only") + " · times in New York time";
+      render();
+    });
+  }
+  $("day").addEventListener("change", render);
+  $("subject").addEventListener("change", render);
+  $("refresh").addEventListener("click", load);
+  $("focusToggle").checked = A.focus.enabled();
+  $("focusToggle").addEventListener("change", function () { A.focus.setEnabled($("focusToggle").checked); });
+  load();
+})();
+</script>
+</body>
+</html>

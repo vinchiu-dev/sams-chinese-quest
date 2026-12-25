@@ -20,6 +20,7 @@
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="activity-log.js"></script>
 <script>
 // Force the CLASSIC JSX runtime (React.createElement). Without this, Babel's
 // default automatic runtime emits `import` statements, which crash in-browser
@@ -298,6 +299,48 @@ async function pushProgress(progress, setStatus, retried) {
 }
 
 // ⚙️ one-time-per-device sync setup screen
+
+// --- Dec 24: Vin asked for an activity log with per-question timing (see activity-log.js) ---
+const logAttempt = (rec) => { try { window.SamActivity && window.SamActivity.log(rec); } catch (e) {} };
+// Watches which question is on screen. Returns a function to call during render
+// (not a hook itself when called) with the current question object/identity.
+function useActivityWatch() {
+  const ref = useRef({ tok: undefined, n: 0 });
+  useEffect(() => () => { try { window.SamActivity && window.SamActivity.questionHidden(); } catch (e) {} }, []);
+  return (token, meta, active = true) => {
+    try {
+      const A = window.SamActivity;
+      if (!A) return;
+      if (!active || token == null) { A.questionHidden(); return; }
+      if (ref.current.tok !== token) ref.current = { tok: token, n: ref.current.n + 1 };
+      A.questionShown((meta && meta.game ? meta.game : "") + "#" + ref.current.n, meta || {});
+    } catch (e) {}
+  };
+}
+function ActivityLogCard() {
+  const [focusOn, setFocusOn] = useState(() => { try { return !window.SamActivity || window.SamActivity.focus.enabled(); } catch (e) { return true; } });
+  return (
+    <div style={{ ...storyCard("#C2410C"), padding: "12px 16px", marginBottom: 14 }}>
+      <a href="activity.html" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, textDecoration: "none", color: C.ink }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{ fontSize: 30 }}>📊</span>
+          <span>
+            <span style={{ display: "block", fontWeight: 800, fontSize: 17 }}>Activity Log</span>
+            <span style={{ display: "block", fontSize: 12, color: C.muted, marginTop: 2, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+              Right &amp; wrong, time per question, and what to focus on next
+            </span>
+          </span>
+        </span>
+        <span style={{ background: "#C2410C", color: "#fff", padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>Open →</span>
+      </a>
+      <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, fontSize: 13, fontWeight: 700, color: C.muted, cursor: "pointer" }}>
+        <input type="checkbox" checked={focusOn} onChange={(e) => { const on = e.target.checked; setFocusOn(on); try { window.SamActivity && window.SamActivity.focus.setEnabled(on); } catch (x) {} }} />
+        ⏱️ Gentle focus timer in practice games (offers a hint, never marks wrong)
+      </label>
+    </div>
+  );
+}
+
 function SoundToggle() {
   const [on, setOn] = useState(soundOn());
   const flip = () => {
@@ -2182,6 +2225,7 @@ function Home({
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent={C.fox} />
       <KnowledgeTreesCard />
+      <ActivityLogCard />
 
       {/* ---- lessons picker: collapsed summary bar ---- */}
       <div
@@ -2726,6 +2770,7 @@ function ZhVoiceBar() {
 
 // ---- Word of the Day drill: 4 short steps, ~1 minute ----
 function WordOfDay({ word, allWords, sentences, onHome }) {
+  const watchQ = useActivityWatch();
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState(null);
   const [revealed, setRevealed] = useState(false);
@@ -2798,8 +2843,10 @@ function WordOfDay({ word, allWords, sentences, onHome }) {
     }
   }, [step, word]);
 
+  watchQ(word, { subject: "chinese", game: "word-of-day", item: word && word.pinyin }, step < steps.length);
   const finish = () => {
     srsRecord(word.pinyin, true);
+    logAttempt({ subject: "chinese", game: "word-of-day", item: word.pinyin, prompt: word.pinyin + " = " + word.en, ok: true, self: true });
     recordEffort();
     if (markWodDone()) setEarned(true);
     setStep(steps.length);   // done screen
@@ -3177,6 +3224,7 @@ function WodPicker({ allWords, onPick, onCancel }) {
 }
 
 function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
+  const watchQ = useActivityWatch();
   const [deck, setDeck] = useState(() => srsOrder(shuffle(words), (w) => w.pinyin));
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -3208,6 +3256,7 @@ function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
     );
   }
 
+  watchQ(card, { subject: "chinese", game: onlyTrouble ? "tricky-flip-cards" : "flip-cards", focus: false, item: card && (card.key || card.pinyin || card.word) });
   const flagged = trouble.has(card.pinyin);
 
   // On "Got it", say the word aloud and hold the card for a beat so Sam can
@@ -3229,6 +3278,7 @@ function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
     if (tickRef.current) { clearInterval(tickRef.current); tickRef.current = null; }
     if (gotIt) { setKnown((k) => k + 1); playCorrect(known); }
     if (card) srsRecord(card.pinyin, !!gotIt);
+    if (card) logAttempt({ subject: "chinese", game: onlyTrouble ? "tricky-flip-cards" : "flip-cards", item: card.pinyin, prompt: card.pinyin + " = " + card.en, ok: !!gotIt, self: true });
     recordEffort();
 
     if (gotIt && card) {
@@ -3594,6 +3644,7 @@ const makeSwapRound = (prog) => {
 };
 
 function SwapOneWord({ onHome }) {
+  const watchQ = useActivityWatch();
   const [round, setRound] = useState(() => makeSwapRound(getSwapProgress()));
   const [idx, setIdx] = useState(0);
   const [stage, setStage] = useState("model"); // model | ask | answer | help | done
@@ -3612,6 +3663,7 @@ function SwapOneWord({ onHome }) {
     setIdx(0); setStage("model"); setGotCount(0); setHelpCount(0); setNewlyOpen([]);
   };
 
+  watchQ(q ? String(idx) + "|" + (q.target && (q.target.en || q.target.pinyin)) : null, { subject: "chinese", game: "swap-one-word", skill: "chinese sentences", item: q && q.target && (q.target.en || q.target.pinyin) }, !!q && stage !== "done" && stage !== "model");
   const finishPrompt = (gotIt) => {
     const prog = getSwapProgress();
     const f = q.frame.id;
@@ -3622,6 +3674,7 @@ function SwapOneWord({ onHome }) {
     }
     prog.frames[f] = rec;
     if (!before && swapWhoOpen(prog, f)) setNewlyOpen((n) => [...n, q.frame.label]);
+    if (q) logAttempt({ subject: "chinese", game: "swap-one-word", skill: "chinese sentences", item: (q.target && (q.target.en || q.target.pinyin)) || f, prompt: (q.frame && q.frame.label ? q.frame.label + ": " : "") + ((q.target && (q.target.en || q.target.pinyin)) || ""), ok: !!gotIt, self: true, hintUsed: !gotIt });
     recordEffort();   // one point per sentence said, same as the other sentence games
     if (gotIt) { setGotCount((c) => c + 1); playCorrect(gotCount); } else { setHelpCount((c) => c + 1); }
     if (idx + 1 >= round.length) {
@@ -3763,6 +3816,7 @@ function SwapOneWord({ onHome }) {
 }
 
 function BuildSentence({ sentences, starred, toggleSentence, onHome }) {
+  const watchQ = useActivityWatch();
   const pickOne = () => {
     const usable = sentences.filter((s) => (s.pinyin || "").split(/\s+/).length >= 2);
     if (!usable.length) return null;
@@ -3827,6 +3881,7 @@ function BuildSentence({ sentences, starred, toggleSentence, onHome }) {
     setPlaced([]);
   };
 
+  watchQ(s, { subject: "chinese", game: "build-sentence", item: s && s.en }, !!s && status !== "right");
   const check = () => {
     const attempt = placed.map((p) => cleanWord(p.text).toLowerCase()).join(" ");
     const want = target.map((t) => cleanWord(t).toLowerCase()).join(" ");
@@ -3836,6 +3891,7 @@ function BuildSentence({ sentences, starred, toggleSentence, onHome }) {
     // so retrying to fix a sentence is free but can't farm chips.
     if (attempts === 0) {
       srsRecord(s.en, ok);
+      logAttempt({ subject: "chinese", game: "build-sentence", item: s.en, prompt: s.en, ok, attempts: 1 });
       recordEffort();   // one sentence = one point, same as any other answer
     }
     if (ok) { setScore((v) => v + 1); playApplause(); speak({ hanzi: s.hanzi, pinyin: s.pinyin }); }
@@ -3978,6 +4034,7 @@ const tile_ = {
 
 // -------------------- BEAT THE CLOCK --------------------
 function BeatTheClock({ words, addTrouble, trouble, toggleTrouble, onHome }) {
+  const watchQ = useActivityWatch();
   const [phase, setPhase] = useState("ready"); // ready | play | done
   const [time, setTime] = useState(60);
   const [score, setScore] = useState(0);
@@ -4011,12 +4068,14 @@ function BeatTheClock({ words, addTrouble, trouble, toggleTrouble, onHome }) {
 
   useEffect(() => () => clearInterval(timer.current), []);
 
+  watchQ(round, { subject: "chinese", game: "beat-the-clock", focus: false, item: round && round.q && (round.q.key || round.q.pinyin || round.q.en || round.q.word) }, phase === "play" && !!round);
   const choose = (opt) => {
     const right = opt.pinyin === round.q.pinyin;
     setFlash(right ? "right" : "wrong");
     if (right) { setScore((s) => s + 1); playCorrect(score); speak(round.q); }
     else { playSoftMiss(); addTrouble && addTrouble(round.q.pinyin); }
     srsRecord(round.q.pinyin, right);   // still tracked for spaced repetition
+    logAttempt({ subject: "chinese", game: "beat-the-clock", item: round.q.pinyin, prompt: round.q.pinyin + " = " + round.q.en, ok: right });
     // NOTE: effort is credited once per completed round, not per answer,
     // so a fast 60s round can't inflate the daily goal.
     const prev = round.q.pinyin;
@@ -4149,6 +4208,7 @@ function TrickyPicker({ wordCount, sentenceCount, go, onHome }) {
 // --- Dec 18: Vin asked for Say the Sentence to give 10 sentences and cycle missed ones back until all 10 are nailed ---
 const SENTENCE_ROUND_SIZE = 10;
 function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarredOnly }) {
+  const watchQ = useActivityWatch();
   const [onlyStarred, setOnlyStarred] = useState(false);
 
   const pool = onlyStarred
@@ -4241,6 +4301,7 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
   const flagged = starred.has(s.en);
   const isRetryCard = retrySet.has(s.en);
 
+  watchQ(s, { subject: "chinese", game: forceStarredOnly ? "starred-sentences" : "say-the-sentence", item: s && s.en }, !!s);
   const reveal = () => {
     if (!revealed) {
       setRevealed(true);
@@ -4252,6 +4313,7 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
     setSpoke(false);
     setRevealed(false);
     if (s) srsRecord(s.en, !!knewIt);
+    if (s) logAttempt({ subject: "chinese", game: forceStarredOnly ? "starred-sentences" : "say-the-sentence", item: s.en, prompt: s.en, ok: !!knewIt, self: true });
     recordEffort();               // one point per sentence
     if (knewIt) {
       const nextNailed = nailed + 1;
@@ -4391,6 +4453,7 @@ function SayTheSentence({ sentences, starred, toggleSentence, onHome, forceStarr
 // options. The reverse of "What's That Sentence Mean?" — recognition of
 // production rather than comprehension.
 function PickTheChinese({ sentences, starred, toggleSentence, onHome }) {
+  const watchQ = useActivityWatch();
   const build = (avoid) => {
     const usable = sentences.filter((s) => s && s.pinyin && s.en);
     if (usable.length < 2) return null;
@@ -4425,6 +4488,7 @@ function PickTheChinese({ sentences, starred, toggleSentence, onHome }) {
       </Center>
     );
 
+  watchQ(round, { subject: "chinese", game: "pick-the-chinese", item: round && round.q && (round.q.key || round.q.pinyin || round.q.en || round.q.word) }, !!round && !picked);
   const flagged = starred ? starred.has(round.q.en) : false;
 
   const choose = (opt) => {
@@ -4443,6 +4507,7 @@ function PickTheChinese({ sentences, starred, toggleSentence, onHome }) {
       if (toggleSentence && !starred.has(round.q.en)) toggleSentence(round.q.en);
     }
     srsRecord(round.q.en, ok);
+    logAttempt({ subject: "chinese", game: "pick-the-chinese", item: round.q.en, prompt: round.q.en, ok });
     recordEffort();
   };
 
@@ -4529,6 +4594,7 @@ function PickTheChinese({ sentences, starred, toggleSentence, onHome }) {
 // -------------------- WHAT'S THAT SENTENCE MEAN? --------------------
 // Sam hears a full sentence in Mandarin and picks the correct English meaning.
 function SentenceMeaning({ sentences, starred, toggleSentence, onHome }) {
+  const watchQ = useActivityWatch();
   const build = () => {
     const q = shuffle(sentences)[0];
     const wrong = shuffle(sentences.filter((s) => s.en !== q.en)).slice(0, 3);
@@ -4539,6 +4605,7 @@ function SentenceMeaning({ sentences, starred, toggleSentence, onHome }) {
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
 
+  watchQ(round, { subject: "chinese", game: "sentence-meaning", item: round && round.q && (round.q.key || round.q.pinyin || round.q.en || round.q.word) }, !!round && !!round.q && !picked);
   useEffect(() => { if (round && round.q) speak(round.q); }, [round]);
 
   if (!round || !round.q) {
@@ -4572,6 +4639,7 @@ function SentenceMeaning({ sentences, starred, toggleSentence, onHome }) {
       toggleSentence && !starred.has(round.q.en) && toggleSentence(round.q.en);
     }
     srsRecord(round.q.en, opt.en === round.q.en);
+    logAttempt({ subject: "chinese", game: "sentence-meaning", item: round.q.en, prompt: round.q.en, ok: opt.en === round.q.en });
     recordEffort();               // one point per sentence answered
     setTimeout(() => { setPicked(null); setRound(build()); }, 1400);
   };
@@ -4632,6 +4700,7 @@ function SentenceMeaning({ sentences, starred, toggleSentence, onHome }) {
 // -------------------- WHAT DOES THIS MEAN? --------------------
 // Sam hears the word spoken in Chinese and picks the correct English meaning
 function ToneMatch({ words, addTrouble, trouble, toggleTrouble, onHome }) {
+  const watchQ = useActivityWatch();
   const build = (avoid) => {
     const q = srsPick(words, (w) => w.pinyin, avoid) || shuffle(words)[0];
     const wrong = shuffle(words.filter((w) => w.en !== q.en)).slice(0, 3);
@@ -4642,6 +4711,7 @@ function ToneMatch({ words, addTrouble, trouble, toggleTrouble, onHome }) {
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
 
+  watchQ(round, { subject: "chinese", game: "listening-words", item: round && round.q && (round.q.key || round.q.pinyin || round.q.en || round.q.word) }, !!round && !!round.q && !picked);
   const flagged = trouble ? trouble.has(round.q.pinyin) : false;
 
   useEffect(() => { speak(round.q); }, [round]);
@@ -4660,6 +4730,7 @@ function ToneMatch({ words, addTrouble, trouble, toggleTrouble, onHome }) {
       addTrouble && addTrouble(round.q.pinyin);
     }
     srsRecord(round.q.pinyin, opt.en === round.q.en);
+    logAttempt({ subject: "chinese", game: "listening-words", item: round.q.pinyin, prompt: round.q.pinyin + " = " + round.q.en, ok: opt.en === round.q.en });
     recordEffort();
     const prevKey = round.q.pinyin;
     setTimeout(() => { setPicked(null); setRound(build(prevKey)); }, 1200);
@@ -5585,6 +5656,7 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent="#3B6FB8" />
       <KnowledgeTreesCard />
+      <ActivityLogCard />
       {picker}
 
       {/* ---- Primary games ---- */}
@@ -5691,6 +5763,7 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
 
 // ---- Flashcards: word front, definition + example back ----
 function EnFlashcards({ words, starred, toggleStar, onlyStarred, onHome }) {
+  const watchQ = useActivityWatch();
   const [deck, setDeck] = useState(() => shuffle(words));
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -5706,10 +5779,12 @@ function EnFlashcards({ words, starred, toggleStar, onlyStarred, onHome }) {
     </Center>
   );
 
+  watchQ(card, { subject: "english", game: onlyStarred ? "starred-flashcards" : "flashcards", item: card && (card.key || card.pinyin || card.word) }, !!card && !flipped);
   const flagged = starred.has(card.word);
   const next = (got) => {
     if (got) { setKnown((k) => k + 1); playCorrect(known); }
     if (card) srsRecord("en:" + card.word, !!got);
+    if (card) logAttempt({ subject: "english", game: onlyStarred ? "starred-flashcards" : "flashcards", item: "en:" + card.word, prompt: card.word, ok: !!got, self: true });
     recordEffort();
     setFlipped(false);
     if (i + 1 < deck.length) setI(i + 1);
@@ -5749,6 +5824,7 @@ function EnFlashcards({ words, starred, toggleStar, onlyStarred, onHome }) {
 
 // ---- Quiz: word shown, pick the correct definition ----
 function EnQuiz({ words, starred, toggleStar, addStar, onHome }) {
+  const watchQ = useActivityWatch();
   const build = () => {
     const q = shuffle(words)[0];
     const wrong = shuffle(words.filter((w) => w.word !== q.word)).slice(0, 3);
@@ -5758,6 +5834,7 @@ function EnQuiz({ words, starred, toggleStar, addStar, onHome }) {
   const [picked, setPicked] = useState(null);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
+  watchQ(round, { subject: "english", game: "quiz", item: round && round.q && (round.q.key || round.q.pinyin || round.q.en || round.q.word) }, !!round && !picked);
   const flagged = starred.has(round.q.word);
 
   const choose = (opt) => {
@@ -5769,6 +5846,7 @@ function EnQuiz({ words, starred, toggleStar, addStar, onHome }) {
       speakEn(round.q.word);
     } else { setStreak(0); playSoftMiss(); addStar(round.q.word); }
     srsRecord("en:" + round.q.word, opt.word === round.q.word);
+    logAttempt({ subject: "english", game: "quiz", item: "en:" + round.q.word, prompt: round.q.word, ok: opt.word === round.q.word });
     recordEffort();
     setTimeout(() => { setPicked(null); setRound(build()); }, 1300);
   };
@@ -5809,6 +5887,7 @@ function EnQuiz({ words, starred, toggleStar, addStar, onHome }) {
 
 // ---- Speed Round: 60 seconds, word -> definition ----
 function EnSpeed({ words, starred, toggleStar, addStar, onHome }) {
+  const watchQ = useActivityWatch();
   const [phase, setPhase] = useState("ready");
   const [time, setTime] = useState(60);
   const [score, setScore] = useState(0);
@@ -5830,12 +5909,14 @@ function EnSpeed({ words, starred, toggleStar, addStar, onHome }) {
   };
   useEffect(() => () => clearInterval(timer.current), []);
 
+  watchQ(round, { subject: "english", game: "speed-round", focus: false, item: round && round.q && (round.q.key || round.q.pinyin || round.q.en || round.q.word) }, phase === "play" && !!round);
   const choose = (opt) => {
     const right = opt.word === round.q.word;
     setFlash(right ? "right" : "wrong");
     if (right) { setScore((s) => s+1); playCorrect(score); speakEn(round.q.word); }
     else { playSoftMiss(); addStar(round.q.word); }
     srsRecord("en:" + round.q.word, right);
+    logAttempt({ subject: "english", game: "speed-round", item: "en:" + round.q.word, prompt: round.q.word, ok: right });
     setTimeout(() => { setFlash(null); setRound(build()); }, 200);
   };
 
@@ -5887,6 +5968,7 @@ function EnSpeed({ words, starred, toggleStar, addStar, onHome }) {
 
 // ---- Spelling: hear the word, type it ----
 function EnSpelling({ words, starred, toggleStar, addStar, onHome }) {
+  const watchQ = useActivityWatch();
   const [deck, setDeck] = useState(() => shuffle(words));
   const [i, setI] = useState(0);
   const [entry, setEntry] = useState("");
@@ -5905,6 +5987,7 @@ function EnSpelling({ words, starred, toggleStar, addStar, onHome }) {
     </Center>
   );
 
+  watchQ(card, { subject: "english", game: "spelling", item: card && (card.key || card.pinyin || card.word) }, !!card && !result);
   const check = () => {
     if (result) return;
     const ok = entry.trim().toLowerCase() === card.word.toLowerCase();
@@ -5913,6 +5996,7 @@ function EnSpelling({ words, starred, toggleStar, addStar, onHome }) {
     if (ok) { setScore((s) => s + 1); playCorrect(score); }
     else { playSoftMiss(); addStar(card.word); }
     srsRecord("en:" + card.word, ok);
+    logAttempt({ subject: "english", game: "spelling", item: "en:" + card.word, prompt: card.word, ok, extra: ok ? undefined : { answer: entry.trim().slice(0, 40) } });
     recordEffort();
   };
   const next = () => {
@@ -6032,6 +6116,7 @@ const enSayLetters = (chunk) => chunk.split("").map((c) => EN_LETTER_NAMES[c] ||
 // with each chunk lit up on screen. Same rule as Car Mode: tapped in time
 // comes off the ⭐ tricky pile, letting the timer run out puts it on.
 function EnCarSpelling({ words, starred, setTricky, onHome }) {
+  const watchQ = useActivityWatch();
   const [phase, setPhase] = useState("setup");     // setup | run | done
   const [gap, setGap] = useState(() => loadLS("en_car_gap", 12));
   const [len, setLen] = useState(() => loadLS("en_car_len", 10));
@@ -6104,6 +6189,7 @@ function EnCarSpelling({ words, starred, setTricky, onHome }) {
       setChunkOn(-1);
       await carSpeak(w.word, "en-US");
       srsRecord("en:" + w.word, gotIt);
+      logAttempt({ subject: "english", game: "car-spelling", item: "en:" + w.word, prompt: w.word, ok: gotIt, self: true, mode: "car" });
       setTricky(w.word, !gotIt);
       await waitSkippable(900);
     }
@@ -6657,6 +6743,7 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0 }) {
     <div>
       <StreakBar onOpenChips={() => go("chips")} accent="#7C5CE0" />
       <KnowledgeTreesCard />
+      <ActivityLogCard />
 
       {/* ---- Strengthen Weaknesses (G2) card — Dec 21 placement test ---- */}
       {/* --- Dec 23: Vin asked to drop the separate 5–9 home card; Make-10 lives in Strengthen Weaknesses --- */}
@@ -6882,6 +6969,7 @@ function MathMissedList({ facts, onRemove, onHome }) {
 }
 
 function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, onlyMissed }) {
+  const watchQ = useActivityWatch();
   const advRef = useRef(null);
   const nextRef = useRef(() => {});
   useEffect(() => () => { if (advRef.current) clearTimeout(advRef.current); }, []);
@@ -6909,6 +6997,7 @@ function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, onlyMissed 
   if (!f) return <Center><div style={{fontSize:54}}>🔢</div><h2>No facts picked</h2>
     <button onClick={onHome} style={{ ...bigBtn, background:"#7C5CE0", marginTop:16 }}>⬅ Back to menu</button></Center>;
 
+  watchQ(f, { subject: "math", game: onlyMissed ? "missed-ones" : "quick-facts", item: f && f.key }, !!f && !result);
   const flagged = missed ? missed.has(f.key) : false;
   const check = () => {
     if (result) return;
@@ -6917,6 +7006,7 @@ function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, onlyMissed 
     setDone((d) => d + 1);
     if (ok) { setScore((s) => s + 1); playCorrect(score); } else playSoftMiss();
     srsRecord(f.key, ok);
+    logAttempt({ subject: "math", game: onlyMissed ? "missed-ones" : "quick-facts", item: f.key, prompt: f.a + " " + f.op + " " + f.b, ok, extra: ok ? undefined : { answer: entry.trim().slice(0, 20) } });
     if (!ok && addMissed) addMissed(f.key);
     recordEffort();
     // Correct answers roll straight on — a right answer needs no dwell time.
@@ -6959,6 +7049,7 @@ function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, onlyMissed 
 
 // ---- Speed Round: 60s, multiple choice (one effort per round) ----
 function MathSpeed({ facts, onHome, missed, toggleMissed, addMissed }) {
+  const watchQ = useActivityWatch();
   const [phase, setPhase] = useState("ready");
   const [time, setTime] = useState(60);
   const [score, setScore] = useState(0);
@@ -6986,11 +7077,13 @@ function MathSpeed({ facts, onHome, missed, toggleMissed, addMissed }) {
   };
   useEffect(() => () => clearInterval(timer.current), []);
 
+  watchQ(round, { subject: "math", game: "speed-round", focus: false, item: round && round.q && (round.q.key || round.q.pinyin || round.q.en || round.q.word) }, phase === "play" && !!round);
   const choose = (v) => {
     const ok = v === round.q.ans;
     setFlash(ok ? "right" : "wrong");
     if (ok) { setScore((s)=>s+1); playCorrect(score); } else playSoftMiss();
     srsRecord(round.q.key, ok);
+    logAttempt({ subject: "math", game: "speed-round", item: round.q.key, prompt: round.q.a + " " + round.q.op + " " + round.q.b, ok });
     if (!ok && addMissed) addMissed(round.q.key);
     const prev = round.q.key;
     setTimeout(()=>{ setFlash(null); setRound(build(prev)); }, 200);
@@ -7094,6 +7187,7 @@ function ClockFace({ hour, minute, size = 240 }) {
 
 // ---- What Time Is It: read the clock, pick the time ----
 function MathClock({ onHome }) {
+  const watchQ = useActivityWatch();
   const advRef = useRef(null);
   const nextRef = useRef(() => {});
   useEffect(() => () => { if (advRef.current) clearTimeout(advRef.current); }, []);
@@ -7137,6 +7231,7 @@ function MathClock({ onHome }) {
   };
   nextRef.current = next;
 
+  watchQ(q, { subject: "math", game: "what-time-is-it", item: q && (q.key || q.en || (q.target && (q.target.en||q.target.pinyin))) }, !!q && !picked);
   const choose = (v) => {
     if (picked) return;
     setPicked(v);
@@ -7144,6 +7239,7 @@ function MathClock({ onHome }) {
     setDone((d) => d + 1);
     if (ok) { setScore((s) => s + 1); playCorrect(score); } else playSoftMiss();
     srsRecord(q.key, ok);
+    logAttempt({ subject: "math", game: "what-time-is-it", item: q.key, prompt: "clock " + q.h + ":" + String(q.m).padStart(2, "0"), ok });
     recordEffort();
     if (ok) advRef.current = setTimeout(nextRef.current, 1400);
   };
@@ -7204,6 +7300,7 @@ function MathClock({ onHome }) {
 
 // ---- Bigger or Smaller: comparing numbers (place-value sense) ----
 function MathCompare({ onHome }) {
+  const watchQ = useActivityWatch();
   const build = () => {
     const tier = Math.random();
     const max = tier < 0.4 ? 20 : tier < 0.8 ? 100 : 999;
@@ -7222,6 +7319,7 @@ function MathCompare({ onHome }) {
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(0);
 
+  watchQ(q, { subject: "math", game: "bigger-or-smaller", item: q && (q.key || q.en || (q.target && (q.target.en||q.target.pinyin))) }, !!q && !picked);
   const correct = q.a > q.b ? ">" : q.a < q.b ? "<" : "=";
 
   const choose = (sym) => {
@@ -7231,6 +7329,7 @@ function MathCompare({ onHome }) {
     setDone((d) => d + 1);
     if (ok) { setScore((s) => s + 1); playCorrect(score); } else playSoftMiss();
     srsRecord(q.key, ok);
+    logAttempt({ subject: "math", game: "bigger-or-smaller", item: q.key, prompt: q.a + " ? " + q.b, ok });
     recordEffort();
     setTimeout(() => { setPicked(null); setQ(build()); }, 1000);
   };
@@ -7275,6 +7374,7 @@ function MathCompare({ onHome }) {
 
 // ---- What Comes Next: skip counting (the bridge into times tables) ----
 function MathSkip({ onHome }) {
+  const watchQ = useActivityWatch();
   const advRef = useRef(null);
   const nextRef = useRef(() => {});
   useEffect(() => () => { if (advRef.current) clearTimeout(advRef.current); }, []);
@@ -7296,6 +7396,7 @@ function MathSkip({ onHome }) {
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(0);
 
+  watchQ(q, { subject: "math", game: "what-comes-next", item: q && (q.key || q.en || (q.target && (q.target.en||q.target.pinyin))) }, !!q && !result);
   const check = () => {
     if (result) return;
     const ok = entry.trim() !== "" && Number(entry) === q.ans;
@@ -7303,6 +7404,7 @@ function MathSkip({ onHome }) {
     setDone((d) => d + 1);
     if (ok) { setScore((s) => s + 1); playCorrect(score); } else playSoftMiss();
     srsRecord(q.key, ok);
+    logAttempt({ subject: "math", game: "what-comes-next", item: q.key, prompt: q.shown.join(", ") + ", ?", ok, extra: ok ? undefined : { answer: entry.trim().slice(0, 20) } });
     recordEffort();
     if (ok) advRef.current = setTimeout(nextRef.current, 1200);
   };
@@ -7351,6 +7453,7 @@ function MathSkip({ onHome }) {
 
 // ---- Missing Number: 5 × ? = 30 ----
 function MathMissing({ facts, onHome, missed, toggleMissed, addMissed }) {
+  const watchQ = useActivityWatch();
   const advRef = useRef(null);
   const nextRef = useRef(() => {});
   useEffect(() => () => { if (advRef.current) clearTimeout(advRef.current); }, []);
@@ -7363,6 +7466,7 @@ function MathMissing({ facts, onHome, missed, toggleMissed, addMissed }) {
   if (!f) return <Center><div style={{fontSize:54}}>❓</div><h2>No facts picked</h2>
     <button onClick={onHome} style={{ ...bigBtn, background:"#7C5CE0", marginTop:16 }}>⬅ Back to menu</button></Center>;
 
+  watchQ(f, { subject: "math", game: "missing-number", item: f && f.key }, !!f && !result);
   // hide the second operand: a op ? = ans
   const check = () => {
     if (result) return;
@@ -7371,6 +7475,7 @@ function MathMissing({ facts, onHome, missed, toggleMissed, addMissed }) {
     setDone((d)=>d+1);
     if (ok) { setScore((s)=>s+1); playCorrect(score); } else playSoftMiss();
     srsRecord(f.key, ok);
+    logAttempt({ subject: "math", game: "missing-number", item: f.key, prompt: f.a + " " + f.op + " ? = " + f.ans, ok, extra: ok ? undefined : { answer: entry.trim().slice(0, 20) } });
     if (!ok && addMissed) addMissed(f.key);
     recordEffort();
     if (ok) advRef.current = setTimeout(nextRef.current, 1200);
@@ -7541,6 +7646,7 @@ function Make10Triangle({ top, left, right, hide, reveal }) {
 }
 
 function MathMake10({ onBack }) {
+  const watchQ = useActivityWatch();
   const [deck, setDeck] = useState(null); // partners | bridge | family
   const [fam, setFam] = useState("all");
   const [triMode, setTriMode] = useState("add"); // add | sub | mixed
@@ -7597,12 +7703,14 @@ function MathMake10({ onBack }) {
     else setCards(buildFamily(useFam, useMode));
   };
 
+  watchQ(cards[i] ? String(i) + "|" + cards[i].key + "|" + tick : null, { subject: "math", game: "make-10", skill: "make 10", item: cards[i] && cards[i].key }, !!deck && !!cards[i]);
   const rate = (fast) => {
     const card = cards[i];
     if (!card) return;
     bumpMake10Fam(card.famId, fast);
     if (card.kind === "family" && card.hide !== "top") bumpMake10Fam("sub-" + card.famId, fast);
     srsRecord(card.key, !!fast);
+    logAttempt({ subject: "math", game: "make-10", skill: "make 10", item: card.key, prompt: card.key, ok: !!fast, self: true, extra: { rating: fast ? "fast" : "practice again" } });
     recordEffort();
     if (fast) { setFastN((n) => n + 1); playCorrect(fastN); }
     else playSoftMiss();
@@ -8146,6 +8254,7 @@ function makeWeaknessQuestion(kind) {
 }
 
 function MathWeaknesses({ onHome }) {
+  const watchQ = useActivityWatch();
   const [mode, setMode] = useState(null);
   const [queue, setQueue] = useState([]);
   const [idx, setIdx] = useState(0);
@@ -8194,6 +8303,7 @@ function MathWeaknesses({ onHome }) {
     }
   };
 
+  watchQ(q, { subject: "math", game: "strengthen-weaknesses", item: q && (q.key || q.en || (q.target && (q.target.en||q.target.pinyin))) }, !!q && picked === null && !finished && mode !== "make10");
   const choose = (val) => {
     if (picked !== null || !q) return;
     setPicked(val);
@@ -8208,6 +8318,7 @@ function MathWeaknesses({ onHome }) {
       playSoftMiss();
     }
     srsRecord(q.key, ok);
+    logAttempt({ subject: "math", game: "strengthen-weaknesses", item: q.key, prompt: q.kind || q.key, ok });
     recordEffort();
   };
 
@@ -8566,6 +8677,7 @@ const CAR_TIPS = [
 
 function CarMode({ facts, onHome, carWords, carSentences, starredFacts = [], starredWords = [], starredSentences = [],
   pileFact, pileWord, pileSentence }) {
+  const watchQ = useActivityWatch();
   const { lessons: LESSONS, sentences: SENTENCES } = getVocab();
   const [phase, setPhase] = useState("setup");     // setup | run | review
   const hasMath = (facts || []).length > 0;
@@ -8730,6 +8842,7 @@ function CarMode({ facts, onHome, carWords, carSentences, starredFacts = [], sta
       await carSpeak(it.sayAnswer, it.answerLang || it.lang);
       if (!it.closer) {
         if (String(it.key).indexOf("sen:") !== 0) srsRecord(it.key, knewIt);
+        logAttempt({ subject: String(it.key).indexOf("math:") === 0 ? "math" : String(it.key).indexOf("en:") === 0 ? "english" : "chinese", game: "car-mode", item: it.key, prompt: it.show || it.say || it.key, ok: knewIt, self: true, mode: "car" });
         // tapped in time -> not tricky (off the ⭐ pile); timed out -> onto it
         if (it.pile) it.pile(!knewIt);
       }

@@ -169,4 +169,53 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  // --- Dec 24: activity log — record reading opens and audio overview plays ---
+  function loadActivityLogger(done) {
+    if (window.SamActivity) { done(); return; }
+    var s = document.createElement("script");
+    s.src = "../activity-log.js?v=1";
+    s.onload = function () { done(); };
+    s.onerror = function () {};
+    document.head.appendChild(s);
+  }
+  function logReadingActivity() {
+    var slug = slugFromPath();
+    if (!slug) return;
+    var spelling = /-spelling\.html$/i.test(location.pathname);
+    loadActivityLogger(function () {
+      var A = window.SamActivity; if (!A) return;
+      var title = (document.querySelector("h1") || {}).textContent || slug;
+      title = String(title).trim().slice(0, 120);
+      A.questionHidden();
+      if (!spelling) A.log({ kind: "reading_open", subject: "reading", game: "reading", item: slug, prompt: title, skill: "reading" });
+      var seen = [];
+      function watch(audio) {
+        if (seen.indexOf(audio) >= 0) return;
+        seen.push(audio);
+        var listened = 0, last = null, playLogged = false;
+        audio.addEventListener("play", function () {
+          last = audio.currentTime;
+          if (!playLogged) { playLogged = true; A.log({ kind: "audio_play", subject: "reading", game: "audio-overview", item: slug, prompt: title, skill: "audio overview" }); }
+        });
+        audio.addEventListener("timeupdate", function () {
+          if (last != null && !audio.paused) { var d = audio.currentTime - last; if (d > 0 && d < 2) listened += d; }
+          last = audio.currentTime;
+        });
+        audio.addEventListener("ended", function () {
+          A.log({ kind: "audio_done", subject: "reading", game: "audio-overview", item: slug, prompt: title, skill: "audio overview", extra: { listenedSec: Math.round(listened) } });
+          playLogged = false;
+        });
+      }
+      function scan() { var list = document.querySelectorAll("audio"); for (var i = 0; i < list.length; i++) watch(list[i]); }
+      scan();
+      try { new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+      document.addEventListener("click", function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a.audio-overview-link") : null;
+        if (a) A.log({ kind: "audio_play", subject: "reading", game: "audio-overview-link", item: slug, prompt: title, skill: "audio overview" });
+      }, true);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", logReadingActivity);
+  else logReadingActivity();
 })();
