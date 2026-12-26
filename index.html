@@ -597,19 +597,48 @@ const tidyGloss = (en) => {
 };
 
 const lookupZh = async (hanzi) => {
-  const word = String(hanzi || "").trim();
+  const raw = String(hanzi || "").trim();
+  const word = raw.replace(/[\s，。！？、,.!?;:；：“”"'（）()]/g, "");
   if (!word) return null;
   const shard = await loadShard(word.charCodeAt(0) % DICT_SHARDS);
   const hit = shard[word];
   if (hit) return { pinyin: hit[0], en: tidyGloss(hit[1]), exact: true };
-  // no entry for the whole word — assemble pinyin from its characters
+  // No single entry for the whole string — segment greedily (longest match first)
+  // across CC-CEDICT shards so multi-word Chinese entries still get both pinyin + English.
   const chars = await loadDictChars();
-  const py = [];
-  for (const ch of word) {
-    if (!chars[ch]) return { pinyin: "", en: "", exact: false };
-    py.push(chars[ch]);
+  const pys = [];
+  const ens = [];
+  let idx = 0;
+  let allExact = true;
+  while (idx < word.length) {
+    const ch = word[idx];
+    let matched = null;
+    let mLen = 1;
+    const sh = await loadShard(ch.charCodeAt(0) % DICT_SHARDS);
+    for (let len = Math.min(4, word.length - idx); len >= 1; len--) {
+      const sub = word.slice(idx, idx + len);
+      if (sh[sub]) { matched = sh[sub]; mLen = len; break; }
+    }
+    if (matched) {
+      pys.push(matched[0]);
+      const g = tidyGloss(matched[1]);
+      if (g) ens.push(g.split(" / ")[0]);
+      idx += mLen;
+    } else if (chars[ch]) {
+      pys.push(chars[ch]);
+      allExact = false;
+      idx += 1;
+    } else {
+      allExact = false;
+      idx += 1;
+    }
   }
-  return { pinyin: py.join(" "), en: "", exact: false };
+  const joinedEn = ens.join(" · ");
+  return {
+    pinyin: pys.join(" "),
+    en: joinedEn.length > 48 ? joinedEn.slice(0, 46).replace(/\s+\S*$/, "") + "…" : joinedEn,
+    exact: false,
+  };
 };
 
 // 27 Oct 2026, Vin: "when I add a word in English or pinyin or Chinese,
@@ -637,7 +666,13 @@ const lookupPinyin = async (pinyin) => {
   if (!k) return null;
   const toned = k !== pyBare(pinyin);
   const idx = await loadIdx(toned ? "py" : "pt", toned ? k : pyBare(pinyin));
-  return idx[toned ? k : pyBare(pinyin)] || null;
+  const hit = idx[toned ? k : pyBare(pinyin)] || null;
+  if (hit) return hit;
+  if (toned) {
+    const bareIdx = await loadIdx("pt", pyBare(pinyin));
+    return bareIdx[pyBare(pinyin)] || null;
+  }
+  return null;
 };
 
 // English -> 汉字. Exact sense first, then simple plural/-ed/-ing forms
@@ -664,25 +699,36 @@ const lookupEn = async (en) => {
 // any part is a best guess, so the word stays on the needs-a-look list.
 const autoFillZh = async ({ en = "", pinyin = "", hanzi = "" }) => {
   let exact = true;
+  // Treat hanzi accidentally stored in `en` as hanzi
+  if (!hanzi && en && /[一-鿿]/.test(en)) { hanzi = en; en = ""; }
+  if (en && hanzi && en === hanzi) en = "";
   if (!hanzi && pinyin) {
     const h = await lookupPinyin(pinyin);
     if (h) hanzi = h; else exact = false;
   }
   if (!hanzi && en) {
-    const hit = await lookupEn(en);
-    if (hit) { hanzi = hit.hanzi; exact = exact && hit.exact; }
-    else {
-      // "ni hao" with no tone marks looks like English; try it as pinyin
-      const h = /^[a-z\s']+$/i.test(en) && (await lookupPinyin(en));
-      if (h) { hanzi = h; pinyin = en; en = ""; }
-      else exact = false;
+    // Handle tone-numbered pinyin like "ni3 hao3"
+    const looksNumberedPy = /^[a-z]+[1-5](\s+[a-z]+[1-5])*$/i.test(en.trim());
+    if (looksNumberedPy) {
+      const h = await lookupPinyin(en.replace(/[1-5]/g, ""));
+      if (h) { hanzi = h; pinyin = ""; en = ""; }
+    }
+    if (!hanzi) {
+      const hit = await lookupEn(en);
+      if (hit) { hanzi = hit.hanzi; exact = exact && hit.exact; }
+      else {
+        // "ni hao" with no tone marks looks like English; try it as pinyin
+        const h = /^[a-z\s']+$/i.test(en) && (await lookupPinyin(en));
+        if (h) { hanzi = h; pinyin = ""; en = ""; }
+        else exact = false;
+      }
     }
   }
-  if (hanzi && (!en || !pinyin)) {
+  if (hanzi && (!en || !pinyin || /[一-鿿]/.test(en))) {
     const hit = await lookupZh(hanzi);
     if (hit && hit.pinyin) {
-      if (!pinyin) pinyin = hit.pinyin;
-      if (!en && hit.en) en = hit.en;
+      if (!pinyin || pyKey(pinyin) === pyBare(pinyin)) pinyin = hit.pinyin;
+      if ((!en || /[一-鿿]/.test(en)) && hit.en) en = hit.en;
       exact = exact && !!hit.exact && !!en;
     } else exact = false;
   }
@@ -1409,17 +1455,51 @@ function ChineseApp({ onSwitchLang }) {
       .flatMap((l) => l.words || [])
       .filter((w) => w && trouble.has(w.pinyin) && notHiddenEarly(w))
   );
-  const STARRED_LESSON = { id: STARRED_ID, title: "⭐ Starred Words", subtitle: "just the tricky ones", words: starredWordList };
-  const WOD_ID = "wod-history";
-  const wodHistory = getWodHistory();
-  const WOD_LESSON = { id: WOD_ID, title: "🌞 Words of the Day", subtitle: "every word of the day so far", words: wodHistory };
+  const STARRED_LESSON = { id: STARRED_ID, title: "⭐ Starred Words", subtitle: "words starred for extra practice", words: starredWordList };
+  // --- Dec 26: Vin asked to remove Words of the Day from the lessons dropdown ---
   const allLessons = LESSONS
     .filter((l) => l.id !== ADDED_ID)
     .concat(starredWordList.length ? [STARRED_LESSON] : [])
-    .concat(ADDED_LESSON.words.length ? [ADDED_LESSON] : [])
-    .concat(wodHistory.length ? [WOD_LESSON] : []);
+    .concat(ADDED_LESSON.words.length ? [ADDED_LESSON] : []);
 
-  // words from the chosen lessons, minus any that have been archived (mastered)
+  // --- Dec 26: Auto-backfill any manually added customWords missing pinyin or English ---
+  const backfilledRef = useRef(false);
+  useEffect(() => {
+    if (backfilledRef.current || !customWords.length) return;
+    const needsFill = customWords.some((w) =>
+      (w.hanzi || w.pinyin || w.en) && (!w.pinyin || !w.en || w.en === w.hanzi || /[一-鿿]/.test(w.en))
+    );
+    if (!needsFill) { backfilledRef.current = true; return; }
+    backfilledRef.current = true;
+    (async () => {
+      let changed = false;
+      const updated = [];
+      for (const w of customWords) {
+        if (!w.pinyin || !w.en || w.en === w.hanzi || /[一-鿿]/.test(w.en)) {
+          const filled = await autoFillZh({
+            en: /[一-鿿]/.test(w.en || "") ? "" : (w.en || ""),
+            pinyin: w.pinyin || "",
+            hanzi: w.hanzi || (/[一-鿿]/.test(w.en || "") ? w.en : ""),
+          });
+          if ((filled.pinyin && filled.pinyin !== w.pinyin) || (filled.en && filled.en !== w.en) || (filled.hanzi && filled.hanzi !== w.hanzi)) {
+            changed = true;
+            updated.push({
+              ...w,
+              en: filled.en || w.en || filled.pinyin || filled.hanzi,
+              pinyin: filled.pinyin || w.pinyin || "",
+              hanzi: filled.hanzi || w.hanzi || "",
+              needsDef: !filled.exact,
+            });
+            continue;
+          }
+        }
+        updated.push(w);
+      }
+      if (changed) setCustomWords(updated);
+    })();
+  }, [customWords.length]);
+
+  // --- Dec 26: Vin asked that ONLY words from selected lessons show up (0 when cleared) ---
   const notHidden = (w) => !hidden.has(hideKey(w));
   const dedupe = (arr) => {
     const seen = new Set();
@@ -1431,27 +1511,24 @@ function ChineseApp({ onSwitchLang }) {
     });
   };
   const activeWords = dedupe(
-    allLessons.filter((l) => pool.includes(l.id) || l.id === ADDED_ID)
+    allLessons.filter((l) => pool.includes(l.id))
       .flatMap((l) => l.words)
       .filter(notHidden)
-  )
+  );
 
-
-  // words for the master list — only from SELECTED lessons (plus manual adds),
-  // so deselecting a lesson hides its words here too. archived stay visible here.
-  // "Words We Added" is always in play — if you added a word deliberately,
-  // it shouldn't need a lesson toggle to show up.
   const listWords = dedupe(
     allLessons
-      .filter((l) => pool.includes(l.id) || l.id === ADDED_ID)
+      .filter((l) => pool.includes(l.id))
       .flatMap((l) => l.words.map((w) => ({ ...w, lesson: l.title })))
       .filter(notHidden)
   );
 
-  // sentences for Say the Sentence — only those whose lesson(s) are selected
+  // sentences — only those whose lesson(s) are selected (plus starred sentences when ⭐ Starred is selected)
   const activeSentences = SENTENCES.filter((s) => {
     const lessonIds = SENTENCE_TAG_TO_LESSONS[s.tag] || [];
-    return lessonIds.some((id) => pool.includes(id));
+    if (lessonIds.some((id) => pool.includes(id))) return true;
+    if (pool.includes(STARRED_ID) && starredSentences.has(s.en)) return true;
+    return false;
   });
 
   const toggleLesson = (id) =>
@@ -1479,9 +1556,6 @@ function ChineseApp({ onSwitchLang }) {
       return n;
     });
 
-  // The tricky pile deliberately IGNORES which lessons are selected. A word he
-  // struggled with shouldn't become unreachable just because that lesson is
-  // toggled off — that's the opposite of what starring is for.
   const troubleWords = dedupe(
     allLessons.flatMap((l) => l.words).filter(notHidden).filter((w) => trouble.has(w.pinyin))
   );
@@ -1514,30 +1588,43 @@ function ChineseApp({ onSwitchLang }) {
             toggleLesson={toggleLesson}
             selectAllLessons={selectAllLessons}
             selectNoLessons={selectNoLessons}
-            selectNewestLesson={selectNewestLesson}
             selectRecentLessons={selectRecentLessons}
-            selectStarredOnly={() => setPool([STARRED_ID])}
             wordCount={activeWords.length}
             sentenceCount={activeSentences.length}
-            troubleCount={troubleWords.length}
-            starredSentenceCount={starredSentenceList.length}
             totalCount={listWords.length}
-            archivedCount={archived.size}
             addCustomWord={addCustomWord}
-            allWordsForWod={allLessons.flatMap((l) => l.words.map((w) => ({ ...w, lesson: l.title })))}
             go={setScreen}
           />
         )}
-        {screen === "wod" && wodActive() && (
-          <WordOfDay word={wodActive()} allWords={activeWords} sentences={activeSentences} onHome={() => setScreen("home")} />
+        {screen === "say" && (
+          <SayCategory
+            words={activeWords}
+            sentences={activeSentences}
+            trouble={trouble}
+            toggleTrouble={toggleTrouble}
+            addTrouble={addTrouble}
+            removeTrouble={removeTrouble}
+            starredSentences={starredSentences}
+            toggleSentence={toggleSentence}
+            setSentenceStar={setSentenceStar}
+            onHome={() => setScreen("home")}
+          />
+        )}
+        {screen === "build" && (
+          <BuildCategory
+            sentences={activeSentences}
+            starredSentences={starredSentences}
+            toggleSentence={toggleSentence}
+            onHome={() => setScreen("home")}
+          />
         )}
         {screen === "flashcards" && (
-          <React.Fragment><GameTitle>Flip Cards</GameTitle>
-          <Flashcards words={activeWords} trouble={trouble} toggleTrouble={toggleTrouble} onHome={() => setScreen("home")} />
+          <React.Fragment><GameTitle>Flashcards</GameTitle>
+          <Flashcards words={activeWords} trouble={trouble} toggleTrouble={toggleTrouble} addTrouble={addTrouble} removeTrouble={removeTrouble} onHome={() => setScreen("home")} />
           </React.Fragment>
         )}
         {screen === "car" && (
-          <React.Fragment><GameTitle>Car Mode</GameTitle>
+          <React.Fragment><GameTitle>Hands-Free Practice</GameTitle>
           <CarMode facts={[]} carWords={activeWords} carSentences={activeSentences}
             starredWords={troubleWords} starredSentences={starredSentenceList}
             pileWord={(pin, on) => (on ? addTrouble(pin) : removeTrouble(pin))}
@@ -1653,9 +1740,70 @@ function ChineseApp({ onSwitchLang }) {
   );
 }
 
-// --- Dec 8: Vin asked to combine Hear a Word + Hear a Sentence into one Listening game ---
-function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, starredSentences, toggleSentence, onHome }) {
-  const [kind, setKind] = useState(sentences.length > 0 ? "sentences" : "words");
+// --- Dec 26: Vin asked to organize Chinese into 3 clear categories (Say, Build, Listen) with integrated Hands-Free auto-advance ---
+function SayCategory({ words, sentences, trouble, toggleTrouble, addTrouble, removeTrouble, starredSentences, toggleSentence, setSentenceStar, onHome }) {
+  const [kind, setKind] = useState(words.length > 0 ? "words" : "sentences");
+  const [handsFree, setHandsFree] = useState(false);
+  const segBtn = (active) => ({
+    flex: 1, padding: "8px 10px", borderRadius: 12, border: "none", fontFamily: "inherit",
+    fontWeight: 800, fontSize: 13, cursor: "pointer",
+    background: active ? "#fff" : "transparent",
+    color: active ? C.ink : "#7a7391",
+    boxShadow: active ? "0 2px 6px rgba(0,0,0,0.08)" : "none",
+  });
+  const canHandsFree = kind === "words" ? words.length > 0 : sentences.length > 0;
+  return (
+    <div>
+      <GameTitle>Say it in Chinese</GameTitle>
+      <div style={{ display: "flex", gap: 4, background: "rgba(42,36,64,0.07)", padding: 4, borderRadius: 14, marginBottom: 10 }}>
+        <button onClick={() => setKind("words")} disabled={!words.length} style={{ ...segBtn(kind === "words"), opacity: words.length ? 1 : 0.45 }}>
+          🃏 Flashcards ({words.length})
+        </button>
+        <button onClick={() => setKind("sentences")} disabled={!sentences.length} style={{ ...segBtn(kind === "sentences"), opacity: sentences.length ? 1 : 0.45 }}>
+          💬 Sentences ({sentences.length})
+        </button>
+      </div>
+      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+        <button
+          onClick={() => canHandsFree && setHandsFree((h) => !h)}
+          disabled={!canHandsFree}
+          style={{
+            display: "inline-flex", alignItems: "center", gap: 6,
+            padding: "6px 13px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 12,
+            border: `2px solid ${handsFree ? "#1E2433" : C.line}`,
+            background: handsFree ? "#1E2433" : "#fff",
+            color: handsFree ? "#fff" : C.muted,
+            cursor: canHandsFree ? "pointer" : "not-allowed",
+            opacity: canHandsFree ? 1 : 0.45,
+          }}
+        >
+          <span>🚗</span>
+          <span>Hands-Free Auto-Advance: {handsFree ? "ON" : "OFF"}</span>
+        </button>
+      </div>
+      {handsFree && canHandsFree ? (
+        <CarMode
+          key={kind}
+          facts={[]}
+          carWords={kind === "words" ? words : []}
+          carSentences={kind === "sentences" ? sentences : []}
+          starredWords={[]}
+          starredSentences={[]}
+          pileWord={(pin, on) => (on ? addTrouble(pin) : removeTrouble(pin))}
+          pileSentence={setSentenceStar}
+          onHome={() => setHandsFree(false)}
+        />
+      ) : kind === "words" ? (
+        <Flashcards words={words} trouble={trouble} toggleTrouble={toggleTrouble} addTrouble={addTrouble} removeTrouble={removeTrouble} onHome={onHome} />
+      ) : (
+        <SayTheSentence sentences={sentences} starred={starredSentences} toggleSentence={toggleSentence} onHome={onHome} />
+      )}
+    </div>
+  );
+}
+
+function BuildCategory({ sentences, starredSentences, toggleSentence, onHome }) {
+  const [kind, setKind] = useState(sentences.length > 0 ? "build" : "swap");
   const segBtn = (active) => ({
     flex: 1, padding: "8px 10px", borderRadius: 12, border: "none", fontFamily: "inherit",
     fontWeight: 800, fontSize: 13, cursor: "pointer",
@@ -1665,7 +1813,37 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
   });
   return (
     <div>
-      <GameTitle>Listening</GameTitle>
+      <GameTitle>Build Sentences</GameTitle>
+      <div style={{ display: "flex", gap: 4, background: "rgba(42,36,64,0.07)", padding: 4, borderRadius: 14, marginBottom: 14 }}>
+        <button onClick={() => setKind("build")} disabled={!sentences.length} style={{ ...segBtn(kind === "build"), opacity: sentences.length ? 1 : 0.45 }}>
+          🧩 Build a Sentence ({sentences.length})
+        </button>
+        <button onClick={() => setKind("swap")} style={segBtn(kind === "swap")}>
+          🔄 Swap One Word
+        </button>
+      </div>
+      {kind === "build" && sentences.length > 0 ? (
+        <BuildSentence sentences={sentences} starred={starredSentences} toggleSentence={toggleSentence} onHome={onHome} />
+      ) : (
+        <SwapOneWord onHome={onHome} />
+      )}
+    </div>
+  );
+}
+
+// --- Dec 8 & Dec 26: Listen to Chinese category (Listen & Pick Sentences/Words + Storytime TV) ---
+function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, starredSentences, toggleSentence, onHome }) {
+  const [kind, setKind] = useState(sentences.length > 0 ? "sentences" : words.length > 0 ? "words" : "tv");
+  const segBtn = (active) => ({
+    flex: 1, padding: "8px 8px", borderRadius: 12, border: "none", fontFamily: "inherit",
+    fontWeight: 800, fontSize: 12, cursor: "pointer",
+    background: active ? "#fff" : "transparent",
+    color: active ? C.ink : "#7a7391",
+    boxShadow: active ? "0 2px 6px rgba(0,0,0,0.08)" : "none",
+  });
+  return (
+    <div>
+      <GameTitle>Listen to Chinese</GameTitle>
       <div style={{ display: "flex", gap: 4, background: "rgba(42,36,64,0.07)", padding: 4, borderRadius: 14, marginBottom: 14 }}>
         <button onClick={() => setKind("sentences")} disabled={!sentences.length} style={{ ...segBtn(kind === "sentences"), opacity: sentences.length ? 1 : 0.45 }}>
           💬 Sentences ({sentences.length})
@@ -1673,8 +1851,22 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
         <button onClick={() => setKind("words")} disabled={!words.length} style={{ ...segBtn(kind === "words"), opacity: words.length ? 1 : 0.45 }}>
           🔤 Words ({words.length})
         </button>
+        <button onClick={() => setKind("tv")} style={segBtn(kind === "tv")}>
+          📺 Storytime TV
+        </button>
       </div>
-      {kind === "sentences" && sentences.length > 0 ? (
+      {kind === "tv" ? (
+        <div style={{ ...storyCard("#1E3A5F"), padding: "22px 18px", textAlign: "center" }}>
+          <div style={{ fontSize: 48, marginBottom: 8 }}>📺</div>
+          <div style={{ fontWeight: 800, fontSize: 20, color: C.ink, marginBottom: 6 }}>Lanlan &amp; Xiaoji — Storytime TV</div>
+          <p style={{ color: C.muted, fontSize: 14, margin: "0 auto 18px", maxWidth: 360, lineHeight: 1.5, fontFamily: "Georgia, 'Times New Roman', serif" }}>
+            Watch silly Mandarin cartoons built from Sam's vocabulary with Pinyin &amp; English subtitles. Auto-plays episodes back-to-back for TV or Chromecast.
+          </p>
+          <a href="storytime/" style={{ ...bigBtn, display: "inline-block", textDecoration: "none", background: "#1E3A5F", color: "#fff", padding: "12px 26px" }}>
+            ▶ Open Storytime TV →
+          </a>
+        </div>
+      ) : kind === "sentences" && sentences.length > 0 ? (
         <SentenceMeaning sentences={sentences} starred={starredSentences} toggleSentence={toggleSentence} onHome={onHome} />
       ) : (
         <ToneMatch words={words} addTrouble={addTrouble} trouble={trouble} toggleTrouble={toggleTrouble} onHome={onHome} />
@@ -1683,8 +1875,52 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
   );
 }
 
-// --- Dec 11: Vin asked to link Reading lessons alongside Chinese, English, and Math in the readings/index.html storybook style ---
+// --- Dec 11 & Dec 26: Top navigation strip with compact Daily Goal / Money Chips tucked in top-right ---
 function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
+  const [, tick] = useState(0);
+  useEffect(() => onProgressChange(() => tick((n) => n + 1)), []);
+  const done = getDayCount();
+  const goal = DAILY_GOAL;
+  const pct = Math.min(100, Math.round((done / goal) * 100));
+  const complete = done >= goal;
+  const chips = getChips();
+  const barColor = complete ? C.leaf : C.fox;
+
+  const goalPill = (
+    <button
+      onClick={() => onSwitchLang("chips")}
+      title={`Daily goal: ${Math.min(done, goal)}/${goal} · ${chips} money chips`}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 3,
+        padding: "5px 9px",
+        borderRadius: 14,
+        border: `2px solid ${complete ? C.leaf : C.sun}`,
+        background: complete ? "#EAF7EE" : "#FFF8DB",
+        color: complete ? "#247032" : "#7A5800",
+        fontFamily: "inherit",
+        fontWeight: 800,
+        fontSize: 11,
+        lineHeight: 1,
+        cursor: "pointer",
+        flexShrink: 0,
+        whiteSpace: "nowrap",
+      }}
+    >
+      <span style={{ display: "flex", alignItems: "center", gap: 3 }}>
+        <span>🪙</span>
+        <span>{Math.min(done, goal)}/{goal}</span>
+        <span style={{ opacity: 0.65 }}>·{chips}</span>
+      </span>
+      <span style={{ display: "block", width: "100%", minWidth: 46, height: 4, borderRadius: 999, background: "rgba(0,0,0,0.1)", overflow: "hidden" }}>
+        <span style={{ display: "block", width: `${pct}%`, height: "100%", borderRadius: 999, background: barColor, transition: "width 0.3s" }} />
+      </span>
+    </button>
+  );
+
   const tabs = [
     { id: "zh",    emoji: "🦊", label: "Chinese", color: C.fox },
     { id: "read",  emoji: "📖", label: "Reading", color: C.sky },
@@ -1694,21 +1930,23 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   if (showHome) {
     const cur = tabs.find((t) => t.id === lang) || tabs[0];
     return (
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 14 }}>
         <button onClick={onHome} style={{ ...ghostBtn, borderRadius: 999, border: `3px solid ${C.line}`, boxShadow: "0 4px 0 rgba(30,36,51,0.05)" }}>
           ⬅ Menu
         </button>
         <span style={{ fontWeight: 800, fontSize: 15, color: cur.color }}>
           {cur.emoji} {cur.label}
         </span>
+        {goalPill}
       </div>
     );
   }
   return (
     <div style={{
       display: "grid",
-      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-      gap: 6,
+      gridTemplateColumns: "repeat(4, minmax(0, 1fr)) auto",
+      gap: 5,
+      alignItems: "stretch",
       background: "rgba(255,255,255,0.72)",
       border: `3px solid ${C.line}`,
       borderRadius: 22,
@@ -1746,6 +1984,7 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
           </button>
         );
       })}
+      {goalPill}
     </div>
   );
 }
@@ -2187,18 +2426,18 @@ function ChipsScreen({ onDone }) {
   );
 }
 
-// --- Dec 8: Vin asked to simplify Chinese home — remove Word of the Day, prioritize Sentences, minimize other games & bottom buttons ---
+// --- Dec 26: Vin asked for 3 clear categories (Say, Build, Listen), compact top-right goal pill, cleaner Lessons dropdown (Recent/All/Clear), and unified Hands-Free mode ---
 function Home({
   lessons, pool, toggleLesson,
-  selectAllLessons, selectNoLessons, selectNewestLesson, selectRecentLessons, selectStarredOnly,
-  wordCount, sentenceCount = 0, troubleCount, starredSentenceCount, totalCount, archivedCount, go,
+  selectAllLessons, selectNoLessons, selectRecentLessons,
+  wordCount, sentenceCount = 0, totalCount, go,
   addCustomWord,
 }) {
   const [bankOpen, setBankOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [bulk, setBulk] = useState("");
-  const [added, setAdded] = useState(0);
+  const [addedList, setAddedList] = useState([]);
   const [looking, setLooking] = useState(false);
 
   // Figure out whether a line is Chinese characters, pinyin, or English.
@@ -2229,49 +2468,62 @@ function Home({
   const addNow = async () => {
     setLooking(true);
     const lines = bulk.split("\n").map((s) => s.trim()).filter(Boolean);
-    let n = 0;
+    const preview = [];
     for (const line of lines) {
       const parts = parseLine(line);
       if (!parts) continue;
       if (!parts.en && !parts.pinyin && !parts.hanzi) continue;
       const { en, pinyin, hanzi, exact } = await autoFillZh(parts);
-      addCustomWord({
+      const wordObj = {
         en: en || pinyin || hanzi,
         pinyin: pinyin || "",
         hanzi: hanzi || "",
         emoji: "📝",
         needsDef: !(en && pinyin && hanzi) || !exact,
-      });
-      n++;
+      };
+      addCustomWord(wordObj);
+      preview.push(wordObj);
     }
     setLooking(false);
-    setAdded(n);
+    setAddedList(preview);
     setBulk("");
-    setTimeout(() => setAdded(0), 4000);
+    setTimeout(() => setAddedList([]), 6000);
   };
 
   const swappedToday = swapDoneToday();
-  const primaryCards = [
-    { id: "sentence", emoji: "💬", name: "Say the Sentence", desc: "English → Chinese", color: C.fox, disabled: sentenceCount === 0 },
-    { id: "buildsentence", emoji: "🧩", name: "Build a Sentence", desc: "Put words in order", color: C.leaf, disabled: sentenceCount === 0 },
-    { id: "swaponeword", emoji: "🔄", name: "Swap One Word", desc: swappedToday ? "Done today ✓" : "5 daily sentence swaps", color: swappedToday ? C.leaf : C.berry, disabled: false },
-    { id: "storytime", emoji: "📺", name: "Storytime TV", desc: "Lanlan & Xiaoji", color: "#1E3A5F", href: "storytime/" },
+  const categories = [
+    {
+      id: "say",
+      emoji: "🗣️",
+      name: "Say it in Chinese",
+      desc: "See English → say Chinese · Flashcards, Sentences & Hands-Free",
+      color: C.fox,
+      disabled: wordCount === 0 && sentenceCount === 0,
+    },
+    {
+      id: "build",
+      emoji: "🧩",
+      name: "Build Sentences",
+      desc: swappedToday ? "Build a Sentence · Swap One Word (done today ✓)" : "Build a Sentence · Swap One Word",
+      color: C.leaf,
+      disabled: false,
+    },
+    {
+      id: "listen",
+      emoji: "👂",
+      name: "Listen to Chinese",
+      desc: "Hear Chinese → pick English · Storytime TV",
+      color: "#1E3A5F",
+      disabled: false,
+    },
   ];
 
-  const moreModes = [
-    { id: "flashcards", emoji: "🃏", name: "Flip Cards", color: C.sky, disabled: wordCount === 0 },
-    { id: "listen", emoji: "🎧", name: "Listening", color: C.leaf, disabled: wordCount === 0 && sentenceCount === 0 },
-    { id: "clock", emoji: "⏱️", name: "Speed 60s", color: C.berry, disabled: wordCount === 0 },
-    { id: "pickzh", emoji: "🀄", name: "Pick Chinese", color: "#8B6FE8", disabled: sentenceCount === 0 },
-  ];
-
-  const newest = [...lessons].reverse().find((l) => !["starred-words", "wod-history", "words-we-added"].includes(l.id)) || lessons[lessons.length - 1];
   const onCount = pool.length;
   const allOn = onCount === lessons.length;
   const noneOn = onCount === 0;
 
   const summary = noneOn
-    ? "No lessons"
+    ? "No lessons selected"
     : allOn
     ? `All ${lessons.length} lessons`
     : onCount === 1
@@ -2280,9 +2532,7 @@ function Home({
 
   return (
     <div>
-      <StreakBar onOpenChips={() => go("chips")} accent={C.fox} />
-
-      {/* ---- Dec 26: Clean 4-zone layout (Scope -> Primary 2x2 -> Car Mode -> Collapsed More) ---- */}
+      {/* ---- Lessons Scope Bar ---- */}
       <div
         style={{
           background: "#fff",
@@ -2327,19 +2577,11 @@ function Home({
 
         {bankOpen && (
           <div style={{ padding: "8px 14px 14px", borderTop: `2px solid ${C.line}` }}>
-            {/* quick presets */}
+            {/* quick presets: Recent, All, Clear */}
             <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
               <button onClick={selectRecentLessons} style={{ ...miniBtn, borderRadius: 999, borderColor: C.fox, color: C.fox }} title="Last ~3 weeks">
                 🕒 Recent
               </button>
-              <button onClick={selectNewestLesson} style={{ ...miniBtn, borderRadius: 999, borderColor: "#c8c2d4", color: C.ink }} title={newest?.title}>
-                ✨ Newest
-              </button>
-              {troubleCount > 0 && selectStarredOnly && (
-                <button onClick={selectStarredOnly} style={{ ...miniBtn, borderRadius: 999, borderColor: C.sun, background: "#FFF6CC", color: "#7A5800" }}>
-                  ⭐ Tricky ({troubleCount})
-                </button>
-              )}
               <button onClick={selectAllLessons} disabled={allOn} style={{ ...miniBtn, borderRadius: 999, opacity: allOn ? 0.45 : 1, cursor: allOn ? "default" : "pointer" }}>
                 ✓ All
               </button>
@@ -2360,7 +2602,7 @@ function Home({
               }}
             >
               {(() => {
-                const special = ["starred-words", "wod-history", "words-we-added"];
+                const special = ["starred-words", "words-we-added"];
                 const pinned = special
                   .map((id) => lessons.find((l) => l.id === id))
                   .filter(Boolean);
@@ -2390,88 +2632,53 @@ function Home({
         )}
       </div>
 
-      {/* ---- Primary 2x2 Practice Grid ---- */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
-        {primaryCards.map((m) => {
-          const cardStyle = {
-            ...storyCard(m.color),
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            textAlign: "left",
-            padding: "16px 15px 15px",
-            minHeight: 118,
-            fontFamily: "inherit",
-            color: C.ink,
-            textDecoration: "none",
-            opacity: m.disabled ? 0.5 : 1,
-            cursor: m.disabled ? "not-allowed" : "pointer",
-          };
-          const inner = (
-            <React.Fragment>
-              <div style={{ fontSize: 30, lineHeight: 1 }}>{m.emoji}</div>
-              <div style={{ fontWeight: 800, fontSize: 16, marginTop: 10, lineHeight: 1.15 }}>{m.name}</div>
-              <div style={{ fontSize: 12, color: C.muted, marginTop: 4, lineHeight: 1.3, fontFamily: "Georgia, 'Times New Roman', serif" }}>{m.desc}</div>
-            </React.Fragment>
-          );
-          if (m.href) {
-            return <a key={m.id} href={m.href} style={cardStyle}>{inner}</a>;
-          }
-          return (
-            <button key={m.id} onClick={() => !m.disabled && go(m.id)} disabled={m.disabled} style={cardStyle}>
-              {inner}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* ---- Sleek Car Mode bar ---- */}
-      <button
-        onClick={() => (wordCount > 0 || sentenceCount > 0) && go("car")}
-        disabled={wordCount === 0 && sentenceCount === 0}
-        style={{
-          width: "100%",
-          background: "#1E2433",
-          color: "#fff",
-          border: "none",
-          borderRadius: 16,
-          padding: "11px 15px",
-          marginBottom: 14,
-          minHeight: 52,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 10,
-          textAlign: "left",
-          fontFamily: "inherit",
-          cursor: (wordCount === 0 && sentenceCount === 0) ? "not-allowed" : "pointer",
-          opacity: (wordCount === 0 && sentenceCount === 0) ? 0.5 : 1,
-        }}
-      >
-        <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ fontSize: 22 }}>🚗</span>
-          <span>
-            <span style={{ display: "block", fontWeight: 800, fontSize: 15 }}>Car Mode</span>
-            <span style={{ display: "block", fontSize: 12, color: "rgba(255,255,255,0.75)" }}>
-              Hands-free audio · sentences &amp; words
+      {/* ---- 3 Clear Practice Categories ---- */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 14 }}>
+        {categories.map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => !cat.disabled && go(cat.id)}
+            disabled={cat.disabled}
+            style={{
+              ...storyCard(cat.color),
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 14,
+              padding: "16px 16px",
+              minHeight: 82,
+              textAlign: "left",
+              fontFamily: "inherit",
+              color: C.ink,
+              opacity: cat.disabled ? 0.5 : 1,
+              cursor: cat.disabled ? "not-allowed" : "pointer",
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0 }}>
+              <span style={{ fontSize: 34, lineHeight: 1, flexShrink: 0 }}>{cat.emoji}</span>
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: "block", fontWeight: 800, fontSize: 18, lineHeight: 1.2 }}>{cat.name}</span>
+                <span style={{ display: "block", fontSize: 12.5, color: C.muted, marginTop: 4, lineHeight: 1.35, fontFamily: "Georgia, 'Times New Roman', serif" }}>{cat.desc}</span>
+              </span>
             </span>
-          </span>
-        </span>
-        <span style={{ background: C.fox, color: "#fff", padding: "5px 13px", borderRadius: 999, fontWeight: 800, fontSize: 12, whiteSpace: "nowrap", flexShrink: 0 }}>
-          Go →
-        </span>
-      </button>
+            <span style={{ background: cat.color, color: "#fff", padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>
+              Go →
+            </span>
+          </button>
+        ))}
+      </div>
 
       {wordCount === 0 && sentenceCount === 0 && (
         <div
           onClick={() => setBankOpen(true)}
           style={{ textAlign: "center", marginBottom: 14, color: C.berry, fontWeight: 700, cursor: "pointer" }}
         >
-          Pick at least one lesson to start! 👆
+          Pick at least one lesson above to practice words &amp; sentences! 👆
         </div>
       )}
 
-      {/* ---- Collapsed "More games & tools" drawer ---- */}
+      {/* ---- Collapsed Tools drawer (Words, Add word, Print, Voice) ---- */}
       <div
         style={{
           background: "rgba(255,255,255,0.75)",
@@ -2481,7 +2688,7 @@ function Home({
         }}
       >
         <button
-          onClick={() => setMoreOpen((o) => !o)}
+          onClick={() => setToolsOpen((o) => !o)}
           style={{
             width: "100%",
             display: "flex",
@@ -2498,42 +2705,12 @@ function Home({
             color: C.muted,
           }}
         >
-          <span>More games &amp; tools</span>
-          <span>{moreOpen ? "Hide ▲" : "Show ▼"}</span>
+          <span>Word list, add words &amp; tools</span>
+          <span>{toolsOpen ? "Hide ▲" : "Show ▼"}</span>
         </button>
 
-        {moreOpen && (
-          <div style={{ padding: "4px 12px 14px", borderTop: `1px solid ${C.line}` }}>
-            {/* Secondary games: 2x2 clean grid */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10, marginBottom: 12 }}>
-              {moreModes.map((m) => (
-                <button
-                  key={m.id}
-                  onClick={() => !m.disabled && go(m.id)}
-                  disabled={m.disabled}
-                  style={{
-                    background: "#fff",
-                    border: `2px solid ${C.line}`,
-                    borderRadius: 14,
-                    padding: "10px 12px",
-                    minHeight: 46,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    textAlign: "left",
-                    fontFamily: "inherit",
-                    color: C.ink,
-                    opacity: m.disabled ? 0.45 : 1,
-                    cursor: m.disabled ? "not-allowed" : "pointer",
-                  }}
-                >
-                  <span style={{ fontSize: 20 }}>{m.emoji}</span>
-                  <span style={{ fontWeight: 800, fontSize: 13 }}>{m.name}</span>
-                </button>
-              ))}
-            </div>
-
-            {/* Tools row: Word list, Add word, Printable Worksheets */}
+        {toolsOpen && (
+          <div style={{ padding: "10px 12px 14px", borderTop: `1px solid ${C.line}` }}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 12 }}>
               <button
                 onClick={() => go("wordlist")}
@@ -2597,7 +2774,7 @@ function Home({
               <div style={{ background: "#fff", borderRadius: 14, border: `2px solid ${C.leaf}`, marginBottom: 12, padding: 14 }}>
                 <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 6 }}>➕ Add words</div>
                 <div style={{ fontSize: 12, color: "#5c7a6c", marginBottom: 8, lineHeight: 1.45 }}>
-                  One per line. Type Chinese, pinyin, or English — the rest fills in automatically.
+                  One per line. Type Chinese, pinyin, or English — pinyin and English fill in automatically.
                 </div>
                 <textarea
                   value={bulk}
@@ -2608,17 +2785,21 @@ function Home({
                 />
                 <button onClick={addNow} disabled={!bulk.trim() || looking}
                   style={{ ...bigBtn, background: C.leaf, width: "100%", marginTop: 8, fontSize: 14, padding: "10px", opacity: bulk.trim() && !looking ? 1 : 0.5 }}>
-                  {looking ? "Adding…" : "✓ Add words"}
+                  {looking ? "Looking up…" : "✓ Add words"}
                 </button>
-                {added > 0 && (
+                {addedList.length > 0 && (
                   <div style={{ marginTop: 8, fontWeight: 700, color: C.leaf, fontSize: 13 }}>
-                    Added {added} word{added === 1 ? "" : "s"} to “Words We Added”.
+                    Added {addedList.length} word{addedList.length === 1 ? "" : "s"} to “Words We Added”:
+                    <div style={{ marginTop: 4, fontSize: 12, color: C.ink, fontWeight: 600 }}>
+                      {addedList.map((w, idx) => (
+                        <div key={idx}>• {w.pinyin || w.hanzi} — {w.en}</div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
             )}
 
-            {/* Mandarin voice switcher tucked cleanly inside tools */}
             <ZhVoiceBar />
           </div>
         )}
@@ -3245,7 +3426,7 @@ function WodPicker({ allWords, onPick, onCancel }) {
   );
 }
 
-function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
+function Flashcards({ words, trouble, toggleTrouble, addTrouble, removeTrouble, onlyTrouble, onHome }) {
   const watchQ = useActivityWatch();
   const [deck, setDeck] = useState(() => srsOrder(shuffle(words), (w) => w.pinyin));
   const [i, setI] = useState(0);
@@ -3254,6 +3435,16 @@ function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
   const holdRef = useRef(null);
   useEffect(() => () => { if (holdRef.current) clearTimeout(holdRef.current); }, []);
   const [known, setKnown] = useState(0);
+
+  // Keep deck strictly synced to the currently selected lessons' words
+  const wordsSig = words.map((w) => w.pinyin || w.hanzi || w.en).join("|");
+  useEffect(() => {
+    setDeck(srsOrder(shuffle(words), (w) => w.pinyin));
+    setI(0);
+    setFlipped(false);
+    setHolding(false);
+    setKnown(0);
+  }, [wordsSig]);
 
   // 10-second recall timer. It runs only while the card is face-down —
   // once Sam flips to check, the clock stops so he can read and hear the
@@ -3269,10 +3460,10 @@ function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
   if (!card) {
     return (
       <Center>
-        <div style={{ fontSize: 54 }}>🌟</div>
-        <h2 style={{ margin: "10px 0" }}>No tricky words yet!</h2>
+        <div style={{ fontSize: 54 }}>🃏</div>
+        <h2 style={{ margin: "10px 0" }}>No words selected</h2>
         <p style={{ color: "#7a7391", maxWidth: 320, textAlign: "center" }}>
-          Tap the ⭐ on a card while you play to save the ones you want to practice more. They'll show up here.
+          Pick at least one lesson in the Lessons dropdown to practice Flashcards.
         </p>
       </Center>
     );
@@ -3283,10 +3474,20 @@ function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
 
   // On "Got it", say the word aloud and hold the card for a beat so Sam can
   // hear the pronunciation while still looking at it, then advance.
-  const advance = () => {
+  const advance = (requeueCard = null) => {
     setFlipped(false);
     setHolding(false);
     setTimeLeft(RECALL_SECONDS);
+    if (requeueCard) {
+      setDeck((prev) => {
+        const nextDeck = [...prev];
+        const insertAt = Math.min(nextDeck.length, i + 3);
+        nextDeck.splice(insertAt, 0, requeueCard);
+        return nextDeck;
+      });
+      setI(i + 1);
+      return;
+    }
     if (i + 1 < deck.length) setI(i + 1);
     else {
       setI(0);
@@ -3298,7 +3499,14 @@ function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
   const next = (gotIt) => {
     if (holding) return;                 // ignore taps during the pause
     if (tickRef.current) { clearInterval(tickRef.current); tickRef.current = null; }
-    if (gotIt) { setKnown((k) => k + 1); playCorrect(known); }
+    if (gotIt) {
+      setKnown((k) => k + 1);
+      playCorrect(known);
+      if (card && removeTrouble) removeTrouble(card.pinyin);
+    } else if (card && addTrouble) {
+      // Automatically star missed/timed-out cards so they stay in ⭐ Starred Words
+      addTrouble(card.pinyin);
+    }
     if (card) srsRecord(card.pinyin, !!gotIt);
     if (card) logAttempt({ subject: "chinese", game: onlyTrouble ? "tricky-flip-cards" : "flip-cards", item: card.pinyin, prompt: card.pinyin + " = " + card.en, ok: !!gotIt, self: true });
     recordEffort();
@@ -3309,7 +3517,8 @@ function Flashcards({ words, trouble, toggleTrouble, onlyTrouble, onHome }) {
       speak(card);                       // hear it in good Mandarin
       // Always wait for a tap — he decides when he's done looking at it.
     } else {
-      advance();
+      // Cycle missed/timed-out card back in ~2-3 cards later for more practice
+      advance(card || null);
     }
   };
 
@@ -5677,7 +5886,7 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
 
   return (
     <div>
-      <StreakBar onOpenChips={() => go("chips")} accent="#3B6FB8" />
+      {/* Daily goal / money chips pill now lives in top-right of SubjectSwitcher */}
       {picker}
 
       {/* ---- Primary games ---- */}
@@ -6777,7 +6986,7 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0 }) {
 
   return (
     <div>
-      <StreakBar onOpenChips={() => go("chips")} accent="#7C5CE0" />
+      {/* Daily goal / money chips pill now lives in top-right of SubjectSwitcher */}
 
       {/* ---- Collapsible Practice Sets bar ---- */}
       <div style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:16, marginBottom:14, overflow:"hidden" }}>
