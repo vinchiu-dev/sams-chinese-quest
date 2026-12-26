@@ -47,8 +47,9 @@ Vin's standing instruction: do new lessons without asking.
 9. Make a new **Chinese Storytime** episode (Vin, 2026-12-24/25; every lesson): a
    coherent, silly/absurd ~4–5 min **Lanlan & Xiaoji** episode spotlighting the new
    lesson's words (75–85% `vocab.json` + common everyday Mandarin words, multi-voice
-   Mandarin narration + cartoon SFX, stacked tone-marked yellow Pinyin + white English
-   subtitles, crisp static 1080p panels + 0.35s crossfades — **no `zoompan` jitter**).
+   Mandarin narration at **75% slower pacing** so Mandarin is easy to hear + cartoon SFX,
+   stacked tone-marked yellow Pinyin + white English subtitles, crisp static 1080p panels
+   + 0.35s crossfades — **no `zoompan` jitter**).
    Keep the 1080p H.264 Main + 48 kHz stereo AAC MP4 under **50 MB** (`-tune stillimage -crf 25`),
    verify 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`), upload it to Google Drive
    `Daddy School → Chinese Storytime` (`1V4PDG2azhgnYLx4QFLaCxSLXOP4FxR0y`) so

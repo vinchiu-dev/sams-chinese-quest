@@ -350,6 +350,7 @@
 <script>
 (() => {
   let episodes = [];
+  let episodesVer = 1;
   let curIdx = 0;
   let subMode = 0; // 0 = Pinyin + EN, 1 = EN only, 2 = Off
   const SUB_LABELS = ["Subs: Pinyin + EN", "Subs: English", "Subs: Off"];
@@ -455,7 +456,7 @@
     imgA.classList.remove("active");
     imgB.classList.remove("active");
     setScene(ep, 0);
-    audio.src = ep.audio;
+    audio.src = ep.audio + "?v=" + episodesVer;
     audio.currentTime = 0;
     audio.play().catch(() => {});
     playPauseBtn.textContent = "⏸ Pause";
@@ -529,6 +530,7 @@
   fetch("episodes.json?t=" + Date.now())
     .then((r) => r.json())
     .then((data) => {
+      episodesVer = data.version || 1;
       episodes = data.episodes || [];
       const totalMin = Math.round(episodes.reduce((s, e) => s + (e.duration || 0), 0) / 60);
       epCountLbl.textContent = `${episodes.length} episodes · ~${totalMin} min total`;
