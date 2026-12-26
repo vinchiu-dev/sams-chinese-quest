@@ -1,6 +1,6 @@
 {
-  "version": 51,
-  "updated": "2026-12-24",
+  "version": 52,
+  "updated": "2026-12-26",
   "lists": [
     {
       "id": "en-starter-1",
@@ -4604,6 +4604,120 @@
     }
   ],
   "patterns": [
+    {
+      "id": "pat-an",
+      "family": "Word families",
+      "title": "-AN",
+      "hint": "words ending in -an",
+      "emoji": "🍳",
+      "words": [
+        {
+          "word": "man",
+          "definition": "a grown-up boy or male person",
+          "example": "The man walked his dog.",
+          "emoji": "👨"
+        },
+        {
+          "word": "pan",
+          "definition": "a flat metal dish used for cooking food",
+          "example": "Dad cooked eggs in the pan.",
+          "emoji": "🍳"
+        },
+        {
+          "word": "fan",
+          "definition": "a machine that spins to blow cool air",
+          "example": "Turn on the fan when it is hot.",
+          "emoji": "🌀"
+        },
+        {
+          "word": "can",
+          "definition": "a metal container for food or drinks",
+          "example": "We opened a can of soup.",
+          "emoji": "🥫"
+        },
+        {
+          "word": "van",
+          "definition": "a big car with room for lots of people or gear",
+          "example": "We packed the bikes in the van.",
+          "emoji": "🚐"
+        },
+        {
+          "word": "ran",
+          "definition": "moved very fast using your legs",
+          "example": "Sam ran across the yard.",
+          "emoji": "🏃"
+        },
+        {
+          "word": "plan",
+          "definition": "an idea for how to do something step by step",
+          "example": "We made a plan to build the fort.",
+          "emoji": "🗺️"
+        },
+        {
+          "word": "scan",
+          "definition": "to look over something quickly or read a barcode",
+          "example": "Scan the book at the library.",
+          "emoji": "🔍"
+        }
+      ]
+    },
+    {
+      "id": "pat-fr",
+      "family": "Blends",
+      "title": "FR",
+      "hint": "words starting with fr-",
+      "emoji": "🐸",
+      "words": [
+        {
+          "word": "frog",
+          "definition": "a small green animal that hops and lives near water",
+          "example": "The frog jumped onto the lily pad.",
+          "emoji": "🐸"
+        },
+        {
+          "word": "from",
+          "definition": "showing where something starts or comes out of",
+          "example": "This gift is from Grandpa.",
+          "emoji": "🎁"
+        },
+        {
+          "word": "free",
+          "definition": "not trapped, or costing zero dollars",
+          "example": "The bird flew free in the sky.",
+          "emoji": "🕊️"
+        },
+        {
+          "word": "fresh",
+          "definition": "newly picked, newly made, or crisp and clean",
+          "example": "We ate fresh strawberries.",
+          "emoji": "🍓"
+        },
+        {
+          "word": "front",
+          "definition": "the side of something that faces forward",
+          "example": "He sat in the front seat.",
+          "emoji": "➡️"
+        },
+        {
+          "word": "frost",
+          "definition": "a thin layer of white ice on cold mornings",
+          "example": "Sparkly frost covered the grass.",
+          "emoji": "❄️"
+        },
+        {
+          "word": "fruit",
+          "definition": "the sweet part of a plant that holds seeds",
+          "example": "Watermelon is a juicy fruit.",
+          "emoji": "🍉"
+        },
+        {
+          "word": "friend",
+          "definition": "someone you like playing with and trust",
+          "example": "He built LEGO with his best friend.",
+          "emoji": "🤝"
+        }
+      ]
+    },
     {
       "id": "pat-str",
       "family": "Blends",
