@@ -2646,9 +2646,6 @@ function Home({
                 <span style={{ display: "block", fontSize: 12.5, color: C.muted, marginTop: 4, lineHeight: 1.35, fontFamily: "Georgia, 'Times New Roman', serif" }}>{cat.desc}</span>
               </span>
             </span>
-            <span style={{ background: cat.color, color: "#fff", padding: "6px 14px", borderRadius: 999, fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>
-              Go →
-            </span>
           </button>
         ))}
       </div>
@@ -5480,29 +5477,55 @@ function PatternWord({ word, pattern, color }) {
   return (<span>{word.slice(0, at)}<span style={hi}>{m[1]}</span>{word.slice(at + m[1].length)}</span>);
 }
 
-function EnFocusPicker({ patterns, focus, setFocus, bigWords, setBigWords, bigCount, starredCount = 0 }) {
+function EnFocusPicker({ patterns, selected, toggleFocus, selectAll, deselectAll, bigWords, setBigWords, bigCount, starredCount = 0, wordCount = 0 }) {
   const [open, setOpen] = useState(false);
-  const cur = patterns.find((p) => p.id === focus);
-  const isStarred = focus === "starred" && starredCount > 0;
+  const selSet = new Set(selected || []);
+  const hasAll = selSet.has("all");
+  const hasStarred = selSet.has("starred") && starredCount > 0;
+  const pickedPats = patterns.filter((p) => selSet.has(p.id));
+  const totalSelected = (hasAll ? 1 : 0) + (hasStarred ? 1 : 0) + pickedPats.length;
+
   const families = [];
   patterns.forEach((p) => {
     let f = families.find((x) => x.name === p.family);
     if (!f) { f = { name: p.family || "Patterns", items: [] }; families.push(f); }
     f.items.push(p);
   });
-  const pick = (id) => { setFocus(id); setOpen(false); };
+
   const on = (active) => ({ ...chip, borderColor: active ? "#5B8DEF" : "#d6dcea",
     background: active ? "#5B8DEF" : "#fff", color: active ? "#fff" : C.ink, padding: "7px 11px" });
+
+  let title = "No words selected";
+  let subtitle = "";
+  if (totalSelected === 0) {
+    title = "No word subsets selected";
+  } else if (hasAll && pickedPats.length === patterns.length) {
+    title = bigWords ? "All words & patterns" : "All words & patterns (no big words)";
+  } else if (hasAll && pickedPats.length === 0 && !hasStarred) {
+    title = bigWords ? "All words" : "All words (no big words)";
+  } else if (totalSelected === 1 && hasStarred) {
+    title = `Tricky words (${starredCount})`;
+  } else if (totalSelected === 1 && pickedPats.length === 1) {
+    title = `${pickedPats[0].title} words`;
+    subtitle = pickedPats[0].hint || "";
+  } else {
+    const names = [];
+    if (hasAll) names.push("All words");
+    if (hasStarred) names.push("⭐ Tricky");
+    pickedPats.forEach((p) => names.push(p.title));
+    title = names.length <= 3 ? names.join(" + ") : `${names.slice(0, 2).join(", ")} + ${names.length - 2} more`;
+  }
+
   return (
     <div style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:16, padding:"10px 14px", marginBottom:14 }}>
       <button onClick={() => setOpen((o) => !o)}
         style={{ all:"unset", cursor:"pointer", display:"flex", alignItems:"center", gap:10, width:"100%", minHeight:36 }}>
-        <span style={{ fontSize:20 }}>{isStarred ? "⭐" : cur ? cur.emoji : "🎯"}</span>
+        <span style={{ fontSize:20 }}>{totalSelected === 1 && hasStarred ? "⭐" : totalSelected === 1 && pickedPats.length === 1 ? pickedPats[0].emoji : "🎯"}</span>
         <span style={{ flex:1, minWidth:0 }}>
           <span style={{ display:"block", fontWeight:800, fontSize:15, color:C.ink }}>
-            {isStarred ? `Tricky words (${starredCount})` : cur ? `${cur.title} words` : bigWords ? "All words" : "All words (no big words)"}
+            {title} <span style={{ fontSize:12, fontWeight:700, color:C.muted }}>({wordCount})</span>
           </span>
-          {cur && <span style={{ display:"block", fontSize:12, color:C.muted }}>{cur.hint}</span>}
+          {subtitle && <span style={{ display:"block", fontSize:12, color:C.muted }}>{subtitle}</span>}
         </span>
         <span style={{ fontWeight:800, color:"#2F7DE1", background:"#EAF4FF", border:"2px solid #CBE1FB", padding:"5px 12px", borderRadius:999, fontSize:12, whiteSpace:"nowrap" }}>
           {open ? "Done ▲" : "Change ▼"}
@@ -5510,13 +5533,17 @@ function EnFocusPicker({ patterns, focus, setFocus, bigWords, setBigWords, bigCo
       </button>
       {open && (
         <div style={{ marginTop:10, paddingTop:10, borderTop:"1px solid #edf2fb" }}>
+          <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginBottom:10 }}>
+            <button onClick={selectAll} style={{ ...chip, padding:"6px 11px", borderColor:"#5B8DEF", background:"#EAF4FF", color:"#2F7DE1" }}>✓ Select all</button>
+            <button onClick={deselectAll} style={{ ...chip, padding:"6px 11px", borderColor:C.line, background:"#fff", color:C.muted }}>✕ Deselect all</button>
+          </div>
           <div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>
-            <button onClick={() => pick("all")} style={on(!cur && !isStarred)}>📚 All words</button>
+            <button onClick={() => toggleFocus("all")} style={on(hasAll)}>{hasAll ? "✓ " : ""}📚 All vocab</button>
             {starredCount > 0 && (
-              <button onClick={() => pick("starred")} style={{ ...chip, padding:"7px 11px",
-                borderColor: isStarred ? C.sun : "#f0dfb0",
-                background: isStarred ? C.sun : "#FFF9EC", color: C.ink }}>
-                ⭐ Tricky ({starredCount})
+              <button onClick={() => toggleFocus("starred")} style={{ ...chip, padding:"7px 11px",
+                borderColor: hasStarred ? C.sun : "#f0dfb0",
+                background: hasStarred ? C.sun : "#FFF9EC", color: C.ink }}>
+                {hasStarred ? "✓ " : ""}⭐ Tricky ({starredCount})
               </button>
             )}
           </div>
@@ -5524,17 +5551,20 @@ function EnFocusPicker({ patterns, focus, setFocus, bigWords, setBigWords, bigCo
             <div key={f.name} style={{ marginTop:12 }}>
               <div style={{ fontSize:12, fontWeight:800, color:"#7a7391", marginBottom:6 }}>{f.name}</div>
               <div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>
-                {f.items.map((p) => (
-                  <button key={p.id} onClick={() => pick(p.id)} title={p.hint} style={on(focus === p.id)}>
-                    {p.title} <span style={{ fontWeight:600, opacity:0.75 }}>· {p.words[0] && p.words[0].word}</span>
-                  </button>
-                ))}
+                {f.items.map((p) => {
+                  const active = selSet.has(p.id);
+                  return (
+                    <button key={p.id} onClick={() => toggleFocus(p.id)} title={p.hint} style={on(active)}>
+                      {active ? "✓ " : ""}{p.title} <span style={{ fontWeight:600, opacity:0.75 }}>· {p.words[0] && p.words[0].word}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           ))}
         </div>
       )}
-      {!cur && !isStarred && bigCount > 0 && (
+      {hasAll && bigCount > 0 && (
         <label style={{ display:"flex", alignItems:"center", gap:8, marginTop:8, fontSize:12, color:"#5c5873", fontWeight:700, cursor:"pointer" }}>
           <input type="checkbox" checked={bigWords} onChange={(e) => setBigWords(e.target.checked)} />
           Include big words like "cautious" ({bigCount} more)
@@ -5639,9 +5669,24 @@ function EnglishApp({ onSwitchLang }) {
   const { lists: LISTS, patterns: _pats } = getEnglish();
   const PATTERNS = (_pats || []).filter((p) => p && p.words && p.words.length);
   const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "quiz", "spelling", "car"]));
-  const [focus, setFocusRaw] = useState(() => loadLS("en_focus", "all"));
+  const [selectedFocus, setSelectedFocusRaw] = useState(() => {
+    const savedList = loadLS("en_focus_list", null);
+    if (Array.isArray(savedList)) return savedList;
+    const legacy = loadLS("en_focus", "all");
+    return legacy ? [legacy] : ["all"];
+  });
   const [bigWords, setBigWordsRaw] = useState(() => !!loadLS("en_bigWords", false));
-  const setFocus = (id) => { setFocusRaw(id); saveLS("en_focus", id); };
+  const setSelectedFocus = (next) => {
+    setSelectedFocusRaw((prev) => {
+      const val = typeof next === "function" ? next(prev) : next;
+      saveLS("en_focus_list", val);
+      return val;
+    });
+  };
+  const toggleFocus = (id) =>
+    setSelectedFocus((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  const selectAllFocus = () => setSelectedFocus(["all", ...PATTERNS.map((p) => p.id)]);
+  const deselectAllFocus = () => setSelectedFocus([]);
   const setBigWords = (v) => { setBigWordsRaw(v); saveLS("en_bigWords", v); };
   useBackToMenu(screen, setScreen);
   const [pool, setPool] = useState(() => {
@@ -5721,7 +5766,6 @@ function EnglishApp({ onSwitchLang }) {
   };
   const removeMyWord = (word) => setMyWords((prev) => prev.filter((x) => x.word !== word));
 
-  const focusPat = PATTERNS.find((p) => p.id === focus);
   const patWords = (p) => p.words.map((w) => ({ ...w, list: `Spelling pattern: ${p.title} (${p.hint})`, pattern: p }));
   const everyWord = allLists.flatMap((l) => l.words);
   const bigCount = everyWord.filter(isBigEnWord).length;
@@ -5730,11 +5774,27 @@ function EnglishApp({ onSwitchLang }) {
   const starredWords = [...everyWord, ...PATTERNS.flatMap(patWords)]
     .filter((w) => starred.has(w.word) && !_seenStar.has(w.word) && _seenStar.add(w.word));
 
-  const activeWords = focus === "starred" && starredWords.length > 0
-    ? starredWords
-    : focusPat
-    ? patWords(focusPat)
-    : everyWord.filter((w) => bigWords || !isBigEnWord(w));
+  const activeWords = (() => {
+    const selSet = new Set(selectedFocus);
+    const out = [];
+    const seen = new Set();
+    const push = (w) => {
+      const k = (w.word || "").toLowerCase();
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push(w);
+    };
+    if (selSet.has("all")) {
+      everyWord.filter((w) => bigWords || !isBigEnWord(w)).forEach(push);
+    }
+    if (selSet.has("starred")) {
+      starredWords.forEach(push);
+    }
+    PATTERNS.forEach((p) => {
+      if (selSet.has(p.id)) patWords(p).forEach(push);
+    });
+    return out;
+  })();
 
   const listWords = allLists
     .flatMap((l) => l.words.map((w) => ({ ...w, list: l.title })));
@@ -5749,8 +5809,8 @@ function EnglishApp({ onSwitchLang }) {
         {screen === "home" && (
           <EnHome addMyWord={addMyWord} myWords={_myFiltered}
             picker={PATTERNS.length ? <EnFocusPicker patterns={PATTERNS}
-              focus={focus === "starred" ? "starred" : focusPat ? focus : "all"} setFocus={setFocus}
-              bigWords={bigWords} setBigWords={setBigWords} bigCount={bigCount} starredCount={starredWords.length} /> : null}
+              selected={selectedFocus} toggleFocus={toggleFocus} selectAll={selectAllFocus} deselectAll={deselectAllFocus}
+              bigWords={bigWords} setBigWords={setBigWords} bigCount={bigCount} starredCount={starredWords.length} wordCount={activeWords.length} /> : null}
             wordCount={activeWords.length} starredCount={starredWords.length}
             totalCount={listWords.length} masteredCount={mastered.size} go={setScreen} />
         )}
@@ -5966,7 +6026,7 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
       name: "Spelling",
       desc: "Phonics word groups (-AN, FR-, SH…) · easiest to harder",
       color: C.leaf,
-      disabled: noWords,
+      disabled: false,
     },
     {
       id: "definitions",
@@ -6011,18 +6071,13 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
             cursor: m.disabled ? "not-allowed" : "pointer",
           };
           const inner = (
-            <React.Fragment>
-              <span style={{ display:"flex", alignItems:"center", gap:14, minWidth:0 }}>
-                <span style={{ fontSize:34, lineHeight:1, flexShrink:0 }}>{m.emoji}</span>
-                <span style={{ minWidth:0 }}>
-                  <span style={{ display:"block", fontWeight:800, fontSize:18, lineHeight:1.2 }}>{m.name}</span>
-                  <span style={{ display:"block", fontSize:12.5, color:C.muted, marginTop:4, lineHeight:1.35, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
-                </span>
+            <span style={{ display:"flex", alignItems:"center", gap:14, minWidth:0 }}>
+              <span style={{ fontSize:34, lineHeight:1, flexShrink:0 }}>{m.emoji}</span>
+              <span style={{ minWidth:0 }}>
+                <span style={{ display:"block", fontWeight:800, fontSize:18, lineHeight:1.2 }}>{m.name}</span>
+                <span style={{ display:"block", fontSize:12.5, color:C.muted, marginTop:4, lineHeight:1.35, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
               </span>
-              <span style={{ background:m.color, color:"#fff", padding:"6px 14px", borderRadius:999, fontWeight:800, fontSize:13, whiteSpace:"nowrap", flexShrink:0 }}>
-                Go →
-              </span>
-            </React.Fragment>
+            </span>
           );
           if (m.href) return <a key={m.id} href={m.href} style={cardStyle}>{inner}</a>;
           return <button key={m.id} onClick={() => !m.disabled && go(m.id)} disabled={m.disabled} style={cardStyle}>{inner}</button>;

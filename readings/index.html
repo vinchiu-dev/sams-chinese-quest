@@ -4,31 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Sam's Reading Lessons</title>
+<title>Sam Daddy School — Reading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../design-tokens.css" />
 <style>
   :root { --ink:#1E2433; --muted:#5B6275; --paper:#FFFDF7; --line:#E6E1D6; --display:"Grandstander","Trebuchet MS",sans-serif; --sky:var(--color-accent); --sun:var(--color-highlight); --tangerine:#FF8A1F; }
   * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; background:linear-gradient(180deg,#EAF4FF 0%, var(--paper) 360px); color:var(--ink); font-family:var(--font-sans); -webkit-text-size-adjust:100%; padding:18px 16px 60px; }
+  body { margin:0; min-height:100vh; background:linear-gradient(180deg,#EAF4FF 0%, var(--paper) 360px); color:var(--ink); font-family:var(--font-sans); -webkit-text-size-adjust:100%; padding:14px 16px 60px; }
   .wrap { max-width: 680px; margin: 0 auto; }
 
-  /* Exact same 4-tab SubjectSwitcher as index.html */
+  /* Compact 3-tab SubjectSwitcher matching index.html */
   .subject-switcher {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    align-items: center;
     gap: 6px;
     background: rgba(255,255,255,0.72);
-    border: 3px solid var(--line);
-    border-radius: 22px;
-    padding: 5px;
-    margin-bottom: 12px;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 4px;
+    margin-bottom: 10px;
     box-shadow: var(--shadow-card);
   }
+  .subject-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    flex: 1;
+  }
   .subject-tab {
-    padding: 8px 4px 7px;
-    border-radius: 15px;
+    padding: 6px 4px;
+    border-radius: 12px;
     border: 2px solid transparent;
     background: transparent;
     color: var(--muted);
@@ -38,62 +44,84 @@
     text-decoration: none;
     cursor: pointer;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 5px;
     line-height: 1.1;
     -webkit-tap-highlight-color: transparent;
   }
-  .subject-tab .tab-emoji { font-size: 18px; line-height: 1; }
+  .subject-tab .tab-emoji { font-size: 15px; line-height: 1; }
   .subject-tab.is-active {
     background: var(--color-accent);
     border-color: var(--color-accent);
     color: #fff;
-    cursor: default;
-    box-shadow: 0 3px 0 rgba(30,36,51,0.12);
+    box-shadow: 0 2px 0 rgba(30,36,51,0.12);
   }
 
-  /* Compact search & filter card matching the app's scope bar */
+  /* Compact single-row filter & expandable search bar */
   .toolbar {
     background: #fff;
     border: 2px solid var(--line);
-    border-radius: 16px;
-    padding: 10px 12px;
-    margin-bottom: 16px;
+    border-radius: 14px;
+    padding: 6px 8px;
+    margin-bottom: 12px;
     display: grid;
-    gap: 8px;
+    gap: 6px;
   }
-  .search-row { display:flex; gap: 6px; align-items:stretch; }
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .clear-btn, .topics-btn, .pill, .view-btn, .read-toggle, .search-toggle {
+    font-family:var(--font-sans); font-weight:800; border-radius: var(--radius-pill); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .views { display:inline-flex; gap: 2px; background:var(--color-bg); border:1px solid var(--line); border-radius: var(--radius-pill); padding: 2px; flex-shrink:0; }
+  .view-btn { border:0; background:transparent; color:var(--muted); padding: 4px 9px; font-size:11.5px; min-height:28px; }
+  .view-btn[aria-pressed="true"] { background:var(--color-accent); color:#fff; }
+  .topics-btn { border:1.5px solid #CBE1FB; background:#EAF4FF; color:var(--color-accent); padding: 4px 9px; font-size:11.5px; min-height:30px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:150px; }
+  .topics-btn[aria-expanded="true"] { background:var(--color-accent); border-color:var(--color-accent); color:#fff; }
+  .count { font-family:var(--font-sans); font-weight:700; color:var(--muted); font-size:11.5px; margin-left:auto; white-space:nowrap; }
+  .search-toggle {
+    border: 1.5px solid var(--line);
+    background: var(--color-bg);
+    color: var(--ink);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .search-toggle[aria-expanded="true"], .search-toggle.has-query {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+  }
+  .search-row { display:flex; gap: 6px; align-items:center; padding-top: 4px; border-top: 1px solid var(--line); }
+  .search-row[hidden] { display:none; }
   .search-row input {
     flex: 1;
     min-width: 0;
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 14px;
-    border: 2px solid var(--line);
-    border-radius: 12px;
-    padding: 8px 12px;
+    font-size: 13px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 5px 10px;
     background: var(--color-bg);
     color: var(--ink);
-    min-height: 44px;
+    min-height: 34px;
   }
-  .search-row input:focus { outline:3px solid #FF8A1F; outline-offset:1px; background:#fff; }
-  .clear-btn, .topics-btn, .pill, .view-btn, .read-toggle { font-family:var(--font-sans); font-weight:800; border-radius: var(--radius-pill); cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .clear-btn { border:2px solid var(--line); background:#fff; color:var(--ink); padding: 0 12px; font-size:12px; min-height:44px; }
-  .clear-btn[hidden] { display:none; }
-  .topics-btn { border:2px solid #CBE1FB; background:#EAF4FF; color:var(--color-accent); padding: 0 12px; font-size:12px; min-height:44px; white-space:nowrap; }
-  .topics-btn[aria-expanded="true"] { background:var(--color-accent); border-color:var(--color-accent); color:#fff; }
+  .search-row input:focus { outline:2px solid #FF8A1F; outline-offset:1px; background:#fff; }
+  .clear-btn { border:1.5px solid var(--line); background:#fff; color:var(--muted); padding: 0 10px; font-size:12px; min-height:34px; }
 
-  .filter-bar { display:flex; align-items:center; justify-content:space-between; gap: 8px; flex-wrap:wrap; }
-  .views { display:flex; gap: 4px; background:var(--color-bg); border:1px solid var(--line); border-radius: var(--radius-pill); padding: 3px; }
-  .view-btn { border:0; background:transparent; color:var(--muted); padding: 6px 12px; font-size:12px; min-height:36px; }
-  .view-btn[aria-pressed="true"] { background:var(--color-accent); color:#fff; }
-  .count { font-family:var(--font-sans); font-weight:700; color:var(--muted); font-size:12px; }
-
-  .pills { display:flex; flex-wrap:wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .pills { display:flex; flex-wrap:wrap; gap: 5px; padding-top: 6px; border-top: 1px solid var(--line); }
   .pills[hidden] { display:none; }
-  .pill { border:2px solid var(--line); background:#fff; color:var(--ink); padding: 6px 11px; font-size:12px; min-height:36px; }
+  .pill { border:1.5px solid var(--line); background:#fff; color:var(--ink); padding: 4px 9px; font-size:11.5px; min-height:30px; }
   .pill[aria-pressed="true"] { background:var(--color-accent); border-color:var(--color-accent); color:#fff; }
 
   /* Reading sections & cards proportioned for 680px column */
@@ -138,34 +166,35 @@
     .card { grid-template-columns: 1fr; }
     .thumb { min-height: 0; aspect-ratio: 16 / 9; }
     .audio-inline { flex-basis:100%; max-width:100%; }
-    .go, .print-btn, .listen-btn, .link-pill, .read-toggle, .view-btn, .pill { min-height: var(--touch-min); }
+    .go, .print-btn, .listen-btn, .link-pill, .read-toggle { min-height: var(--touch-min); }
   }
   noscript .grid { margin-top: 12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- Dec 26: Unified 4-tab SubjectSwitcher matching index.html (Chinese, Reading, English, Math) -->
   <nav class="subject-switcher" aria-label="Subjects">
-    <a class="subject-tab" href="../#chinese"><span class="tab-emoji">🦊</span><span>Chinese</span></a>
-    <span class="subject-tab is-active" aria-current="page"><span class="tab-emoji">📖</span><span>Reading</span></span>
-    <a class="subject-tab" href="../#english"><span class="tab-emoji">📘</span><span>English</span></a>
-    <a class="subject-tab" href="../#math"><span class="tab-emoji">🔢</span><span>Math</span></a>
+    <div class="subject-tabs">
+      <a class="subject-tab" href="../#chinese"><span class="tab-emoji">🦊</span><span>Chinese</span></a>
+      <a class="subject-tab is-active" href="../#english" aria-current="page"><span class="tab-emoji">📘</span><span>English</span></a>
+      <a class="subject-tab" href="../#math"><span class="tab-emoji">🔢</span><span>Math</span></a>
+    </div>
   </nav>
 
   <div class="toolbar" id="toolbar" hidden>
-    <div class="search-row">
-      <input id="search" type="search" placeholder="Search reading lessons…" autocomplete="off" enterkeyhint="search" aria-label="Search reading lessons">
-      <button type="button" class="clear-btn" id="clear-search" hidden>Clear</button>
-      <button type="button" class="topics-btn" id="topics-toggle" aria-expanded="false" aria-controls="category-pills">Topics ▼</button>
-    </div>
-    <div class="filter-bar">
+    <div class="toolbar-row">
       <div class="views" role="group" aria-label="Show readings">
         <button type="button" class="view-btn" data-view="active" aria-pressed="true">Active</button>
         <button type="button" class="view-btn" data-view="all" aria-pressed="false">All</button>
         <button type="button" class="view-btn" data-view="read" aria-pressed="false">Read</button>
       </div>
+      <button type="button" class="topics-btn" id="topics-toggle" aria-expanded="false" aria-controls="category-pills">Topics ▼</button>
       <div class="count" id="count" aria-live="polite"></div>
+      <button type="button" class="search-toggle" id="search-toggle" aria-expanded="false" aria-controls="search-row" aria-label="Search reading lessons" title="Search">🔍</button>
+    </div>
+    <div class="search-row" id="search-row" hidden>
+      <input id="search" type="search" placeholder="Search lessons…" autocomplete="off" enterkeyhint="search" aria-label="Search reading lessons">
+      <button type="button" class="clear-btn" id="clear-search" aria-label="Close search">✕</button>
     </div>
     <div class="pills" id="category-pills" role="group" aria-label="Filter by topic" hidden></div>
   </div>
@@ -883,7 +912,8 @@
     main.innerHTML = "";
     var readings = ((state.catalog && state.catalog.readings) || []).filter(matches);
     document.getElementById("count").textContent = readings.length + (readings.length === 1 ? " lesson" : " lessons");
-    document.getElementById("clear-search").hidden = !state.q;
+    var searchToggle = document.getElementById("search-toggle");
+    if (searchToggle) searchToggle.classList.toggle("has-query", !!state.q);
     document.querySelectorAll(".view-btn").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-view") === state.view ? "true" : "false");
     });
@@ -935,6 +965,22 @@
 
   function bindToolbar() {
     var input = document.getElementById("search");
+    var searchRow = document.getElementById("search-row");
+    var searchToggle = document.getElementById("search-toggle");
+    if (searchToggle && searchRow) {
+      searchToggle.addEventListener("click", function () {
+        var willOpen = searchRow.hidden;
+        searchRow.hidden = !willOpen;
+        searchToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        if (willOpen) {
+          input.focus();
+        } else if (state.q) {
+          input.value = "";
+          state.q = "";
+          render();
+        }
+      });
+    }
     input.addEventListener("input", function () {
       state.q = input.value.trim().toLowerCase();
       render();
@@ -942,7 +988,8 @@
     document.getElementById("clear-search").addEventListener("click", function () {
       input.value = "";
       state.q = "";
-      input.focus();
+      if (searchRow) searchRow.hidden = true;
+      if (searchToggle) searchToggle.setAttribute("aria-expanded", "false");
       render();
     });
     var topicsBtn = document.getElementById("topics-toggle");
