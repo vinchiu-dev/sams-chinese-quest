@@ -1,6 +1,6 @@
 {
-  "version": 13,
-  "updated": "2026-12-23",
+  "version": 14,
+  "updated": "2026-12-26",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -3621,6 +3621,11 @@
               "en": "take a sip",
               "pinyin": "hē yíxià",
               "hanzi": "喝一下"
+            },
+            {
+              "en": "have a bite",
+              "pinyin": "chī yíxià",
+              "hanzi": "吃一下"
             }
           ]
         },
@@ -3639,6 +3644,52 @@
               "en": "Your mom is really busy!",
               "pinyin": "Nǐ māma zhēn máng!",
               "hanzi": "你妈妈真忙！"
+            }
+          ]
+        },
+        {
+          "hanzi": "瓶",
+          "pinyin": "píng",
+          "en": "(counting word for bottles)",
+          "emoji": "🧴",
+          "phrases": [
+            {
+              "en": "one bottle of water",
+              "pinyin": "yì píng shuǐ",
+              "hanzi": "一瓶水"
+            },
+            {
+              "en": "one bottle of blue water",
+              "pinyin": "yì píng lánlánshuǐ",
+              "hanzi": "一瓶蓝蓝水"
+            },
+            {
+              "en": "one bottle of milk",
+              "pinyin": "yì píng niúnǎi",
+              "hanzi": "一瓶牛奶"
+            }
+          ]
+        },
+        {
+          "hanzi": "多少",
+          "pinyin": "duōshao",
+          "en": "how many; how much",
+          "emoji": "❓",
+          "phrases": [
+            {
+              "en": "how much water?",
+              "pinyin": "duōshao shuǐ?",
+              "hanzi": "多少水？"
+            },
+            {
+              "en": "how many bottles?",
+              "pinyin": "duōshao píng?",
+              "hanzi": "多少瓶？"
+            },
+            {
+              "en": "How much blue water does she drink every day?",
+              "pinyin": "Tā měitiān hē duōshao lánlánshuǐ?",
+              "hanzi": "她每天喝多少蓝蓝水？"
             }
           ]
         }
@@ -6265,6 +6316,30 @@
       "en": "Dad, have a look at my tarantula! It's really big!",
       "pinyin": "Bàba, nǐ kàn yíxià wǒ de zhīzhū! Zhēn dà!",
       "hanzi": "爸爸，你看一下我的蜘蛛！真大！",
+      "tag": "notime"
+    },
+    {
+      "en": "Is your mom busy?",
+      "pinyin": "Nǐ māma máng ma?",
+      "hanzi": "你妈妈忙吗？",
+      "tag": "notime"
+    },
+    {
+      "en": "So many things!",
+      "pinyin": "Dōngxi zhēn duō!",
+      "hanzi": "东西真多！",
+      "tag": "notime"
+    },
+    {
+      "en": "How much “blue water” does she drink every day?",
+      "pinyin": "Tā měitiān hē duōshao “lánlánshuǐ”?",
+      "hanzi": "她每天喝多少“蓝蓝水”？",
+      "tag": "notime"
+    },
+    {
+      "en": "She drinks a bottle of blue water every day.",
+      "pinyin": "Tā měitiān hē yì píng lánlánshuǐ.",
+      "hanzi": "她每天喝一瓶蓝蓝水。",
       "tag": "notime"
     }
   ]
