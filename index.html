@@ -5801,12 +5801,18 @@ function EnglishApp({ onSwitchLang }) {
             totalCount={listWords.length} masteredCount={mastered.size} go={setScreen} />
         )}
         {screen === "chips" && <ChipsScreen onDone={home} />}
+        {screen === "spelling" && (
+          <EnSpellingCategory words={activeWords} starred={starred} toggleStar={toggleStar} addStar={addStar} setTricky={setTricky} onHome={home} />
+        )}
+        {screen === "definitions" && (
+          <EnDefinitionsCategory words={activeWords} starred={starred} toggleStar={toggleStar} addStar={addStar} setTricky={setTricky} onHome={home} />
+        )}
         {screen === "flashcards" && (
           <React.Fragment><GameTitle>Flashcards</GameTitle>
-          <EnFlashcards words={activeWords} starred={starred} toggleStar={toggleStar} onHome={home} />
+          <EnFlashcards words={activeWords} starred={starred} toggleStar={toggleStar} setTricky={setTricky} onHome={home} />
           </React.Fragment>
         )}
-        {screen === "starflip" && <EnFlashcards words={starredWords} starred={starred} toggleStar={toggleStar} onlyStarred onHome={home} />}
+        {screen === "starflip" && <EnFlashcards words={starredWords} starred={starred} toggleStar={toggleStar} setTricky={setTricky} onlyStarred onHome={home} />}
         {screen === "quiz" && (
           <React.Fragment><GameTitle>Quiz</GameTitle>
           <EnQuiz words={activeWords} starred={starred} toggleStar={toggleStar} addStar={addStar} onHome={home} />
@@ -5815,11 +5821,6 @@ function EnglishApp({ onSwitchLang }) {
         {screen === "speed" && (
           <React.Fragment><GameTitle>Speed Round</GameTitle>
           <EnSpeed words={activeWords} starred={starred} toggleStar={toggleStar} addStar={addStar} onHome={home} />
-          </React.Fragment>
-        )}
-        {screen === "spelling" && (
-          <React.Fragment><GameTitle>Spelling</GameTitle>
-          <EnSpelling words={activeWords} starred={starred} toggleStar={toggleStar} addStar={addStar} onHome={home} />
           </React.Fragment>
         )}
         {screen === "car" && (
@@ -5831,9 +5832,66 @@ function EnglishApp({ onSwitchLang }) {
   );
 }
 
-// --- Dec 8: Vin asked to simplify English home to match Chinese & Math ---
+// --- Dec 26: Vin asked for English Spelling & Definitions categories with integrated Hands-Free Auto-Advance (no standalone Car Mode) ---
+function EnSpellingCategory({ words, starred, toggleStar, addStar, setTricky, onHome }) {
+  const [handsFree, setHandsFree] = useState(false);
+  return (
+    <div>
+      <GameTitle>Spelling</GameTitle>
+      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+        <button
+          onClick={() => words.length > 0 && setHandsFree((h) => !h)}
+          disabled={!words.length}
+          style={{
+            display: "inline-flex", alignItems: "center", gap: 6,
+            padding: "7px 14px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 12,
+            border: `2px solid ${handsFree ? "#1E2433" : C.line}`,
+            background: handsFree ? "#1E2433" : "#fff",
+            color: handsFree ? "#fff" : C.muted,
+            cursor: words.length ? "pointer" : "not-allowed",
+            opacity: words.length ? 1 : 0.45,
+          }}
+        >
+          <span>🚗</span>
+          <span>Hands-Free Auto-Advance: {handsFree ? "ON" : "OFF"}</span>
+        </button>
+      </div>
+      {handsFree ? (
+        <EnCarSpelling words={words} starred={starred} setTricky={setTricky} onHome={() => setHandsFree(false)} />
+      ) : (
+        <EnSpelling words={words} starred={starred} toggleStar={toggleStar} addStar={addStar} onHome={onHome} />
+      )}
+    </div>
+  );
+}
+
+function EnDefinitionsCategory({ words, starred, toggleStar, addStar, setTricky, onHome }) {
+  const [kind, setKind] = useState("flashcards");
+  const segBtn = (active) => ({
+    flex: 1, padding: "8px 8px", borderRadius: 12, border: "none", fontFamily: "inherit",
+    fontWeight: 800, fontSize: 13, cursor: "pointer",
+    background: active ? "#fff" : "transparent",
+    color: active ? C.ink : "#7a7391",
+    boxShadow: active ? "0 2px 6px rgba(0,0,0,0.08)" : "none",
+  });
+  return (
+    <div>
+      <GameTitle>Definitions</GameTitle>
+      <div style={{ display: "flex", gap: 4, background: "rgba(42,36,64,0.07)", padding: 4, borderRadius: 14, marginBottom: 14 }}>
+        <button onClick={() => setKind("flashcards")} style={segBtn(kind === "flashcards")}>🃏 Flashcards</button>
+        <button onClick={() => setKind("quiz")} style={segBtn(kind === "quiz")}>❓ Quiz</button>
+        <button onClick={() => setKind("speed")} style={segBtn(kind === "speed")}>⏱️ Speed 60s</button>
+      </div>
+      {kind === "flashcards" && <EnFlashcards words={words} starred={starred} toggleStar={toggleStar} setTricky={setTricky} onHome={onHome} />}
+      {kind === "quiz" && <EnQuiz words={words} starred={starred} toggleStar={toggleStar} addStar={addStar} onHome={onHome} />}
+      {kind === "speed" && <EnSpeed words={words} starred={starred} toggleStar={toggleStar} addStar={addStar} onHome={onHome} />}
+    </div>
+  );
+}
+
+// --- Dec 26: Vin asked for 3 big English subjects (Spelling, Definitions, Reading) with no standalone Car Mode button ---
 function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyWord, myWords, picker }) {
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [bulk, setBulk] = useState("");
   const [added, setAdded] = useState(0);
@@ -5863,7 +5921,7 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
       n++;
     }
     setLooking(false);
-    setAdded(n); setBulk(""); 
+    setAdded(n); setBulk("");
     setTimeout(() => setAdded(0), 4000);
   };
 
@@ -5874,79 +5932,88 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
     const txt = needing.join("\n");
     try { navigator.clipboard.writeText(txt); } catch (e) {}
   };
-  const primaryModes = [
-    { id:"spelling", emoji:"🔤", name:"Spelling", desc:"Hear it, spell it", color:C.leaf },
-    { id:"flashcards", emoji:"🃏", name:"Flashcards", desc:"Recall the meaning", color:"#5B8DEF" },
-  ];
-  const secondaryModes = [
-    { id:"quiz", emoji:"❓", name:"Quiz", desc:"Pick definition", color:"#8B6FE8" },
-    { id:"speed", emoji:"⏱️", name:"Speed 60s", desc:"Beat the clock", color:C.berry },
-  ];
   const noWords = wordCount === 0;
+  const subjects = [
+    {
+      id: "spelling",
+      emoji: "✏️",
+      name: "Spelling",
+      desc: "Hear it, spell it · includes Hands-Free Auto-Advance",
+      color: C.leaf,
+      disabled: noWords,
+    },
+    {
+      id: "definitions",
+      emoji: "📖",
+      name: "Definitions",
+      desc: "Flashcards (timed & auto-starred), Quiz & Speed 60s",
+      color: "#3B6FB8",
+      disabled: noWords,
+    },
+    {
+      id: "reading",
+      emoji: "📚",
+      name: "Reading",
+      desc: "Daddy School reading lessons, audio overviews & spelling sheets",
+      color: C.sky,
+      href: "readings/",
+    },
+  ];
 
   return (
     <div>
       {/* Daily goal / money chips pill now lives in top-right of SubjectSwitcher */}
       {picker}
 
-      {/* ---- Primary games ---- */}
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
-        {primaryModes.map((m) => (
-          <button key={m.id} onClick={() => !noWords && go(m.id)} disabled={noWords}
-            style={{ ...storyCard(m.color), display:"flex", flexDirection:"column", alignItems:"flex-start", textAlign:"left", padding:"16px 15px 15px", minHeight:118,
-              fontFamily:"inherit", color:C.ink, opacity: noWords?0.5:1, cursor: noWords?"not-allowed":"pointer" }}>
-            <div style={{ fontSize:30, lineHeight:1 }}>{m.emoji}</div>
-            <div style={{ fontWeight:800, fontSize:16, marginTop:10, lineHeight:1.15 }}>{m.name}</div>
-            <div style={{ fontSize:12, color:C.muted, marginTop:4, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</div>
-          </button>
-        ))}
+      {/* ---- 3 Big English Subjects ---- */}
+      <div style={{ display:"flex", flexDirection:"column", gap:12, marginBottom:14 }}>
+        {subjects.map((m) => {
+          const cardStyle = {
+            ...storyCard(m.color),
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 14,
+            padding: "16px 16px",
+            minHeight: 82,
+            textAlign: "left",
+            fontFamily: "inherit",
+            color: C.ink,
+            textDecoration: "none",
+            opacity: m.disabled ? 0.5 : 1,
+            cursor: m.disabled ? "not-allowed" : "pointer",
+          };
+          const inner = (
+            <React.Fragment>
+              <span style={{ display:"flex", alignItems:"center", gap:14, minWidth:0 }}>
+                <span style={{ fontSize:34, lineHeight:1, flexShrink:0 }}>{m.emoji}</span>
+                <span style={{ minWidth:0 }}>
+                  <span style={{ display:"block", fontWeight:800, fontSize:18, lineHeight:1.2 }}>{m.name}</span>
+                  <span style={{ display:"block", fontSize:12.5, color:C.muted, marginTop:4, lineHeight:1.35, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
+                </span>
+              </span>
+              <span style={{ background:m.color, color:"#fff", padding:"6px 14px", borderRadius:999, fontWeight:800, fontSize:13, whiteSpace:"nowrap", flexShrink:0 }}>
+                Go →
+              </span>
+            </React.Fragment>
+          );
+          if (m.href) return <a key={m.id} href={m.href} style={cardStyle}>{inner}</a>;
+          return <button key={m.id} onClick={() => !m.disabled && go(m.id)} disabled={m.disabled} style={cardStyle}>{inner}</button>;
+        })}
       </div>
 
-      {/* ---- Sleek Car Spelling bar ---- */}
-      <button onClick={() => !noWords && go("car")} disabled={noWords}
-        style={{ width:"100%", background:"#1E2433", color:"#fff", border:"none", borderRadius:16, padding:"11px 15px", marginBottom:14, minHeight:52,
-          display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, textAlign:"left", fontFamily:"inherit",
-          opacity: noWords?0.5:1, cursor: noWords?"not-allowed":"pointer" }}>
-        <span style={{ display:"flex", alignItems:"center", gap:10 }}>
-          <span style={{ fontSize:22 }}>🚗</span>
-          <span>
-            <span style={{ display:"block", fontWeight:800, fontSize:15 }}>Car Spelling</span>
-            <span style={{ display:"block", fontSize:12, color:"rgba(255,255,255,0.75)" }}>
-              Hands-free spelling bee · {wordCount} word{wordCount===1?"":"s"}
-            </span>
-          </span>
-        </span>
-        <span style={{ background:C.sky, color:"#fff", padding:"5px 13px", borderRadius:999, fontWeight:800, fontSize:12, whiteSpace:"nowrap", flexShrink:0 }}>
-          Go →
-        </span>
-      </button>
-
-      {/* ---- Collapsed "More games & words" drawer ---- */}
+      {/* ---- Collapsed "Word list & add words" drawer ---- */}
       <div style={{ background:"rgba(255,255,255,0.75)", border:`2px solid ${C.line}`, borderRadius:16, overflow:"hidden" }}>
-        <button onClick={() => setMoreOpen((o) => !o)}
+        <button onClick={() => setToolsOpen((o) => !o)}
           style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", background:"transparent", border:"none",
             padding:"10px 14px", minHeight:46, cursor:"pointer", fontFamily:"inherit", fontSize:13, fontWeight:800, color:C.muted }}>
-          <span>More games &amp; words</span>
-          <span>{moreOpen ? "Hide ▲" : "Show ▼"}</span>
+          <span>Word list &amp; add words</span>
+          <span>{toolsOpen ? "Hide ▲" : "Show ▼"}</span>
         </button>
 
-        {moreOpen && (
-          <div style={{ padding:"4px 12px 14px", borderTop:`1px solid ${C.line}` }}>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginTop:10, marginBottom:12 }}>
-              {secondaryModes.map((m) => (
-                <button key={m.id} onClick={() => !noWords && go(m.id)} disabled={noWords}
-                  style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:14, padding:"10px 12px", minHeight:46,
-                    display:"flex", alignItems:"center", gap:8, textAlign:"left", fontFamily:"inherit", color:C.ink,
-                    opacity: noWords?0.5:1, cursor: noWords?"not-allowed":"pointer" }}>
-                  <span style={{ fontSize:20 }}>{m.emoji}</span>
-                  <span>
-                    <span style={{ display:"block", fontWeight:800, fontSize:13 }}>{m.name}</span>
-                    <span style={{ display:"block", fontSize:11, color:C.muted, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-
+        {toolsOpen && (
+          <div style={{ padding:"10px 12px 14px", borderTop:`1px solid ${C.line}` }}>
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
               <button onClick={() => go("wordlist")}
                 style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:12, padding:"8px 8px", fontFamily:"inherit", fontWeight:800, fontSize:12, color:C.ink, cursor:"pointer", minHeight:44 }}>
@@ -6000,41 +6067,102 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
   );
 }
 
-// ---- Flashcards: word front, definition + example back ----
-function EnFlashcards({ words, starred, toggleStar, onlyStarred, onHome }) {
+// ---- Flashcards: word front, definition + example back (with 10s timer, auto-star & cycle-back) ----
+function EnFlashcards({ words, starred, toggleStar, setTricky, onlyStarred, onHome }) {
   const watchQ = useActivityWatch();
-  const [deck, setDeck] = useState(() => shuffle(words));
+  const [deck, setDeck] = useState(() => srsOrder(shuffle(words), (w) => "en:" + w.word));
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [known, setKnown] = useState(0);
+  const RECALL_SECONDS = 10;
+  const [timeLeft, setTimeLeft] = useState(RECALL_SECONDS);
+  const tickRef = useRef(null);
+  const nextRef = useRef(null);
+
+  const wordsSig = words.map((w) => w.word).join("|");
+  useEffect(() => {
+    setDeck(srsOrder(shuffle(words), (w) => "en:" + w.word));
+    setI(0); setFlipped(false); setKnown(0); setTimeLeft(RECALL_SECONDS);
+  }, [wordsSig]);
+
   const card = deck[i] || deck[0];
 
   if (!card) return (
     <Center>
       <div style={{ fontSize:54 }}>⭐</div>
-      <h2 style={{ margin:"10px 0" }}>No tricky words yet</h2>
-      <p style={{ color:"#7a7391", maxWidth:320, textAlign:"center" }}>Tap the ⭐ on a card to save it for extra practice.</p>
+      <h2 style={{ margin:"10px 0" }}>No words to practice</h2>
+      <p style={{ color:"#7a7391", maxWidth:320, textAlign:"center" }}>Pick a word group above or tap ⭐ on a card to save it for extra practice.</p>
       <button onClick={onHome} style={{ ...bigBtn, background:"#5B8DEF", marginTop:16 }}>⬅ Back to menu</button>
     </Center>
   );
 
   watchQ(card, { subject: "english", game: onlyStarred ? "starred-flashcards" : "flashcards", item: card && (card.key || card.pinyin || card.word) }, !!card && !flipped);
   const flagged = starred.has(card.word);
+
   const next = (got) => {
-    if (got) { setKnown((k) => k + 1); playCorrect(known); }
+    if (tickRef.current) { clearInterval(tickRef.current); tickRef.current = null; }
+    if (got) {
+      setKnown((k) => k + 1);
+      playCorrect(known);
+      if (card && setTricky) setTricky(card.word, false);
+    } else if (card && setTricky) {
+      // Automatically star words he missed or didn't finish in time
+      setTricky(card.word, true);
+    }
     if (card) srsRecord("en:" + card.word, !!got);
     if (card) logAttempt({ subject: "english", game: onlyStarred ? "starred-flashcards" : "flashcards", item: "en:" + card.word, prompt: card.word, ok: !!got, self: true });
     recordEffort();
     setFlipped(false);
+    setTimeLeft(RECALL_SECONDS);
+    if (!got && card) {
+      // Cycle missed/timed-out word back in ~2-3 cards later for extra practice
+      setDeck((prev) => {
+        const nextDeck = [...prev];
+        nextDeck.splice(Math.min(nextDeck.length, i + 3), 0, card);
+        return nextDeck;
+      });
+      setI(i + 1);
+      return;
+    }
     if (i + 1 < deck.length) setI(i + 1);
     else { setI(0); setDeck(srsOrder(shuffle(words), (w) => "en:" + w.word)); setKnown(0); }
   };
+  nextRef.current = next;
+
+  useEffect(() => {
+    if (tickRef.current) { clearInterval(tickRef.current); tickRef.current = null; }
+    if (flipped) return;
+    setTimeLeft(RECALL_SECONDS);
+    tickRef.current = setInterval(() => {
+      setTimeLeft((t) => {
+        if (t <= 1) {
+          clearInterval(tickRef.current);
+          tickRef.current = null;
+          setTimeout(() => nextRef.current && nextRef.current(false), 0);
+          return 0;
+        }
+        return t - 1;
+      });
+    }, 1000);
+    return () => { if (tickRef.current) clearInterval(tickRef.current); };
+  }, [i, flipped, deck]);
 
   return (
     <div style={{ textAlign:"center" }}>
       <Progress value={i} total={deck.length} label={onlyStarred ? "⭐ practice pile" : `✅ ${known} known`} />
+      <div style={{ marginTop: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginBottom: 4 }}>
+          <span style={{ fontSize: 16 }}>{flipped ? "⏸️" : "⏳"}</span>
+          <span style={{ fontWeight: 800, fontSize: 15, color: flipped ? "#9a94ad" : timeLeft <= 3 ? C.berry : C.ink }}>
+            {flipped ? "take your time" : `${timeLeft}s`}
+          </span>
+        </div>
+        <div style={{ height: 6, borderRadius: 999, background: "#E6EAF2", overflow: "hidden" }}>
+          <div style={{ width: `${(timeLeft / RECALL_SECONDS) * 100}%`, height: "100%", background: timeLeft <= 3 ? C.berry : "#5B8DEF", transition: "width 0.9s linear" }} />
+        </div>
+      </div>
       <div onClick={() => setFlipped((f) => { const n=!f; if(n) speakEn(card.word); return n; })}
-        style={{ position:"relative", background:"#fff", borderRadius:28, padding:"40px 20px", margin:"16px 0", minHeight:230,
+        style={{ position:"relative", background:"#fff", borderRadius:28, padding:"40px 20px", margin:"14px 0", minHeight:230,
           display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"center",
           border:`4px solid ${flagged ? C.sun : "#5B8DEF"}`, boxShadow:`0 10px 0 ${flagged ? "rgba(246,196,69,0.4)" : "rgba(91,141,239,0.3)"}`, cursor:"pointer" }}>
         <StarButton flagged={flagged} onClick={() => toggleStar(card.word)} />
@@ -6053,8 +6181,8 @@ function EnFlashcards({ words, starred, toggleStar, onlyStarred, onHome }) {
         )}
       </div>
       <div style={{ display:"flex", gap:12 }}>
-        <button onClick={() => next(false)} style={{ ...bigBtn, background:"#E6EAF2", color:C.ink, flex:1 }}>🔁 Not yet</button>
-        <button onClick={() => next(true)} style={{ ...bigBtn, background:C.leaf, flex:1 }}>✓ Got it!</button>
+        <button onClick={() => next(false)} style={{ ...bigBtn, background:"#E6EAF2", color:C.ink, flex:1, minHeight:56, fontSize:17 }}>🔁 Not yet</button>
+        <button onClick={() => next(true)} style={{ ...bigBtn, background:C.leaf, flex:1, minHeight:56, fontSize:17 }}>✓ Got it!</button>
       </div>
       <button onClick={onHome} style={{ ...bigBtn, background:"#E6EAF2", color:C.ink, marginTop:14, width:"100%" }}>⬅ Back to menu</button>
     </div>
@@ -6907,15 +7035,26 @@ function MathApp({ onSwitchLang }) {
           <MathHome sets={sets} toggleSet={toggleSet} count={facts.length}
             missedCount={missedFacts.length} go={setScreen} />
         )}
+        {screen === "automaticity" && (
+          <MathAutoCategory
+            facts={facts}
+            missed={missed}
+            missedFacts={missedFacts}
+            toggleMissed={toggleMissed}
+            addMissed={addMissed}
+            removeMissed={removeMissed}
+            onHome={home}
+          />
+        )}
         {screen === "car" && (
-          <React.Fragment><GameTitle>Car Mode</GameTitle>
+          <React.Fragment><GameTitle>Hands-Free Fact Drill</GameTitle>
           <CarMode facts={facts} starredFacts={missedFacts}
             pileFact={(key, on) => (on ? addMissed(key) : removeMissed(key))} onHome={home} />
           </React.Fragment>
         )}
         {screen === "quick" && (
           <React.Fragment><GameTitle>Quick Facts</GameTitle>
-          <MathQuick facts={facts} onHome={home} missed={missed} toggleMissed={toggleMissed} addMissed={addMissed} />
+          <MathQuick facts={facts} onHome={home} missed={missed} toggleMissed={toggleMissed} addMissed={addMissed} removeMissed={removeMissed} />
           </React.Fragment>
         )}
         {screen === "speed" && (
@@ -6930,7 +7069,7 @@ function MathApp({ onSwitchLang }) {
         )}
         {screen === "missed" && (
           <React.Fragment><GameTitle>Missed ones</GameTitle>
-          <MathQuick facts={missedFacts} onHome={home} missed={missed} toggleMissed={toggleMissed} addMissed={addMissed} onlyMissed />
+          <MathQuick facts={missedFacts} onHome={home} missed={missed} toggleMissed={toggleMissed} addMissed={addMissed} removeMissed={removeMissed} onlyMissed />
           </React.Fragment>
         )}
         {screen === "missedlist" && (
@@ -6952,7 +7091,7 @@ function MathApp({ onSwitchLang }) {
           </React.Fragment>
         )}
         {screen === "weaknesses" && (
-          <React.Fragment><GameTitle>Strengthen Weaknesses (G2)</GameTitle>
+          <React.Fragment><GameTitle>Strengthen Weaknesses</GameTitle>
           <MathWeaknesses onHome={home} />
           </React.Fragment>
         )}
@@ -6962,19 +7101,66 @@ function MathApp({ onSwitchLang }) {
   );
 }
 
-// --- Dec 8: Vin asked to simplify Math home (collapsible sets drawer so games sit above the fold) ---
+// --- Dec 26: Vin asked for Fact Automaticity with integrated Hands-Free Auto-Advance (no standalone Car Mode) ---
+function MathAutoCategory({ facts, missed, missedFacts, toggleMissed, addMissed, removeMissed, onHome }) {
+  const [kind, setKind] = useState("quick");
+  const [handsFree, setHandsFree] = useState(false);
+  const segBtn = (active) => ({
+    flex: 1, padding: "8px 8px", borderRadius: 12, border: "none", fontFamily: "inherit",
+    fontWeight: 800, fontSize: 13, cursor: "pointer",
+    background: active ? "#fff" : "transparent",
+    color: active ? C.ink : "#7a7391",
+    boxShadow: active ? "0 2px 6px rgba(0,0,0,0.08)" : "none",
+  });
+  return (
+    <div>
+      <GameTitle>Fact Automaticity</GameTitle>
+      {!handsFree && (
+        <div style={{ display: "flex", gap: 4, background: "rgba(42,36,64,0.07)", padding: 4, borderRadius: 14, marginBottom: 10 }}>
+          <button onClick={() => setKind("quick")} style={segBtn(kind === "quick")}>⚡ Quick Facts</button>
+          <button onClick={() => setKind("speed")} style={segBtn(kind === "speed")}>⏱️ Speed 60s</button>
+          <button onClick={() => setKind("missing")} style={segBtn(kind === "missing")}>❓ Missing #</button>
+        </div>
+      )}
+      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+        <button
+          onClick={() => facts.length > 0 && setHandsFree((h) => !h)}
+          disabled={!facts.length}
+          style={{
+            display: "inline-flex", alignItems: "center", gap: 6,
+            padding: "7px 14px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 12,
+            border: `2px solid ${handsFree ? "#1E2433" : C.line}`,
+            background: handsFree ? "#1E2433" : "#fff",
+            color: handsFree ? "#fff" : C.muted,
+            cursor: facts.length ? "pointer" : "not-allowed",
+            opacity: facts.length ? 1 : 0.45,
+          }}
+        >
+          <span>🚗</span>
+          <span>Hands-Free Auto-Advance: {handsFree ? "ON" : "OFF"}</span>
+        </button>
+      </div>
+      {handsFree ? (
+        <CarMode
+          facts={facts}
+          starredFacts={missedFacts}
+          pileFact={(key, on) => (on ? addMissed(key) : removeMissed(key))}
+          onHome={() => setHandsFree(false)}
+        />
+      ) : kind === "quick" ? (
+        <MathQuick facts={facts} onHome={onHome} missed={missed} toggleMissed={toggleMissed} addMissed={addMissed} removeMissed={removeMissed} />
+      ) : kind === "speed" ? (
+        <MathSpeed facts={facts} onHome={onHome} missed={missed} toggleMissed={toggleMissed} addMissed={addMissed} />
+      ) : (
+        <MathMissing facts={facts} onHome={onHome} missed={missed} toggleMissed={toggleMissed} addMissed={addMissed} />
+      )}
+    </div>
+  );
+}
+
+// --- Dec 26: Vin asked for Math to focus on 2 review pillars: Strengthen Weaknesses (auto-generated) & Fact Automaticity (pickable sets), no standalone Car Mode ---
 function MathHome({ sets, toggleSet, count, go, missedCount = 0 }) {
   const [setsOpen, setSetsOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const primaryModes = [
-    { id:"quick",   emoji:"⚡", name:"Quick Facts",   desc:"Vertical paper format",  color:"#7C5CE0" },
-    { id:"speed",   emoji:"⏱️", name:"Speed Round",   desc:"How many in 60s?",       color:C.berry },
-  ];
-  const secondaryModes = [
-    { id:"missing", emoji:"❓", name:"Missing #",   color:C.leaf,    needsFacts:true },
-    { id:"skip",    emoji:"🪜", name:"Skip Count",  color:"#3BA0C8", needsFacts:false },
-    { id:"clock",   emoji:"🕐", name:"Clock",       color:"#D64A4A", needsFacts:false },
-  ];
   const none = count === 0;
   const setSummary = sets.length === 0
     ? "No sets picked"
@@ -6988,31 +7174,63 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0 }) {
     <div>
       {/* Daily goal / money chips pill now lives in top-right of SubjectSwitcher */}
 
-      {/* ---- Collapsible Practice Sets bar ---- */}
-      <div style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:16, marginBottom:14, overflow:"hidden" }}>
-        <button onClick={() => setSetsOpen((o) => !o)}
-          style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", gap:10,
-            background:"transparent", border:"none", padding:"10px 14px", minHeight:48, cursor:"pointer", fontFamily:"inherit", textAlign:"left" }}>
-          <span style={{ display:"flex", alignItems:"center", gap:10, minWidth:0 }}>
-            <span style={{ fontSize:20 }}>🎛️</span>
+      {/* ---- Pillar 1: Strengthen Weaknesses (Auto-Generated) ---- */}
+      <button onClick={() => go("weaknesses")}
+        style={{ ...storyCard("#7C5CE0"), width:"100%", background:"linear-gradient(135deg,#F3F0FF 0%,#FFFFFF 100%)",
+          padding:"18px 16px", marginBottom:14, minHeight:92,
+          display:"flex", alignItems:"center", justifyContent:"space-between", gap:14, textAlign:"left", fontFamily:"inherit", color:C.ink, cursor:"pointer" }}>
+        <span style={{ display:"flex", alignItems:"center", gap:14, minWidth:0 }}>
+          <span style={{ fontSize:36, lineHeight:1, flexShrink:0 }}>💪</span>
+          <span style={{ minWidth:0 }}>
+            <span style={{ display:"block", fontWeight:800, fontSize:18, lineHeight:1.2 }}>Strengthen Weaknesses</span>
+            <span style={{ display:"block", fontSize:12.5, color:C.muted, marginTop:4, lineHeight:1.35, fontFamily:"Georgia, 'Times New Roman', serif" }}>
+              Auto-generated review based on recent weaknesses · Make-10 · Mixed Quest
+            </span>
+          </span>
+        </span>
+        <span style={{ display:"inline-block", background:"#7C5CE0", color:"#fff", borderRadius:999, padding:"7px 15px", fontSize:13, fontWeight:800, flexShrink:0 }}>
+          Play →
+        </span>
+      </button>
+
+      {/* ---- Pillar 2: Fact Automaticity + Pickable Sets ---- */}
+      <div style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:18, marginBottom:14, overflow:"hidden", boxShadow:STORY_SHADOW }}>
+        <button onClick={() => !none && go("automaticity")} disabled={none}
+          style={{ width:"100%", background:"transparent", border:"none", padding:"16px 16px", minHeight:86,
+            display:"flex", alignItems:"center", justifyContent:"space-between", gap:14, textAlign:"left", fontFamily:"inherit", color:C.ink,
+            opacity: none?0.5:1, cursor: none?"not-allowed":"pointer" }}>
+          <span style={{ display:"flex", alignItems:"center", gap:14, minWidth:0 }}>
+            <span style={{ fontSize:34, lineHeight:1, flexShrink:0 }}>⚡</span>
             <span style={{ minWidth:0 }}>
-              <span style={{ display:"block", fontWeight:800, fontSize:15, color:C.ink }}>
-                Practice sets ({sets.length} · {count} facts)
-              </span>
-              <span style={{ display:"block", fontSize:12, color:C.muted, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
-                {setSummary}
+              <span style={{ display:"block", fontWeight:800, fontSize:18, lineHeight:1.2 }}>Fact Automaticity</span>
+              <span style={{ display:"block", fontSize:12.5, color:C.muted, marginTop:4, lineHeight:1.35, fontFamily:"Georgia, 'Times New Roman', serif" }}>
+                Quick Facts, Speed 60s &amp; Hands-Free · {count} facts selected
               </span>
             </span>
           </span>
-          <span style={{ fontSize:12, fontWeight:800, color:"#7B4FD6", background:"#F3EFFC", border:"2px solid #DED5F6", padding:"5px 12px", borderRadius:999, flexShrink:0 }}>
-            {setsOpen ? "Done ▲" : "Pick ▼"}
+          <span style={{ display:"inline-block", background:C.berry, color:"#fff", borderRadius:999, padding:"7px 15px", fontSize:13, fontWeight:800, flexShrink:0 }}>
+            Go →
+          </span>
+        </button>
+
+        <button onClick={() => setSetsOpen((o) => !o)}
+          style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", gap:10,
+            background:"#FAF8FF", border:"none", borderTop:`2px solid ${C.line}`, padding:"10px 14px", minHeight:46, cursor:"pointer", fontFamily:"inherit", textAlign:"left" }}>
+          <span style={{ display:"flex", alignItems:"center", gap:8, minWidth:0 }}>
+            <span style={{ fontSize:17 }}>🎛️</span>
+            <span style={{ fontSize:12.5, fontWeight:800, color:C.muted, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
+              Sets: {setSummary}
+            </span>
+          </span>
+          <span style={{ fontSize:12, fontWeight:800, color:"#7B4FD6", background:"#F3EFFC", border:"2px solid #DED5F6", padding:"4px 11px", borderRadius:999, flexShrink:0 }}>
+            {setsOpen ? "Done ▲" : "Pick sets ▼"}
           </span>
         </button>
 
         {setsOpen && (
-          <div style={{ padding:"8px 14px 14px", borderTop:`2px solid ${C.line}` }}>
+          <div style={{ padding:"10px 14px 14px", borderTop:`1px solid ${C.line}` }}>
             <div style={{ marginBottom: 10 }}>
-              <div style={{ fontSize: 11, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 5 }}>Tricky &amp; Focus</div>
+              <div style={{ fontSize: 11, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 5 }}>Focus &amp; Missed</div>
               <div style={{ display:"flex", flexWrap:"wrap", gap:7 }}>
                 {(() => {
                   const on = sets.includes(MISSED_SET_ID);
@@ -7058,89 +7276,11 @@ function MathHome({ sets, toggleSet, count, go, missedCount = 0 }) {
         )}
       </div>
 
-      {/* ---- Strengthen Weaknesses (G2) featured card ---- */}
-      {/* --- Dec 23: Vin asked to drop the separate 5–9 home card; Make-10 lives in Strengthen Weaknesses --- */}
-      <button onClick={() => go("weaknesses")}
-        style={{ ...storyCard("#7C5CE0"), width:"100%", background:"linear-gradient(135deg,#F3F0FF 0%,#FFFFFF 100%)",
-          padding:"14px 16px", marginBottom:12,
-          display:"flex", alignItems:"center", justifyContent:"space-between", gap:12, textAlign:"left", fontFamily:"inherit", color:C.ink, cursor:"pointer" }}>
-        <span style={{ display:"flex", alignItems:"center", gap:12 }}>
-          <span style={{ fontSize:28 }}>💪</span>
-          <span>
-            <span style={{ display:"block", fontWeight:800, fontSize:16, lineHeight:1.15 }}>Strengthen Weaknesses (G2)</span>
-            <span style={{ display:"block", fontSize:12, color:C.muted, marginTop:3, fontFamily:"Georgia, 'Times New Roman', serif" }}>
-              Make-10 · 6 mini-games · Mixed Quest
-            </span>
-          </span>
-        </span>
-        <span style={{ display:"inline-block", background:"#7C5CE0", color:"#fff", borderRadius:999, padding:"6px 13px", fontSize:12, fontWeight:800, flexShrink:0 }}>
-          Play →
-        </span>
-      </button>
-
-      {/* ---- Primary Math games ---- */}
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
-        {primaryModes.map((m) => (
-          <button key={m.id} onClick={() => !none && go(m.id)} disabled={none}
-            style={{ ...storyCard(m.color), display:"flex", flexDirection:"column", alignItems:"flex-start", textAlign:"left", padding:"16px 15px 15px", minHeight:118,
-              fontFamily:"inherit", color:C.ink, opacity: none?0.5:1, cursor: none?"not-allowed":"pointer" }}>
-            <div style={{ fontSize:30, lineHeight:1 }}>{m.emoji}</div>
-            <div style={{ fontWeight:800, fontSize:16, marginTop:10, lineHeight:1.15 }}>{m.name}</div>
-            <div style={{ fontSize:12, color:C.muted, marginTop:4, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</div>
-          </button>
-        ))}
-      </div>
-
-      {/* ---- Sleek Car Mode bar ---- */}
-      <button onClick={() => go("car")}
-        style={{ width:"100%", background:"#1E2433", color:"#fff", border:"none", borderRadius:16, padding:"11px 15px", marginBottom:14, minHeight:52,
-          display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, textAlign:"left", fontFamily:"inherit", cursor:"pointer" }}>
-        <span style={{ display:"flex", alignItems:"center", gap:10 }}>
-          <span style={{ fontSize:22 }}>🚗</span>
-          <span>
-            <span style={{ display:"block", fontWeight:800, fontSize:15 }}>Car Mode</span>
-            <span style={{ display:"block", fontSize:12, color:"rgba(255,255,255,0.75)" }}>
-              Eyes off, ears on · drills picked sets
-            </span>
-          </span>
-        </span>
-        <span style={{ background:"#7B4FD6", color:"#fff", padding:"5px 13px", borderRadius:999, fontWeight:800, fontSize:12, whiteSpace:"nowrap", flexShrink:0 }}>
-          Go →
-        </span>
-      </button>
-
       {none && (
-        <div style={{ textAlign:"center", marginBottom:14, color:C.berry, fontWeight:700 }}>
-          Pick at least one set above! 👆
+        <div onClick={() => setSetsOpen(true)} style={{ textAlign:"center", marginBottom:14, color:C.berry, fontWeight:700, cursor:"pointer" }}>
+          Pick at least one set above for Fact Automaticity! 👆
         </div>
       )}
-
-      {/* ---- Collapsed "More games" drawer ---- */}
-      <div style={{ background:"rgba(255,255,255,0.75)", border:`2px solid ${C.line}`, borderRadius:16, overflow:"hidden" }}>
-        <button onClick={() => setMoreOpen((o) => !o)}
-          style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", background:"transparent", border:"none",
-            padding:"10px 14px", minHeight:46, cursor:"pointer", fontFamily:"inherit", fontSize:13, fontWeight:800, color:C.muted }}>
-          <span>More games</span>
-          <span>{moreOpen ? "Hide ▲" : "Show ▼"}</span>
-        </button>
-
-        {moreOpen && (
-          <div style={{ padding:"10px 12px 14px", borderTop:`1px solid ${C.line}`, display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8 }}>
-            {secondaryModes.map((m) => {
-              const dis = m.needsFacts && none;
-              return (
-                <button key={m.id} onClick={() => !dis && go(m.id)} disabled={dis}
-                  style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:14, padding:"10px 6px", minHeight:64,
-                    textAlign:"center", fontFamily:"inherit", color:C.ink,
-                    opacity: dis?0.45:1, cursor: dis?"not-allowed":"pointer" }}>
-                  <div style={{ fontSize:20 }}>{m.emoji}</div>
-                  <div style={{ fontWeight:800, fontSize:12, marginTop:4 }}>{m.name}</div>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
 
       {/* Dec 25: Vin asked that Knowledge Trees and the Activity Log be quiet optional links, not prominent cards. */}
       <ParentTools />
@@ -7225,23 +7365,27 @@ function MathMissedList({ facts, onRemove, onHome }) {
   );
 }
 
-function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, onlyMissed }) {
+function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, removeMissed, onlyMissed }) {
   const watchQ = useActivityWatch();
   const advRef = useRef(null);
   const nextRef = useRef(() => {});
-  useEffect(() => () => { if (advRef.current) clearTimeout(advRef.current); }, []);
+  const timeoutRef = useRef(() => {});
+  const tickRef = useRef(null);
+  useEffect(() => () => { if (advRef.current) clearTimeout(advRef.current); if (tickRef.current) clearInterval(tickRef.current); }, []);
   const [f, setF] = useState(() => srsPick(facts, (x) => x.key) || facts[0]);
   const [entry, setEntry] = useState("");
   const [result, setResult] = useState(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(0);
+  const RECALL_SECONDS = 12;
+  const [timeLeft, setTimeLeft] = useState(RECALL_SECONDS);
 
   // if the missed pile empties mid-session, fall back gracefully
   useEffect(() => {
     if (!facts.length) return;
     if (f && facts.some((x) => x.key === f.key)) return;
     setF(srsPick(facts, (x) => x.key) || facts[0]);
-    setEntry(""); setResult(null);
+    setEntry(""); setResult(null); setTimeLeft(RECALL_SECONDS);
   }, [facts]);
 
   if (!facts.length) return <Center><div style={{fontSize:54}}>{onlyMissed ? "⭐" : "🔢"}</div>
@@ -7256,31 +7400,68 @@ function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, onlyMissed 
 
   watchQ(f, { subject: "math", game: onlyMissed ? "missed-ones" : "quick-facts", item: f && f.key }, !!f && !result);
   const flagged = missed ? missed.has(f.key) : false;
-  const check = () => {
+  const check = (timedOut = false) => {
     if (result) return;
-    const ok = entry.trim() !== "" && Number(entry) === f.ans;
+    if (tickRef.current) { clearInterval(tickRef.current); tickRef.current = null; }
+    const ok = !timedOut && entry.trim() !== "" && Number(entry) === f.ans;
     setResult(ok ? "right" : "wrong");
     setDone((d) => d + 1);
-    if (ok) { setScore((s) => s + 1); playCorrect(score); } else playSoftMiss();
+    if (ok) {
+      setScore((s) => s + 1);
+      playCorrect(score);
+      if (removeMissed) removeMissed(f.key);
+    } else {
+      playSoftMiss();
+      if (addMissed) addMissed(f.key);
+    }
     srsRecord(f.key, ok);
-    logAttempt({ subject: "math", game: onlyMissed ? "missed-ones" : "quick-facts", item: f.key, prompt: f.a + " " + f.op + " " + f.b, ok, extra: ok ? undefined : { answer: entry.trim().slice(0, 20) } });
-    if (!ok && addMissed) addMissed(f.key);
+    logAttempt({ subject: "math", game: onlyMissed ? "missed-ones" : "quick-facts", item: f.key, prompt: f.a + " " + f.op + " " + f.b, ok, extra: ok ? undefined : { answer: timedOut ? "(timed out)" : entry.trim().slice(0, 20) } });
     recordEffort();
-    // Correct answers roll straight on — a right answer needs no dwell time.
-    // Wrong ones wait, so he actually reads the correct answer.
+    // Correct answers roll straight on; timed-out answers show the answer briefly then auto-advance
     if (ok) advRef.current = setTimeout(nextRef.current, 1200);
+    else if (timedOut) advRef.current = setTimeout(nextRef.current, 2400);
   };
   const next = () => {
     if (advRef.current) clearTimeout(advRef.current);
-    setEntry(""); setResult(null);
+    setEntry(""); setResult(null); setTimeLeft(RECALL_SECONDS);
     setF(srsPick(facts, (x) => x.key, f.key) || facts[0]);
   };
   nextRef.current = next;
+  timeoutRef.current = () => check(true);
+
+  useEffect(() => {
+    if (tickRef.current) { clearInterval(tickRef.current); tickRef.current = null; }
+    if (result) return;
+    setTimeLeft(RECALL_SECONDS);
+    tickRef.current = setInterval(() => {
+      setTimeLeft((t) => {
+        if (t <= 1) {
+          clearInterval(tickRef.current);
+          tickRef.current = null;
+          setTimeout(() => timeoutRef.current && timeoutRef.current(), 0);
+          return 0;
+        }
+        return t - 1;
+      });
+    }, 1000);
+    return () => { if (tickRef.current) clearInterval(tickRef.current); };
+  }, [f && f.key, done, result]);
 
   return (
     <div>
       <Progress value={score} total={Math.max(done,1)} label={`✅ ${score} / ${done}${onlyMissed ? ` · ${facts.length} in pile` : ""}`} />
-      <div style={{ marginTop:14 }}>
+      <div style={{ marginTop: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginBottom: 4 }}>
+          <span style={{ fontSize: 15 }}>{result ? "⏸️" : "⏳"}</span>
+          <span style={{ fontWeight: 800, fontSize: 14, color: result ? "#9a94ad" : timeLeft <= 3 ? C.berry : C.ink }}>
+            {result ? (result === "right" ? "Nice!" : "Review answer") : `${timeLeft}s`}
+          </span>
+        </div>
+        <div style={{ height: 6, borderRadius: 999, background: "#EBE5F8", overflow: "hidden" }}>
+          <div style={{ width: `${(timeLeft / RECALL_SECONDS) * 100}%`, height: "100%", background: timeLeft <= 3 ? C.berry : "#7C5CE0", transition: "width 0.9s linear" }} />
+        </div>
+      </div>
+      <div style={{ marginTop:12 }}>
         <FactCard f={f} border={result==="right"?C.leaf:result==="wrong"?"#F0A5A5": flagged ? C.sun : "#7C5CE0"}
           star={toggleMissed ? <StarButton flagged={flagged} onClick={() => toggleMissed(f.key)} /> : null}
           answer={<AnswerBox key={f.key} value={entry} onChange={setEntry} onEnter={() => (result ? next() : check())}
