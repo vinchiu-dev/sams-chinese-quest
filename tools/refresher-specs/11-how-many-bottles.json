@@ -1,0 +1,116 @@
+{
+ "number": "11",
+ "title": "How Many Bottles?",
+ "new": [
+  {
+   "en": "bottle (counting word)",
+   "zh": "一瓶水",
+   "ex_zh": "她每天喝一瓶蓝蓝水。",
+   "ex_en": "She drinks a bottle of blue water every day."
+  },
+  {
+   "en": "how many or how much",
+   "zh": "多少",
+   "ex_zh": "她每天喝多少蓝蓝水？",
+   "ex_en": "How much blue water does she drink every day?"
+  },
+  {
+   "en": "have a bite",
+   "zh": "吃一下",
+   "ex_zh": "你吃一下这个苹果！",
+   "ex_en": "Have a bite of this apple!"
+  },
+  {
+   "en": "have a drink",
+   "zh": "喝一下",
+   "ex_zh": "你喝一下蓝色的水。",
+   "ex_en": "Have a drink of the blue water."
+  },
+  {
+   "en": "so many things",
+   "zh": "东西真多！",
+   "ex_zh": "你看一下，东西真多！",
+   "ex_en": "Have a look, so many things!"
+  }
+ ],
+ "recent": [
+  {
+   "en": "time",
+   "zh": "时间"
+  },
+  {
+   "en": "don't have",
+   "zh": "没有"
+  },
+  {
+   "en": "don't need to go",
+   "zh": "不用去"
+  },
+  {
+   "en": "have a look",
+   "zh": "看一下"
+  },
+  {
+   "en": "really big",
+   "zh": "真大"
+  },
+  {
+   "en": "very busy",
+   "zh": "很忙"
+  },
+  {
+   "en": "blue water",
+   "zh": "蓝色的水"
+  },
+  {
+   "en": "every day",
+   "zh": "每天"
+  }
+ ],
+ "older": [
+  {
+   "en": "one bottle of milk",
+   "zh": "一瓶牛奶"
+  },
+  {
+   "en": "sleep",
+   "zh": "睡觉"
+  },
+  {
+   "en": "work",
+   "zh": "工作"
+  },
+  {
+   "en": "go home",
+   "zh": "回家"
+  },
+  {
+   "en": "apples are very sweet",
+   "zh": "苹果很甜"
+  },
+  {
+   "en": "good friend",
+   "zh": "好朋友"
+  },
+  {
+   "en": "little puppy",
+   "zh": "小狗"
+  },
+  {
+   "en": "little kitten",
+   "zh": "小猫"
+  }
+ ],
+ "check": [
+  "one bottle of water",
+  "how much water",
+  "have a bite",
+  "have a drink",
+  "so many things",
+  "time",
+  "don't have",
+  "have a look",
+  "very busy",
+  "blue water"
+ ]
+}

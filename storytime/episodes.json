@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updated": "2026-12-25",
+  "version": 3,
+  "updated": "2026-12-26",
   "series": "Lanlan & Xiaoji",
   "episodes": [
     {
@@ -868,6 +868,280 @@
           "end": 317.96,
           "py": "Xièxie dàjiā! Xiàcì jiàn! Zàijiàn!",
           "en": "Thanks everyone! See you next time! Goodbye!"
+        }
+      ]
+    },
+    {
+      "id": "ep04",
+      "number": 4,
+      "title": "Ep. 4: How Many Bottles of Blue Water?!",
+      "zhTitle": "第四集：多少瓶蓝蓝水？！",
+      "desc": "Xiaoji builds a Blue Water Machine for Mom, bumps the dial to 100 bottles, and hosts a bubbly Blue Water & Apple Party!",
+      "thumb": "ep04/s01.jpg",
+      "audio": "ep04/audio.mp3",
+      "duration": 232.23,
+      "scenes": [
+        {
+          "img": "ep04/s01.jpg",
+          "start": 0.0,
+          "end": 24.3
+        },
+        {
+          "img": "ep04/s02.jpg",
+          "start": 24.3,
+          "end": 44.0
+        },
+        {
+          "img": "ep04/s03.jpg",
+          "start": 44.0,
+          "end": 70.17
+        },
+        {
+          "img": "ep04/s04.jpg",
+          "start": 70.17,
+          "end": 91.13
+        },
+        {
+          "img": "ep04/s05.jpg",
+          "start": 91.13,
+          "end": 109.8
+        },
+        {
+          "img": "ep04/s06.jpg",
+          "start": 109.8,
+          "end": 139.19
+        },
+        {
+          "img": "ep04/s07.jpg",
+          "start": 139.19,
+          "end": 166.02
+        },
+        {
+          "img": "ep04/s08.jpg",
+          "start": 166.02,
+          "end": 185.38
+        },
+        {
+          "img": "ep04/s09.jpg",
+          "start": 185.38,
+          "end": 208.77
+        },
+        {
+          "img": "ep04/s10.jpg",
+          "start": 208.77,
+          "end": 232.23
+        }
+      ],
+      "cues": [
+        {
+          "start": 0.95,
+          "end": 5.73,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán hé Xiǎojī!",
+          "en": "Hello everyone! Welcome to Lanlan and Xiaoji!"
+        },
+        {
+          "start": 6.28,
+          "end": 11.84,
+          "py": "Kàn a! Māma měitiān gōngzuò, zhēn máng!",
+          "en": "Look! Mom works every day—she's so busy!"
+        },
+        {
+          "start": 12.39,
+          "end": 17.77,
+          "py": "Āiyā, wǒ méiyǒu shíjiān shuìjiào! Wǒ hǎo lèi ya!",
+          "en": "Oh dear, I have no time to sleep! I'm so tired!"
+        },
+        {
+          "start": 18.32,
+          "end": 22.95,
+          "py": "Māma, nǐ máng ma? Wǒmen lái bāng nǐ!",
+          "en": "Mom, are you busy? We'll help you!"
+        },
+        {
+          "start": 25.2,
+          "end": 30.41,
+          "py": "Kàn wǒ de xīn jīqì! Zhè shì lánlánshuǐ jī!",
+          "en": "Look at my new machine! It's a Blue Water Machine!"
+        },
+        {
+          "start": 30.96,
+          "end": 36.26,
+          "py": "Wā! Lánsè de shuǐ! Zhēn hǎokàn!",
+          "en": "Whoa! Blue water! It looks so cool!"
+        },
+        {
+          "start": 36.81,
+          "end": 42.65,
+          "py": "Māma měitiān hē yì píng lánlánshuǐ, jiù búyòng shuìjiào la!",
+          "en": "Mom drinks one bottle of blue water a day, and won't need to sleep!"
+        },
+        {
+          "start": 44.5,
+          "end": 49.08,
+          "py": "Xiǎojī, tā měitiān hē duōshao lánlánshuǐ?",
+          "en": "Xiaoji, how much blue water does she drink every day?"
+        },
+        {
+          "start": 49.63,
+          "end": 55.85,
+          "py": "Zhǐ yào yì píng! Yìdiǎndiǎn jiù hǎo! Nǐ kàn yíxià!",
+          "en": "Just one bottle! Just a tiny bit! Take a look!"
+        },
+        {
+          "start": 56.8,
+          "end": 61.76,
+          "py": "Děngděng! Nǐ de shǒu pèng dào nàge dà kāiguān le!",
+          "en": "Wait! Your hand bumped the big dial!"
+        },
+        {
+          "start": 62.53,
+          "end": 68.82,
+          "py": "Āiyā! Bù bù bù! Xiànzài biànchéng yìbǎi píng le!",
+          "en": "Oops! No, no, no! Now it's set to 100 bottles!"
+        },
+        {
+          "start": 71.32,
+          "end": 78.5,
+          "py": "Tiān na! Hǎo duō píng! Yì píng, liǎng píng, sān píng!",
+          "en": "Oh my! So many bottles! One bottle, two bottles, three bottles!"
+        },
+        {
+          "start": 79.05,
+          "end": 84.35,
+          "py": "Píngzi zhēn duō! Chúfáng lǐ quán shì lánlánshuǐ!",
+          "en": "So many bottles! The kitchen is full of blue water!"
+        },
+        {
+          "start": 85.12,
+          "end": 89.78,
+          "py": "Kuài tíng xiàlái! Wǒmen búyào nàme duō píng!",
+          "en": "Stop it! We don't need that many bottles!"
+        },
+        {
+          "start": 91.85,
+          "end": 96.86,
+          "py": "Hāhāhā! Wǒ zài dà pàopao shàng fēi qǐlái la!",
+          "en": "Hahaha! I'm flying on a giant bubble!"
+        },
+        {
+          "start": 97.41,
+          "end": 102.57,
+          "py": "Nǐ kàn wǒ! Wǒ zài wán sān píng lánlánshuǐ!",
+          "en": "Look at me! I'm juggling three bottles of blue water!"
+        },
+        {
+          "start": 103.12,
+          "end": 108.45,
+          "py": "Kètīng lǐ de dōngxi zhēn duō! Lánlánshuǐ zhēn dà!",
+          "en": "So many things in the living room! And the blue water is huge!"
+        },
+        {
+          "start": 110.85,
+          "end": 118.89,
+          "py": "Dōng dōng dōng! Nǐ hǎo! Zhè shì shénme? Dōngxi zhēn duō!",
+          "en": "Knock knock! Hello! What is this? So many things!"
+        },
+        {
+          "start": 119.44,
+          "end": 124.87,
+          "py": "Nǐ kàn yíxià! Zhè shì duōshao píng lánlánshuǐ ya?",
+          "en": "Have a look! How many bottles of blue water are there?"
+        },
+        {
+          "start": 125.42,
+          "end": 130.5,
+          "py": "Duìbuqǐ! Běnlái zhǐ yào yì píng lánlánshuǐ!",
+          "en": "Sorry! We only meant to make ONE bottle of blue water!"
+        },
+        {
+          "start": 131.45,
+          "end": 137.84,
+          "py": "Kěshì wǒ yǒu hǎo bànfǎ! Wǒmen kāi lánlánshuǐ pàiduì ba!",
+          "en": "But I have a great idea! Let's have a Blue Water Party!"
+        },
+        {
+          "start": 139.91,
+          "end": 146.72,
+          "py": "Lái! Xiǎomāo, xiǎogǒu, xiǎoniǎo, dàjiā dōu hē yíxià!",
+          "en": "Come on! Kitten, puppy, little bird—everyone have a drink!"
+        },
+        {
+          "start": 147.27,
+          "end": 153.06,
+          "py": "Zhēn hǎohē! Wǒ hái yào chī yíxià zhège dà píngguǒ!",
+          "en": "So yummy! I want to have a bite of this big apple too!"
+        },
+        {
+          "start": 153.61,
+          "end": 158.98,
+          "py": "Zhège píngguǒ zhēn tián! Lánlánshuǐ yě zhēn hǎohē!",
+          "en": "This apple is really sweet! The blue water is yummy too!"
+        },
+        {
+          "start": 159.53,
+          "end": 164.67,
+          "py": "Měi rén yì píng lánlánshuǐ, zài chī yíxià hóng píngguǒ!",
+          "en": "One bottle of blue water for everyone, plus a bite of red apple!"
+        },
+        {
+          "start": 166.97,
+          "end": 172.42,
+          "py": "Wǒ xiànzài bú lèi la! Xièxie nǐmen, hǎo péngyou!",
+          "en": "I'm not tired now! Thank you, good friends!"
+        },
+        {
+          "start": 172.97,
+          "end": 177.58,
+          "py": "Māma, jīntiān wǎnshang yǒu shíjiān shuìjiào le ma?",
+          "en": "Mom, do you have time to sleep tonight?"
+        },
+        {
+          "start": 178.13,
+          "end": 184.03,
+          "py": "Yǒu shíjiān! Hē yì píng lánlánshuǐ, hái yào hǎohǎo shuìjiào!",
+          "en": "I do! Drink one bottle of blue water, and still get good sleep!"
+        },
+        {
+          "start": 186.28,
+          "end": 193.86,
+          "py": "Kàn a! Kōng píngzi biànchéng yíge dà xiàoliǎn tǎ! Zhēn dà!",
+          "en": "Look! The empty bottles turned into a giant smiley tower! So big!"
+        },
+        {
+          "start": 194.63,
+          "end": 200.66,
+          "py": "Hāhā! Wǒ hái zài pàopao shàngmiàn ne! Tài hǎowán le!",
+          "en": "Haha! I'm still on top of a bubble! So much fun!"
+        },
+        {
+          "start": 201.21,
+          "end": 207.42,
+          "py": "Xiàcì zuò lánlánshuǐ, jìde zhǐ zuò yì píng, búyào yìbǎi píng!",
+          "en": "Next time we make blue water, only ONE bottle—not 100!"
+        },
+        {
+          "start": 209.72,
+          "end": 215.34,
+          "py": "Dàjiā měitiān dōu yào hē shuǐ, yě yào hǎohǎo shuìjiào o!",
+          "en": "Everyone, drink water every day and get good sleep too!"
+        },
+        {
+          "start": 215.89,
+          "end": 222.42,
+          "py": "Jīntiān wǒmen xué le: yì píng, duōshao, hē yíxià, chī yíxià!",
+          "en": "Today we learned: one bottle, how many, have a drink, have a bite!"
+        },
+        {
+          "start": 222.97,
+          "end": 226.14,
+          "py": "Zàijiàn, hǎo péngyou men!",
+          "en": "Goodbye, good friends!"
+        },
+        {
+          "start": 227.14,
+          "end": 230.88,
+          "py": "Xiàcì jiàn! Zàijiàn!",
+          "en": "See you next time! Goodbye!"
         }
       ]
     }
