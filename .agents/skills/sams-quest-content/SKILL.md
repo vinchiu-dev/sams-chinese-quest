@@ -44,17 +44,29 @@ Vin's standing instruction: do new lessons without asking.
    **Auto-print immediately (Vin, 2026-12-25):** POST the worksheet straight to the
    silent-print endpoint in `silent-print.js` so it prints automatically on his Brother
    printer, and also link/deliver the worksheet.
-9. Make a new **Chinese Storytime** episode (Vin, 2026-12-24/25; every lesson): a
-   coherent, silly/absurd ~4–5 min **Lanlan & Xiaoji** episode spotlighting the new
-   lesson's words (75–85% `vocab.json` + common everyday Mandarin words, multi-voice
-   Mandarin narration at **75% slower pacing** so Mandarin is easy to hear + cartoon SFX,
-   stacked tone-marked yellow Pinyin + white English subtitles, crisp static 1080p panels
-   + 0.35s crossfades — **no `zoompan` jitter**).
-   Keep the 1080p H.264 Main + 48 kHz stereo AAC MP4 under **50 MB** (`-tune stillimage -crf 25`),
-   verify 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`), upload it to Google Drive
-   `Daddy School → Chinese Storytime` (`1V4PDG2azhgnYLx4QFLaCxSLXOP4FxR0y`) so
-   `YouTube_Auto_Uploader.gs` syncs it to his Unlisted YouTube playlist, and add its
-   lightweight web assets (`1280×720` JPEGs + 96 kbps MP3 + cues) to `storytime/episodes.json`.
+9. Make a new **Chinese Storytime** episode (Vin, 2026-12-24/25; updated 2026-12-27;
+   every lesson — follow `storytime/STYLE_GUIDE.md` and pass `storytime/refs/`):
+   a coherent, **extra-silly** ~4–5 min episode starring **Lánlán (兰兰)**, **Xiǎojī (小机)**,
+   and **Tángtáng (螳螳, praying mantis)** spotlighting the new lesson's words (75–85%
+   `vocab.json` + common everyday Mandarin words).
+   - **Silliness & pacing (2026-12-27)**: Amp up silliness ~2× and let the gag **escalate
+     and linger across 3–5 consecutive scenes** instead of snapping back to normal right away
+     (rule-of-threes compounding absurdity + a playful callback at the end).
+   - **Cast visuals (2026-12-27)**: Always use `storytime/refs/lanlan-gbb.jpg` and
+     `storytime/refs/mantis.jpg`. **Lánlán** must match a real Greenbottle Blue tarantula
+     with **three clearly separated solid color regions and NO stripes**: solid metallic
+     blue legs, greenish-blue/teal carapace (under his yellow hard hat), and solid bright
+     orange abdomen. **Tángtáng** is a goofy leafy-green praying mantis with a tiny red
+     headband and dramatic martial-arts energy who escalates the silliness.
+   - **Audio & video**: multi-voice Mandarin narration at **75% slower pacing** so Mandarin
+     is easy to hear + cartoon SFX, stacked tone-marked yellow Pinyin + white English
+     subtitles, crisp static 1080p panels + 0.35s crossfades (**no `zoompan` jitter**).
+     Keep the 1080p H.264 Main + 48 kHz stereo AAC MP4 under **50 MB**
+     (`-tune stillimage -crf 25`), verify 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`),
+     upload it to Google Drive `Daddy School → Chinese Storytime`
+     (`1V4PDG2azhgnYLx4QFLaCxSLXOP4FxR0y`) so `YouTube_Auto_Uploader.gs` syncs it to his
+     Unlisted YouTube playlist, and add its lightweight web assets (`1280×720` JPEGs +
+     96 kbps MP3 + cues) to `storytime/episodes.json`.
 
 ## B. Define words Sam/Vin typed into the app ("define my words")
 
