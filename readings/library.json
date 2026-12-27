@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated": "2026-12-26",
+  "version": 2,
+  "updated": "2026-12-27",
   "note": "Catalog for Sam's reading library. Add a new lesson by appending one object to readings. category must match a categories.id. audioUrl is optional: paste a NotebookLM Audio Overview share link and the library card plus the lesson page will show a 🎧 Audio Overview pill. worksheet is optional: the printable spelling companion filename.",
   "categories": [
     {
@@ -704,7 +704,8 @@
         "bend"
       ],
       "worksheet": "",
-      "audioUrl": ""
+      "audioUrl": "",
+      "videoUrl": "https://notebook.google.com/notebook/4b3717b9-1415-48a4-964e-7ca2e36369bd"
     },
     {
       "id": "metals",
