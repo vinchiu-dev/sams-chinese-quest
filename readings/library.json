@@ -43,6 +43,12 @@
   "readings": [
     {
       "id": "tickling",
+      "chineseWord": {
+        "hanzi": "痒",
+        "pinyin": "yǎng",
+        "meaning": "ticklish",
+        "audio": "audio/chinese/tickling.mp3.b64"
+      },
       "href": "tickling.html",
       "title": "Tickling – Why It Works and Why Kids Are More Ticklish",
       "hook": "How light tickles and laughing tickles work, why your brain won't let you tickle yourself, and why kids are often more ticklish than grown-ups.",
@@ -77,6 +83,12 @@
     },
     {
       "id": "domino-physics",
+      "chineseWord": {
+        "hanzi": "推",
+        "pinyin": "tuī",
+        "meaning": "push",
+        "audio": "audio/chinese/domino-physics.mp3.b64"
+      },
       "href": "domino-physics.html",
       "title": "Domino Physics – Stored Energy, Chain Reactions and the 1.5× Rule",
       "hook": "How a standing domino stores energy, how one tiny tap starts a chain reaction, how each domino can knock over one 1.5 times bigger, and a fair-test experiment on spacing and surfaces.",
@@ -102,6 +114,12 @@
     },
     {
       "id": "biography-elon-musk",
+      "chineseWord": {
+        "hanzi": "火箭",
+        "pinyin": "huǒjiàn",
+        "meaning": "rocket",
+        "audio": "audio/chinese/biography-elon-musk.mp3.b64"
+      },
       "href": "biography-elon-musk.html",
       "title": "Elon Musk – Rockets, Electric Cars and Big Ideas",
       "hook": "A boy who loved books and computers, a founder who kept going after failures, first-principles thinking, and a business challenge to spot a problem and pitch a solution.",
@@ -125,6 +143,12 @@
     },
     {
       "id": "biography-bruce-lee",
+      "chineseWord": {
+        "hanzi": "李小龙",
+        "pinyin": "Lǐ Xiǎolóng",
+        "meaning": "Bruce Lee",
+        "audio": "audio/chinese/biography-bruce-lee.mp3.b64"
+      },
       "href": "biography-bruce-lee.html",
       "title": "Bruce Lee – Discipline, Grit and Being Like Water",
       "hook": "A boy from Hong Kong who practiced every day, stood up for himself and others, created Jeet Kune Do, and taught the world to \"be water.\"",
@@ -147,6 +171,12 @@
     },
     {
       "id": "spacex-terafab-to-dyson-sphere",
+      "chineseWord": {
+        "hanzi": "太阳",
+        "pinyin": "tàiyáng",
+        "meaning": "sun",
+        "audio": "audio/chinese/spacex-terafab-to-dyson-sphere.mp3.b64"
+      },
       "href": "spacex-terafab-to-dyson-sphere.html",
       "title": "SpaceX Part 3 – From Terafab to a Dyson Sphere",
       "hook": "Computer chips and Terafab, solar power in space, the Kardashev scale, and how a Dyson swarm could someday unlock far more energy for people.",
@@ -169,6 +199,12 @@
     },
     {
       "id": "spacex-why-become-multi-planetary",
+      "chineseWord": {
+        "hanzi": "火星",
+        "pinyin": "Huǒxīng",
+        "meaning": "Mars",
+        "audio": "audio/chinese/spacex-why-become-multi-planetary.mp3.b64"
+      },
       "href": "spacex-why-become-multi-planetary.html",
       "title": "SpaceX Part 2 – Why Become Multi-Planetary?",
       "hook": "Why SpaceX wants life on more than one world, how reusable rockets and Starship could make it possible, why Mars is hard, and why Earth still matters.",
@@ -190,6 +226,12 @@
     },
     {
       "id": "spacex-sam-the-part-owner",
+      "chineseWord": {
+        "hanzi": "太空",
+        "pinyin": "tàikōng",
+        "meaning": "outer space",
+        "audio": "audio/chinese/spacex-sam-the-part-owner.mp3.b64"
+      },
       "href": "spacex-sam-the-part-owner.html",
       "title": "SpaceX Part 1 – Sam the Part Owner",
       "hook": "What a share and a shareholder are, what owners can and can't do, and how SpaceX earns money from launches and Starlink to work toward its mission.",
@@ -213,6 +255,12 @@
     },
     {
       "id": "sonic-booms",
+      "chineseWord": {
+        "hanzi": "声音",
+        "pinyin": "shēngyīn",
+        "meaning": "sound",
+        "audio": "audio/chinese/sonic-booms.mp3.b64"
+      },
       "href": "sonic-booms.html",
       "title": "Sonic Booms – Shock Waves and Faster-Than-Sound Flight",
       "hook": "How a jet outruns its own sound, why the boom follows it along the ground, the cone-shaped cloud, and NASA's quiet X-59.",
@@ -235,6 +283,12 @@
     },
     {
       "id": "centripetal-force-spinning-bucket",
+      "chineseWord": {
+        "hanzi": "转",
+        "pinyin": "zhuàn",
+        "meaning": "spin / turn",
+        "audio": "audio/chinese/centripetal-force-spinning-bucket.mp3.b64"
+      },
       "href": "centripetal-force-spinning-bucket.html",
       "title": "Centripetal Force – Why Water Stays in a Spinning Bucket",
       "hook": "A refresher on the inward push, why gravity helps at the top of the loop, and how astronauts fall around the Earth.",
@@ -277,6 +331,12 @@
     },
     {
       "id": "why-stuff-has-weight-and-mass",
+      "chineseWord": {
+        "hanzi": "重",
+        "pinyin": "zhòng",
+        "meaning": "heavy / weight",
+        "audio": "audio/chinese/why-stuff-has-weight-and-mass.mp3.b64"
+      },
       "href": "why-stuff-has-weight-and-mass.html",
       "title": "Why Stuff Has Weight and Mass",
       "hook": "Trapped energy inside atoms, the Higgs field, and a weightless bowling ball that still hurts.",
@@ -298,6 +358,12 @@
     },
     {
       "id": "world-religions-and-spirituality",
+      "chineseWord": {
+        "hanzi": "心",
+        "pinyin": "xīn",
+        "meaning": "heart / mind",
+        "audio": "audio/chinese/world-religions-and-spirituality.mp3.b64"
+      },
       "href": "world-religions-and-spirituality.html",
       "title": "World Religions and Spirituality",
       "hook": "Reverence, community, and kindness across five great traditions.",
@@ -321,6 +387,12 @@
     },
     {
       "id": "atomic-theory",
+      "chineseWord": {
+        "hanzi": "原子",
+        "pinyin": "yuánzǐ",
+        "meaning": "atom",
+        "audio": "audio/chinese/atomic-theory.mp3.b64"
+      },
       "href": "atomic-theory.html",
       "title": "Atomic Theory",
       "hook": "Atoms, protons, neutrons, electrons, and why solid things are mostly empty space.",
@@ -342,6 +414,12 @@
     },
     {
       "id": "emptiness-and-interdependence",
+      "chineseWord": {
+        "hanzi": "空",
+        "pinyin": "kōng",
+        "meaning": "empty / emptiness",
+        "audio": "audio/chinese/emptiness-and-interdependence.mp3.b64"
+      },
       "href": "emptiness-and-interdependence.html",
       "title": "Emptiness and Interdependence",
       "hook": "How atoms and Buddhist ideas show that nothing exists all by itself.",
@@ -363,6 +441,12 @@
     },
     {
       "id": "wave-particle-duality",
+      "chineseWord": {
+        "hanzi": "波",
+        "pinyin": "bō",
+        "meaning": "wave",
+        "audio": "audio/chinese/wave-particle-duality.mp3.b64"
+      },
       "href": "wave-particle-duality.html",
       "title": "Wave-Particle Duality",
       "hook": "How light and tiny bits of matter act like both ripples and single dots.",
@@ -384,6 +468,12 @@
     },
     {
       "id": "field-theory",
+      "chineseWord": {
+        "hanzi": "磁",
+        "pinyin": "cí",
+        "meaning": "magnet / magnetic",
+        "audio": "audio/chinese/field-theory.mp3.b64"
+      },
       "href": "field-theory.html",
       "title": "Field Theory",
       "hook": "Gravity, magnetic fields, and the invisible ocean of ripples under everything.",
@@ -404,6 +494,12 @@
     },
     {
       "id": "why-puddles-freeze-and-the-ground-doesnt",
+      "chineseWord": {
+        "hanzi": "冰",
+        "pinyin": "bīng",
+        "meaning": "ice",
+        "audio": "audio/chinese/why-puddles-freeze-and-the-ground-doesnt.mp3.b64"
+      },
       "href": "why-puddles-freeze-and-the-ground-doesnt.html",
       "title": "Why Puddles Freeze and the Ground Doesn't",
       "hook": "Sam's morning question: why a puddle turns to ice on a cold morning while the ground all around it stays the same.",
@@ -447,6 +543,12 @@
     },
     {
       "id": "reaching-the-right-customers",
+      "chineseWord": {
+        "hanzi": "客人",
+        "pinyin": "kèrén",
+        "meaning": "guest / customer",
+        "audio": "audio/chinese/reaching-the-right-customers.mp3.b64"
+      },
       "href": "reaching-the-right-customers.html",
       "title": "Reaching the Right Customers",
       "hook": "Business Day 2: how ads, signs, search and happy customers' referrals help you reach the exact people who have the need.",
@@ -490,6 +592,12 @@
     },
     {
       "id": "newtons-third-law",
+      "chineseWord": {
+        "hanzi": "飞",
+        "pinyin": "fēi",
+        "meaning": "fly",
+        "audio": "audio/chinese/newtons-third-law.mp3.b64"
+      },
       "href": "newtons-third-law.html",
       "title": "Newton's Third Law – Action, Reaction and the Fan Car",
       "hook": "Why a little fan blowing air backward pushes a toy car forward, how a battery and a circuit make the fan spin, and why every push gets a push back.",
@@ -557,6 +665,12 @@
     },
     {
       "id": "why-does-time-exist",
+      "chineseWord": {
+        "hanzi": "时间",
+        "pinyin": "shíjiān",
+        "meaning": "time",
+        "audio": "audio/chinese/why-does-time-exist.mp3.b64"
+      },
       "href": "why-does-time-exist.html",
       "title": "Why Does Time Exist? – Clocks, Change and Asking the Right Question",
       "hook": "A big question from Sam, how we measure time, why it only goes one way, and why asking the right question can be the smartest thing of all.",
@@ -577,6 +691,12 @@
     },
     {
       "id": "how-suction-works",
+      "chineseWord": {
+        "hanzi": "吸",
+        "pinyin": "xī",
+        "meaning": "suck / pull in",
+        "audio": "audio/chinese/how-suction-works.mp3.b64"
+      },
       "href": "how-suction-works.html",
       "title": "How Suction Works – Air Pressure and the Bathtub Bucket",
       "hook": "Why a bucket in the bathtub is so hard to lift, why it goes “shlurp,” and the invisible push of the air that makes suction cups, straws and plungers work.",
@@ -642,6 +762,12 @@
     },
     {
       "id": "assault-bike-exercise",
+      "chineseWord": {
+        "hanzi": "强",
+        "pinyin": "qiáng",
+        "meaning": "strong",
+        "audio": "audio/chinese/assault-bike-exercise.mp3.b64"
+      },
       "href": "assault-bike-exercise.html",
       "title": "Exercise and the Assault Bike – Why Hard Work Makes You Stronger",
       "hook": "Why the fan bike is so hard, and how hard work makes your body stronger.",
@@ -663,6 +789,12 @@
     },
     {
       "id": "merchants-and-trade",
+      "chineseWord": {
+        "hanzi": "买卖",
+        "pinyin": "mǎimài",
+        "meaning": "buy and sell / trade",
+        "audio": "audio/chinese/merchants-and-trade.mp3.b64"
+      },
       "href": "merchants-and-trade.html",
       "title": "Merchants and Trade – Money, Prices and Profit",
       "hook": "How money, prices, saving and profit work, with a little help from Hildir's shop in Valheim.",
@@ -709,6 +841,12 @@
     },
     {
       "id": "metals",
+      "chineseWord": {
+        "hanzi": "金",
+        "pinyin": "jīn",
+        "meaning": "metal / gold",
+        "audio": "audio/chinese/metals.mp3.b64"
+      },
       "href": "metals.html",
       "title": "Metals – From Ore to Everyday Things",
       "hook": "From ore in the ground to the spoons, wires and coins in your house, and what makes a metal a metal.",
@@ -731,6 +869,12 @@
     },
     {
       "id": "wheel-and-axle",
+      "chineseWord": {
+        "hanzi": "轮",
+        "pinyin": "lún",
+        "meaning": "wheel",
+        "audio": "audio/chinese/wheel-and-axle.mp3.b64"
+      },
       "href": "wheel-and-axle.html",
       "title": "Wheel and Axle – Why Rolling Beats Dragging",
       "hook": "Why rolling beats dragging: from heavy books on pencils to a 5,000-year-old wheel.",

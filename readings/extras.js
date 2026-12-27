@@ -723,3 +723,213 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+
+/* Dec 27: Vin asked for one tappable Chinese word on each unread reading and on
+   every new reading. Only library entries with chineseWord render this card. */
+(function () {
+  "use strict";
+  var slug = (location.pathname.split("/").pop() || "").replace(/\.html$/i, "");
+  if (!slug || slug === "index" || /-spelling$/i.test(slug)) return;
+
+  function span(cls, text) {
+    var el = document.createElement("span");
+    el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function addStyles() {
+    if (!document.querySelector('link[href*="design-tokens.css"]')) {
+      var l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = "../design-tokens.css";
+      var first = document.head.querySelector('style, link[rel="stylesheet"]');
+      if (first) document.head.insertBefore(l, first); else document.head.appendChild(l);
+    }
+    if (document.getElementById("reading-chinese-style")) return;
+    var s = document.createElement("style");
+    s.id = "reading-chinese-style";
+    s.textContent = [
+      ".cw-card{box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'hanzi label speaker' 'hanzi details speaker';align-items:center;column-gap:var(--space-200);row-gap:var(--space-050);width:100%;min-height:var(--touch-min);margin-block:var(--space-300);padding:var(--space-200);border:var(--border-hairline) solid var(--color-border);border-radius:var(--radius-xl);background:color-mix(in srgb,var(--color-highlight) 16%,var(--color-surface));color:var(--color-text);font-family:var(--font-sans);text-align:left;line-height:var(--leading-snug);cursor:pointer;box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent;touch-action:manipulation;}",
+      ".cw-card:hover{border-color:var(--color-accent-warm);}",
+      ".cw-card:focus-visible{outline:var(--border-card) solid var(--color-focus-ring);outline-offset:var(--space-050);}",
+      ".cw-card .cw-hanzi{grid-area:hanzi;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:var(--space-1000);min-height:var(--space-1000);padding:var(--space-100) var(--space-200);border-radius:var(--radius-lg);background:var(--color-surface);color:var(--color-text);font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC',sans-serif;font-size:var(--text-display);font-weight:700;line-height:var(--leading-tight);overflow-wrap:anywhere;}",
+      ".cw-card .cw-label{grid-area:label;align-self:end;color:var(--color-muted);font-size:var(--text-sm);font-weight:700;}",
+      ".cw-card .cw-details{grid-area:details;align-self:start;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;}",
+      ".cw-card .cw-pinyin{font-size:var(--text-xl);font-weight:800;color:var(--color-text);}",
+      ".cw-card .cw-meaning{font-size:var(--text-md);font-weight:500;color:var(--color-text);}",
+      ".cw-card .cw-speaker{grid-area:speaker;display:flex;align-items:center;justify-content:center;width:var(--touch-min);height:var(--touch-min);border-radius:var(--radius-pill);background:var(--color-highlight);color:var(--color-text);}",
+      ".cw-speaker svg{width:var(--space-300);height:var(--space-300);}",
+      ".cw-card .cw-status{grid-column:1 / -1;font-size:var(--text-sm);color:var(--color-muted);}",
+      ".cw-card .cw-status:empty{display:none;}",
+      "@keyframes cw-pulse{0%,100%{transform:scale(1);}40%{transform:scale(1.06);}70%{transform:scale(.98);}}",
+      ".cw-card.cw-playing .cw-hanzi{animation:cw-pulse .45s ease-in-out;}",
+      ".cw-card.cw-playing{border-color:var(--color-accent-warm);}",
+      "@media (max-width:599px){.cw-card{grid-template-areas:'label label label' 'hanzi details speaker';column-gap:var(--space-150);row-gap:var(--space-100);padding:var(--space-150);}.cw-card .cw-hanzi{min-width:var(--space-800);min-height:var(--space-800);padding:var(--space-100) var(--space-150);}.cw-card.cw-multi .cw-hanzi{font-size:var(--text-3xl);padding-inline:var(--space-100);}.cw-card .cw-label{align-self:auto;}}",
+      "@media (prefers-reduced-motion:reduce){.cw-card.cw-playing .cw-hanzi{animation:none;}}",
+      "@media print{.cw-card{box-shadow:none;break-inside:avoid;}.cw-card .cw-speaker{display:none;}}"
+    ].join("\n");
+    document.head.appendChild(s);
+  }
+
+  function render(word) {
+    if (!word || !word.hanzi || !word.pinyin || !word.meaning || document.querySelector(".cw-card")) return;
+    addStyles();
+    var hanzi = String(word.hanzi), pinyin = String(word.pinyin), meaning = String(word.meaning);
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "cw-card" + (Array.from(hanzi).length > 1 ? " cw-multi" : "");
+    card.setAttribute("aria-label", "Chinese Word of the Reading: " + hanzi + ", " + pinyin + ", " + meaning + ". Tap to hear the Mandarin pronunciation.");
+    var h = span("cw-hanzi", hanzi);
+    h.lang = "zh-CN";
+    var details = span("cw-details");
+    details.appendChild(span("cw-pinyin", pinyin));
+    details.appendChild(span("cw-meaning", meaning));
+    var speaker = span("cw-speaker");
+    speaker.setAttribute("aria-hidden", "true");
+    speaker.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+    var status = span("cw-status");
+    status.setAttribute("role", "status");
+    card.appendChild(h);
+    card.appendChild(span("cw-label", "Chinese Word of the Reading"));
+    card.appendChild(details);
+    card.appendChild(speaker);
+    card.appendChild(status);
+
+    // Keep pronunciation audio out of the DOM so it is not logged as an audio overview.
+    var audio = null, loading = null, clipUrl = "", sequence = 0, pulseTimer = null, utterance = null;
+    var file = word.audio ? String(word.audio) : "";
+
+    function loadClip() {
+      if (clipUrl) return Promise.resolve(clipUrl);
+      if (loading) return loading;
+      loading = fetch(file).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        if (!/\.b64(?:[?#]|$)/i.test(file)) { clipUrl = file; return clipUrl; }
+        return r.text().then(function (text) {
+          var bin = atob(text.replace(/[^A-Za-z0-9+/=]/g, ""));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          clipUrl = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+          return clipUrl;
+        });
+      }).then(function (url) {
+        loading = null;
+        return url;
+      }, function (err) {
+        loading = null;
+        throw err;
+      });
+      return loading;
+    }
+
+    function unavailable() {
+      status.textContent = "Sound isn't available right now. Tap to try again.";
+    }
+
+    function speak() {
+      try {
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { unavailable(); return; }
+        var synth = window.speechSynthesis;
+        if (synth.speaking || synth.pending) synth.cancel();
+        utterance = new SpeechSynthesisUtterance(hanzi);
+        utterance.lang = "zh-CN";
+        utterance.rate = 0.85;
+        var voices = (synth.getVoices() || []).filter(function (v) {
+          return /^(zh|cmn)/i.test(v.lang || "") && !/hk|yue/i.test(v.lang || "");
+        });
+        function score(v) {
+          var n = (v.name || "").toLowerCase(), l = (v.lang || "").toLowerCase().replace("_", "-");
+          return (l === "zh-cn" || l.indexOf("cmn") === 0 ? 30 : 0) +
+            (/natural|neural|premium|enhanced|xiaoxiao|google/.test(n) ? 20 : 0);
+        }
+        voices.sort(function (a, b) { return score(b) - score(a); });
+        if (voices[0]) utterance.voice = voices[0];
+        utterance.onerror = function (e) {
+          if (e && (e.error === "canceled" || e.error === "interrupted")) return;
+          unavailable();
+        };
+        synth.speak(utterance);
+      } catch (e) { unavailable(); }
+    }
+
+    card.addEventListener("click", function () {
+      var current = ++sequence;
+      status.textContent = "";
+      card.classList.remove("cw-playing");
+      void card.offsetWidth;
+      card.classList.add("cw-playing");
+      clearTimeout(pulseTimer);
+      pulseTimer = setTimeout(function () { card.classList.remove("cw-playing"); }, 500);
+
+      var media = document.querySelectorAll("audio, video");
+      for (var i = 0; i < media.length; i++) {
+        try { if (!media[i].paused) media[i].pause(); } catch (e) {}
+      }
+      try {
+        if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel();
+      } catch (e) {}
+
+      if (!file || typeof window.Audio !== "function") { speak(); return; }
+      var fellBack = false;
+      function fallback() {
+        if (current !== sequence || fellBack) return;
+        fellBack = true;
+        speak();
+      }
+      function playClip(url) {
+        if (current !== sequence) return;
+        try {
+          if (audio.src !== new URL(url, location.href).href) audio.src = url;
+          else audio.currentTime = 0;
+          var p = audio.play();
+          if (p && p.catch) p.catch(function (err) {
+            if (err && err.name === "AbortError" && current !== sequence) return;
+            fallback();
+          });
+        } catch (e) { fallback(); }
+      }
+      try {
+        if (!audio) {
+          audio = new Audio();
+          audio.preload = "auto";
+          audio.setAttribute("playsinline", "");
+        }
+        audio.pause();
+        if (clipUrl) {
+          playClip(clipUrl);
+        } else {
+          // Unlock this audio element during the tap for iPhone and iPad Safari.
+          audio.src = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/83DAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAADKQBaWlpaWlpaWlpaWlpaWlpae3t7e3t7e3t7e3t7e3t7e3ucnJycnJycnJycnJycnJycvb29vb29vb29vb29vb29vb3e3t7e3t7e3t7e3t7e3t7e3v////////////////////8AAAAATGF2YzYxLjE5AAAAAAAAAAAAAAAAJAKjAAAAAAAAAymyjycdAAAAAAAAAAAAAAAAAP/zQMQAAAADSAAAAABMQU1FMy4xMDBVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxFsAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==";
+          try { var unlock = audio.play(); if (unlock && unlock.catch) unlock.catch(function () {}); } catch (e) {}
+          loadClip().then(playClip, fallback);
+        }
+      } catch (e) { fallback(); }
+    });
+
+    var cover = document.querySelector(".wrap > header.cover") || document.querySelector("header.cover");
+    if (cover && cover.parentNode) {
+      cover.parentNode.insertBefore(card, cover.nextSibling);
+    } else {
+      var title = document.querySelector("h1");
+      if (title && title.parentNode) title.parentNode.insertBefore(card, title.nextSibling);
+      else (document.querySelector(".wrap") || document.body).appendChild(card);
+    }
+    if (file) loadClip().catch(function () { /* Retry or use speech on tap. */ });
+  }
+
+  function init() {
+    fetch("library.json?t=" + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var list = (data && data.readings) || [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === slug) { render(list[i].chineseWord); break; }
+        }
+      })
+      .catch(function () { /* Leave the reading as-is if the library is unavailable. */ });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
