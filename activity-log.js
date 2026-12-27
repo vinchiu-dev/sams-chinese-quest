@@ -367,11 +367,11 @@
       return S.post({ store: "summary", data: summary }).then(function () { return summary; });
     }).catch(function () { return null; });
   }
-  // ---------- focus timer (gentle, never marks wrong) ----------
+  // ---------- focus timer popup (disabled per Vin Dec 27: don't show hints pop-up) ----------
   var focus = {
     nudged: false, left: FOCUS_SECONDS, tick: null, meta: null, el: null,
-    enabled: function () { var v = lsGet(LS_FOCUS, true); return v !== false; },
-    setEnabled: function (on) { lsSet(LS_FOCUS, !!on); if (!on) this.onHide(); else if (clock.active) this.onQuestion(clock.meta); this.render(); },
+    enabled: function () { return false; },
+    setEnabled: function () { this.onHide(); },
     ensureEl: function () {
       if (this.el || !document.body) return this.el;
       var box = document.createElement("div");

@@ -1816,15 +1816,16 @@ function BuildCategory({ sentences, starredSentences, toggleSentence, onHome }) 
   );
 }
 
-// --- Dec 8 & Dec 26: Listen to Chinese category (Listen & Pick Sentences/Words + Storytime TV) ---
+// --- Dec 8, Dec 26 & Dec 27: Listen to Chinese (Sentences/Words + direct Storytime TV link) ---
 function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, starredSentences, toggleSentence, onHome }) {
-  const [kind, setKind] = useState(sentences.length > 0 ? "sentences" : words.length > 0 ? "words" : "tv");
+  const [kind, setKind] = useState(sentences.length > 0 ? "sentences" : "words");
   const segBtn = (active) => ({
     flex: 1, padding: "8px 8px", borderRadius: 12, border: "none", fontFamily: "inherit",
     fontWeight: 800, fontSize: 12, cursor: "pointer",
     background: active ? "#fff" : "transparent",
     color: active ? C.ink : "#7a7391",
     boxShadow: active ? "0 2px 6px rgba(0,0,0,0.08)" : "none",
+    textDecoration: "none", textAlign: "center", display: "inline-flex", alignItems: "center", justifyContent: "center",
   });
   return (
     <div>
@@ -1836,22 +1837,11 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
         <button onClick={() => setKind("words")} disabled={!words.length} style={{ ...segBtn(kind === "words"), opacity: words.length ? 1 : 0.45 }}>
           🔤 Words ({words.length})
         </button>
-        <button onClick={() => setKind("tv")} style={segBtn(kind === "tv")}>
+        <a href="storytime/" style={segBtn(false)}>
           📺 Storytime TV
-        </button>
+        </a>
       </div>
-      {kind === "tv" ? (
-        <div style={{ ...storyCard("#1E3A5F"), padding: "22px 18px", textAlign: "center" }}>
-          <div style={{ fontSize: 48, marginBottom: 8 }}>📺</div>
-          <div style={{ fontWeight: 800, fontSize: 20, color: C.ink, marginBottom: 6 }}>Lanlan &amp; Xiaoji — Storytime TV</div>
-          <p style={{ color: C.muted, fontSize: 14, margin: "0 auto 18px", maxWidth: 360, lineHeight: 1.5, fontFamily: "Georgia, 'Times New Roman', serif" }}>
-            Watch silly Mandarin cartoons built from Sam's vocabulary with Pinyin &amp; English subtitles. Auto-plays episodes back-to-back for TV or Chromecast.
-          </p>
-          <a href="storytime/" style={{ ...bigBtn, display: "inline-block", textDecoration: "none", background: "#1E3A5F", color: "#fff", padding: "12px 26px" }}>
-            ▶ Open Storytime TV →
-          </a>
-        </div>
-      ) : kind === "sentences" && sentences.length > 0 ? (
+      {kind === "sentences" && sentences.length > 0 ? (
         <SentenceMeaning sentences={sentences} starred={starredSentences} toggleSentence={toggleSentence} onHome={onHome} />
       ) : (
         <ToneMatch words={words} addTrouble={addTrouble} trouble={trouble} toggleTrouble={toggleTrouble} onHome={onHome} />
@@ -1860,65 +1850,60 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
   );
 }
 
-// --- Dec 11 & Dec 26: Top navigation strip with compact Daily Goal / Money Chips tucked in top-right ---
+// --- Dec 27: Apple/Google-style slim segmented top bar + quiet single-line goal pill ---
 function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   const [, tick] = useState(0);
   useEffect(() => onProgressChange(() => tick((n) => n + 1)), []);
   const done = getDayCount();
   const goal = DAILY_GOAL;
-  const pct = Math.min(100, Math.round((done / goal) * 100));
   const complete = done >= goal;
   const chips = getChips();
-  const barColor = complete ? C.leaf : C.fox;
 
   const goalPill = (
     <button
       onClick={() => onSwitchLang("chips")}
       title={`Daily goal: ${Math.min(done, goal)}/${goal} · ${chips} money chips`}
       style={{
-        display: "flex",
-        flexDirection: "column",
+        display: "inline-flex",
         alignItems: "center",
-        justifyContent: "center",
-        gap: 3,
-        padding: "5px 9px",
-        borderRadius: 14,
-        border: `2px solid ${complete ? C.leaf : C.sun}`,
-        background: complete ? "#EAF7EE" : "#FFF8DB",
+        gap: 4,
+        padding: "6px 10px",
+        borderRadius: 999,
+        border: "1px solid rgba(30,36,51,0.1)",
+        background: complete ? "#EAF7EE" : "rgba(255,248,219,0.85)",
         color: complete ? "#247032" : "#7A5800",
         fontFamily: "inherit",
         fontWeight: 800,
-        fontSize: 11,
+        fontSize: 12,
         lineHeight: 1,
         cursor: "pointer",
         flexShrink: 0,
         whiteSpace: "nowrap",
       }}
     >
-      <span style={{ display: "flex", alignItems: "center", gap: 3 }}>
-        <span>🪙</span>
-        <span>{Math.min(done, goal)}/{goal}</span>
-        <span style={{ opacity: 0.65 }}>·{chips}</span>
-      </span>
-      <span style={{ display: "block", width: "100%", minWidth: 46, height: 4, borderRadius: 999, background: "rgba(0,0,0,0.1)", overflow: "hidden" }}>
-        <span style={{ display: "block", width: `${pct}%`, height: "100%", borderRadius: 999, background: barColor, transition: "width 0.3s" }} />
-      </span>
+      <span>🪙</span>
+      <span>{Math.min(done, goal)}/{goal}</span>
+      <span style={{ opacity: 0.6 }}>·{chips}</span>
     </button>
   );
 
   const tabs = [
-    { id: "zh",    emoji: "🦊", label: "Chinese", color: C.fox },
-    { id: "en",    emoji: "📘", label: "English", color: "#3B6FB8" },
-    { id: "math",  emoji: "🔢", label: "Math",    color: "#7B4FD6" },
+    { id: "zh",   emoji: "🦊", label: "Chinese", color: C.fox },
+    { id: "en",   emoji: "📘", label: "English", color: "#3B6FB8" },
+    { id: "math", emoji: "🔢", label: "Math",    color: "#7B4FD6" },
   ];
   if (showHome) {
     const cur = tabs.find((t) => t.id === lang) || tabs[0];
     return (
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 14 }}>
-        <button onClick={onHome} style={{ ...ghostBtn, borderRadius: 999, border: `3px solid ${C.line}`, boxShadow: "0 4px 0 rgba(30,36,51,0.05)" }}>
-          ⬅ Menu
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 12 }}>
+        <button onClick={onHome} style={{
+          display: "inline-flex", alignItems: "center", gap: 4, padding: "6px 12px", borderRadius: 999,
+          border: "1px solid rgba(30,36,51,0.12)", background: "rgba(255,255,255,0.85)", color: C.ink,
+          fontFamily: "inherit", fontWeight: 800, fontSize: 12.5, cursor: "pointer",
+        }}>
+          ← Menu
         </button>
-        <span style={{ fontWeight: 800, fontSize: 15, color: cur.color }}>
+        <span style={{ fontWeight: 800, fontSize: 14, color: cur.color }}>
           {cur.emoji} {cur.label}
         </span>
         {goalPill}
@@ -1927,47 +1912,51 @@ function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   }
   return (
     <div style={{
-      display: "grid",
-      gridTemplateColumns: "repeat(3, minmax(0, 1fr)) auto",
-      gap: 5,
-      alignItems: "stretch",
-      background: "rgba(255,255,255,0.72)",
-      border: `3px solid ${C.line}`,
-      borderRadius: 22,
-      padding: 5,
-      marginBottom: 12,
-      boxShadow: STORY_SHADOW,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: 8,
+      marginBottom: 10,
     }}>
-      {tabs.map((t) => {
-        const active = lang === t.id;
-        return (
-          <button
-            key={t.id}
-            onClick={() => !active && onSwitchLang(t.id)}
-            style={{
-              padding: "8px 4px 7px",
-              borderRadius: 15,
-              border: active ? `2px solid ${t.color}` : "2px solid transparent",
-              background: active ? t.color : "transparent",
-              color: active ? "#fff" : C.muted,
-              fontWeight: 800,
-              fontSize: 11,
-              fontFamily: "inherit",
-              cursor: active ? "default" : "pointer",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 2,
-              lineHeight: 1.1,
-              boxShadow: active ? "0 3px 0 rgba(30,36,51,0.12)" : "none",
-            }}
-          >
-            <span style={{ fontSize: 18, lineHeight: 1 }}>{t.emoji}</span>
-            <span>{t.label}</span>
-          </button>
-        );
-      })}
+      <div style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 2,
+        background: "rgba(30,36,51,0.07)",
+        borderRadius: 999,
+        padding: 3,
+      }}>
+        {tabs.map((t) => {
+          const active = lang === t.id;
+          return (
+            <button
+              key={t.id}
+              onClick={() => !active && onSwitchLang(t.id)}
+              style={{
+                padding: "6px 12px",
+                borderRadius: 999,
+                border: "none",
+                background: active ? "#fff" : "transparent",
+                color: active ? t.color : C.muted,
+                fontWeight: 800,
+                fontSize: 12.5,
+                fontFamily: "inherit",
+                cursor: active ? "default" : "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+                lineHeight: 1.1,
+                boxShadow: active ? "0 1px 3px rgba(30,36,51,0.14)" : "none",
+                transition: "background 0.15s, color 0.15s",
+                whiteSpace: "nowrap",
+              }}
+            >
+              <span style={{ fontSize: 14, lineHeight: 1 }}>{t.emoji}</span>
+              <span>{t.label}</span>
+            </button>
+          );
+        })}
+      </div>
       {goalPill}
     </div>
   );
@@ -2517,52 +2506,40 @@ function Home({
   return (
     <div>
       {/* ---- Lessons Scope Bar ---- */}
-      <div
-        style={{
-          background: "#fff",
-          border: `2px solid ${C.line}`,
-          borderRadius: 16,
-          marginBottom: 14,
-          overflow: "hidden",
-        }}
-      >
+      <div style={{ marginBottom: 12 }}>
         <button
           onClick={() => setBankOpen((o) => !o)}
           style={{
-            width: "100%",
-            display: "flex",
+            display: "inline-flex",
             alignItems: "center",
-            justifyContent: "space-between",
-            gap: 10,
-            background: "transparent",
-            border: "none",
-            padding: "10px 14px",
-            minHeight: 48,
-            cursor: "pointer",
+            gap: 6,
+            padding: "5px 12px",
+            borderRadius: 999,
+            border: `1px solid ${bankOpen ? C.fox : "rgba(30,36,51,0.14)"}`,
+            background: bankOpen ? "#FFF3EA" : "rgba(255,255,255,0.72)",
+            color: bankOpen ? C.fox : C.muted,
             fontFamily: "inherit",
-            textAlign: "left",
+            fontWeight: 700,
+            fontSize: 12.5,
+            cursor: "pointer",
           }}
         >
-          <span style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-            <span style={{ fontSize: 20 }}>📚</span>
-            <span style={{ minWidth: 0 }}>
-              <span style={{ display: "block", fontWeight: 800, fontSize: 15, color: C.ink }}>
-                {summary}
-              </span>
-              <span style={{ display: "block", fontSize: 12, color: C.muted }}>
-                {sentenceCount} sentence{sentenceCount === 1 ? "" : "s"} · {wordCount} word{wordCount === 1 ? "" : "s"}
-              </span>
-            </span>
-          </span>
-          <span style={{ fontSize: 12, fontWeight: 800, color: C.fox, background: "#FFF3EA", border: "2px solid #F6D8C4", padding: "5px 12px", borderRadius: 999, flexShrink: 0 }}>
-            {bankOpen ? "Done ▲" : "Lessons ▼"}
-          </span>
+          <span>📚</span>
+          <span>{summary} · {wordCount} words</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{bankOpen ? "▲" : "▼"}</span>
         </button>
 
         {bankOpen && (
-          <div style={{ padding: "8px 14px 14px", borderTop: `2px solid ${C.line}` }}>
+          <div style={{
+            marginTop: 8,
+            padding: "10px 12px 12px",
+            background: "#fff",
+            border: `1.5px solid ${C.line}`,
+            borderRadius: 16,
+            boxShadow: "0 6px 18px rgba(30,36,51,0.08)",
+          }}>
             {/* quick presets: Recent, All, Clear */}
-            <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap", alignItems: "center" }}>
               <button onClick={selectRecentLessons} style={{ ...miniBtn, borderRadius: 999, borderColor: C.fox, color: C.fox }} title="Last ~3 weeks">
                 🕒 Recent
               </button>
@@ -2572,6 +2549,9 @@ function Home({
               <button onClick={selectNoLessons} disabled={noneOn} style={{ ...miniBtn, borderRadius: 999, opacity: noneOn ? 0.45 : 1, cursor: noneOn ? "default" : "pointer" }}>
                 ✕ Clear
               </button>
+              <span style={{ marginLeft: "auto", fontSize: 11.5, color: C.muted, fontWeight: 700 }}>
+                {sentenceCount} sent · {wordCount} words
+              </span>
             </div>
 
             {/* lesson chips — no leading "+" per Vin's rule */}
@@ -2629,9 +2609,9 @@ function Home({
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              gap: 8,
-              padding: "18px 10px 16px",
-              minHeight: 148,
+              gap: 10,
+              padding: "20px 10px 18px",
+              minHeight: 126,
               textAlign: "center",
               fontFamily: "inherit",
               color: C.ink,
@@ -2639,9 +2619,8 @@ function Home({
               cursor: cat.disabled ? "not-allowed" : "pointer",
             }}
           >
-            <span style={{ fontSize: 38, lineHeight: 1 }}>{cat.emoji}</span>
+            <span style={{ fontSize: 40, lineHeight: 1 }}>{cat.emoji}</span>
             <span style={{ fontWeight: 800, fontSize: 15, lineHeight: 1.2 }}>{cat.name}</span>
-            <span style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.3, fontFamily: "Georgia, 'Times New Roman', serif" }}>{cat.desc}</span>
           </button>
         ))}
       </div>
@@ -5517,22 +5496,45 @@ function EnFocusPicker({ patterns, selected, toggleFocus, selectAll, deselectAll
   }
 
   return (
-    <div style={{ background:"#fff", border:`2px solid ${C.line}`, borderRadius:16, padding:"10px 14px", marginBottom:14 }}>
-      <button onClick={() => setOpen((o) => !o)}
-        style={{ all:"unset", cursor:"pointer", display:"flex", alignItems:"center", gap:10, width:"100%", minHeight:36 }}>
-        <span style={{ fontSize:20 }}>{totalSelected === 1 && hasStarred ? "⭐" : totalSelected === 1 && pickedPats.length === 1 ? pickedPats[0].emoji : "🎯"}</span>
-        <span style={{ flex:1, minWidth:0 }}>
-          <span style={{ display:"block", fontWeight:800, fontSize:15, color:C.ink }}>
-            {title} <span style={{ fontSize:12, fontWeight:700, color:C.muted }}>({wordCount})</span>
-          </span>
-          {subtitle && <span style={{ display:"block", fontSize:12, color:C.muted }}>{subtitle}</span>}
-        </span>
-        <span style={{ fontWeight:800, color:"#2F7DE1", background:"#EAF4FF", border:"2px solid #CBE1FB", padding:"5px 12px", borderRadius:999, fontSize:12, whiteSpace:"nowrap" }}>
-          {open ? "Done ▲" : "Change ▼"}
-        </span>
-      </button>
+    <div style={{ marginBottom: 12 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <button
+          onClick={() => setOpen((o) => !o)}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "5px 12px",
+            borderRadius: 999,
+            border: `1px solid ${open ? "#3B6FB8" : "rgba(30,36,51,0.14)"}`,
+            background: open ? "#EAF4FF" : "rgba(255,255,255,0.72)",
+            color: open ? "#2F7DE1" : C.muted,
+            fontFamily: "inherit",
+            fontWeight: 700,
+            fontSize: 12.5,
+            cursor: "pointer",
+          }}
+        >
+          <span>{totalSelected === 1 && hasStarred ? "⭐" : totalSelected === 1 && pickedPats.length === 1 ? pickedPats[0].emoji : "🎯"}</span>
+          <span>{title} ({wordCount})</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{open ? "▲" : "▼"}</span>
+        </button>
+        {hasAll && bigCount > 0 && (
+          <label style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, color: C.muted, fontWeight: 700, cursor: "pointer" }}>
+            <input type="checkbox" checked={bigWords} onChange={(e) => setBigWords(e.target.checked)} />
+            Big words (+{bigCount})
+          </label>
+        )}
+      </div>
       {open && (
-        <div style={{ marginTop:10, paddingTop:10, borderTop:"1px solid #edf2fb" }}>
+        <div style={{
+          marginTop: 8,
+          padding: "10px 12px 12px",
+          background: "#fff",
+          border: `1.5px solid ${C.line}`,
+          borderRadius: 16,
+          boxShadow: "0 6px 18px rgba(30,36,51,0.08)",
+        }}>
           <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginBottom:10 }}>
             <button onClick={selectAll} style={{ ...chip, padding:"6px 11px", borderColor:"#5B8DEF", background:"#EAF4FF", color:"#2F7DE1" }}>✓ Select all</button>
             <button onClick={deselectAll} style={{ ...chip, padding:"6px 11px", borderColor:C.line, background:"#fff", color:C.muted }}>✕ Deselect all</button>
@@ -5563,12 +5565,6 @@ function EnFocusPicker({ patterns, selected, toggleFocus, selectAll, deselectAll
             </div>
           ))}
         </div>
-      )}
-      {hasAll && bigCount > 0 && (
-        <label style={{ display:"flex", alignItems:"center", gap:8, marginTop:8, fontSize:12, color:"#5c5873", fontWeight:700, cursor:"pointer" }}>
-          <input type="checkbox" checked={bigWords} onChange={(e) => setBigWords(e.target.checked)} />
-          Include big words like "cautious" ({bigCount} more)
-        </label>
       )}
     </div>
   );
@@ -6060,9 +6056,9 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: 8,
-            padding: "18px 10px 16px",
-            minHeight: 148,
+            gap: 10,
+            padding: "20px 10px 18px",
+            minHeight: 126,
             textAlign: "center",
             fontFamily: "inherit",
             color: C.ink,
@@ -6072,9 +6068,8 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
           };
           const inner = (
             <React.Fragment>
-              <span style={{ fontSize:38, lineHeight:1 }}>{m.emoji}</span>
+              <span style={{ fontSize:40, lineHeight:1 }}>{m.emoji}</span>
               <span style={{ fontWeight:800, fontSize:15, lineHeight:1.2 }}>{m.name}</span>
-              <span style={{ fontSize:11.5, color:C.muted, lineHeight:1.3, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
             </React.Fragment>
           );
           if (m.href) return <a key={m.id} href={m.href} style={cardStyle}>{inner}</a>;
@@ -8866,30 +8861,20 @@ function MathWeaknesses({ onHome }) {
       <div>
         <div style={{ background: "linear-gradient(135deg,#EBF4FF 0%,#F3EAFF 100%)", border: "3px solid #7C5CE0",
           borderRadius: 22, padding: "16px 16px 15px", marginBottom: 14, boxShadow: STORY_SHADOW, textAlign: "center" }}>
-          <div style={{ fontSize: 11, fontWeight: 800, color: "#6843BD", textTransform: "uppercase", letterSpacing: 0.8 }}>
-            Dec 21 Grade 2 Placement Power-Up
-          </div>
-          <div style={{ fontWeight: 900, fontSize: 20, marginTop: 2 }}>🌟 Mixed Weakness Quest</div>
-          <div style={{ fontSize: 13, color: C.muted, marginTop: 4, fontFamily: "Georgia, serif" }}>
-            10 fun questions across all 6 skills — with visual hints and stars!
-          </div>
+          <div style={{ fontWeight: 900, fontSize: 20 }}>🌟 Mixed Weakness Quest</div>
           <button onClick={() => startMode("mixed")}
-            style={{ ...bigBtn, background: "#7C5CE0", color: "#fff", marginTop: 12, padding: "12px 26px" }}>
+            style={{ ...bigBtn, background: "#7C5CE0", color: "#fff", marginTop: 10, padding: "12px 26px" }}>
             🚀 Start 10-Question Quest →
           </button>
         </div>
 
-        <div style={{ fontSize: 12, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 8 }}>
-          Or pick 1 skill to power up:
-        </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginBottom: 14 }}>
           {WK_MODES.map((m) => (
             <button key={m.id} onClick={() => startMode(m.id)}
               style={{ ...storyCard(m.color), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center",
-                gap: 6, padding: "14px 8px 12px", minHeight: 128, fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
-              <div style={{ fontSize: 32, lineHeight: 1 }}>{m.emoji}</div>
+                gap: 8, padding: "16px 8px 14px", minHeight: 110, fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
+              <div style={{ fontSize: 34, lineHeight: 1 }}>{m.emoji}</div>
               <div style={{ fontWeight: 800, fontSize: 13.5, lineHeight: 1.2 }}>{m.name}</div>
-              <div style={{ fontSize: 11, color: C.muted, lineHeight: 1.25, fontFamily: "Georgia, serif" }}>{m.desc}</div>
             </button>
           ))}
         </div>
