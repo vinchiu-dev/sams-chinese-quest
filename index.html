@@ -2616,8 +2616,8 @@ function Home({
         )}
       </div>
 
-      {/* ---- 3 Clear Practice Categories ---- */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 14 }}>
+      {/* ---- 3 Clear Practice Categories (vertically oriented 3-up grid) ---- */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginBottom: 14 }}>
         {categories.map((cat) => (
           <button
             key={cat.id}
@@ -2625,27 +2625,23 @@ function Home({
             disabled={cat.disabled}
             style={{
               ...storyCard(cat.color),
-              width: "100%",
               display: "flex",
+              flexDirection: "column",
               alignItems: "center",
-              justifyContent: "space-between",
-              gap: 14,
-              padding: "16px 16px",
-              minHeight: 82,
-              textAlign: "left",
+              justifyContent: "center",
+              gap: 8,
+              padding: "18px 10px 16px",
+              minHeight: 148,
+              textAlign: "center",
               fontFamily: "inherit",
               color: C.ink,
               opacity: cat.disabled ? 0.5 : 1,
               cursor: cat.disabled ? "not-allowed" : "pointer",
             }}
           >
-            <span style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0 }}>
-              <span style={{ fontSize: 34, lineHeight: 1, flexShrink: 0 }}>{cat.emoji}</span>
-              <span style={{ minWidth: 0 }}>
-                <span style={{ display: "block", fontWeight: 800, fontSize: 18, lineHeight: 1.2 }}>{cat.name}</span>
-                <span style={{ display: "block", fontSize: 12.5, color: C.muted, marginTop: 4, lineHeight: 1.35, fontFamily: "Georgia, 'Times New Roman', serif" }}>{cat.desc}</span>
-              </span>
-            </span>
+            <span style={{ fontSize: 38, lineHeight: 1 }}>{cat.emoji}</span>
+            <span style={{ fontWeight: 800, fontSize: 15, lineHeight: 1.2 }}>{cat.name}</span>
+            <span style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.3, fontFamily: "Georgia, 'Times New Roman', serif" }}>{cat.desc}</span>
           </button>
         ))}
       </div>
@@ -3593,19 +3589,21 @@ function Flashcards({ words, trouble, toggleTrouble, addTrouble, removeTrouble, 
         )}
       </div>
       {holding && !autoAdvance ? (
-        <button onClick={() => advance()} style={{ ...bigBtn, background: C.sky, width: "100%", minHeight: 56, fontSize: 18 }}>
-          Next word →
-        </button>
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <button onClick={() => advance()} style={{ ...bigBtn, background: C.sky, minWidth: 220, maxWidth: 320, minHeight: 54, fontSize: 18 }}>
+            Next word →
+          </button>
+        </div>
       ) : (
-        <div style={{ display: "flex", gap: 12 }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: 12, maxWidth: 360, margin: "0 auto" }}>
           {!autoAdvance && (
             <button onClick={() => next(false)} disabled={holding}
-              style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, flex: 1, minHeight: 56, fontSize: 17, opacity: holding ? 0.5 : 1 }}>
+              style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, flex: 1, minHeight: 54, fontSize: 17, opacity: holding ? 0.5 : 1 }}>
               🔁 Not yet
             </button>
           )}
           <button onClick={() => next(true)} disabled={holding}
-            style={{ ...bigBtn, background: C.leaf, flex: 1, minHeight: 58, fontSize: 19, opacity: holding ? 0.6 : 1 }}>
+            style={{ ...bigBtn, background: C.leaf, flex: 1, maxWidth: 260, minHeight: 56, fontSize: 18, opacity: holding ? 0.6 : 1 }}>
             {holding ? "🔊 listen…" : "✓ I said it"}
           </button>
         </div>
@@ -4618,18 +4616,20 @@ function SayTheSentence({ sentences, starred, toggleSentence, setSentenceStar, a
       </div>
 
       {!revealed ? (
-        <button
-          onClick={handleSaidIt}
-          style={{ ...bigBtn, background: C.leaf, width: "100%", minHeight: 58, fontSize: 19 }}
-        >
-          ✓ I said it
-        </button>
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <button
+            onClick={handleSaidIt}
+            style={{ ...bigBtn, background: C.leaf, minWidth: 220, maxWidth: 280, minHeight: 56, fontSize: 18 }}
+          >
+            ✓ I said it
+          </button>
+        </div>
       ) : !autoAdvance ? (
-        <div style={{ display: "flex", gap: 12 }}>
-          <button onClick={() => next(false)} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, flex: 1, minHeight: 56 }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: 12, maxWidth: 360, margin: "0 auto" }}>
+          <button onClick={() => next(false)} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, flex: 1, minHeight: 54 }}>
             🔁 Again
           </button>
-          <button onClick={() => next(true)} style={{ ...bigBtn, background: C.leaf, flex: 1, minHeight: 56 }}>
+          <button onClick={() => next(true)} style={{ ...bigBtn, background: C.leaf, flex: 1, minHeight: 54 }}>
             ✓ Next →
           </button>
         </div>
@@ -6051,19 +6051,19 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
       {/* Daily goal / money chips pill now lives in top-right of SubjectSwitcher */}
       {picker}
 
-      {/* ---- 3 Big English Subjects ---- */}
-      <div style={{ display:"flex", flexDirection:"column", gap:12, marginBottom:14 }}>
+      {/* ---- 3 Big English Subjects (vertically oriented 3-up grid) ---- */}
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gap:10, marginBottom:14 }}>
         {subjects.map((m) => {
           const cardStyle = {
             ...storyCard(m.color),
-            width: "100%",
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
-            justifyContent: "space-between",
-            gap: 14,
-            padding: "16px 16px",
-            minHeight: 82,
-            textAlign: "left",
+            justifyContent: "center",
+            gap: 8,
+            padding: "18px 10px 16px",
+            minHeight: 148,
+            textAlign: "center",
             fontFamily: "inherit",
             color: C.ink,
             textDecoration: "none",
@@ -6071,13 +6071,11 @@ function EnHome({ wordCount, starredCount, totalCount, masteredCount, go, addMyW
             cursor: m.disabled ? "not-allowed" : "pointer",
           };
           const inner = (
-            <span style={{ display:"flex", alignItems:"center", gap:14, minWidth:0 }}>
-              <span style={{ fontSize:34, lineHeight:1, flexShrink:0 }}>{m.emoji}</span>
-              <span style={{ minWidth:0 }}>
-                <span style={{ display:"block", fontWeight:800, fontSize:18, lineHeight:1.2 }}>{m.name}</span>
-                <span style={{ display:"block", fontSize:12.5, color:C.muted, marginTop:4, lineHeight:1.35, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
-              </span>
-            </span>
+            <React.Fragment>
+              <span style={{ fontSize:38, lineHeight:1 }}>{m.emoji}</span>
+              <span style={{ fontWeight:800, fontSize:15, lineHeight:1.2 }}>{m.name}</span>
+              <span style={{ fontSize:11.5, color:C.muted, lineHeight:1.3, fontFamily:"Georgia, 'Times New Roman', serif" }}>{m.desc}</span>
+            </React.Fragment>
           );
           if (m.href) return <a key={m.id} href={m.href} style={cardStyle}>{inner}</a>;
           return <button key={m.id} onClick={() => !m.disabled && go(m.id)} disabled={m.disabled} style={cardStyle}>{inner}</button>;
@@ -6263,7 +6261,9 @@ function EnFlashcards({ words, starred, toggleStar, setTricky, onlyStarred, auto
           </>
         )}
       </div>
-      <button onClick={() => next(true)} style={{ ...bigBtn, background:C.leaf, width:"100%", minHeight:58, fontSize:18 }}>✓ I said it</button>
+      <div style={{ display:"flex", justifyContent:"center" }}>
+        <button onClick={() => next(true)} style={{ ...bigBtn, background:C.leaf, minWidth:220, maxWidth:280, minHeight:56, fontSize:18 }}>✓ I said it</button>
+      </div>
     </div>
   );
 }
@@ -6560,14 +6560,16 @@ function EnSpelling({ words, starred, toggleStar, addStar, setTricky, autoAdvanc
         )}
       </div>
       {!result ? (
-        <div style={{ display:"flex", gap:10 }}>
-          <button onClick={markOral} style={{ ...bigBtn, background:C.leaf, flex:1, minHeight:56, fontSize:18 }}>✓ I said it</button>
+        <div style={{ display:"flex", justifyContent:"center", gap:10, maxWidth:360, margin:"0 auto" }}>
+          <button onClick={markOral} style={{ ...bigBtn, background:C.leaf, flex:1, maxWidth:240, minHeight:54, fontSize:18 }}>✓ I said it</button>
           {entry.trim() && (
-            <button onClick={check} style={{ ...bigBtn, background:"#5B8DEF", flex:1, minHeight:56, fontSize:18 }}>✓ Check</button>
+            <button onClick={check} style={{ ...bigBtn, background:"#5B8DEF", flex:1, maxWidth:180, minHeight:54, fontSize:18 }}>✓ Check</button>
           )}
         </div>
       ) : (
-        <button onClick={() => advance(result === "wrong" ? card : null)} style={{ ...bigBtn, background:"#5B8DEF", width:"100%", minHeight:54 }}>Next →</button>
+        <div style={{ display:"flex", justifyContent:"center" }}>
+          <button onClick={() => advance(result === "wrong" ? card : null)} style={{ ...bigBtn, background:"#5B8DEF", minWidth:200, maxWidth:280, minHeight:52 }}>Next →</button>
+        </div>
       )}
     </div>
   );
@@ -7565,16 +7567,16 @@ function MathQuick({ facts, onHome, missed, toggleMissed, addMissed, removeMisse
         </FactCard>
       </div>
       {!result ? (
-        <div style={{ display:"flex", gap:10, marginTop:14 }}>
-          <button onClick={markOral} style={{ ...bigBtn, background:C.leaf, flex:1, minHeight:56, fontSize:18 }}>✓ I said it</button>
+        <div style={{ display:"flex", justifyContent:"center", gap:10, maxWidth:360, margin:"14px auto 0" }}>
+          <button onClick={markOral} style={{ ...bigBtn, background:C.leaf, flex:1, maxWidth:240, minHeight:54, fontSize:18 }}>✓ I said it</button>
           {entry.trim() && (
-            <button onClick={() => check(false)} style={{ ...bigBtn, background:"#7C5CE0", flex:1, minHeight:56, fontSize:18 }}>✓ Check</button>
+            <button onClick={() => check(false)} style={{ ...bigBtn, background:"#7C5CE0", flex:1, maxWidth:180, minHeight:54, fontSize:18 }}>✓ Check</button>
           )}
         </div>
       ) : (
         result === "right"
           ? <div style={{ textAlign:"center", marginTop:16, fontSize:13, color:"#9a94ad", fontWeight:700 }}>next one coming…</div>
-          : <button onClick={next} style={{ ...bigBtn, background:"#7C5CE0", width:"100%", marginTop:14, minHeight:54 }}>Next →</button>
+          : <div style={{ display:"flex", justifyContent:"center", marginTop:14 }}><button onClick={next} style={{ ...bigBtn, background:"#7C5CE0", minWidth:200, maxWidth:280, minHeight:52 }}>Next →</button></div>
       )}
     </div>
   );
@@ -8863,16 +8865,16 @@ function MathWeaknesses({ onHome }) {
     return (
       <div>
         <div style={{ background: "linear-gradient(135deg,#EBF4FF 0%,#F3EAFF 100%)", border: "3px solid #7C5CE0",
-          borderRadius: 22, padding: "16px 16px 15px", marginBottom: 14, boxShadow: STORY_SHADOW }}>
+          borderRadius: 22, padding: "16px 16px 15px", marginBottom: 14, boxShadow: STORY_SHADOW, textAlign: "center" }}>
           <div style={{ fontSize: 11, fontWeight: 800, color: "#6843BD", textTransform: "uppercase", letterSpacing: 0.8 }}>
             Dec 21 Grade 2 Placement Power-Up
           </div>
           <div style={{ fontWeight: 900, fontSize: 20, marginTop: 2 }}>🌟 Mixed Weakness Quest</div>
           <div style={{ fontSize: 13, color: C.muted, marginTop: 4, fontFamily: "Georgia, serif" }}>
-            10 fun questions across all 6 skills from your placement test — with visual hints and stars!
+            10 fun questions across all 6 skills — with visual hints and stars!
           </div>
           <button onClick={() => startMode("mixed")}
-            style={{ ...bigBtn, background: "#7C5CE0", color: "#fff", width: "100%", marginTop: 12 }}>
+            style={{ ...bigBtn, background: "#7C5CE0", color: "#fff", marginTop: 12, padding: "12px 26px" }}>
             🚀 Start 10-Question Quest →
           </button>
         </div>
@@ -8880,23 +8882,25 @@ function MathWeaknesses({ onHome }) {
         <div style={{ fontSize: 12, fontWeight: 800, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 8 }}>
           Or pick 1 skill to power up:
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 14 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginBottom: 14 }}>
           {WK_MODES.map((m) => (
             <button key={m.id} onClick={() => startMode(m.id)}
-              style={{ ...storyCard(m.color), display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left",
-                padding: "13px 13px 12px", fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
-              <div style={{ fontSize: 30, lineHeight: 1 }}>{m.emoji}</div>
-              <div style={{ fontWeight: 800, fontSize: 15, marginTop: 6 }}>{m.name}</div>
-              <div style={{ fontSize: 11.5, color: C.muted, marginTop: 3, fontFamily: "Georgia, serif" }}>{m.desc}</div>
+              style={{ ...storyCard(m.color), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center",
+                gap: 6, padding: "14px 8px 12px", minHeight: 128, fontFamily: "inherit", color: C.ink, cursor: "pointer" }}>
+              <div style={{ fontSize: 32, lineHeight: 1 }}>{m.emoji}</div>
+              <div style={{ fontWeight: 800, fontSize: 13.5, lineHeight: 1.2 }}>{m.name}</div>
+              <div style={{ fontSize: 11, color: C.muted, lineHeight: 1.25, fontFamily: "Georgia, serif" }}>{m.desc}</div>
             </button>
           ))}
         </div>
 
-        <a href="worksheets/grade2-placement-weaknesses.html" target="_blank" rel="noopener noreferrer"
-          style={{ ...bigBtn, background: "#FFF6CC", color: "#1E2433", border: "3px solid #E8703A",
-            width: "100%", textDecoration: "none", display: "block", textAlign: "center", boxSizing: "border-box", marginBottom: 10 }}>
-          🖨️ Open Printable Worksheets (3 Pages + Key)
-        </a>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+          <a href="worksheets/grade2-placement-weaknesses.html" target="_blank" rel="noopener noreferrer"
+            style={{ ...bigBtn, background: "#FFF6CC", color: "#1E2433", border: "3px solid #E8703A",
+              textDecoration: "none", display: "inline-block", textAlign: "center", padding: "11px 22px", fontSize: 14 }}>
+            🖨️ Printable Worksheets (3 Pages + Key)
+          </a>
+        </div>
       </div>
     );
   }
