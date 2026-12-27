@@ -1,5 +1,5 @@
 {
-  "version": 52,
+  "version": 53,
   "updated": "2026-12-26",
   "lists": [
     {
@@ -4599,6 +4599,36 @@
           "definition": "facts and clues you collect by watching, measuring or testing",
           "example": "Sam wrote down his data from the domino spacing test.",
           "emoji": "📊"
+        },
+        {
+          "word": "anticipate",
+          "definition": "to expect something and get ready before it happens",
+          "example": "I anticipate a splash when I jump into the pool.",
+          "emoji": "👀"
+        },
+        {
+          "word": "involuntary",
+          "definition": "happening on its own, without you choosing to do it",
+          "example": "My foot made an involuntary jerk when the feather touched it.",
+          "emoji": "🦶"
+        },
+        {
+          "word": "suppress",
+          "definition": "to hold something back or make it weaker",
+          "example": "Your brain can suppress the feeling of a touch you expected.",
+          "emoji": "🔉"
+        },
+        {
+          "word": "spontaneous",
+          "definition": "happening suddenly and naturally, without being planned",
+          "example": "A spontaneous laugh burst out when Grandpa made a silly face.",
+          "emoji": "😂"
+        },
+        {
+          "word": "stimulus",
+          "definition": "something you sense that causes your body to react",
+          "example": "A bright light is a stimulus that makes your eyes blink.",
+          "emoji": "⚡"
         }
       ]
     }
