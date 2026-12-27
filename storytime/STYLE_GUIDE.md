@@ -26,7 +26,7 @@ Always keep the warm storybook watercolor-and-ink cartoon illustration style (cl
 
 ### 3. Tángtáng (螳螳) — Praying Mantis *(new main character, added 2026-12-27)*
 - **Reference image**: `storytime/refs/mantis.jpg`
-- **Visuals**: Adorable, goofy leafy-green **praying mantis** standing upright at the same cute cartoon height as Lanlan and Xiaoji, with a classic triangular head, big wide expressive cartoon eyes, two long curved antennae, folded spiny raptorial front arms, folded leaf-like wings, and a tiny **red cloth headband** with little trailing ribbons.
+- **Visuals**: Adorable, goofy leafy-green **praying mantis** standing upright at the same cute cartoon height as Lanlan and Xiaoji, with a clean bare triangular head (no headband, no nostrils), big wide expressive cartoon eyes, two long curved antennae, folded spiny raptorial front arms, and folded leaf-like wings.
 - **Personality**: Over-the-top dramatic, enthusiastic action-hero / martial-arts energy — jumps in to "save the day" with exaggerated moves that accidentally make silly situations even funnier and keep the gag rolling!
 
 ## 3. Technical Specs (unchanged)

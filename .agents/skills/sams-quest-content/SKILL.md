@@ -56,8 +56,9 @@ Vin's standing instruction: do new lessons without asking.
      `storytime/refs/mantis.jpg`. **Lánlán** must match a real Greenbottle Blue tarantula
      with **three clearly separated solid color regions and NO stripes**: solid metallic
      blue legs, greenish-blue/teal carapace (under his yellow hard hat), and solid bright
-     orange abdomen. **Tángtáng** is a goofy leafy-green praying mantis with a tiny red
-     headband and dramatic martial-arts energy who escalates the silliness.
+     orange abdomen. **Tángtáng** is a goofy leafy-green praying mantis (bare triangular
+     head — no headband, no nostrils) with dramatic martial-arts energy who escalates
+     the silliness.
    - **Audio & video**: multi-voice Mandarin narration at **75% slower pacing** so Mandarin
      is easy to hear + cartoon SFX, stacked tone-marked yellow Pinyin + white English
      subtitles, crisp static 1080p panels + 0.35s crossfades (**no `zoompan` jitter**).
