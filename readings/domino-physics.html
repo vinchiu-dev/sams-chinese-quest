@@ -7,6 +7,7 @@
 <title>Domino Physics – Stored Energy, Chain Reactions and the 1.5× Rule</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&amp;display=swap">
 <link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="socratic-tutor.css">
 <style>
 
 /* Layout copied from the "Why Does Bumping Hurt?" template. Palette: Domino Rainbow (cherry red, sunny orange, teal and sunshine yellow on warm cream paper). Style: high-definition glossy 3D toy-photography illustration */
@@ -581,5 +582,35 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   },true);
 })();
 </script>
+<script>
+window.SOCRATIC_LESSON_CONFIG = {
+  title: "Domino Physics — Stored Energy, Chain Reactions and the 1.5× Rule",
+  topic: "How standing dominoes store potential energy, turn it into kinetic energy, knock over dominoes 1.5 times bigger, and how spacing and surfaces give useful data.",
+  keyConcepts: [
+    "Standing a domino up lifts its center of gravity and stores potential energy",
+    "A tiny tap tips a domino past its balance point so gravity turns stored energy into moving (kinetic) energy",
+    "One domino can knock over a domino about 1.5 times bigger (the 1.5x rule)",
+    "Domino spacing and smooth vs. bumpy surfaces affect whether the chain reaction keeps going",
+    "When a chain stops or tumbles early, that is useful data for a scientist"
+  ],
+  vocab: ["potential energy", "kinetic energy", "chain reaction", "data", "gravity", "friction", "balance"],
+  guideQuestions: [
+    "Why does one domino falling knock over the next one? (Hint: When you push your friend on a swing, what makes the swing move?)",
+    "Where does the push come from at the very start? (Hint: Before your finger touched it, was it moving? So who gave it the energy?)",
+    "If we put the dominoes far apart, what will happen? Guess first! (Hint: Can a domino reach the next one if it is too far to touch it?)",
+    "Can a small domino knock over a BIGGER one? Why? (Hint: Which is easier to tip over, a tall skinny thing or a short fat thing?)",
+    "Rockets work in steps too, one stage after another. How is a rocket launch like a domino chain? (Hint: What has to happen first before the next part can go?)"
+  ],
+  practiceScript: [
+    { q: "Why does one domino falling knock over the next one?" },
+    { q: "Where does the push come from at the very start?" },
+    { q: "If we put the dominoes far apart, what will happen?" },
+    { q: "Can a small domino knock over a BIGGER one? Why?" },
+    { q: "Rockets work in steps too! How is a rocket launch like a domino chain?" },
+    { q: "Awesome! Now teach Daddy the big idea in one sentence." }
+  ]
+};
+</script>
+<script src="socratic-tutor.js" defer></script>
 </body>
 </html>

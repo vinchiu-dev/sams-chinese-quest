@@ -933,3 +933,14 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* Dec 28: Auto-load Sam Daddy School Socratic Tutor on every reading lesson page. */
+(function () {
+  if (window.__samSocraticInit || document.querySelector('script[src*="socratic-tutor.js"]')) return;
+  var slug = (location.pathname.split("/").pop() || "").replace(/\.html$/i, "");
+  if (!slug || slug === "index" || /-spelling$/i.test(slug)) return;
+  var s = document.createElement("script");
+  s.src = "socratic-tutor.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
