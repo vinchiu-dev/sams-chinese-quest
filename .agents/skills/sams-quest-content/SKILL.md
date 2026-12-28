@@ -44,11 +44,13 @@ Vin's standing instruction: do new lessons without asking.
    **Auto-print immediately (Vin, 2026-12-25):** POST the worksheet straight to the
    silent-print endpoint in `silent-print.js` so it prints automatically on his Brother
    printer, and also link/deliver the worksheet.
-9. Make a new **Chinese Storytime** episode (Vin, 2026-12-24/25; updated 2026-12-27;
-   every lesson — follow `storytime/STYLE_GUIDE.md` and pass `storytime/refs/`):
-   a coherent, **extra-silly** ~4–5 min episode starring **Lánlán (兰兰)**, **Xiǎojī (小机)**,
-   and **Tángtáng (螳螳, praying mantis)** spotlighting the new lesson's words (75–85%
-   `vocab.json` + common everyday Mandarin words).
+9. Make **3 new Chinese Storytime episodes** per lesson (Vin, 2026-12-24/25; updated
+   2026-12-27 & 2026-12-28 — follow `storytime/STYLE_GUIDE.md` and pass `storytime/refs/`):
+   three separate coherent, **extra-silly** **~7–8 min** episodes with **different subjects,
+   stories, settings, and topics** (regularly getting outside the house to fresh scenery/travel
+   locations, and introducing a new guest/side character every few episodes), starring
+   **Lánlán (兰兰)**, **Xiǎojī (小机)**, and **Tángtáng (螳螳, praying mantis)**, each
+   spotlighting the new lesson's words (75–85% `vocab.json` + common everyday Mandarin words).
    - **Silliness & pacing (2026-12-27)**: Amp up silliness ~2× and let the gag **escalate
      and linger across 3–5 consecutive scenes** instead of snapping back to normal right away
      (rule-of-threes compounding absurdity + a playful callback at the end).

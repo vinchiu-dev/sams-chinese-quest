@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated": "2026-12-26",
+  "version": 4,
+  "updated": "2026-12-28",
   "series": "Lanlan & Xiaoji",
   "episodes": [
     {
@@ -1142,6 +1142,472 @@
           "end": 230.88,
           "py": "Xiàcì jiàn! Zàijiàn!",
           "en": "See you next time! Goodbye!"
+        }
+      ]
+    },
+    {
+      "id": "ep05",
+      "number": 5,
+      "title": "Ep. 5: The Giant Dinosaur Picnic!",
+      "zhTitle": "第五集：恐龙大野餐！",
+      "desc": "Meet Tangtang the praying mantis! He pumps Lanlan's balloon dinosaur 100 times, launching a watermelon-shoe, flying-train, dino-trampoline park adventure!",
+      "thumb": "ep05/s01.jpg",
+      "audio": "ep05/audio.mp3",
+      "duration": 564.14,
+      "scenes": [
+        {
+          "img": "ep05/s01.jpg",
+          "start": 0.0,
+          "end": 64.35
+        },
+        {
+          "img": "ep05/s02.jpg",
+          "start": 64.35,
+          "end": 119.53
+        },
+        {
+          "img": "ep05/s03.jpg",
+          "start": 119.53,
+          "end": 178.02
+        },
+        {
+          "img": "ep05/s04.jpg",
+          "start": 178.02,
+          "end": 238.3
+        },
+        {
+          "img": "ep05/s05.jpg",
+          "start": 238.3,
+          "end": 296.13
+        },
+        {
+          "img": "ep05/s06.jpg",
+          "start": 296.13,
+          "end": 358.25
+        },
+        {
+          "img": "ep05/s07.jpg",
+          "start": 358.25,
+          "end": 416.45
+        },
+        {
+          "img": "ep05/s08.jpg",
+          "start": 416.45,
+          "end": 464.45
+        },
+        {
+          "img": "ep05/s09.jpg",
+          "start": 464.45,
+          "end": 514.12
+        },
+        {
+          "img": "ep05/s10.jpg",
+          "start": 514.12,
+          "end": 564.14
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.68,
+          "end": 6.76,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán, Xiǎojī hé Tángtáng!",
+          "en": "Hello everyone! Welcome to Lanlan, Xiaoji, and Tangtang!"
+        },
+        {
+          "start": 7.71,
+          "end": 14.75,
+          "py": "Dì wǔ jí: Kǒnglóng Dà Yěcān! Jīntiān tiānqì zhēn hǎo, tāmen qù gōngyuán yěcān!",
+          "en": "Episode 5: The Giant Dinosaur Picnic! Today the weather is great, and they're having a park picnic!"
+        },
+        {
+          "start": 15.7,
+          "end": 25.52,
+          "py": "Dàjiā hǎo! Kàn wǒ de xīn yánsè! Wǒ de tuǐ shì lánsè de, shēntǐ shì lǜlánsè de, hòumiàn shì chéngsè de!",
+          "en": "Hi everyone! Look at my new colors! Blue legs, greenish-blue body, and an orange back!"
+        },
+        {
+          "start": 26.47,
+          "end": 35.84,
+          "py": "Lánlán zhēn shuài! Jīntiān wǒmen dài le hěn duō dōngxi! Yǒu hóng píngguǒ, tián xīguā, hái yǒu guǒzhī!",
+          "en": "Lanlan looks so cool! Today we brought lots of stuff: red apples, sweet watermelon, and juice!"
+        },
+        {
+          "start": 36.79,
+          "end": 45.28,
+          "py": "Xiǎojī, wǒmen dài le duōshao píng guǒzhī? Ràng wǒ kàn yíxià! Yì píng, liǎng píng, sān píng!",
+          "en": "Xiaoji, how many bottles of juice did we bring? Let me check! One bottle, two bottles, three bottles!"
+        },
+        {
+          "start": 46.96,
+          "end": 55.71,
+          "py": "Yāhā! Dàjiā hǎo! Wǒ shì Tángtáng! Wǒ shì lǜsè de tángláng, yě shì nǐmen de xīn hǎo péngyou!",
+          "en": "Hi-yah! Hello everyone! I'm Tangtang! I'm a green praying mantis, and your new best friend!"
+        },
+        {
+          "start": 56.66,
+          "end": 62.7,
+          "py": "Wā! Tángtáng tiào de zhēn gāo! Huānyíng nǐ lái gēn wǒmen yìqǐ yěcān!",
+          "en": "Whoa! Tangtang jumped so high! Welcome to our picnic!"
+        },
+        {
+          "start": 65.25,
+          "end": 71.55,
+          "py": "Yí? Cǎodì shàng nàge lǜsè de dōngxi shì shénme? Hǎo kě'ài de xiǎo kǒnglóng!",
+          "en": "Huh? What's that green thing on the grass? What a cute little dinosaur!"
+        },
+        {
+          "start": 72.5,
+          "end": 77.17,
+          "py": "Nà shì wǒ de qìqiú kǒnglóng! Wǒ měitiān dōu hěn xǐhuan wán tā!",
+          "en": "That's my balloon dinosaur! I love playing with it every day!"
+        },
+        {
+          "start": 78.12,
+          "end": 85.15,
+          "py": "Tài kù le! Wǒ yě yǒu shíjiān! Ràng wǒ shì yíxià! Wǒ lái bāng tā dǎqì!",
+          "en": "So cool! I have time too! Let me try! I'll pump it up!"
+        },
+        {
+          "start": 86.1,
+          "end": 91.53,
+          "py": "Děngděng, Tángtáng! Zhǐ yào dǎ yíxià qì! Búyòng dǎ hěn duō xià!",
+          "en": "Wait, Tangtang! Just pump it ONCE! You don't need to pump it a lot!"
+        },
+        {
+          "start": 93.31,
+          "end": 103.36,
+          "py": "Méi wèntí! Kàn wǒ de tángláng gōngfu! Yíxià, liǎng xià, sān xià, shí xià, wǔshí xià, yìbǎi xià!",
+          "en": "No problem! Watch my mantis kung-fu! One, two, three, ten, fifty, ONE HUNDRED pumps!"
+        },
+        {
+          "start": 105.14,
+          "end": 111.85,
+          "py": "Āiyā! Bù bù bù! Kuài tíng xiàlái! Búyòng dǎ yìbǎi xià ya!",
+          "en": "Oh no! No, no, no! Stop! You don't need 100 pumps!"
+        },
+        {
+          "start": 112.8,
+          "end": 117.88,
+          "py": "Tiān na! Xiǎo kǒnglóng yuèláiyuè dà le! Kuài pǎo a!",
+          "en": "Oh my! The little dinosaur is getting bigger and bigger! Run!"
+        },
+        {
+          "start": 121.26,
+          "end": 128.63,
+          "py": "Pēng! Xiǎo kǒnglóng yíxiàzi biànchéng le yì zhī chāojí wúdí dà de lǜsè qìqiú kǒnglóng!",
+          "en": "BOING! All at once, the little dinosaur turned into a SUPER GIGANTIC green balloon dinosaur!"
+        },
+        {
+          "start": 129.58,
+          "end": 136.39,
+          "py": "Tiān na! Zhè zhī kǒnglóng zhēn dà! Tā de gèzi bǐ gōngyuán de dàshù hái yào gāo!",
+          "en": "Oh my! This dinosaur is REALLY big! It's even taller than the park trees!"
+        },
+        {
+          "start": 137.34,
+          "end": 143.53,
+          "py": "Lánlán, nǐ kàn yíxià kǒnglóng de tóu shàngmiàn! Nà shì nǐ de huángsè màozi!",
+          "en": "Lanlan, look on top of the dinosaur's head! That's your yellow hat!"
+        },
+        {
+          "start": 144.48,
+          "end": 151.26,
+          "py": "Āiyā! Wǒ de màozi fēi dào kǒnglóng de tóu shàng le! Wǒ xiànzài méiyǒu màozi la!",
+          "en": "Oops! My hat flew onto the dinosaur's head! Now I don't have a hat!"
+        },
+        {
+          "start": 152.21,
+          "end": 158.3,
+          "py": "Hāhāhā! Kǒnglóng dàizhe nǐ de huángsè màozi, kàn qǐlái zhēn hǎoxiào!",
+          "en": "Hahaha! The dinosaur wearing your yellow hat looks so funny!"
+        },
+        {
+          "start": 160.08,
+          "end": 168.58,
+          "py": "Tā yìzhí zài tiào! Tiào yíxià, liǎng xià, sān xià! Hǎoxiàng yíge chāojí dà bèngchuáng!",
+          "en": "It keeps bouncing! One bounce, two, three! Like a giant trampoline!"
+        },
+        {
+          "start": 169.53,
+          "end": 176.37,
+          "py": "Búyòng pà! Wǒ de shǒu hěn cháng! Wǒ lái tiào shàngqù zhuā tā! Kàn wǒ de!",
+          "en": "Don't worry! My arms are long! I'll jump up and catch it! Watch me!"
+        },
+        {
+          "start": 179.75,
+          "end": 186.68,
+          "py": "Tángtáng yònglì tiào le yíxià, jiéguǒ zhuàng dào le kǒnglóng pàngpàng de dà dùzi! Dōng!",
+          "en": "Tangtang jumped with all his might, and bounced right off the dinosaur's bouncy belly! BOING!"
+        },
+        {
+          "start": 188.41,
+          "end": 194.65,
+          "py": "Āyā! Wā a! Gūdōng! Wǒ diào jìn dà xīguā wǎn lǐ la!",
+          "en": "Whoa! Aaaah! SPLASH! I landed inside the giant watermelon bowl!"
+        },
+        {
+          "start": 195.6,
+          "end": 202.64,
+          "py": "Hāhāhā! Tángtáng, nǐ kuài kàn yíxià nǐ de jiǎo! Nǐ chuānzhe liǎng zhī dà xīguā xié!",
+          "en": "Hahaha! Tangtang, look at your feet! You're wearing two giant watermelon shoes!"
+        },
+        {
+          "start": 203.59,
+          "end": 212.07,
+          "py": "Āiyā! Wǒ dào guòlái le! Hónghóng de xīguāzhī dōu zài wǒ liǎn shàng! Hǎo tián ya!",
+          "en": "Oops! I'm upside down! Red watermelon juice is all over my face! So sweet!"
+        },
+        {
+          "start": 213.02,
+          "end": 220.54,
+          "py": "Hāhāhā! Lǜsè de Tángtáng chuānzhe hóngsè de xīguā xié! Zhè shuāng xiézi zhēn dà!",
+          "en": "Hahaha! Green Tangtang is wearing red watermelon shoes! Those shoes are huge!"
+        },
+        {
+          "start": 221.49,
+          "end": 229.94,
+          "py": "Tài hǎoxiào le! Kěshì dà kǒnglóng hái zài piāo! Wǒ de màozi diào huílái le, kěshì kǒnglóng yào fēizǒu la!",
+          "en": "So funny! My hat fell back down, but the giant dinosaur is floating away!"
+        },
+        {
+          "start": 230.89,
+          "end": 236.65,
+          "py": "Búyòng jí! Wǒ yòng wǒ de jīqìrén dà shǒu zhuāzhù tā de cháng wěiba!",
+          "en": "Don't panic! I'll grab its long tail with my big robot hands!"
+        },
+        {
+          "start": 239.93,
+          "end": 246.89,
+          "py": "Hū——! Dà kǒnglóng dàizhe Xiǎojī, Lánlán hé Tángtáng, yìqǐ fēi dào tiānshàng qù le!",
+          "en": "WHOOSH! The giant dinosaur carried Xiaoji, Lanlan, and Tangtang right up into the sky!"
+        },
+        {
+          "start": 247.84,
+          "end": 254.4,
+          "py": "Wā! Wǒ zài zhuāzhe kǒnglóng de wěiba! Lánlán, nǐ zài nǎlǐ?",
+          "en": "Whoa! I'm holding the dinosaur's tail! Lanlan, where are you?"
+        },
+        {
+          "start": 255.35,
+          "end": 259.63,
+          "py": "Wǒ zài zhuāzhe nǐ de jiǎo! Tángtáng, nǐ zài nǎlǐ?",
+          "en": "I'm holding your feet! Tangtang, where are you?"
+        },
+        {
+          "start": 260.58,
+          "end": 266.83,
+          "py": "Wǒ zài zuì xiàmiàn! Hāhāhā! Wǒmen biànchéng yí liè huì fēi de xiǎo huǒchē la!",
+          "en": "I'm at the very bottom! Hahaha! We turned into a flying train!"
+        },
+        {
+          "start": 267.78,
+          "end": 272.53,
+          "py": "Kuài kàn yíxià pángbiān! Wǒmen de guǒzhī píngzi yě fēi qǐlái le!",
+          "en": "Look next to us! Our juice bottles are flying too!"
+        },
+        {
+          "start": 273.48,
+          "end": 285.05,
+          "py": "Tiānshàng yǒu duōshao píng guǒzhī? Yì píng, liǎng píng, sān píng, sì píng, wǔ píng! Tāmen dōu yǒu lǜ shùyè jiàngluòsǎn!",
+          "en": "How many bottles of juice are in the sky? One, two, three, four, five bottles! They all have green leaf parachutes!"
+        },
+        {
+          "start": 286.0,
+          "end": 294.48,
+          "py": "Wā! Gōngyuán hǎo xiǎo, wǒmen hǎo gāo! Gèzi zhēn gāo! Hāhāhāhā!",
+          "en": "Whoa! The park looks tiny, and we're so high up! So tall! Hahahaha!"
+        },
+        {
+          "start": 297.86,
+          "end": 306.26,
+          "py": "Dōng dōng dōng! Dà kǒnglóng mànmàn luò huí cǎodì shàng, dùzi ruǎnruǎn de, xiàng yíge chāojí dà bèngchuáng!",
+          "en": "BOING BOING! The giant dinosaur landed softly on the grass, with a squishy belly like a huge trampoline!"
+        },
+        {
+          "start": 307.21,
+          "end": 316.2,
+          "py": "Hāhā! Tài hǎowán le! Lái tiào yíxià! Xiǎomāo, xiǎogǒu, xiǎoniǎo, nǐmen yě yìqǐ lái tiào!",
+          "en": "Haha! So fun! Come bounce! Kitten, puppy, little bird, come jump with us too!"
+        },
+        {
+          "start": 317.15,
+          "end": 324.8,
+          "py": "Wā! Tiānkōng xià cǎoméi yǔ hé lánméi yǔ la! Dàjiā zhāngkāi zuǐba chī yíxià!",
+          "en": "Whoa! It's raining strawberries and blueberries! Open your mouths and catch a bite!"
+        },
+        {
+          "start": 326.58,
+          "end": 335.03,
+          "py": "Wǒ tiào de bǐ xiǎomāo hái gāo! Āwū! Wǒ jiē dào yì kē dà hóng cǎoméi! Zhēn tián!",
+          "en": "I'm jumping higher than the kitten! CHOMP! I caught a big red strawberry! So sweet!"
+        },
+        {
+          "start": 335.98,
+          "end": 343.09,
+          "py": "Xiǎoniǎo zhuā dào yì kē lánméi! Xiǎogǒu tiào qǐlái la! Dàjiā xiào de dùzi dōu téng le!",
+          "en": "The little bird caught a blueberry! The puppy is bouncing! Everyone is laughing so hard!"
+        },
+        {
+          "start": 344.04,
+          "end": 349.89,
+          "py": "Yěcān búyòng zuòzhe chī, wǒmen kěyǐ yìbiān tiào yìbiān chī! Hāhāhā!",
+          "en": "You don't need to sit still for a picnic—we can bounce AND eat at the same time! Hahaha!"
+        },
+        {
+          "start": 350.84,
+          "end": 356.6,
+          "py": "Kěshì jiù zài zhège shíhou, dà kǒnglóng wěiba shàng de jié sōngkāi le yìdiǎndiǎn!",
+          "en": "Just at that moment, the knot on the giant dinosaur's tail came a tiny bit loose!"
+        },
+        {
+          "start": 360.18,
+          "end": 368.01,
+          "py": "Pū—— xiū xiū xiū! Dà kǒnglóng biànchéng le yì zhī lòuqì dà huǒjiàn, zài tiānshàng zhuàn quānquān!",
+          "en": "PFFFFT—WHOOSH! The giant dinosaur turned into a deflating balloon rocket, doing loop-de-loops in the sky!"
+        },
+        {
+          "start": 369.69,
+          "end": 377.09,
+          "py": "Āyā! Fēng zhēn dà! Wǒ de huángsè màozi yòu yào fēizǒu la! Kuài zhuājǐn!",
+          "en": "Whoa! The wind is SO big! My yellow hat is flying away again! Hold on tight!"
+        },
+        {
+          "start": 378.04,
+          "end": 384.68,
+          "py": "Wūwā! Wǒ de yǎnjīng dōu zài zhuàn quānquān! sānmíngzhì yě fēi qǐlái la!",
+          "en": "Whoa! My eyes are spinning in spirals! The sandwiches are flying too!"
+        },
+        {
+          "start": 385.63,
+          "end": 393.92,
+          "py": "Hāhāhā! Hǎo dà de fēng ya! Āi, Lánlán, wèishénme nǐ zài kànzhe wǒ de tóu xiào?",
+          "en": "Hahaha! What a huge wind! Hey Lanlan, why are you looking at my head and laughing?"
+        },
+        {
+          "start": 394.87,
+          "end": 401.31,
+          "py": "Tángtáng, nǐ de liǎng gēn cháng chùjiǎo bèi fēng chuī chéng le yíge húdiéjié! Hāhāhā!",
+          "en": "Tangtang, the wind tied your two long antennae into a silly bow! Hahaha!"
+        },
+        {
+          "start": 402.26,
+          "end": 408.02,
+          "py": "Zhēn de ma? Tài kù le! Wǒ xiànzài shì shíshàng húdiéjié Tángtáng!",
+          "en": "Really?! So cool! Now I'm Fancy Bow-Tie Tangtang!"
+        },
+        {
+          "start": 408.97,
+          "end": 414.8,
+          "py": "Kuài kàn! Dà kǒnglóng méiyǒu nàme duō qì le, tā mànmàn luò xiàlái le!",
+          "en": "Look! The giant dinosaur doesn't have so much air left—it's floating gently down!"
+        },
+        {
+          "start": 418.18,
+          "end": 426.89,
+          "py": "Pūtōng! Dà kǒnglóng wěnwěn de luò zài yěcān zhuō shàng, biànchéng le yì zhāng chāojí shūfu de lǜsè dà shāfā!",
+          "en": "PLOP! The giant dinosaur landed right on the picnic table and turned into a super-comfy green couch!"
+        },
+        {
+          "start": 427.84,
+          "end": 434.34,
+          "py": "Wā! Zhè zhāng kǒnglóng shāfā zhēn dà, zhēn ruǎn! Zuò xiàlái xiūxi yíxià!",
+          "en": "Whoa! This dinosaur couch is so big and soft! Let's sit down and rest a moment!"
+        },
+        {
+          "start": 435.29,
+          "end": 441.03,
+          "py": "Wán le yí xiàwǔ, wǒ hǎo lèi, yě hǎo è! Xiànzài zhōngyú kěyǐ chī dōngxi la!",
+          "en": "After playing all afternoon, I'm so tired and hungry! Now we can finally eat!"
+        },
+        {
+          "start": 441.98,
+          "end": 449.74,
+          "py": "Lái! Měi ge rén yì píng guǒzhī! Wǒmen yìqǐ hē yíxià, zài chī yíxià hóng píngguǒ!",
+          "en": "Here! One bottle of juice for everyone! Let's take a drink and a bite of red apple!"
+        },
+        {
+          "start": 450.69,
+          "end": 456.58,
+          "py": "Ng! Zhè píng píngguǒzhī zhēn hǎohē! Hóng píngguǒ yě zhēn tián!",
+          "en": "Mmm! This bottle of apple juice is so yummy! The red apple is so sweet too!"
+        },
+        {
+          "start": 457.53,
+          "end": 462.8,
+          "py": "Xièxie nǐmen, hǎo péngyou! Jīntiān shì wǒ wán de zuì kāixīn de yì tiān!",
+          "en": "Thank you, good friends! Today was the most fun day ever!"
+        },
+        {
+          "start": 465.35,
+          "end": 472.7,
+          "py": "Tàiyáng kuài xiàshān le, wǎnshang kuài dào le, tāmen kāishǐ shōushi yěcān lánzi zhǔnbèi huíjiā.",
+          "en": "The sun is setting and evening is almost here, so they start packing up to go home."
+        },
+        {
+          "start": 473.65,
+          "end": 481.82,
+          "py": "Tángtáng, jīntiān wǎnshang huíjiā yào hǎohǎo shuìjiào! Hái yǒu, xiàcì wǒmen gěi wánjù dǎqì de shíhou——",
+          "en": "Tangtang, tonight go home and get good sleep! And next time when we pump up a toy—"
+        },
+        {
+          "start": 482.77,
+          "end": 488.11,
+          "py": "Jìde zhǐ yào dǎ yíxià qì! Búyòng dǎ yìbǎi xià! Zhīdào ma?",
+          "en": "Remember, ONLY pump it once! Don't need 100 pumps! Got it?"
+        },
+        {
+          "start": 489.46,
+          "end": 493.29,
+          "py": "È... Lánlán, nǐ kuài huítóu kàn yíxià hòumiàn!",
+          "en": "Uh... Lanlan, turn around and take a quick look behind you!"
+        },
+        {
+          "start": 495.07,
+          "end": 502.73,
+          "py": "Hēihēi! Duìbuqǐ! Wǒ gānggāng bù xiǎoxīn yòu shì le yíxià... dǎ le yì zhī lǜsè dà qīngwā!",
+          "en": "Hehe! Sorry! I accidentally tried it again... and pumped up a GIANT green frog!"
+        },
+        {
+          "start": 503.68,
+          "end": 512.47,
+          "py": "Tiān na! Zhè zhī qīngwā zhēn dà! Bǐ kǒnglóng hái yào yuán! Hāhāhā, Tángtáng nǐ tài tiáopí la!",
+          "en": "Oh my! That frog is HUGE! Even rounder than the dinosaur! Hahaha, Tangtang, you're so goofy!"
+        },
+        {
+          "start": 515.95,
+          "end": 523.18,
+          "py": "Xīyáng zhēn měi! Sān ge hǎo péngyou zuò zài kǒnglóng shāfā shàng, gēn dàjiā shuō zàijiàn!",
+          "en": "What a pretty sunset! The three best friends sit on the dinosaur couch and wave goodbye!"
+        },
+        {
+          "start": 524.13,
+          "end": 532.49,
+          "py": "Jīntiān zhēn hǎowán! Suīrán méiyǒu shíjiān wán wán suǒyǒu wánjù, kěshì wǒmen rènshi le xīn hǎo péngyou Tángtáng!",
+          "en": "Today was so much fun! Even though we didn't have time for every toy, we met our new best friend Tangtang!"
+        },
+        {
+          "start": 533.44,
+          "end": 543.24,
+          "py": "Jīntiān wǒmen xué le hěn duō hǎo cí: zhēn dà, yíxià, búyòng, méiyǒu, shíjiān, píng, duōshao!",
+          "en": "Today we practiced great words: really big, a quick moment, don't need to, don't have, time, bottle, how many!"
+        },
+        {
+          "start": 544.19,
+          "end": 549.88,
+          "py": "Dàjiā měitiān dōu yào hē shuǐ, chī shuǐguǒ, wǎnshang zǎodiǎn huíjiā shuìjiào o!",
+          "en": "Everyone, drink water and eat fruit every day, and go home to sleep early at night!"
+        },
+        {
+          "start": 550.83,
+          "end": 556.38,
+          "py": "Xièxie dàjiā kàn Lánlán, Xiǎojī hé Tángtáng! Wǒmen xiàcì jiàn!",
+          "en": "Thanks everyone for watching Lanlan, Xiaoji, and Tangtang! See you next time!"
+        },
+        {
+          "start": 558.26,
+          "end": 561.69,
+          "py": "Zàijiàn, hǎo péngyou men! Bàibài!",
+          "en": "Goodbye, good friends! Bye-bye!"
         }
       ]
     }

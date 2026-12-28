@@ -1,6 +1,13 @@
 # Chinese Storytime — Series Style & Character Guide
 
-Standing creative direction from Vin (updated 2026-12-27) for all future **Chinese Storytime** episodes (`ep05+`).
+Standing creative direction from Vin (updated 2026-12-28) for all future **Chinese Storytime** episodes (`ep05+`).
+
+## 0. Cadence, Length & Variety (Vin, 2026-12-28)
+
+- **3 episodes per lesson**: Every time a new GoEast Chinese lesson is uploaded, produce **3 separate Chinese Storytime episodes**, each with a **completely different subject, story, setting, and topic**, while all three weave in the new lesson's vocabulary plus earlier `vocab.json` words.
+- **Target length: ~7–8 minutes** (richer dialogue, playful banter, natural vocab repetition, and longer comedic stretches — instead of the older 4–5 min length).
+- **Fresh scenery & travel**: Regularly get the characters **outside the house** to visually distinct locations (park, outer space, beach, jungle, zoo, mountains, train, aquarium, etc.) so episodes don't feel like the same room every day.
+- **Occasional new characters**: Every few episodes, introduce a fun new side/guest character (e.g., goofy Moon Aliens, a park animal, a funny chef/robot) to keep the world fresh and exciting.
 
 ## 1. Comedy & Silliness Pacing (2× Sillier, Longer Gags)
 
@@ -31,7 +38,7 @@ Always keep the warm storybook watercolor-and-ink cartoon illustration style (cl
 
 ## 3. Technical Specs (unchanged)
 
-- ~4–5 min episode spotlighting the newest lesson's words (75–85% `vocab.json` + common everyday Mandarin words).
+- ~7–8 min episode spotlighting the newest lesson's words (75–85% `vocab.json` + common everyday Mandarin words).
 - Multi-voice Mandarin narration at **75% slower pacing** + cartoon SFX.
 - Stacked tone-marked yellow Pinyin + white English subtitles.
 - Crisp static 1080p panels + 0.35s crossfades (**no `zoompan` jitter**).
