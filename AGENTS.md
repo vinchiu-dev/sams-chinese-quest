@@ -37,6 +37,7 @@ comment for usage).
 | `storytime/` | Fullscreen auto-play Chinese Storytime TV player (`index.html`, `episodes.json`, `epNN/`) | content skill |
 | `progress.json` on the **`progress` branch** | Sam's stars, missed facts, words he typed in | **only the app itself. Never edit, never commit.** |
 | `progress.json` on `main` | Frozen 2026-10-13 snapshot | ignore; don't read, don't touch |
+| `games/bug-safari.html` | Bug Safari: standalone adaptive math game (vanilla JS + canvas, no React). Saves in localStorage `samquest_bugsafari_v1`, logs every answer to the Activity Log as game `bug-safari` / `bug-safari-dash`. Linked from the Math tab next to Robo-Bug Quest (`games/robo-bug-quest.html`); Vin compares the two from Sam's Activity Log. Keep its adaptive rules (hard facts, next-day Morning Check, day-spaced review) unless Vin asks. | app-dev skill |
 | `tools/` | Validation, deploy-check and content helper scripts | you, carefully |
 | `UPDATING.md` | Older short guide; this file supersedes it | — |
 | `.nojekyll`, `.pages-rebuild` | Pages plumbing | leave alone |
