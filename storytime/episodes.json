@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-28",
   "series": "Lanlan & Xiaoji",
   "episodes": [
@@ -1608,6 +1608,384 @@
           "end": 561.69,
           "py": "Zàijiàn, hǎo péngyou men! Bàibài!",
           "en": "Goodbye, good friends! Bye-bye!"
+        }
+      ]
+    },
+    {
+      "id": "ep06",
+      "number": 6,
+      "title": "Ep. 6: Space Bedtime Chaos!",
+      "zhTitle": "第六集：太空不睡觉大冒险！",
+      "desc": "Tangtang refuses to sleep and karate-chops the rocket's zero-gravity button—launching floating hamburgers, 50-foot Moon bounces, and pink-sock-wearing Moon Aliens!",
+      "thumb": "ep06/s05.jpg",
+      "audio": "ep06/audio.mp3",
+      "duration": 491.44,
+      "scenes": [
+        {
+          "img": "ep06/s01.jpg",
+          "start": 0.0,
+          "end": 57.03
+        },
+        {
+          "img": "ep06/s02.jpg",
+          "start": 57.03,
+          "end": 118.45
+        },
+        {
+          "img": "ep06/s03.jpg",
+          "start": 118.45,
+          "end": 181.35
+        },
+        {
+          "img": "ep06/s04.jpg",
+          "start": 181.35,
+          "end": 244.67
+        },
+        {
+          "img": "ep06/s05.jpg",
+          "start": 244.67,
+          "end": 311.52
+        },
+        {
+          "img": "ep06/s06.jpg",
+          "start": 311.52,
+          "end": 378.82
+        },
+        {
+          "img": "ep06/s07.jpg",
+          "start": 378.82,
+          "end": 434.38
+        },
+        {
+          "img": "ep06/s08.jpg",
+          "start": 434.38,
+          "end": 491.44
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.68,
+          "end": 6.76,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán, Xiǎojī hé Tángtáng!",
+          "en": "Hello everyone! Welcome to Lanlan, Xiaoji, and Tangtang!"
+        },
+        {
+          "start": 7.66,
+          "end": 17.02,
+          "py": "Dì liù jí: Tàikōng Bú Shuìjiào Dà Màoxiǎn! Xiànzài shì wǎnshang jiǔ diǎn bàn, xīngxing hé yuèliang dōu chūlái le.",
+          "en": "Episode 6: Space Bedtime Chaos! It's 9:30 at night, and the stars and moon are out."
+        },
+        {
+          "start": 17.92,
+          "end": 24.97,
+          "py": "Ā—— hāqian! Jīntiān wán de tài máng le, wǒ hǎo lèi a! Gāi shuìjiào le!",
+          "en": "Yaaaawn! Today was so busy, I'm so tired! Time to go to sleep!"
+        },
+        {
+          "start": 25.87,
+          "end": 32.86,
+          "py": "Lánlán, gěi nǐ yì píng rè niúnǎi! Wǎnshang hē yíxià niúnǎi, shuìjiào gèng xiāng!",
+          "en": "Lanlan, here's a bottle of warm milk! Have a drink at night for cozy sleep!"
+        },
+        {
+          "start": 34.59,
+          "end": 41.06,
+          "py": "Yāhā! Děngděng! Wǒ bù xiǎng shuìjiào! Wǒ méiyǒu shíjiān shuìjiào!",
+          "en": "Hi-yah! Wait! I don't want to sleep! I don't have time to sleep!"
+        },
+        {
+          "start": 41.96,
+          "end": 47.09,
+          "py": "Tángtáng, nǐ dàizhe zhème dà de xīngxing shuìmào, wèishénme bù xiǎng shuìjiào ya?",
+          "en": "Tangtang, you're wearing a huge starry nightcap—why don't you want to sleep?"
+        },
+        {
+          "start": 47.99,
+          "end": 55.43,
+          "py": "Nǐmen kuài kàn yíxià chuāngwài! Yuèliang zhēn dà, zhēn yuán! Wǒmen zuò huǒjiàn qù tàikōng wán yíxià ba!",
+          "en": "Look outside the window! The moon is SO big and round! Let's take a rocket to space!"
+        },
+        {
+          "start": 58.61,
+          "end": 65.49,
+          "py": "Yúshì tāmen pǎo dào hòuyuàn lǐ, pá jìn le Xiǎojī yòng zhǐxiāng hé Lègāo zuò de dà huǒjiàn!",
+          "en": "So they ran to the backyard and climbed into Xiaoji's giant cardboard-and-LEGO rocket!"
+        },
+        {
+          "start": 66.39,
+          "end": 72.88,
+          "py": "Kàn wǒ de xīn huǒjiàn! Zhēn dà! Wǒ dài le hěn duō chī de hé hē de!",
+          "en": "Look at my new rocket! It's huge! I brought lots of food and drinks!"
+        },
+        {
+          "start": 73.78,
+          "end": 84.2,
+          "py": "Wā! Xiāngzi lǐ yǒu duōshao píng niúnǎi? Ràng wǒ shǔ yíxià: yì píng, liǎng píng, sān píng, sì píng, wǔ píng!",
+          "en": "Whoa! How many bottles of milk are in the crate? Let me count: one, two, three, four, five bottles!"
+        },
+        {
+          "start": 85.1,
+          "end": 91.4,
+          "py": "Hái yǒu huáng xiāngjiāo hé liǎng ge dà hànbǎobāo! È de shíhou kěyǐ chī yíxià!",
+          "en": "Plus yellow bananas and two big hamburgers! When we're hungry we can grab a bite!"
+        },
+        {
+          "start": 92.9,
+          "end": 100.97,
+          "py": "Wā! Zhège liàngjīngjīng de dà hóng ànniǔ shì shénme? Ràng wǒ àn yíxià! Yāhā!",
+          "en": "Whoa! What's this shiny big red button? Let me press it! HI-YAH!"
+        },
+        {
+          "start": 101.87,
+          "end": 108.29,
+          "py": "Bù bù bù! Búyòng àn nàge dà hóng ànniǔ! Nà shì chāojí wúzhònglì ànniǔ!",
+          "en": "No, no, no! Don't press that big red button! That's the Super Zero-Gravity button!"
+        },
+        {
+          "start": 110.27,
+          "end": 116.85,
+          "py": "Āiyā! Láibují le! Sān, èr, yī, fāshè——!",
+          "en": "Oops! Too late! Three, two, one, BLAST OFF!"
+        },
+        {
+          "start": 120.03,
+          "end": 128.71,
+          "py": "Xiū——! Huǒjiàn fēi jìn le xīngxing mǎnmǎn de tàikōng! Chuáncāng lǐ suǒyǒu de dōngxi dōu piāo qǐlái la!",
+          "en": "WHOOSH! The rocket zoomed into starry space—and EVERYTHING inside started floating!"
+        },
+        {
+          "start": 129.61,
+          "end": 136.85,
+          "py": "Hāhāhā! Wǒ dàozhe piāo qǐlái la! Wǒ de bā tiáo lánsè cháng tuǐ dōu zài kōngzhōng luàn dēng!",
+          "en": "Hahaha! I'm floating upside-down! All eight of my blue legs are wiggling in mid-air!"
+        },
+        {
+          "start": 138.15,
+          "end": 146.21,
+          "py": "Āiyā! Nàge dà hànbǎobāo fēi guòlái le! Ràng wǒ chī yíxià! Āwū! Zhuā bù dào!",
+          "en": "Whoa! That big hamburger is flying right past me! Let me take a bite! Chomp! Missed it!"
+        },
+        {
+          "start": 147.11,
+          "end": 155.59,
+          "py": "Jiùmìng a! Yì zhī fěnhóngsè de wàzi zhān zài wǒ de tiānxiàn shàng le! Hāhāhā, hǎo yǎng!",
+          "en": "Help! A pink sock is stuck on my antenna! Hahaha, that tickles!"
+        },
+        {
+          "start": 156.49,
+          "end": 162.9,
+          "py": "Kuài kàn wǒ! Wǒ zài tàikōng lǐ yóuyǒng! Hǎo duō píng niúnǎi dōu zài fēi!",
+          "en": "Look at me! I'm swimming in space! So many milk bottles are flying around!"
+        },
+        {
+          "start": 163.8,
+          "end": 171.16,
+          "py": "Xiāngjiāo zài fēi! Zhěntou yě zài fēi! Wǒmen de dōngxi fēi de dàochù dōu shì!",
+          "en": "Bananas are flying! Pillows are flying! Our stuff is floating everywhere!"
+        },
+        {
+          "start": 172.89,
+          "end": 179.75,
+          "py": "Jiù zài dàjiā xiào de dōngdǎo-xīwāi de shíhou, huǒjiàn dōng de yì shēng, luò zài le yuèliang shàng!",
+          "en": "While everyone was giggling upside-down, the rocket went BONK and landed on the Moon!"
+        },
+        {
+          "start": 183.13,
+          "end": 190.95,
+          "py": "Sān ge hǎo péngyou dàishàng tòumíng de tàikōng tóukuī, zǒuchū huǒjiàn, cǎi zài le ruǎnruǎn de yuèliang shàng.",
+          "en": "The three friends put on clear bubble space helmets and stepped onto the powdery Moon."
+        },
+        {
+          "start": 191.85,
+          "end": 199.67,
+          "py": "Wā! Yuèliang shàng zhēn ānjìng, xīngxing zhēn liàng! Kuài kàn tiānshàng nàge yǒu yuánhuán de dà xīngqiú!",
+          "en": "Whoa! The Moon is so quiet and the stars are so bright! Look at that big ringed planet!"
+        },
+        {
+          "start": 200.57,
+          "end": 205.96,
+          "py": "Yuèliang shàng zǒulù hǎo qīng ya! Ràng wǒ qīngqīng tiào yíxià shì yíxià!",
+          "en": "Walking on the Moon feels so light! Let me try one tiny little hop!"
+        },
+        {
+          "start": 207.69,
+          "end": 215.19,
+          "py": "Dōng—— xiū! Tángtáng zhǐ tiào le yíxià, jìngrán fēi dào le tiānshàng zhuàn qǐ le dà quānquān!",
+          "en": "BOING—WHOOSH! Tangtang took ONE hop and zoomed way up into the starry sky doing giant loops!"
+        },
+        {
+          "start": 216.09,
+          "end": 225.9,
+          "py": "Wā ā ā ā! Wǒ fēi de hǎo gāo! Wǒ de yǎnjīng dōu zài zhuàn quānquān! Yūn sǐ wǒ la! Hāhāhā!",
+          "en": "Whoaaaa! I'm flying so high! My eyes are spinning in spirals! I'm so dizzy! Hahaha!"
+        },
+        {
+          "start": 226.8,
+          "end": 232.41,
+          "py": "Hāhāhā! Tángtáng nǐ xiànzài gèzi zhēn gāo, bǐ huǒjiàn gāo shí bèi!",
+          "en": "Hahaha! Tangtang, you're SO tall now—ten times taller than the rocket!"
+        },
+        {
+          "start": 233.71,
+          "end": 243.07,
+          "py": "Búyòng pà, yuèliang huì bǎ nǐ mànmàn lā xiàlái de! Āi, děngděng, dìshàng de dà kēng lǐ shì shénme zài dòng?",
+          "en": "Don't worry, the Moon will gently pull you down! Hey, wait—what's wiggling in those craters?!"
+        },
+        {
+          "start": 245.92,
+          "end": 255.87,
+          "py": "Bō! Bō! Bō! Sān ge yuángǔngǔn, Q-Q tántán de yuèliang wàixīngrén cóng kēng lǐ tiào le chūlái!",
+          "en": "POP! POP! POP! Three bouncy, jiggly little Moon Aliens popped right out of the craters!"
+        },
+        {
+          "start": 256.77,
+          "end": 263.72,
+          "py": "Wā! Nǐ hǎo! Nǐmen hǎo kě'ài! Yǒu zǐsè de, hái yǒu lǜsè de!",
+          "en": "Whoa! Hello! You're so cute! There are purple ones and a green one!"
+        },
+        {
+          "start": 264.62,
+          "end": 273.75,
+          "py": "Hāhāhāhā! Kuài kàn nàge zǐsè de yuèliang wàixīngrén! Tā bǎ wǒ de fěnhóngsè wàzi dài zài tóu shàng le!",
+          "en": "Hahahaha! Look at that purple Moon Alien! It's wearing my pink sock on its head!"
+        },
+        {
+          "start": 274.65,
+          "end": 282.23,
+          "py": "Tā yǐwéi fěnhóngsè wàzi shì yì dǐng chāojí kù de wángguān! Hāhā, tā xiào de hǎo kāixīn!",
+          "en": "It thinks the pink sock is a super cool royal crown! Haha, it looks so proud!"
+        },
+        {
+          "start": 283.96,
+          "end": 289.34,
+          "py": "Kuài kàn zhōngjiān nàge lǜsè de wàixīngrén! Tā zài wán wǒmen de niúnǎi píng!",
+          "en": "Look at the green alien in the middle! It's juggling our milk bottles!"
+        },
+        {
+          "start": 290.24,
+          "end": 300.87,
+          "py": "Tā zài pāo duōshao píng niúnǎi? Yì píng, liǎng píng, sān píng, sì píng, wǔ píng! Yì píng dōu méiyǒu diào!",
+          "en": "How many milk bottles is it juggling? One, two, three, four, five bottles! Not a single one dropped!"
+        },
+        {
+          "start": 301.77,
+          "end": 309.92,
+          "py": "Hái yǒu hòumiàn nàge zǐsè wàixīngrén! Tā yì shǒu názhe dà hànbǎobāo, yì shǒu názhe guǒzhī, zhēn gǎoxiào!",
+          "en": "And look at the purple alien in back—holding a big hamburger in one hand and juice in the other! So funny!"
+        },
+        {
+          "start": 312.97,
+          "end": 320.7,
+          "py": "Wàixīngrén men cónglái méiyǒu jiànguò wàzi hé niúnǎi píng, kāixīn de zài yuèliang shàng kāi qǐ le dà pàiduì!",
+          "en": "The aliens had never seen socks or milk bottles before, so they threw a giant Moon Party!"
+        },
+        {
+          "start": 322.43,
+          "end": 332.55,
+          "py": "Hāhā! Wǒ yě lái xué lǜ wàixīngrén záshuǎ! Yì píng, liǎng píng—— āiyā, niúnǎi píng fēi dào wǒ tóudǐng shàng le!",
+          "en": "Haha! Let me try juggling like the green alien! One bottle, two—oops, the bottle floated onto my head!"
+        },
+        {
+          "start": 333.45,
+          "end": 342.09,
+          "py": "Kuài kàn! Lìng yíge wàixīngrén qǐng wǒmen hē niúnǎi, chī hànbǎobāo! Dàjiā yìqǐ hē yíxià, chī yíxià!",
+          "en": "Look! The other alien is sharing milk and hamburgers with us! Everyone have a drink and a bite!"
+        },
+        {
+          "start": 342.99,
+          "end": 350.9,
+          "py": "Xiǎo wàixīngrén, nǐ xǐhuan zhè zhī fěnhóngsè wàzi màozi ma? Búyòng huán gěi wǒ, sòng gěi nǐ ba!",
+          "en": "Little alien, do you like that pink sock hat? You don't need to give it back—it's a gift for you!"
+        },
+        {
+          "start": 352.63,
+          "end": 359.91,
+          "py": "Zǐsè wàixīngrén gāoxìng de tiào le sān xià, tóu shàng de fěnhóng wàzi yě gēnzhe yì shuǎi yì shuǎi de!",
+          "en": "The purple alien bounced three happy hops, and the pink sock on its head flopped back and forth!"
+        },
+        {
+          "start": 360.81,
+          "end": 368.57,
+          "py": "Wā! Dìqiú zài tiānshàng zhēn hǎokàn! Lánsè de, lǜsè de, xiàng yì kē dà bōliqiú!",
+          "en": "Whoa! Earth looks so pretty in the sky! Blue and green, like a giant marble!"
+        },
+        {
+          "start": 369.47,
+          "end": 377.22,
+          "py": "Ā—— hāqian! Tiào le zhème jiǔ, wǒ xiànzài zhēn de hǎo lèi ya! Wǒ xiǎng huíjiā shuìjiào la!",
+          "en": "Yaaaawn! After bouncing so long, now I'm REALLY tired! I want to go home and sleep!"
+        },
+        {
+          "start": 380.75,
+          "end": 388.41,
+          "py": "Tāmen gēn yuèliang wàixīngrén huīshǒu shuō zàijiàn, zuò shàng huǒjiàn, yòu piāopiāo-yōuyōu de fēi huí Dìqiú!",
+          "en": "They waved goodbye to the Moon Aliens, hopped in the rocket, and floated all the way back to Earth!"
+        },
+        {
+          "start": 390.04,
+          "end": 398.98,
+          "py": "Hū——! Huíjiā de lùshàng háishì méiyǒu zhònglì! Kàn, dà zhěntou piāo guòlái dāng wǒ de xiǎochuáng la!",
+          "en": "Whoosh! Still no gravity on the way home! Look, a big pillow floated over to be my bed!"
+        },
+        {
+          "start": 399.88,
+          "end": 405.86,
+          "py": "Hāhāhā! Wǒ dàozhe piāozhe yě néng bìshàng yǎnjīng! Tài shūfu le!",
+          "en": "Hahaha! Even floating upside-down, I can close my eyes! So comfy!"
+        },
+        {
+          "start": 407.16,
+          "end": 415.98,
+          "py": "Děngděng! Hái yǒu yì gēn huáng xiāngjiāo zài piāo! Ràng wǒ shuìqián zài chī yíxià! Āwū, zhēn tián!",
+          "en": "Wait! One yellow banana is still floating! Let me grab one last bedtime bite! Chomp—so sweet!"
+        },
+        {
+          "start": 416.88,
+          "end": 424.38,
+          "py": "Méiyǒu shíjiān zài wán la! Dìqiú dào le! Zhǔnbèi ruǎnruǎn de jiàngluò zài wǒmen de hòuyuàn!",
+          "en": "No more time to play! We're back at Earth! Get ready for a soft landing in our backyard!"
+        },
+        {
+          "start": 426.11,
+          "end": 432.78,
+          "py": "Hǎo yē! Zhōngyú huíjiā la! Wǒ yào lìkè zuān jìn wǒ ruǎnruǎn de xīngxing bèizi lǐ!",
+          "en": "Yay! Home at last! I'm diving straight into my soft starry blankets!"
+        },
+        {
+          "start": 436.16,
+          "end": 444.01,
+          "py": "Huídào wēnnuǎn de wòshì, sān ge hǎo péngyou gàishàng xīngxing bèizi, hē wán zuìhòu yì kǒu rè niúnǎi.",
+          "en": "Back in the cozy bedroom, the three friends snuggled under the starry blanket with warm milk."
+        },
+        {
+          "start": 444.91,
+          "end": 453.42,
+          "py": "Hāhāhā! Xiǎojī, nǐ xiànzài shǎo le yì zhī fěnhóngsè wàzi, yīnwèi tā zài yuèliang wàixīngrén de tóu shàng!",
+          "en": "Hahaha! Xiaoji, you're missing one pink sock—because it's on a Moon Alien's head!"
+        },
+        {
+          "start": 454.32,
+          "end": 464.29,
+          "py": "Méi guānxi! Wàixīngrén dàizhe fěnhóng wàzi wángguān zhēn hǎokàn! Kěshì míngtiān wǎnshang búyòng zài qù tàikōng la!",
+          "en": "That's okay! The alien looks great in a pink sock crown! Tomorrow night we don't need to fly to space though!"
+        },
+        {
+          "start": 465.19,
+          "end": 476.8,
+          "py": "Duì! Wǎnshang yào hǎohǎo shuìjiào! Jīntiān wǒmen xué le: shíjiān, méiyǒu, búyòng, yíxià, zhēn dà, píng, duōshao, shuìjiào!",
+          "en": "Right! Sleep well at night! Today we practiced: time, don't have, don't need to, a quick moment, really big, bottle, how many, sleep!"
+        },
+        {
+          "start": 477.7,
+          "end": 483.84,
+          "py": "Xièxie dàjiā kàn Lánlán, Xiǎojī hé Tángtáng! Zhù dàjiā zuò ge hǎomèng!",
+          "en": "Thanks everyone for watching Lanlan, Xiaoji, and Tangtang! Sweet dreams!"
+        },
+        {
+          "start": 485.67,
+          "end": 489.04,
+          "py": "Wǎn'ān, hǎo péngyou men! Zàijiàn!",
+          "en": "Goodnight, good friends! Goodbye!"
         }
       ]
     }
