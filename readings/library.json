@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-29",
   "note": "Catalog for Sam's reading library. Add a new lesson by appending one object to readings. category must match a categories.id. audioUrl is optional: paste a NotebookLM Audio Overview share link and the library card plus the lesson page will show a 🎧 Audio Overview pill. worksheet is optional: the printable spelling companion filename.",
   "categories": [
@@ -141,7 +141,8 @@
       ],
       "worksheet": "biography-elon-musk-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/28299058-f274-486d-8fca-55de27fc7272",
-      "audioFile": "audio/biography-elon-musk.mp3.b64"
+      "audioFile": "audio/biography-elon-musk.mp3.b64",
+      "videoUrl": "https://notebook.google.com/notebook/28299058-f274-486d-8fca-55de27fc7272"
     },
     {
       "id": "biography-bruce-lee",
@@ -170,7 +171,8 @@
       ],
       "worksheet": "biography-bruce-lee-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/b9fbb3b7-d76d-4dd4-b09b-ce679a768e4c",
-      "audioFile": "audio/biography-bruce-lee.mp3.b64"
+      "audioFile": "audio/biography-bruce-lee.mp3.b64",
+      "videoUrl": "https://notebook.google.com/notebook/b9fbb3b7-d76d-4dd4-b09b-ce679a768e4c"
     },
     {
       "id": "spacex-terafab-to-dyson-sphere",
@@ -198,7 +200,8 @@
         "chips"
       ],
       "worksheet": "spacex-terafab-to-dyson-sphere-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "",
+      "videoUrl": "https://notebook.google.com/notebook/3b0bda8b-5d0c-40a0-9ee9-40856c9656de"
     },
     {
       "id": "spacex-why-become-multi-planetary",
@@ -256,7 +259,8 @@
       ],
       "worksheet": "spacex-sam-the-part-owner-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/b84ebd8e-451c-4719-a9a9-0538c2028fbe",
-      "audioFile": "audio/spacex-sam-the-part-owner.mp3.b64"
+      "audioFile": "audio/spacex-sam-the-part-owner.mp3.b64",
+      "videoUrl": "https://notebook.google.com/notebook/b84ebd8e-451c-4719-a9a9-0538c2028fbe"
     },
     {
       "id": "sonic-booms",
@@ -284,7 +288,8 @@
         "speed"
       ],
       "worksheet": "sonic-booms-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "",
+      "videoUrl": "https://notebook.google.com/notebook/5cb8ddee-ce52-435f-a8f9-1f83f64cfd8e"
     },
     {
       "id": "centripetal-force-spinning-bucket",
@@ -311,7 +316,8 @@
         "spin"
       ],
       "worksheet": "centripetal-force-spinning-bucket-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "",
+      "videoUrl": "https://notebook.google.com/notebook/bf5e7d19-ab21-4437-9b8a-f34bcbc3e7d8"
     },
     {
       "id": "why-is-anything-real",
@@ -359,7 +365,8 @@
         "bowling"
       ],
       "worksheet": "why-stuff-has-weight-and-mass-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "",
+      "videoUrl": "https://notebook.google.com/notebook/d1122f7a-21c2-4dec-b5db-bdbc495ba902"
     },
     {
       "id": "world-religions-and-spirituality",
@@ -388,7 +395,8 @@
       ],
       "worksheet": "world-religions-and-spirituality-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/e944c3b8-479e-4b13-9d36-f985f637a527",
-      "audioFile": "audio/world-religions-and-spirituality.mp3.b64"
+      "audioFile": "audio/world-religions-and-spirituality.mp3.b64",
+      "videoUrl": "https://notebook.google.com/notebook/e944c3b8-479e-4b13-9d36-f985f637a527"
     },
     {
       "id": "atomic-theory",
