@@ -1580,6 +1580,7 @@ function ChineseApp({ onSwitchLang }) {
     >
       <div style={{ maxWidth: 680, margin: "0 auto" }}>
         <SubjectSwitcher lang="zh" onHome={() => setScreen("home")} showHome={screen !== "home"} onSwitchLang={onSwitchLang} />
+        {screen === "home" && <IslandCard />}
 
         {screen === "home" && (
           <Home
@@ -1851,6 +1852,33 @@ function ListeningGame({ words, sentences, addTrouble, trouble, toggleTrouble, s
 }
 
 // --- Dec 27: Apple/Google-style slim segmented top bar + quiet single-line goal pill ---
+// --- Dec 29: Vin asked for a 3D island game for Sam, with his math, Chinese and spelling inside (Sam's Island Adventure) ---
+// One card for all three subject homes, because the game mixes all three.
+function IslandCard() {
+  return (
+    <a
+      href="island-adventure/"
+      style={{
+        display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--space-150)",
+        textDecoration: "none", color: "var(--color-text)", background: "var(--color-sky-tint)",
+        border: "var(--border-card) solid var(--color-accent)", borderRadius: "var(--radius-xl)",
+        padding: "var(--space-150) var(--space-200)", marginBottom: "var(--space-200)", boxShadow: "var(--shadow-card)"
+      }}
+    >
+      <span style={{ display: "flex", alignItems: "center", gap: "var(--space-150)", minWidth: 0 }}>
+        <img src="island-adventure/icon-192.png" alt="" width="64" height="64" style={{ width: "var(--space-800)", height: "var(--space-800)", borderRadius: "var(--radius-lg)", flexShrink: 0 }} />
+        <span style={{ minWidth: 0 }}>
+          <span style={{ display: "block", fontWeight: 800, fontSize: "var(--text-lg)", lineHeight: "var(--leading-tight)" }}>Sam's Island Adventure</span>
+          <span style={{ display: "block", fontSize: "var(--text-sm)", lineHeight: "var(--leading-snug)", color: "var(--color-muted)", marginTop: "var(--space-050)" }}>
+            Feed the monsters with math, Chinese and spelling
+          </span>
+        </span>
+      </span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "var(--touch-min)", background: "var(--color-highlight)", color: "var(--color-text)", padding: "0 var(--space-200)", borderRadius: "var(--radius-pill)", fontWeight: 800, fontSize: "var(--text-md)", whiteSpace: "nowrap", flexShrink: 0 }}>Play 🏝️</span>
+    </a>
+  );
+}
+
 function SubjectSwitcher({ lang, onHome, showHome, onSwitchLang }) {
   const [, tick] = useState(0);
   useEffect(() => onProgressChange(() => tick((n) => n + 1)), []);
@@ -5802,6 +5830,7 @@ function EnglishApp({ onSwitchLang }) {
       color:C.ink, fontFamily:DISPLAY_FONT, padding:"18px 16px 60px" }}>
       <div style={{ maxWidth: 680, margin: "0 auto" }}>
         <SubjectSwitcher lang="en" onHome={home} showHome={screen !== "home"} onSwitchLang={onSwitchLang} />
+        {screen === "home" && <IslandCard />}
         {screen === "home" && (
           <EnHome addMyWord={addMyWord} myWords={_myFiltered}
             picker={PATTERNS.length ? <EnFocusPicker patterns={PATTERNS}
@@ -7201,6 +7230,7 @@ function MathApp({ onSwitchLang }) {
       color:C.ink, fontFamily:DISPLAY_FONT, padding:"18px 16px 60px" }}>
       <div style={{ maxWidth: 680, margin: "0 auto" }}>
         <SubjectSwitcher lang="math" onHome={home} showHome={!isMainTab} onSwitchLang={onSwitchLang} />
+        {isMainTab && <IslandCard />}
 
         {isMainTab && (
           <React.Fragment>

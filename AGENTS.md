@@ -38,6 +38,7 @@ comment for usage).
 | `progress.json` on the **`progress` branch** | Sam's stars, missed facts, words he typed in | **only the app itself. Never edit, never commit.** |
 | `progress.json` on `main` | Frozen 2026-10-13 snapshot | ignore; don't read, don't touch |
 | `games/bug-safari.html` | Bug Safari: standalone adaptive math game (vanilla JS + canvas, no React). Saves in localStorage `samquest_bugsafari_v1`, logs every answer to the Activity Log as game `bug-safari` / `bug-safari-dash`. Linked from the Math tab next to Robo-Bug Quest (`games/robo-bug-quest.html`); Vin compares the two from Sam's Activity Log. Keep its adaptive rules (hard facts, next-day Morning Check, day-spaced review) unless Vin asks. | app-dev skill |
+| `island-adventure/` | Sam's Island Adventure: 3D game (ES modules + three.js, no build step), a fork of the MIT game Wildblocks. Math, Chinese and spelling questions are filled from `vocab.json`, `words-en.json`, the readings' Word Banks, `knowledge-trees/data.json` and Sam's own records, so new content needs no change there. Logs as game `island-adventure`; the saved game is the srs record `island:save`. Linked by `IslandCard` on the three subject homes. Read `island-adventure/README.md` first; test with `node --test island-adventure/test/sam.test.mjs`. | app-dev skill |
 | `tools/` | Validation, deploy-check and content helper scripts | you, carefully |
 | `UPDATING.md` | Older short guide; this file supersedes it | — |
 | `.nojekyll`, `.pages-rebuild` | Pages plumbing | leave alone |
@@ -131,6 +132,7 @@ Bump `version` and set `updated` (YYYY-MM-DD) whenever you change a JSON file.
   piece of state that should follow Sam between devices, add it to `SYNC_KEYS`
   (with a default) and call `bumpProgress()` when it changes outside React state.
   Never push a partial object; that once wiped half his progress.
+  `island-adventure/js/sam/progress.js` repeats `SYNC_KEYS` and the merge rules: change both together.
 - **The token is not in the repo and must never be.** The repo and site are public.
   Each device receives the token once via a link ending in `#sync=<token>`; the app
   stores it in localStorage and wipes the hash from the address bar. Without a token
