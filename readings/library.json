@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated": "2026-12-27",
+  "version": 4,
+  "updated": "2026-12-29",
   "note": "Catalog for Sam's reading library. Add a new lesson by appending one object to readings. category must match a categories.id. audioUrl is optional: paste a NotebookLM Audio Overview share link and the library card plus the lesson page will show a 🎧 Audio Overview pill. worksheet is optional: the printable spelling companion filename.",
   "categories": [
     {
@@ -140,7 +140,8 @@
         "rockets"
       ],
       "worksheet": "biography-elon-musk-spelling.html",
-      "audioUrl": "https://notebook.google.com/notebook/28299058-f274-486d-8fca-55de27fc7272"
+      "audioUrl": "https://notebook.google.com/notebook/28299058-f274-486d-8fca-55de27fc7272",
+      "audioFile": "audio/biography-elon-musk.mp3.b64"
     },
     {
       "id": "biography-bruce-lee",
@@ -168,7 +169,8 @@
         "be water"
       ],
       "worksheet": "biography-bruce-lee-spelling.html",
-      "audioUrl": "https://notebook.google.com/notebook/b9fbb3b7-d76d-4dd4-b09b-ce679a768e4c"
+      "audioUrl": "https://notebook.google.com/notebook/b9fbb3b7-d76d-4dd4-b09b-ce679a768e4c",
+      "audioFile": "audio/biography-bruce-lee.mp3.b64"
     },
     {
       "id": "spacex-terafab-to-dyson-sphere",
@@ -223,8 +225,9 @@
         "earth"
       ],
       "worksheet": "spacex-why-become-multi-planetary-spelling.html",
-      "audioUrl": "",
-      "videoUrl": "https://notebook.google.com/notebook/a58b053a-de5a-4a03-b7d6-56536294b608"
+      "audioUrl": "https://notebook.google.com/notebook/a58b053a-de5a-4a03-b7d6-56536294b608",
+      "videoUrl": "https://notebook.google.com/notebook/a58b053a-de5a-4a03-b7d6-56536294b608",
+      "audioFile": "audio/spacex-why-become-multi-planetary.mp3.b64"
     },
     {
       "id": "spacex-sam-the-part-owner",
@@ -838,7 +841,7 @@
         "bend"
       ],
       "worksheet": "",
-      "audioUrl": "",
+      "audioUrl": "https://notebook.google.com/notebook/4b3717b9-1415-48a4-964e-7ca2e36369bd",
       "videoUrl": "https://notebook.google.com/notebook/4b3717b9-1415-48a4-964e-7ca2e36369bd"
     },
     {

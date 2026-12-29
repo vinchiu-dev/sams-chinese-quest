@@ -15,7 +15,7 @@
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     a.className = "audio-overview-link";
-    a.textContent = "🎧 NotebookLM";
+    a.textContent = "🎧 Listen";
     return a;
   }
 
@@ -51,7 +51,7 @@
     document.head.appendChild(s);
   }
 
-  var LISTEN_LABELS = { "audio/tickling.mp3.b64": "6:01", "audio/domino-physics.mp3.b64": "3:38", "audio/merchants-and-trade.mp3.b64": "5:43", "audio/spacex-sam-the-part-owner.mp3.b64": "5:12", "audio/world-religions-and-spirituality.mp3.b64": "5:17" };
+  var LISTEN_LABELS = { "audio/tickling.mp3.b64": "6:01", "audio/domino-physics.mp3.b64": "3:38", "audio/biography-elon-musk.mp3.b64": "4:02", "audio/biography-bruce-lee.mp3.b64": "4:11", "audio/spacex-why-become-multi-planetary.mp3.b64": "3:49", "audio/merchants-and-trade.mp3.b64": "5:43", "audio/spacex-sam-the-part-owner.mp3.b64": "5:12", "audio/world-religions-and-spirituality.mp3.b64": "5:17" };
   // 0.1 s of silence: played synchronously inside the tap so iPad Safari unlocks this
   // <audio> element and still allows play() after the async fetch finishes.
   var SILENT_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/83DAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAADKQBaWlpaWlpaWlpaWlpaWlpae3t7e3t7e3t7e3t7e3t7e3ucnJycnJycnJycnJycnJycvb29vb29vb29vb29vb29vb3e3t7e3t7e3t7e3t7e3t7e3v////////////////////8AAAAATGF2YzYxLjE5AAAAAAAAAAAAAAAAJAKjAAAAAAAAAymyjycdAAAAAAAAAAAAAAAAAP/zQMQAAAADSAAAAABMQU1FMy4xMDBVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxFsAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==";
@@ -66,7 +66,7 @@
 
   function makeListenButton(file, title) {
     var dur = LISTEN_LABELS[file] ? " (" + LISTEN_LABELS[file] + ")" : "";
-    var label = "▶ Listen" + dur;
+    var label = "🎧 Listen" + dur;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "listen-btn";
@@ -161,8 +161,8 @@
         var file = hit && hit.audioFile ? String(hit.audioFile).trim() : "";
         if (!url && !file) return;
         injectStyle();
-        placeLink(url);
-        placePlayer(file, hit && hit.title);
+        if (file) placePlayer(file, hit && hit.title);
+        else placeLink(url);
       })
       .catch(function () { /* library.json missing or offline: leave the page as-is */ });
   }
