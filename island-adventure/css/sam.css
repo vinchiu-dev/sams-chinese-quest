@@ -37,6 +37,8 @@
 .q.words > div { max-width: var(--card-text); }
 .q.words b { display: block; white-space: normal; font-size: var(--text-3xl); line-height: 1.1; text-wrap: balance; }
 .q.words b.def { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: var(--text-xl); line-height: var(--leading-tight); }
+.defrow { display: block; position: relative; padding: 0 var(--space-800); }
+.defrow .emo { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
 .q.words b.line { font-size: var(--text-2xl); }
 .q.words b.spell, .wordtip b.spell { letter-spacing: .06em; }
 .q em { font-style: normal; }
@@ -76,6 +78,8 @@
 .dots button { position: relative; }
 .dots button::after { content: ''; position: absolute; inset: -11px -5px; }
 
+#bubble:not(.on) { transform: translateX(calc(-100% - 40px)); } /* all of it off the page, also when it is empty */
+
 /* ---------- touch controls: only on touch screens ---------- */
 #jump, #smash, #wild { -webkit-user-select: none; user-select: none; }
 body:not(.touch) #jump, body:not(.touch) #smash { display: none; }
@@ -96,6 +100,8 @@ body:not(.touch) #keys { display: flex; gap: var(--space-150); position: absolut
 .touch #stick i { width: var(--knob); height: var(--knob); margin: calc(var(--knob) * -.5); }
 .touch #stick::before { content: ''; position: absolute; inset: 39%; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .5); } /* the calm middle: a resting thumb does not walk */
 
+.touch .homebar { left: calc(var(--edge) + var(--stick) + var(--gap) + var(--sl)); right: calc(var(--controls) + var(--sr)); }
+
 /* answer blocks a thumb cannot miss, and the card stays out of both thumbs' way */
 .touch #dock { max-width: calc(100vw - 2 * (var(--controls) + var(--sr))); }
 @media (min-width: 600px) and (min-height: 600px) {
@@ -107,12 +113,15 @@ body:not(.touch) #keys { display: flex; gap: var(--space-150); position: absolut
   .q b.incol { font-size: var(--text-display); }
   .q small { font-size: var(--text-lg); }
   .src { font-size: var(--text-sm); }
+  .dial button { height: var(--space-800); }
   .q .say, .q .bulb { width: var(--space-800); height: var(--space-800); border-radius: var(--radius-xl); }
 }
 @media (orientation: portrait) {
   /* the three buttons stand in a row, so the whole width above them is free for the answers */
   .touch #wild { right: calc(var(--controls) + var(--sr)); bottom: calc(var(--edge) + var(--sb)); }
   .touch #dock { max-width: calc(100vw - 2 * var(--space-150)); bottom: calc(var(--edge) + var(--stick) + var(--space-400) + var(--sb)); }
+  .touch .homebar { left: calc(var(--edge) + var(--sl)); right: calc(var(--edge) + var(--sr)); bottom: calc(var(--edge) + var(--stick) + var(--space-300) + var(--sb)); flex-wrap: wrap; }
+  .touch .homebar .btn { flex: none; }
   .touch #solved { bottom: calc(var(--edge) + var(--stick) + var(--space-400) + var(--sb)); }
 }
 @media (max-width: 599px) and (orientation: portrait) {

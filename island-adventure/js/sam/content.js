@@ -46,12 +46,14 @@ export function parseWordBank(html) { // <div class="word"><b data-say="X">word<
   return out.length ? out : null;
 }
 export function unreadFirst(readings, v1 = {}, v2 = {}) { const done = (id) => v2?.[id] ? !!v2[id].read : !!v1?.[id]; return [...readings.filter(r => !done(r.id)), ...readings.filter(r => done(r.id))]; }
+// Half the words in the lists were typed with a capital. Among four answers that is a hint, so only real names (seen that way inside a sentence) keep it.
+const small = (word, example) => (new RegExp(`[a-z,] ${word}`).test(example || '') && /^[A-Z]/.test(word) ? word : word.toLowerCase());
 export function buildEn(words, banks = [], me = {}) { // banks: [{ title, unread, words: [{ word, definition }] }]
   const book = new Map(); for (const l of words?.lists || []) for (const w of l.words || []) book.set(norm(w.word), { ...w, list: l.title || l.id, id: l.id });
   const out = new Map(), done = new Set((me.en_mastered || []).map(norm)), star = new Set((me.en_starred || []).map(norm));
   const add = (w, from, fresh) => {
     const k = norm(w.word), b = book.get(k), def = b?.definition || w.definition; if (!k || !def || out.has(k) || !/^[a-z' -]+$/i.test(w.word) || w.word.length > 18) return;
-    const word = (b?.word || w.word).trim(); out.set(k, { key: `en:${word}`, word, def, emoji: b?.emoji || '', from, fresh, star: star.has(k) });
+    const word = (b?.word || w.word).trim(); out.set(k, { key: `en:${word}`, word: small(word, b?.example || w.example), def, emoji: b?.emoji || '', from, fresh, star: star.has(k) });
   };
   for (const b of banks) for (const w of b.words) add(w, b.title, true);
   const list = (id) => (words?.lists || []).find(l => l.id === id)?.words || [];

@@ -3,7 +3,7 @@
 //   math_missed (the "Missed ones" pile)            -> facts that come up soon
 //   math_make10 (Make-10 & fact-family cards)       -> families that are not automatic yet
 //   math_sets (the sets picked for Car Mode)        -> what Vin is drilling this week
-//   knowledge-trees weeklyFocus and tree status     -> the big ideas of the week
+//   knowledge-trees/data.json weeklyFocus           -> the big ideas of the week
 // Pure functions: storage is read by the caller, so the tests can run them.
 import { SKILLS, SKILL } from '../math.js';
 const DAY = 864e5, SLOW = 15000;
@@ -34,7 +34,7 @@ const familyFast = (f) => { const r = f?.recent || []; return r.length >= 5 && r
 const SETS = { bonds20: ['part20'], doubles: ['dbl'], neardbl: ['add20'], big59: ['add20', 'sub20'], add10: ['add10'], add20: ['add20', 'teen'], sub10: ['sub10'], sub20: ['sub20'], plus10: ['tens'], add2d: ['add22', 'add22r'], sub2d: ['sub22', 'sub21'], mul5: ['grp2', 'grp34'], mul10: ['grp34', 'grp69'], mul12: ['grp69'], div10: ['share2', 'share9'] };
 const NODES = { 'math-make10': ['make10', 'add20', 'part20'], 'math-number-sense': ['place100', 'cmp100', 'line100'], 'math-regrouping': ['add21r', 'add22r', 'sub21', 'sub22r'], 'math-muldiv': ['skip34', 'grp2', 'grp34', 'share2'] }; // knowledge-trees/data.json
 
-// d: { log, srs, missed, make10, sets, tree, treeStatus } -> [{ skill, fact?, w, from }], w = how often it should come up
+// d: { log, srs, missed, make10, sets, tree } -> [{ skill, fact?, w, from }], w = how often it should come up
 export function mathFocus(d, now = Date.now()) {
   const out = [], seen = new Map(), add = (x, w, from) => { if (!x) return; const k = `${x.skill}|${x.fact ? x.fact.key || JSON.stringify(x.fact) : ''}`, o = seen.get(k); if (o) { o.w += w * 0.5; return; } const e = { skill: x.skill, fact: x.fact || null, w, from }; seen.set(k, e); out.push(e); };
   const last = new Map(); for (const r of d.log || []) if (r?.subject === 'math' && (r.kind || 'attempt') === 'attempt' && r.ok != null && now - r.t < 14 * DAY) last.set(r.item, r); // only the newest try of each one counts

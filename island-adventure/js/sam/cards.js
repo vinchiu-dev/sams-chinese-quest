@@ -6,14 +6,14 @@ import { sayLines, hasMandarin } from '../audio.js';
 import { face } from './face.js';
 export const chooseVoice = (item) => !!item.audio || hasMandarin();
 export const topicOf = (p) => p.topic || `Math · ${SKILL[p.skill]?.name || 'numbers'}${p.from ? ` · ${p.from}` : ''}`;
-export const source = (p) => `<i class="src">${esc(topicOf(p))}</i>`;
+export const source = (p) => `<i class="src">${esc(topicOf(p).split(/ [–—] /)[0])}</i>`; // a reading's short name is enough on a card
 const row = (inside, extra = '') => `<div class="q ${extra}"><button class="say" aria-label="Read it to me">${I.say}</button><div>${inside}</div><button class="bulb" aria-label="Show me a picture">${I.bulb}</button></div>`;
 
 export function card(p, sub) {
   const pic = p.emoji ? `<span class="emo" aria-hidden="true">${p.emoji}</span>` : ''; let ask;
   if (p.gap) ask = `<b class="spell">${p.gap.parts.map(esc).join('<i class="hole"></i>')}</b>`; else if (p.line) ask = `<b class="tone line">${esc(p.ask).replace('___', '<i class="hole"></i>')}</b>`;
-  else if (p.def) ask = `<b class="def">${esc(p.small)}</b>`; else ask = `<b class="${p.askPin ? 'tone' : ''}">${esc(p.ask)}</b>`;
-  return row(`${p.ear ? '' : pic}${ask}<small>${esc(p.def ? 'Which word is it?' : p.small)}${sub ? ` <em>${esc(sub)}</em>` : ''}</small>${source(p)}`, `words ${p.sub}`);
+  else if (p.def) ask = `<span class="defrow">${pic}<b class="def">${esc(p.small)}</b></span>`; else ask = `<b class="${p.askPin ? 'tone' : ''}">${esc(p.ask)}</b>`;
+  return row(`${p.ear || p.def ? '' : pic}${ask}<small>${esc(p.def ? 'Which word is it?' : p.small)}${sub ? ` <em>${esc(sub)}</em>` : ''}</small>${source(p)}`, `words ${p.sub}`);
 }
 
 // 8 + 5 the way he writes it on paper. null for questions that are not a sum of two or three numbers.

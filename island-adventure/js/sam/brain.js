@@ -1,6 +1,6 @@
 // brain.js: one brain for three subjects. Math keeps Wildblocks' own skill map (js/math.js). Chinese and spelling each get a WordBank with
 // their own level, so Sam can fly in one subject and take baby steps in another. The main app's records feed all three.
-import { Brain, SKILLS, SKILL, opOf, maxOf } from '../math.js';
+import { Brain, SKILLS, SKILL, opOf, maxOf, askText } from '../math.js';
 import { WordBank, SLOW_MS } from './bank.js';
 import { ls } from './content.js';
 import { mathFocus, mathSeed, toApp } from './focus.js';
@@ -54,6 +54,7 @@ export class SamBrain extends Brain {
     if (p.sub) {
       p.done = true; const b = this[p.sub], q = b.record(p.key, { clean, ms, timedOut: res.timedOut }); slow = q.slow; key = p.key; this.missW = clean ? 0 : this.missW + 1; if (q.moved > 0) this.events.push({ type: 'level', sub: p.sub }); out = { clean, first: false, up: q.moved > 0, down: q.moved < 0 };
     } else {
+      if (!p.story) p.ask = askText(p.fact); // a bridge may have turned into another sum of the same number
       out = super.record(p, res); key = toApp(p.fact); slow = res.timedOut || ms > (res.slowly ? SLOW_MS * 2 : Math.max(SLOW_MS, SKILL[p.skill].fast * 1.5));
       if (slow && clean) { if (p.key) { const f = this.facts[p.key]; if (f) { f.w = Math.max(1, f.w || 0); f.due = this.now(); } this.requeue.push({ skill: p.skill, key: p.key, at: this.count + 5 }); if (this.requeue.length > 8) this.requeue.shift(); } else this.skills[p.skill].due = this.now(); }
     }
