@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sam Daddy School — Chinese Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-tokens.css">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="../index.html#chinese">← Chinese</a>
+    <a class="home-link" href="../index.html">Home</a>
+  </div>
+  <header class="hero">
+    <p class="kicker">Chinese Lessons</p>
+    <h1>Listen, print, then play</h1>
+    <p class="lead">Pick a lesson. Hear the Recall, Refresher, or Review track, print the worksheet, and practice that lesson’s words.</p>
+  </header>
+  <main id="app"><p class="status">Loading lessons…</p></main>
+  <div class="parent-tools">
+    <span>Parent tools:</span>
+    <a href="../activity.html">Activity Log</a>
+    <span id="sync-state">Sync</span>
+  </div>
+</div>
+<script src="../sync-client.js"></script>
+<script src="../activity-log.js"></script>
+<script src="progress.js"></script>
+<script>
+(function () {
+  var mount = document.getElementById("app");
+  var syncEl = document.getElementById("sync-state");
+  if (syncEl && window.SamSync && window.SamSync.mountAuthUI) {
+    syncEl.textContent = "";
+    window.SamSync.mountAuthUI(syncEl);
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  fetch("lessons.json?t=" + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error("lessons.json"); return r.json(); })
+    .then(function (cat) {
+      var progress = window.ZhLessonProgress ? window.ZhLessonProgress.load() : {};
+      var html = "";
+      (cat.groups || []).forEach(function (g) {
+        html += '<section class="section"><h2>' + esc(g.emoji) + " " + esc(g.title) + "</h2>";
+        html += '<p class="blurb">' + esc(g.blurb) + "</p>";
+        if (g.id === "tutor") {
+          html += '<div class="cards">';
+          (cat.tutorWorksheets || []).forEach(function (w) {
+            html += '<a class="card" href="' + esc(w.file) + '" target="_blank" rel="noopener">';
+            html += '<div class="card-top"><span class="emoji">📄</span><div><h3>' + esc(w.title) + "</h3>";
+            html += '<div class="meta">' + esc(w.subtitle) + "</div></div></div>";
+            html += '<div class="pills"><span class="pill">Open PDF</span></div></a>';
+          });
+          html += "</div></section>";
+          return;
+        }
+        var list = (cat.lessons || []).filter(function (l) { return l.group === g.id; });
+        list.sort(function (a, b) { return (b.number || 0) - (a.number || 0) || String(b.date).localeCompare(String(a.date)); });
+        html += '<div class="cards">';
+        list.forEach(function (l) {
+          var rec = progress[l.id] || {};
+          html += '<a class="card" href="lesson.html?id=' + encodeURIComponent(l.id) + '">';
+          html += '<div class="card-top"><span class="emoji">' + esc(l.emoji || "📘") + "</span><div>";
+          html += "<h3>" + (l.number ? "Lesson " + l.number + " · " : "") + esc(l.title) + "</h3>";
+          html += '<div class="meta">' + esc(l.subtitle || l.date || "") + "</div></div></div>";
+          html += '<div class="pills">';
+          (l.audio || []).forEach(function (a) {
+            html += '<span class="pill">' + esc(a.label) + (a.duration ? " · " + esc(a.duration) : "") + "</span>";
+          });
+          if (l.worksheetHtml || l.worksheetPdf) html += '<span class="pill warm">Worksheet</span>';
+          if (l.vocabId || (l.words && l.words.length)) html += '<span class="pill">Games</span>';
+          else html += '<span class="pill todo">Listen</span>';
+          if (rec.done) html += '<span class="pill">Done</span>';
+          html += "</div></a>";
+        });
+        html += "</div></section>";
+      });
+      mount.innerHTML = html;
+    })
+    .catch(function () {
+      mount.innerHTML = '<p class="status">Could not load the lesson list. Reload the page.</p>';
+    });
+})();
+</script>
+</body>
+</html>

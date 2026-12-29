@@ -325,6 +325,17 @@ function mergeProgress_(stored, incoming) {
     if (!sm || num_(incoming.math_make10.at) > num_(sm.at)) out.math_make10 = clone_(incoming.math_make10);
   }
 
+  // Chinese Lessons hub: newest timestamp per lesson wins
+  if (isObj_(incoming.zh_lessons)) {
+    var zl = isObj_(stored.zh_lessons) ? clone_(stored.zh_lessons) : {};
+    Object.keys(incoming.zh_lessons).forEach(function (id) {
+      var rec = incoming.zh_lessons[id];
+      if (!isObj_(rec)) return;
+      if (!zl[id] || num_(rec.t) > num_(zl[id].t)) zl[id] = clone_(rec);
+    });
+    out.zh_lessons = zl;
+  }
+
   // Optional "today" block, if a future client adds one: newest updatedAt / at wins.
   if (incoming.today !== undefined) {
     var st = stored.today;

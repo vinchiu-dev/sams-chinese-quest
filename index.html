@@ -1155,6 +1155,8 @@ const SYNC_KEYS = {
   // --- Dec 23: Make-10 & fact-family automaticity (Strengthen Weaknesses) ---
   math_make10: { at: 0, fam: {} },
   soundOn: true, zh_slow: false, freezes: [],
+  // --- Dec 29: Chinese Lessons hub progress (audio played, games opened, lesson finished) ---
+  zh_lessons: {},
 };
 
 
@@ -1290,6 +1292,17 @@ const mergeRemoteProgress = (remote) => {
     const mine = loadLS("math_make10", { at: 0, fam: {} }) || { at: 0, fam: {} };
     if ((remote.math_make10.at || 0) > (mine.at || 0)) saveLS("math_make10", remote.math_make10);
   }
+
+  // Chinese Lessons hub: newest timestamp per lesson wins
+  if (remote.zh_lessons && typeof remote.zh_lessons === "object") {
+    const mine = loadLS("zh_lessons", {}) || {};
+    Object.keys(remote.zh_lessons).forEach((id) => {
+      const rec = remote.zh_lessons[id];
+      if (!rec || typeof rec !== "object") return;
+      if (!mine[id] || (rec.t || 0) > (mine[id].t || 0)) mine[id] = rec;
+    });
+    saveLS("zh_lessons", mine);
+  }
 };
 
 // ---- Dec 11: Vin asked to unify the whole app with the readings/index.html storybook style ----
@@ -1337,13 +1350,18 @@ const takePendingScreen = (allowed) => {
 
 function ChineseApp({ onSwitchLang }) {
   const { lessons: LESSONS, tagMap: SENTENCE_TAG_TO_LESSONS, sentences: SENTENCES } = getVocab();
-  const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "sentence", "swaponeword", "buildsentence", "listen", "wordlist", "car", "worksheet"]));
+  const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "sentence", "swaponeword", "buildsentence", "listen", "pickzh", "sentencemean", "tone", "clock", "wordlist", "car", "worksheet"]));
   const [wsLessonId, setWsLessonId] = useState(null);
   const openWorksheet = (id) => { setWsLessonId(id); setScreen("worksheet"); };
   useBackToMenu(screen, setScreen); // home | flashcards | sentence | clock | tone | wordlist | worksheet
   const [slow, setSlow] = useState(() => loadLS("zh_slow", false));
   const toggleSlow = () => setSlow((s) => { const n = !s; saveLS("zh_slow", n); return n; });
   const [pool, setPool] = useState(() => {
+    // --- Dec 29: Chinese Lessons hub opens a game scoped to one vocab lesson ---
+    try {
+      const fromHub = new URLSearchParams(window.location.search).get("zhLesson");
+      if (fromHub && LESSONS.some((l) => l.id === fromHub)) return [fromHub];
+    } catch (e) {}
     const recent = recentPoolIds(LESSONS);
     const saved = loadLS("pool", null);
     if (!Array.isArray(saved) || !saved.length) return recent;
@@ -3269,6 +3287,30 @@ function Home({
           </div>
         )}
       </div>
+
+      {/* --- Dec 29: Vin asked for a Chinese Lessons hub like the readings library --- */}
+      <a
+        href="chinese-lessons/"
+        style={{
+          ...storyCard(C.fox),
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          padding: "16px 16px",
+          marginBottom: 14,
+          textDecoration: "none",
+          color: C.ink,
+          minHeight: 72,
+        }}
+      >
+        <span style={{ fontSize: 36, lineHeight: 1 }}>🎧</span>
+        <span>
+          <span style={{ display: "block", fontWeight: 800, fontSize: 17 }}>Chinese Lessons</span>
+          <span style={{ display: "block", fontSize: 12.5, color: C.muted, marginTop: 2 }}>
+            Recall, Refresher &amp; Review audio, worksheets, and lesson games
+          </span>
+        </span>
+      </a>
 
       {/* ---- 3 Clear Practice Categories (vertically oriented 3-up grid) ---- */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginBottom: 14 }}>
@@ -10392,6 +10434,10 @@ const langFromHash = (hash) => {
     clearHash();
     return "zh";
   }
+  if (/^#chinese-?lessons$/i.test(hash)) {
+    window.location.replace("chinese-lessons/");
+    return "redirect";
+  }
   if (/^#(math|english|en)$/i.test(hash)) {
     const lang = /^#math$/i.test(hash) ? "math" : "en";
     clearHash();
@@ -10405,6 +10451,10 @@ const langFromHash = (hash) => {
     "#zhwords": "wordlist",
     "#zhlisten": "listen",
     "#zhcar": "car",
+    "#zhpick": "pickzh",
+    "#zhmeaning": "sentencemean",
+    "#zhtone": "tone",
+    "#zhclock": "clock",
   };
   const enScreens = {
     "#spelling": "spelling",
