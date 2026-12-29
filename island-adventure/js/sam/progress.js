@@ -10,7 +10,7 @@ const LS = 'samquest_', SAVE = 'island:save';
 const set = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); return true; } catch { return false; } }, has = (k) => { try { return localStorage.getItem(LS + k) !== null; } catch { return false; } };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
-const KEYS = { trouble: [], archived: [], starredSentences: [], hiddenWords: [], practiceDays: [], en_starred: [], en_mastered: [], customWords: [], en_myWords: [], wodHistory: [], srs: {}, chipLog: [], dayCount: {}, spokenCount: {}, wordOfDay: null, goalClaimed: '', wodDone: '', spokenClaimed: '', math_missed: [], math_sets: ['add10'], car_deck: 'math', car_gap: 6, car_len: 12, pool: null, math_make10: { at: 0, fam: {} }, soundOn: true, zh_slow: false, freezes: [] };
+const KEYS = { trouble: [], archived: [], starredSentences: [], hiddenWords: [], practiceDays: [], en_starred: [], en_mastered: [], customWords: [], en_myWords: [], wodHistory: [], srs: {}, chipLog: [], dayCount: {}, spokenCount: {}, wordOfDay: null, goalClaimed: '', wodDone: '', spokenClaimed: '', math_missed: [], math_sets: ['add10'], car_deck: 'math', car_gap: 6, car_len: 12, pool: null, math_make10: { at: 0, fam: {} }, soundOn: true, zh_slow: false, freezes: [], zh_lessons: {} };
 const TIMED = ['trouble', 'pool', 'starredSentences', 'hiddenWords', 'archived', 'en_starred', 'math_missed', 'chips'], PREFS = ['math_sets', 'car_deck', 'car_gap', 'car_len', 'soundOn', 'zh_slow'];
 export function collect() { const out = {}; for (const k in KEYS) out[k] = ls(k, KEYS[k]); for (const k of TIMED) out[`${k}_at`] = ls(`${k}_at`, 0); out.chips = ls('chips', 0); for (const k of PREFS) if (!has(k)) delete out[k]; return out; }
 export function merge(d) {
@@ -27,6 +27,7 @@ export function merge(d) {
   if (d.srs) { const m = ls('srs', {}); for (const k in d.srs) if (!m[k] || (d.srs[k].last || 0) > (m[k].last || 0)) m[k] = d.srs[k]; set('srs', m); }
   for (const k of PREFS) if (!has(k) && d[k] !== undefined) set(k, d[k]);
   if (d.math_make10 && typeof d.math_make10 === 'object' && (d.math_make10.at || 0) > (ls('math_make10', null)?.at || 0)) set('math_make10', d.math_make10);
+  if (d.zh_lessons && typeof d.zh_lessons === 'object') { const mine = ls('zh_lessons', {}) || {}; for (const id in d.zh_lessons) { const rec = d.zh_lessons[id]; if (rec && typeof rec === 'object' && (!mine[id] || (rec.t || 0) > (mine[id].t || 0))) mine[id] = rec; } set('zh_lessons', mine); }
 }
 
 // ---------- one answer ----------
