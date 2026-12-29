@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updated": "2026-12-29",
   "note": "Catalog for Sam's reading library. Add a new lesson by appending one object to readings. category must match a categories.id. audioUrl is optional: paste a NotebookLM Audio Overview share link and the library card plus the lesson page will show a 🎧 Audio Overview pill. worksheet is optional: the printable spelling companion filename.",
   "categories": [
@@ -79,7 +79,8 @@
       "worksheet": "tickling-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/d27feb98-48f4-469d-b7d7-746ccbee7aa4",
       "audioFile": "audio/tickling.mp3.b64",
-      "newest": true
+      "newest": true,
+      "videoUrl": "https://notebook.google.com/notebook/d27feb98-48f4-469d-b7d7-746ccbee7aa4"
     },
     {
       "id": "domino-physics",
