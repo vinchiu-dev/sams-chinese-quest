@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sam's Chinese Printable Worksheets</title>
 <style>
-  @page { size: letter portrait; margin: 0.38in 0.42in; }
+  @page { size: letter portrait; margin: 0.4in 0.48in; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
     background: #FFEFE0;
     color: #1E2433;
     font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-    line-height: 1.28;
+    line-height: 1.35;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -57,87 +57,96 @@
   .card h3 { margin: 4px 0 2px; font-size: 16px; }
   .card .sub { font-size: 12px; color: #5B6275; }
   .status { text-align: center; padding: 40px 12px; font-weight: 800; }
+  /* Dec 29, 2026: Vin asked for bigger, easier-to-read text (matching the Lesson 11 worksheet).
+     Each worksheet now prints across 2 spacious US Letter pages in large pt sizes. */
   .sheet {
-    width: 7.66in;
-    margin: 16px auto 28px;
+    width: 7.54in;
+    margin: 16px auto 24px;
     background: #fff;
     border: 2px solid #1E2433;
-    padding: 8px 10px 6px;
+    padding: 16px 20px 14px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
   }
   .sheet-head {
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
-    border-bottom: 2.5px solid #1E2433; padding-bottom: 4px; margin-bottom: 5px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+    border-bottom: 3px solid #1E2433; padding-bottom: 7px; margin-bottom: 12px;
   }
-  .sheet-title { font-size: 16.5px; font-weight: 900; margin: 0; }
-  .sheet-sub { font-size: 10.5px; color: #1E2433; margin-top: 1px; font-weight: 700; }
-  .meta { font-size: 11.5px; font-weight: 800; text-align: right; white-space: nowrap; }
+  .sheet-title { font-size: 20pt; font-weight: 900; margin: 0; line-height: 1.15; }
+  .sheet-sub { font-size: 11pt; color: #1E2433; margin-top: 3px; font-weight: 700; }
+  .meta { font-size: 12pt; font-weight: 800; text-align: right; white-space: nowrap; line-height: 1.75; }
   .meta span {
-    display: inline-block; border-bottom: 1.6px solid #1E2433;
-    min-width: 78px; margin-left: 3px; height: 14px;
+    display: inline-block; border-bottom: 1.8px solid #1E2433;
+    min-width: 110px; margin-left: 4px; height: 15px;
   }
   .sec {
-    border: 1.6px solid #1E2433; border-radius: 7px;
-    padding: 4px 7px 4px; margin-bottom: 5px; background: #fff;
+    border: 2px solid #1E2433; border-radius: 10px;
+    padding: 10px 13px 11px; margin-bottom: 12px; background: #fff;
   }
-  .sec.shade { background: #F3F3F3; }
+  .sec.shade { background: #F6F6F6; }
   .sec-title {
-    font-size: 12px; font-weight: 900; margin: 0 0 3px;
-    display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+    font-size: 14pt; font-weight: 900; margin: 0 0 8px;
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap;
   }
-  .hint { font-size: 10px; font-weight: 700; color: #1E2433; }
-  .q { margin: 0 0 3px; }
+  .hint { font-size: 10.5pt; font-weight: 700; color: #333; }
+  .q { margin: 0 0 11px; }
   .q:last-child { margin-bottom: 0; }
-  .prompt { font-size: 12px; font-weight: 800; }
-  .choices { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 1px; }
+  .prompt { font-size: 13pt; font-weight: 800; line-height: 1.3; }
+  .choices { display: flex; flex-wrap: wrap; gap: 7px 10px; margin-top: 6px; }
   .choice {
-    border: 1.5px solid #1E2433; border-radius: 999px;
-    padding: 1px 8px 1px 6px; font-size: 12.5px; font-weight: 800;
-    background: #fff; min-width: 0;
+    border: 1.8px solid #1E2433; border-radius: 999px;
+    padding: 4px 13px; font-size: 13.5pt; font-weight: 800;
+    background: #fff; min-width: 0; line-height: 1.25;
   }
-  .choice .han { font-weight: 700; margin-left: 3px; }
+  .choice .han { font-weight: 700; font-size: 12pt; margin-left: 4px; }
   .choice.correct-on { outline: 2.5px solid #1E2433; background: #E8E8E8; }
   .sent-choice {
-    display: block; border: 1.4px solid #1E2433; border-radius: 6px;
-    padding: 2px 6px; margin-top: 2px; background: #fff;
+    display: block; border: 1.8px solid #1E2433; border-radius: 9px;
+    padding: 6px 11px; margin-top: 6px; background: #fff; line-height: 1.3;
   }
-  .sent-choice .py { font-size: 12.5px; font-weight: 800; }
-  .sent-choice .hz { font-size: 11.5px; font-weight: 700; }
-  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; }
+  .sent-choice .py { font-size: 13pt; font-weight: 800; }
+  .sent-choice .hz { font-size: 11.5pt; font-weight: 700; margin-left: 4px; }
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
   .match-item {
-    border: 1.4px solid #1E2433; border-radius: 6px;
-    padding: 3px 6px; background: #fff;
+    border: 1.8px solid #1E2433; border-radius: 8px;
+    padding: 6px 10px; margin-bottom: 7px; background: #fff; line-height: 1.25;
   }
-  .match-item .py { font-size: 12.5px; font-weight: 900; }
-  .match-item .hz { font-size: 11.5px; }
-  .blank-line { font-size: 12.5px; font-weight: 800; margin-top: 1px; }
+  .match-item:last-child { margin-bottom: 0; }
+  .match-item .py { font-size: 13pt; font-weight: 900; }
+  .match-item .hz { font-size: 11.5pt; margin-left: 4px; }
+  .blank-line { font-size: 13.5pt; font-weight: 800; margin-top: 5px; line-height: 1.4; }
   .blank {
-    display: inline-block; min-width: 78px; border-bottom: 2px solid #1E2433;
-    height: 14px; vertical-align: baseline;
+    display: inline-block; min-width: 105px; border-bottom: 2px solid #1E2433;
+    height: 18px; vertical-align: baseline;
   }
   .bank {
-    display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 3px;
+    display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 5px 0 6px;
   }
   .bank span {
-    border: 1.4px dashed #1E2433; border-radius: 999px;
-    padding: 0 7px; font-size: 12px; font-weight: 800; background: #fff;
+    border: 1.6px dashed #1E2433; border-radius: 999px;
+    padding: 2px 11px; font-size: 12.5pt; font-weight: 800; background: #fff;
   }
-  .bonus-row { font-size: 12px; font-weight: 800; margin: 2px 0; }
+  .bonus-row { font-size: 13pt; font-weight: 800; margin: 4px 0; }
   .foot {
     display: flex; justify-content: space-between; gap: 8px;
-    font-size: 10.5px; font-weight: 800; margin-top: 1px;
+    font-size: 10.5pt; font-weight: 800; margin-top: 6px;
   }
   .keybox {
     display: none;
-    width: 7.66in; margin: 0 auto 28px; background: #fff;
-    border: 2px solid #1E2433; padding: 10px 12px;
+    width: 7.54in; margin: 0 auto 28px; background: #fff;
+    border: 2px solid #1E2433; padding: 14px 18px;
   }
   body.show-key .keybox { display: block; }
   body.show-key .choice.correct, body.show-key .sent-choice.correct {
     outline: 2.5px solid #1E2433; background: #E8E8E8;
   }
-  .keybox h2 { margin: 0 0 6px; font-size: 16px; }
-  .keybox ol { margin: 0; padding-left: 20px; }
-  .keybox li { margin-bottom: 3px; font-size: 12.5px; font-weight: 700; }
+  .keybox h2 { margin: 0 0 8px; font-size: 16pt; }
+  .keybox ol { margin: 0; padding-left: 22px; }
+  .keybox li { margin-bottom: 4px; font-size: 12pt; font-weight: 700; }
   .err { color: #9B1C1C; font-weight: 800; }
   @media (max-width: 720px) {
     .grid { grid-template-columns: 1fr; }
@@ -150,13 +159,9 @@
       width: auto; min-height: 0; margin: 0; padding: 0;
       border: none;
     }
-    .sheet { page-break-after: always; }
     .sec { break-inside: avoid; page-break-inside: avoid; }
-    .sheet-title { font-size: 15.5px; }
-    .prompt, .choice, .sent-choice .py, .match-item .py, .blank-line { font-size: 12px; }
-    .sent-choice .hz, .match-item .hz, .choice .han { font-size: 11px; }
     body:not(.print-key) .keybox { display: none !important; }
-    body.print-key .keybox { display: block !important; page-break-before: always; }
+    body.print-key .keybox { display: block !important; page-break-before: always; break-before: page; }
     a { color: inherit; text-decoration: none; }
   }
 </style>
@@ -267,7 +272,7 @@
       const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const re = new RegExp("(^|[^" + PY_CHAR + "])(" + escaped + ")(?=$|[^" + PY_CHAR + "])", "i");
       if (re.test(py)) {
-        const pyBlank = py.replace(re, "$1______");
+        const pyBlank = py.replace(re, "$1__________");
         let hzBlank = "";
         if (w.hanzi && hz.indexOf(w.hanzi) !== -1) hzBlank = hz.replace(w.hanzi, "______");
         return { word: w, pyBlank, hzBlank };
@@ -397,7 +402,16 @@
       });
       html += `</div>`;
     });
-    html += `</div>`;
+    html += `</div><div class="foot"><span>Page 1 of 2 · Take your time and say each sentence out loud!</span><span>Daddy School · Chinese</span></div></section>`;
+
+    html += `<section class="sheet" id="sheet-2">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title">🦊 ${esc(L.title)}</h2>
+          <div class="sheet-sub">Chinese worksheet ${num} of ${ws.total} · page 2 of 2</div>
+        </div>
+        <div class="meta">⭐ Stars: <span></span></div>
+      </div>`;
 
     html += `<div class="sec"><div class="sec-title"><span>C. Match it</span><span class="hint">Draw a line to the English meaning.</span></div><div class="match"><div>`;
     ws.matchLeft.forEach((w, i) => {
@@ -452,7 +466,7 @@
     const recentIds = new Set(lessons.slice(-RECENT_N).map((l) => l.id));
     const newestFirst = lessons.slice().reverse();
     let html = `<div class="lead no-print"><h2>Printable Chinese worksheets</h2>
-      <p>One page per video lesson. Newest lessons are at the top. Tap 🖨️ Print to send a sheet straight to the printer, or Preview to look at it first. Each sheet has circle-the-word, circle-the-sentence, matching, fill-in-the-blank, and a bonus review of earlier words. Print on US Letter.</p></div><div class="grid">`;
+      <p>Two big-print pages per video lesson. Newest lessons are at the top. Tap 🖨️ Print to send a sheet straight to the printer, or Preview to look at it first. Each sheet has circle-the-word, circle-the-sentence, matching, fill-in-the-blank, and a bonus review of earlier words. Print on US Letter.</p></div><div class="grid">`;
     newestFirst.forEach((l) => {
       const n = lessons.findIndex((x) => x.id === l.id) + 1;
       const recent = recentIds.has(l.id);
