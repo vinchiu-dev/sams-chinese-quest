@@ -33,6 +33,29 @@
   .kpi { background:var(--color-surface); border:3px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-125) var(--space-150); }
   .kpi b { display:block; font-size:1.5rem; }
   .focus { background:#FFF6CC; border-color:#F2B33D; }
+  .loop-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-150); margin-bottom: var(--space-150); }
+  .loop-card { background:var(--color-surface); border:3px solid var(--line); border-radius: var(--radius-xl); padding: var(--space-150) var(--space-175); box-shadow:var(--shadow-lg); }
+  .loop-card.repeat { border-color:#E57373; background:#FFF8F6; }
+  .loop-card.practice { border-color:#F2B33D; background:#FFFDF2; }
+  .loop-card.skip { border-color:#66BB6A; background:#F4FBF4; }
+  .loop-card h3 { margin: 0 0 var(--space-075); font-size: 1.05rem; }
+  .loop-card ul { margin: 0; padding-left: 18px; }
+  .loop-card li { margin-bottom: 8px; font-size: .92rem; line-height: 1.35; }
+  .src-badge { display:inline-block; border-radius: var(--radius-pill); padding: 1px 8px; font-weight:800; font-size:.76rem; margin-right: 4px; vertical-align: middle; }
+  .src-app { background:#EAF4FF; color:#2459A6; }
+  .src-esingapore { background:#FCE8E6; color:#B23A1B; }
+  .src-khan { background:#E3F4E1; color:#246B2A; }
+  .filter-pills { display:flex; flex-wrap:wrap; gap: 6px; margin: 0 0 10px; align-items:center; }
+  .fpill { font: inherit; font-weight:800; font-size:.84rem; border:2px solid var(--line); border-radius: var(--radius-pill); padding: 5px 12px; background:var(--color-surface); color:var(--ink); cursor:pointer; min-height: 36px; }
+  .fpill.on { background:#1E2433; border-color:#1E2433; color:#fff; }
+  .lesson-row { cursor:pointer; }
+  .lesson-row:hover td { background:#F6F2E8; }
+  .ext-form { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+  .ext-form label { display:flex; flex-direction:column; gap: 4px; font-size:.85rem; font-weight:800; }
+  .ext-form input, .ext-form select, .ext-form textarea { font: inherit; font-weight:600; border:2px solid var(--line); border-radius: 12px; padding: 7px 10px; background:#fff; color:var(--ink); }
+  .ext-form .full { grid-column: 1 / -1; }
+  details.ext-box summary { cursor:pointer; font-weight:800; font-size: 1rem; list-style: none; }
+  details.ext-box summary::-webkit-details-marker { display:none; }
   .day { cursor:pointer; }
   .day:hover td { background:#F6F2E8; }
   .small { font-size:.85rem; }
@@ -56,6 +79,7 @@
 
   <div class="controls">
     <label>Day: <select id="day"></select></label>
+    <label>Source: <select id="source"><option value="">All sources</option><option value="app">🦊 Sam's Quest</option><option value="esingapore">🇸🇬 eSingapore Math</option><option value="khan">🌿 Khan Academy</option></select></label>
     <label>Subject: <select id="subject"><option value="">All</option><option value="chinese">Chinese</option><option value="english">English</option><option value="math">Math</option><option value="reading">Reading</option></select></label>
     <button class="btn" id="refresh" type="button">↻ Refresh</button>
     <label class="small"><input type="checkbox" id="focusToggle"> ⏱️ Gentle focus timer in games</label>
@@ -63,8 +87,45 @@
 
   <div class="kpis" id="kpis"></div>
 
-  <h2>🎯 Suggested next focus</h2>
-  <div class="card focus" id="suggest"></div>
+  <h2>🎯 Tight feedback loop <span class="small muted">(last 14 days — repeat/dial back vs. skip ahead)</span></h2>
+  <div class="loop-grid" id="loop"></div>
+
+  <details class="card ext-box" id="extBox">
+    <summary>➕ Log eSingapore Math / Khan Academy lesson</summary>
+    <p class="small muted" style="margin:8px 0 4px">Record specific lessons and missed/slow problems from eSingapore Math or Khan Academy so everything lives in one feedback loop.</p>
+    <form id="extForm" class="ext-form">
+      <label>Source
+        <select id="extSource">
+          <option value="esingapore">🇸🇬 eSingapore Math</option>
+          <option value="khan">🌿 Khan Academy</option>
+        </select>
+      </label>
+      <label>Subject
+        <select id="extSubject">
+          <option value="math">Math</option>
+          <option value="english">English</option>
+        </select>
+      </label>
+      <label>Date <input type="date" id="extDate"></label>
+      <label class="full">Specific lesson / unit name <input type="text" id="extLesson" placeholder="e.g. Grade 2 Unit 4: Subtraction with Regrouping (Lesson 3)" required></label>
+      <label>Total problems <input type="number" id="extTotal" min="1" max="100" value="10" required></label>
+      <label>Got right <input type="number" id="extRight" min="0" max="100" value="8" required></label>
+      <label>Avg sec / problem <input type="number" id="extSec" min="1" max="600" value="18"></label>
+      <label class="full">Specific missed problems (optional, one per line or comma-separated)
+        <textarea id="extMissed" rows="2" placeholder="e.g. 52 - 17 = 45, 70 - 28 = 52"></textarea>
+      </label>
+      <label class="full">Specific slow / stuck problems (optional, one per line or comma-separated)
+        <textarea id="extSlow" rows="2" placeholder="e.g. 64 - 29 (took 48s)"></textarea>
+      </label>
+      <div class="full" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn" type="submit">💾 Save lesson to Activity Log</button>
+        <span class="small muted" id="extMsg"></span>
+      </div>
+    </form>
+  </details>
+
+  <h2>📚 By lesson / topic <span class="small muted">(last 14 days — tap any lesson to filter attempts)</span></h2>
+  <div class="card scroll"><table id="lessons"></table></div>
 
   <h2>📅 Day by day</h2>
   <div class="card scroll"><table id="days"></table></div>
@@ -77,12 +138,19 @@
 
   <h2>📝 Attempts <span class="small muted" id="attLabel"></span></h2>
   <p class="small muted">🟩 fast &amp; correct (≤15s) · 🟨 slow (15–30s) · 🟥 stuck (&gt;30s). Times run from when the question appeared to when Sam answered.</p>
+  <div class="filter-pills" id="attFilters">
+    <button type="button" class="fpill on" data-af="all">All</button>
+    <button type="button" class="fpill" data-af="wrong">✗ Wrong only</button>
+    <button type="button" class="fpill" data-af="slow">🐢 Slow / stuck (&gt;15s)</button>
+    <button type="button" class="fpill" data-af="tricky">⚠️ Wrong or slow</button>
+    <span class="small muted" id="lessonFilterTag"></span>
+  </div>
   <div class="card scroll"><table id="attempts"></table></div>
 
   <h2>📖 Readings &amp; audio</h2>
   <div class="card scroll"><table id="reads"></table></div>
 
-  <p class="small muted">For agents: machine-readable files on the <code>progress</code> branch — <code>activity/YYYY-MM.jsonl</code> (one record per line) and <code>activity/summary.json</code>.</p>
+  <p class="small muted">For agents &amp; Grokbot: synced records support <code>source</code> (<code>"app"</code> | <code>"esingapore"</code> | <code>"khan"</code>), <code>lesson</code> (specific lesson title), <code>prompt</code> (specific problem), <code>ok</code> (true/false), and <code>ms</code> (time taken).</p>
 </div>
 <script src="sync-client.js"></script>
 <script src="activity-log.js"></script>
@@ -91,23 +159,31 @@
   var A = window.SamActivity;
   var SLOW = 15000, STUCK = 30000;
   var all = [];
+  var attFilter = "all";
+  var lessonFilter = "";
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function pct(x) { return x == null ? "–" : Math.round(x * 100) + "%"; }
   function secs(x) { return x == null ? "–" : (Math.round(x * 10) / 10) + "s"; }
-  function tierLabel(t) { return { proficient: "🟩 Fast & solid", developing: "🟨 Developing", needs_focus: "🟥 Needs focus", not_enough_data: "· not enough data" }[t] || t; }
+  function tierLabel(t) { return { proficient: "🟩 Skip ahead / solid", developing: "🟨 Keep practicing", needs_focus: "🟥 Repeat / dial back", not_enough_data: "· building data" }[t] || t; }
+  function sourceOf(r) { return (r && r.source) || "app"; }
+  function lessonOf(r) { return (r && (r.lesson || r.topic || r.set || r.skill || r.game)) || "general"; }
+  function srcBadge(src) {
+    var map = { app: ["🦊 App", "src-app"], esingapore: ["🇸🇬 eSingapore", "src-esingapore"], khan: ["🌿 Khan", "src-khan"] };
+    var p = map[src] || [src || "App", "src-app"];
+    return '<span class="src-badge ' + p[1] + '">' + esc(p[0]) + "</span>";
+  }
   function timeOf(r) { return (r.ts || "").slice(11, 19); }
 
   function render() {
-    var day = $("day").value, subj = $("subject").value;
-    var recs = all.filter(function (r) { return (!subj || r.subject === subj); });
+    var day = $("day").value, subj = $("subject").value, src = $("source").value;
+    var recs = all.filter(function (r) {
+      return (!subj || r.subject === subj) && (!src || sourceOf(r) === src);
+    });
     var dayRecs = recs.filter(function (r) { return !day || r.date === day; });
     var S = A.summarize(recs);
-    var D = day ? A.summarize(dayRecs) : S;
-    var ds = day ? (D.days[day] || {}) : null;
 
     // KPIs
-    var k = day ? ds : null;
     var att = dayRecs.filter(function (r) { return (r.kind || "attempt") === "attempt"; });
     var graded = att.filter(function (r) { return r.ok === true || r.ok === false; });
     var corr = graded.filter(function (r) { return r.ok; }).length;
@@ -115,23 +191,58 @@
     var avg = times.length ? times.reduce(function (a, b) { return a + b; }, 0) / times.length / 1000 : null;
     var med = times.length ? times[Math.floor(times.length / 2)] / 1000 : null;
     var slow = att.filter(function (r) { return r.ms > SLOW; }).length;
+    var wrong = graded.filter(function (r) { return r.ok === false; }).length;
     $("kpis").innerHTML = [
-      ["Questions", att.length],
+      ["Problems", att.length],
       ["Accuracy", graded.length ? Math.round(corr / graded.length * 100) + "%" : "–"],
-      ["Avg time", secs(avg)],
+      ["Missed", wrong],
       ["Median time", secs(med)],
       ["Slow / stuck", slow],
     ].map(function (x) { return '<div class="kpi"><span class="muted small">' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join("");
 
-    // suggestions (recent 14 days, filtered by subject)
-    var sug = (S.suggestedNextFocus || []).filter(function (s) { return !subj || s.skill.indexOf(subj + " / ") === 0; });
-    var prof = (S.proficientSkills || []).filter(function (s) { return !subj || s.indexOf(subj + " / ") === 0; });
-    $("suggest").innerHTML = (sug.length ? "<ol>" + sug.map(function (s) {
-      return "<li><b>" + esc(s.skill) + "</b> — " + esc(tierLabel(s.tier)) + " (" + esc(s.reason) + ")" +
-        (s.missed && s.missed.length ? '<div class="small">Missed: ' + esc(s.missed.join("; ")) + "</div>" : "") +
-        (s.slow && s.slow.length ? '<div class="small">Slow: ' + esc(s.slow.join("; ")) + "</div>" : "") + "</li>";
-    }).join("") + "</ol>" : "<p>Nothing flagged yet — either not enough logged practice in the last 14 days, or everything is fast and solid. 🎉</p>") +
-      (prof.length ? '<p class="small"><b>Proficient:</b> ' + esc(prof.join(", ")) + "</p>" : "");
+    // Tight feedback loop (3 actionable buckets over last 14 days)
+    var sug = (S.suggestedNextFocus || []);
+    var repeatItems = sug.filter(function (s) { return s.tier === "needs_focus"; });
+    var practiceItems = sug.filter(function (s) { return s.tier === "developing"; });
+    var skipItems = (S.skipAhead || []);
+    function renderLoopList(items, emptyText) {
+      if (!items.length) return '<p class="small muted">' + esc(emptyText) + "</p>";
+      return "<ul>" + items.map(function (s) {
+        return "<li>" + srcBadge(s.source) + "<b>" + esc(s.lesson || s.skill) + "</b>" +
+          ' <span class="small muted">(' + esc(s.reason) + ")</span>" +
+          (s.missed && s.missed.length ? '<div class="small"><b>Missed:</b> ' + esc(s.missed.slice(0, 4).join(" · ")) + "</div>" : "") +
+          (s.slow && s.slow.length ? '<div class="small"><b>Slow:</b> ' + esc(s.slow.slice(0, 4).join(" · ")) + "</div>" : "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    $("loop").innerHTML =
+      '<div class="loop-card repeat"><h3>🔴 Repeat / Dial Back</h3>' +
+        renderLoopList(repeatItems, "Nothing flagged as struggling right now. 🎉") + "</div>" +
+      '<div class="loop-card practice"><h3>🟡 Keep Practicing</h3>' +
+        renderLoopList(practiceItems, "No lessons currently in the developing zone.") + "</div>" +
+      '<div class="loop-card skip"><h3>🟢 Breezing Through — Skip Ahead</h3>' +
+        renderLoopList(skipItems, "Log at least 3 fast, accurate problems in a lesson to see skip-ahead recommendations.") + "</div>";
+
+    // Granular lessons table (last 14 days)
+    var cutoff = Date.now() - 14 * 86400000;
+    var recent = recs.filter(function (r) { return (r.t || 0) >= cutoff; });
+    var R = A.summarize(recent);
+    var lKeys = Object.keys(R.lessons || {}).sort(function (a, b) {
+      var rank = { needs_focus: 0, developing: 1, not_enough_data: 2, proficient: 3 };
+      return rank[R.lessons[a].tier] - rank[R.lessons[b].tier] || (R.lessons[b].lastDate || "").localeCompare(R.lessons[a].lastDate || "");
+    });
+    $("lessons").innerHTML = "<tr><th>Source</th><th>Lesson / Topic</th><th>Guidance</th><th>Problems</th><th>Accuracy</th><th>Median</th><th>Slow / Stuck</th><th>Tricky problems</th><th>Last</th></tr>" +
+      (lKeys.map(function (key) {
+        var x = R.lessons[key];
+        var tricky = (x.missed || []).concat((x.slowItems || []).filter(function (m) { return (x.missed || []).indexOf(m) < 0; })).slice(0, 4);
+        return '<tr class="lesson-row" data-lesson="' + esc(x.lesson) + '"><td>' + srcBadge(x.source) + "</td><td><b>" + esc(x.lesson) + '</b> <span class="small muted">(' + esc(x.subject) + ')</span></td><td><span class="pill ' + x.tier + '">' + tierLabel(x.tier) + "</span></td><td>" + x.attempts + "</td><td>" + pct(x.accuracy) + "</td><td>" + secs(x.medianSec) + "</td><td>" + x.slow + " / " + x.stuck + '</td><td class="small">' + (tricky.length ? esc(tricky.join(" · ")) : '<span class="muted">none</span>') + "</td><td>" + esc(x.lastDate) + "</td></tr>";
+      }).join("") || '<tr><td colspan="9" class="muted">No lessons logged in the last 14 days.</td></tr>');
+    Array.prototype.forEach.call($("lessons").querySelectorAll("tr.lesson-row"), function (tr) {
+      tr.addEventListener("click", function () {
+        lessonFilter = tr.getAttribute("data-lesson") || "";
+        render();
+        $("attempts").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
     // days
     var days = Object.keys(S.days).sort().reverse();
@@ -147,9 +258,6 @@
     });
 
     // skills / games over last 14 days
-    var cutoff = Date.now() - 14 * 86400000;
-    var recent = recs.filter(function (r) { return (r.t || 0) >= cutoff; });
-    var R = A.summarize(recent);
     function table(obj, label) {
       var keys = Object.keys(obj).sort(function (a, b) {
         var rank = { needs_focus: 0, developing: 1, not_enough_data: 2, proficient: 3 };
@@ -163,10 +271,23 @@
     $("skills").innerHTML = table(R.skills, "Subject / skill");
     $("games").innerHTML = table(R.games, "Subject / game");
 
-    // attempts
-    var atts = dayRecs.filter(function (r) { return (r.kind || "attempt") === "attempt"; }).sort(function (a, b) { return b.t - a.t; });
-    $("attLabel").textContent = day ? "on " + day : "(all days, latest 300)";
-    $("attempts").innerHTML = "<tr><th>Time</th><th>Subject</th><th>Game</th><th>Question</th><th>Result</th><th>Took</th><th>Notes</th></tr>" +
+    // attempts (with quick pace/result & lesson filters)
+    var atts = dayRecs.filter(function (r) {
+      if ((r.kind || "attempt") !== "attempt") return false;
+      if (lessonFilter && lessonOf(r) !== lessonFilter) return false;
+      if (attFilter === "wrong") return r.ok === false;
+      if (attFilter === "slow") return (r.ms || 0) > SLOW;
+      if (attFilter === "tricky") return r.ok === false || (r.ms || 0) > SLOW;
+      return true;
+    }).sort(function (a, b) { return b.t - a.t; });
+    $("attLabel").textContent = (day ? "on " + day : "(all days, latest 300)") + " · " + atts.length + " shown";
+    $("lessonFilterTag").innerHTML = lessonFilter
+      ? 'Filtered to lesson: <b>' + esc(lessonFilter) + '</b> <button type="button" class="fpill" id="clearLessonBtn">✕ Clear</button>'
+      : "";
+    var clrBtn = $("clearLessonBtn");
+    if (clrBtn) clrBtn.addEventListener("click", function () { lessonFilter = ""; render(); });
+
+    $("attempts").innerHTML = "<tr><th>Time</th><th>Source</th><th>Lesson / Game</th><th>Problem</th><th>Result</th><th>Took</th><th>Notes</th></tr>" +
       (atts.slice(0, 300).map(function (r) {
         var cls = r.ms > STUCK ? "stuck" : r.ms > SLOW ? "slow" : (r.ok ? "fast" : "");
         var res = r.ok === true ? "✓ right" : r.ok === false ? "✗ wrong" : "–";
@@ -176,7 +297,8 @@
         if (r.hintUsed) notes.push("used help");
         if (r.nudged) notes.push("focus-timer hint shown");
         if (r.answer) notes.push("typed: " + r.answer);
-        return '<tr class="' + cls + '"><td>' + (day ? "" : esc(r.date) + " ") + esc(timeOf(r)) + "</td><td>" + esc(r.subject) + "</td><td>" + esc(r.game) + "</td><td>" + esc(r.prompt || r.item) + '</td><td class="res">' + res + "</td><td>" + secs((r.ms || 0) / 1000) + "</td><td class=\"small\">" + esc(notes.join(", ")) + "</td></tr>";
+        var loc = r.lesson ? r.lesson : (r.subject + " · " + (r.game || r.skill));
+        return '<tr class="' + cls + '"><td>' + (day ? "" : esc(r.date) + " ") + esc(timeOf(r)) + "</td><td>" + srcBadge(sourceOf(r)) + "</td><td>" + esc(loc) + "</td><td>" + esc(r.prompt || r.item) + '</td><td class="res">' + res + "</td><td>" + secs((r.ms || 0) / 1000) + '</td><td class="small">' + esc(notes.join(", ")) + "</td></tr>";
       }).join("") || '<tr><td colspan="7" class="muted">No attempts for this selection.</td></tr>');
 
     // readings
@@ -184,7 +306,7 @@
     var kindLabel = { reading_open: "📖 opened", reading_done: "✅ marked read", reading_unread: "↩ marked unread", audio_play: "🎧 audio played", audio_done: "🎧 audio finished" };
     $("reads").innerHTML = "<tr><th>Time</th><th>Event</th><th>Lesson</th><th>Detail</th></tr>" +
       (reads.slice(0, 200).map(function (r) {
-        return "<tr><td>" + esc(r.date) + " " + esc(timeOf(r)) + "</td><td>" + esc(kindLabel[r.kind] || r.kind) + "</td><td>" + esc(r.prompt || r.item) + "</td><td class=\"small\">" + (r.listenedSec != null ? "listened ~" + r.listenedSec + "s" : "") + "</td></tr>";
+        return "<tr><td>" + esc(r.date) + " " + esc(timeOf(r)) + "</td><td>" + esc(kindLabel[r.kind] || r.kind) + "</td><td>" + esc(r.prompt || r.item) + '</td><td class="small">' + (r.listenedSec != null ? "listened ~" + r.listenedSec + "s" : "") + "</td></tr>";
       }).join("") || '<tr><td colspan="4" class="muted">No reading or audio activity for this selection.</td></tr>');
   }
 
@@ -197,6 +319,7 @@
     var cur = $("day").value;
     $("day").innerHTML = '<option value="">All days</option>' + days.map(function (d) { return '<option value="' + d + '">' + d + (d === today ? " (today)" : "") + "</option>"; }).join("");
     $("day").value = cur && days.indexOf(cur) >= 0 ? cur : today;
+    if ($("extDate") && !$("extDate").value) $("extDate").value = today;
   }
 
   function load() {
@@ -209,7 +332,51 @@
       render();
     });
   }
+
+  // External lesson logging (eSingapore Math / Khan Academy)
+  function splitLines(s) {
+    return String(s || "").split(/[\n,;]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  $("extForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var src = $("extSource").value;
+    var subj = $("extSubject").value;
+    var date = $("extDate").value || A.nyDate(new Date());
+    var lesson = $("extLesson").value.trim();
+    var total = Math.max(1, parseInt($("extTotal").value, 10) || 1);
+    var right = Math.max(0, Math.min(total, parseInt($("extRight").value, 10) || 0));
+    var avgSec = Math.max(1, parseFloat($("extSec").value) || 12);
+    var missed = splitLines($("extMissed").value);
+    var slow = splitLines($("extSlow").value);
+    if (!lesson) return;
+    var wrongCount = Math.max(total - right, missed.length);
+    var rightCount = Math.max(0, total - wrongCount);
+    var baseT = new Date(date + "T12:00:00").getTime() || Date.now();
+    var idx = 0;
+    for (var i = 0; i < wrongCount; i++) {
+      var mp = missed[i] || (lesson + " — missed #" + (i + 1));
+      A.log({ source: src, subject: subj, game: src, lesson: lesson, skill: lesson, item: src + ":" + lesson + ":w" + i, prompt: mp, ok: false, ms: Math.round(Math.max(avgSec, 22) * 1000), date: date, t: baseT + (idx++) * 1000 });
+    }
+    for (var j = 0; j < rightCount; j++) {
+      var isSlow = j < slow.length;
+      var sp = isSlow ? slow[j] : (lesson + " #" + (j + 1));
+      A.log({ source: src, subject: subj, game: src, lesson: lesson, skill: lesson, item: src + ":" + lesson + ":r" + j, prompt: sp, ok: true, ms: Math.round((isSlow ? Math.max(avgSec, 25) : avgSec) * 1000), date: date, t: baseT + (idx++) * 1000 });
+    }
+    $("extMsg").textContent = "Saved " + (wrongCount + rightCount) + " problems for “" + lesson + "”!";
+    $("extLesson").value = ""; $("extMissed").value = ""; $("extSlow").value = "";
+    load();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#attFilters .fpill"), function (btn) {
+    btn.addEventListener("click", function () {
+      attFilter = btn.getAttribute("data-af") || "all";
+      Array.prototype.forEach.call(document.querySelectorAll("#attFilters .fpill"), function (b) { b.classList.toggle("on", b === btn); });
+      render();
+    });
+  });
+
   $("day").addEventListener("change", render);
+  $("source").addEventListener("change", render);
   $("subject").addEventListener("change", render);
   $("refresh").addEventListener("click", load);
   $("focusToggle").checked = A.focus.enabled();

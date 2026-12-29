@@ -148,22 +148,23 @@
     return game || subject || "other";
   }
 
-  // rec: { subject, game, item, prompt, skill, ok, ms?, attempts?, hintUsed?, self?, mode?, kind?, extra? }
+  // rec: { subject, game, item, prompt, skill, lesson?, source?, ok, ms?, attempts?, hintUsed?, self?, mode?, kind?, t?, date?, ts?, extra? }
   function log(rec) {
     try {
       rec = rec || {};
-      var now = new Date();
+      var now = typeof rec.t === "number" ? new Date(rec.t) : new Date();
       var isAttempt = (rec.kind || "attempt") === "attempt";
       var ms = typeof rec.ms === "number" ? rec.ms : (isAttempt ? takeMs() : 0);
       var subject = rec.subject || "other";
       var game = rec.game || "";
       var item = rec.item == null ? "" : String(rec.item);
       var e = {
-        id: deviceId() + "-" + now.getTime().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+        id: rec.id || (deviceId() + "-" + now.getTime().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
         t: now.getTime(),
-        ts: nyIso(now),
-        date: nyDate(now),
+        ts: rec.ts || nyIso(now),
+        date: rec.date || nyDate(now),
         kind: rec.kind || "attempt",
+        source: rec.source || "app",
         subject: subject,
         game: game,
         item: item,
@@ -172,6 +173,7 @@
         ms: Math.round(ms),
         sec: r2(ms / 1000),
       };
+      if (rec.lesson != null && rec.lesson !== "") e.lesson = String(rec.lesson).slice(0, 140);
       if (rec.prompt != null && rec.prompt !== "") e.prompt = String(rec.prompt).slice(0, 160);
       if (rec.attempts != null) e.attempts = rec.attempts;
       if (rec.hintUsed) e.hintUsed = true;
@@ -183,7 +185,7 @@
         e.pace = e.ms > STUCK_MS ? "stuck" : e.ms > SLOW_MS ? "slow" : "ok";
       }
       var l = loadLog(); l.push(e); saveLog(l);
-      focus.onAnswered();
+      if (e.source === "app") focus.onAnswered();
       scheduleSync(4000);
       try { window.dispatchEvent(new CustomEvent("samactivity", { detail: e })); } catch (x) {}
       return e;
@@ -280,47 +282,86 @@
       s.audioFinished = uniq(rs.filter(function (r) { return r.kind === "audio_done"; }).map(function (r) { return r.item; }));
       days[d] = s;
     });
+    function lessonOf(r) {
+      return r.lesson || r.topic || r.set || r.skill || r.game || "general";
+    }
+    function sourceOf(r) {
+      return r.source || "app";
+    }
     function breakdown(keyFn) {
       var out = [];
       var g = groupBy(attempts, keyFn);
       Object.keys(g).forEach(function (k) {
-        var s = stats(g[k]);
+        var list = g[k];
+        var s = stats(list);
         s.tier = tierOf(s);
-        s.lastDate = g[k][g[k].length - 1].date;
-        s.subject = g[k][0].subject;
+        s.lastDate = list[list.length - 1].date;
+        s.subject = list[0].subject;
+        s.source = sourceOf(list[0]);
+        s.lesson = lessonOf(list[0]);
+        s.missed = uniq(list.filter(function (r) { return r.ok === false; }).map(function (r) { return r.prompt || r.item; })).slice(0, 8);
+        s.slowItems = uniq(list.filter(function (r) { return (r.ms || 0) > SLOW_MS; }).map(function (r) { return r.prompt || r.item; })).slice(0, 8);
         out.push([k, s]);
       });
       return out;
     }
-    var skills = {}, games = {};
+    var skills = {}, games = {}, lessons = {};
     breakdown(function (r) { return r.subject + " / " + r.skill; }).forEach(function (x) { skills[x[0]] = x[1]; });
     breakdown(function (r) { return r.subject + " / " + r.game; }).forEach(function (x) { games[x[0]] = x[1]; });
+    breakdown(function (r) { return sourceOf(r) + " / " + r.subject + " / " + lessonOf(r); }).forEach(function (x) { lessons[x[0]] = x[1]; });
 
-    // recent window (last 14 days) drives suggestions
+    // recent window (last 14 days) drives tight feedback loop (repeat/dial back vs skip ahead)
     var cutoff = Date.now() - 14 * 86400000;
     var recent = attempts.filter(function (r) { return (r.t || 0) >= cutoff; });
-    var sugg = [];
-    var gsk = groupBy(recent, function (r) { return r.subject + " / " + r.skill; });
-    Object.keys(gsk).forEach(function (k) {
-      var s = stats(gsk[k]); var tier = tierOf(s);
+    var sugg = [], skipAhead = [];
+    var gles = groupBy(recent, function (r) { return sourceOf(r) + " / " + r.subject + " / " + lessonOf(r); });
+    Object.keys(gles).forEach(function (k) {
+      var list = gles[k];
+      var s = stats(list); var tier = tierOf(s);
+      var wrongItems = uniq(list.filter(function (r) { return r.ok === false; }).map(function (r) { return r.prompt || r.item; })).slice(0, 6);
+      var slowItems = uniq(list.filter(function (r) { return (r.ms || 0) > SLOW_MS; }).map(function (r) { return r.prompt || r.item; })).slice(0, 6);
+      var entry = {
+        key: k,
+        source: sourceOf(list[0]),
+        subject: list[0].subject,
+        lesson: lessonOf(list[0]),
+        skill: list[0].subject + " / " + lessonOf(list[0]),
+        tier: tier,
+        attempts: s.attempts,
+        accuracy: s.accuracy,
+        medianSec: s.medianSec,
+        slowCount: s.slow,
+        stuckCount: s.stuck,
+        missed: wrongItems,
+        slow: slowItems
+      };
       if (tier === "needs_focus" || tier === "developing") {
-        var wrongItems = uniq(gsk[k].filter(function (r) { return r.ok === false; }).map(function (r) { return r.prompt || r.item; })).slice(0, 6);
-        var slowItems = uniq(gsk[k].filter(function (r) { return (r.ms || 0) > SLOW_MS; }).map(function (r) { return r.prompt || r.item; })).slice(0, 6);
         var why = [];
         if (s.accuracy != null && s.accuracy < 0.85) why.push(Math.round(s.accuracy * 100) + "% correct");
-        if (s.medianSec > 15) why.push("median " + s.medianSec + "s per question");
+        if (s.medianSec > 15) why.push("median " + s.medianSec + "s/q");
         if (s.stuck) why.push(s.stuck + " stuck (>30s)");
-        sugg.push({ skill: k, tier: tier, attempts: s.attempts, accuracy: s.accuracy, medianSec: s.medianSec, reason: why.join(", ") || "mixed results", missed: wrongItems, slow: slowItems });
+        entry.reason = why.join(", ") || "mixed results";
+        entry.guidance = tier === "needs_focus"
+          ? "Repeat or dial back — drill the missed/slow items below"
+          : "Keep practicing until fast & automatic";
+        sugg.push(entry);
+      } else if (tier === "proficient") {
+        entry.reason = Math.round((s.accuracy == null ? 1 : s.accuracy) * 100) + "% correct, median " + (s.medianSec || 0) + "s/q";
+        entry.guidance = "Breezing through — safe to skip ahead";
+        skipAhead.push(entry);
       }
     });
     sugg.sort(function (a, b) {
       var rank = { needs_focus: 0, developing: 1 };
       return rank[a.tier] - rank[b.tier] || (a.accuracy || 0) - (b.accuracy || 0) || (b.medianSec || 0) - (a.medianSec || 0);
     });
+    skipAhead.sort(function (a, b) {
+      return (b.accuracy || 0) - (a.accuracy || 0) || (a.medianSec || 0) - (b.medianSec || 0);
+    });
     var proficient = Object.keys(skills).filter(function (k) { return skills[k].tier === "proficient"; });
     var now = new Date();
     return {
-      version: 1,
+      version: 2,
       updated: nyIso(now),
       timezone: TZ,
       thresholds: { slowSec: SLOW_MS / 1000, stuckSec: STUCK_MS / 1000, proficient: "accuracy >= 85% and median <= 15s", needs_focus: "accuracy < 70% or median > 30s", developing: "everything else", minAttempts: 3 },
@@ -329,8 +370,10 @@
       days: days,
       skills: skills,
       games: games,
+      lessons: lessons,
       proficientSkills: proficient,
-      suggestedNextFocus: sugg.slice(0, 6),
+      suggestedNextFocus: sugg.slice(0, 8),
+      skipAhead: skipAhead.slice(0, 8),
       suggestionWindowDays: 14,
     };
   }
