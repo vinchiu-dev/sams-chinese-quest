@@ -1350,8 +1350,21 @@ const takePendingScreen = (allowed) => {
 
 function ChineseApp({ onSwitchLang }) {
   const { lessons: LESSONS, tagMap: SENTENCE_TAG_TO_LESSONS, sentences: SENTENCES } = getVocab();
-  const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "sentence", "swaponeword", "buildsentence", "listen", "pickzh", "sentencemean", "tone", "clock", "wordlist", "car", "worksheet"]));
-  const [wsLessonId, setWsLessonId] = useState(null);
+  const [screen, setScreen] = useState(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get("zhWorksheet")) return "worksheet";
+    } catch (e) {}
+    return takePendingScreen(["flashcards", "sentence", "swaponeword", "buildsentence", "listen", "pickzh", "sentencemean", "tone", "clock", "wordlist", "car", "worksheet"]);
+  });
+  const [wsLessonId, setWsLessonId] = useState(() => {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const ws = q.get("zhWorksheet");
+      if (ws && ws !== "1") return ws;
+      if (ws === "1") return q.get("zhLesson");
+    } catch (e) {}
+    return null;
+  });
   const openWorksheet = (id) => { setWsLessonId(id); setScreen("worksheet"); };
   useBackToMenu(screen, setScreen); // home | flashcards | sentence | clock | tone | wordlist | worksheet
   const [slow, setSlow] = useState(() => loadLS("zh_slow", false));
@@ -1931,7 +1944,9 @@ function buildZhWorksheet(vocab, lessonId) {
     ids.forEach((id) => { const i = indexOf[id]; if (i != null && i > bestI) { bestI = i; best = id; } });
     return best;
   };
-  const words = uniqBy((lesson.words || []).filter((w) => w.pinyin && w.en), (w) => lowerPy(w.pinyin));
+  // --- Dec 29: Lesson 10 worksheet hides Lesson 11 bottle words that still sit on too-busy-to-sleep ---
+  const hideHanzi = lesson.id === "too-busy-to-sleep" ? { "瓶": true, "多少": true } : {};
+  const words = uniqBy((lesson.words || []).filter((w) => w.pinyin && w.en && !hideHanzi[w.hanzi]), (w) => lowerPy(w.pinyin));
   const oldWords = [];
   for (let i = 0; i < lessonIndex; i++) {
     (lessons[i].words || []).forEach((w) => {
@@ -1948,14 +1963,16 @@ function buildZhWorksheet(vocab, lessonId) {
     return pickN(others, n, rnd);
   };
 
-  const owned = (vocab.sentences || []).filter((s) => newestOwner(s.tag) === lesson.id);
+  const hideBottleSent = (s) => lesson.id === "too-busy-to-sleep" && /瓶|多少/.test(s.hanzi || "");
+  const owned = (vocab.sentences || []).filter((s) => newestOwner(s.tag) === lesson.id && !hideBottleSent(s));
   const mention = (vocab.sentences || []).filter((s) =>
-    (lesson.words || []).some((w) => w.hanzi && w.hanzi.length >= 2 && (s.hanzi || "").indexOf(w.hanzi) !== -1)
+    !hideBottleSent(s) && (lesson.words || []).some((w) => w.hanzi && w.hanzi.length >= 2 && !hideHanzi[w.hanzi] && (s.hanzi || "").indexOf(w.hanzi) !== -1)
   );
   const phrases = [];
   (lesson.words || []).forEach((w) => {
+    if (hideHanzi[w.hanzi]) return;
     (w.phrases || []).forEach((p) => {
-      if (p && p.en && p.pinyin) phrases.push({ en: p.en, pinyin: p.pinyin, hanzi: p.hanzi || "", tag: "phrase" });
+      if (p && p.en && p.pinyin && !hideBottleSent(p)) phrases.push({ en: p.en, pinyin: p.pinyin, hanzi: p.hanzi || "", tag: "phrase" });
     });
   });
   const sentences = uniqBy(owned.concat(phrases).concat(mention), (s) => lowerPy(s.pinyin) + "|" + (s.en || "").toLowerCase());
@@ -2011,7 +2028,7 @@ function buildZhWorksheet(vocab, lessonId) {
     if (fillItems.length >= 2) break;
     const blank = findBlank(s, words) || findBlank(s, spiral);
     if (!blank) continue;
-    const bank = shuf(uniqBy([blank.word].concat(distractorWords(blank.word, nearby.concat(words), 6)), (w) => lowerPy(w.pinyin)), rnd).slice(0, 4);
+    const bank = shuf([blank.word].concat(distractorWords(blank.word, nearby.concat(words), 3)), rnd);
     fillItems.push({ sentence: s, blank, bank });
   }
 
@@ -3170,7 +3187,7 @@ function Home({
       rowId: "hub:" + h.id,
       title: (h.number ? `L${h.number}: ` : "") + h.title,
       wordCount: (h.words || []).length || null,
-      vocabId: h.id === "11-how-many-bottles" ? "too-busy-to-sleep" : null,
+      vocabId: h.vocabId || null,
       hub: h,
       story: STORYTIME_BY_LESSON[h.id] || null,
     })),
@@ -3273,9 +3290,9 @@ function Home({
                 const audioOpen = openAudio && openAudio.rowId === row.rowId;
                 const activeTrack = audioOpen ? (audioTracks[openAudio.trackIdx] || audioTracks[0]) : null;
                 const videoOpen = openVideo === row.rowId;
-                const printHref = row.hub && row.hub.worksheetHtml
-                  ? row.hub.worksheetHtml.replace(/^\.\.\//, "")
-                  : (row.vocabId ? `worksheets/chinese.html#${encodeURIComponent(row.vocabId)}` : null);
+                const printHref = row.vocabId
+                  ? `worksheets/chinese.html?autoprint=1#${encodeURIComponent(row.vocabId)}`
+                  : (row.hub && row.hub.worksheetHtml ? row.hub.worksheetHtml.replace(/^\.\.\//, "") : null);
 
                 return (
                   <div

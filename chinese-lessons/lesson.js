@@ -238,16 +238,13 @@
     (lesson.audio || []).forEach(function (track) { players.appendChild(renderPlayer(track, lesson)); });
 
     var printBox = document.getElementById("print-actions");
-    if (lesson.worksheetHtml) {
-      var printHref = lesson.worksheetHtml + (lesson.worksheetHtml.indexOf("?") >= 0 ? "&" : "?") + "autoprint=1";
+    if (lesson.vocabId) {
+      var playHref = "../index.html?zhLesson=" + encodeURIComponent(lesson.vocabId) + "&zhWorksheet=1";
+      var printHref = "../worksheets/chinese.html?autoprint=1#" + encodeURIComponent(lesson.vocabId);
       printBox.innerHTML =
-        '<a class="btn primary" href="' + esc(printHref) + '">🖨️ Print worksheet</a>' +
-        '<a class="btn" href="' + esc(lesson.worksheetHtml) + '">View worksheet</a>';
-    } else if (lesson.vocabId) {
-      var gen = "../worksheets/chinese.html?autoprint=1#" + encodeURIComponent(lesson.vocabId);
-      printBox.innerHTML =
-        '<a class="btn primary" href="' + esc(gen) + '">🖨️ Print worksheet</a>' +
-        '<a class="btn" href="../worksheets/chinese.html#' + encodeURIComponent(lesson.vocabId) + '">View worksheet</a>';
+        '<a class="btn primary" href="' + esc(playHref) + '">📝 Play worksheet</a>' +
+        '<a class="btn" href="' + esc(printHref) + '">🖨️ Print worksheet</a>' +
+        '<a class="btn" href="../worksheets/chinese.html#' + encodeURIComponent(lesson.vocabId) + '">View print sheet</a>';
     } else {
       printBox.innerHTML = '<p class="todo-box">No worksheet for this lesson yet.</p>';
     }
@@ -259,6 +256,13 @@
       pdf.rel = "noopener";
       pdf.textContent = "Open PDF copy";
       printBox.appendChild(pdf);
+    }
+    if (lesson.worksheetClassic) {
+      var classic = document.createElement("a");
+      classic.className = "btn";
+      classic.href = lesson.worksheetClassic;
+      classic.textContent = "Classic sheet";
+      printBox.appendChild(classic);
     }
 
     var games = document.getElementById("games");
