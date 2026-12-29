@@ -394,3 +394,127 @@
     display: none !important;
   }
 }
+
+/* ---- Hands-free Gemini Live voice chat (Dec 28, 2026) ---- */
+.st-btn-start {
+  min-height: var(--touch-min);
+  font-size: var(--text-lg);
+}
+
+.st-live-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  min-height: var(--touch-min-compact);
+  padding: var(--space-050) var(--space-200);
+  margin-bottom: var(--space-150);
+  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--color-border);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.st-live-dot {
+  display: inline-block;
+  width: var(--space-150);
+  height: var(--space-150);
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-quiet);
+}
+
+.st-live-state[data-phase="connecting"],
+.st-live-state[data-phase="thinking"] {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-highlight);
+}
+
+.st-live-state[data-phase="connecting"] .st-live-dot,
+.st-live-state[data-phase="thinking"] .st-live-dot {
+  background: var(--color-highlight);
+}
+
+.st-live-state[data-phase="listening"] {
+  background: var(--tree-grow-bg);
+  border-color: var(--color-success);
+}
+
+.st-live-state[data-phase="listening"] .st-live-dot {
+  background: var(--color-success);
+}
+
+.st-live-state[data-phase="speaking"] {
+  background: var(--color-sky-tint);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.st-live-state[data-phase="speaking"] .st-live-dot {
+  background: var(--color-accent);
+}
+
+.st-live-state[data-phase="muted"] {
+  border-color: var(--color-accent-warm);
+}
+
+.st-live-state[data-phase="muted"] .st-live-dot {
+  background: var(--color-accent-warm);
+}
+
+.st-live-state[data-phase="error"] {
+  border-color: var(--color-accent-warm);
+}
+
+.st-captions {
+  min-height: var(--space-1000);
+}
+
+.st-empty {
+  margin: 0;
+  padding: var(--space-150);
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.st-live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-150);
+  margin-bottom: var(--space-150);
+}
+
+.st-live-btn {
+  flex: 1 1 calc(var(--space-1000) * 2);
+  min-height: var(--touch-min);
+  font-size: var(--text-md);
+}
+
+.st-btn-end {
+  background: var(--color-accent-warm);
+  color: var(--color-surface);
+  border-color: var(--color-accent-warm);
+}
+
+.st-status[hidden] {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .st-btn-start,
+  .st-live-btn {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-live-state[data-phase="listening"] .st-live-dot,
+  .st-live-state[data-phase="speaking"] .st-live-dot {
+    box-shadow: var(--shadow-sm);
+  }
+}
