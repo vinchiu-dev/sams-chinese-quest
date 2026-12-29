@@ -550,6 +550,13 @@
         card.addEventListener("click", () => playEpisode(i));
         epGrid.appendChild(card);
       });
+      try {
+        const wantEp = new URLSearchParams(window.location.search).get("ep");
+        if (wantEp) {
+          const matchIdx = episodes.findIndex((e) => e.id === wantEp);
+          if (matchIdx >= 0) playEpisode(matchIdx);
+        }
+      } catch (e) {}
     });
 })();
 </script>

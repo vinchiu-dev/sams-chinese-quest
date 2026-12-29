@@ -3034,12 +3034,21 @@ function Home({
   addCustomWord, openWorksheet,
 }) {
   const [bankOpen, setBankOpen] = useState(false);
-  const [wsOpen, setWsOpen] = useState(false);
+  const [hubCatalog, setHubCatalog] = useState([]);
+  const [openAudio, setOpenAudio] = useState(null); // { rowId, trackIdx }
+  const [openVideo, setOpenVideo] = useState(null); // rowId
   const [toolsOpen, setToolsOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [bulk, setBulk] = useState("");
   const [addedList, setAddedList] = useState([]);
   const [looking, setLooking] = useState(false);
+
+  useEffect(() => {
+    fetch("chinese-lessons/lessons.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && Array.isArray(d.lessons)) setHubCatalog(d.lessons); })
+      .catch(() => {});
+  }, []);
 
   // Figure out whether a line is Chinese characters, pinyin, or English.
   const classifyZh = (text) => {
@@ -3131,95 +3140,87 @@ function Home({
     ? [...lessons].reverse().find((l) => pool.includes(l.id))?.title
     : `${onCount} lessons`;
 
+  const STORYTIME_BY_LESSON = {
+    "11-how-many-bottles": { ep: "ep04", label: "Ep. 4: Blue Water" },
+    "too-busy-to-sleep":   { ep: "ep04", label: "Ep. 4: Blue Water" },
+    "her-busy-day":        { ep: "ep06", label: "Ep. 6: Space Bedtime" },
+    "breakfast-and-lunch": { ep: "ep02", label: "Ep. 2: Breakfast Delivery" },
+    "mika-good-friend":    { ep: "ep05", label: "Ep. 5: Dino Picnic" },
+    "what-is-this-food":   { ep: "ep03", label: "Ep. 3: Noodle Explosion" },
+    "lots-of-fruit":       { ep: "ep01", label: "Ep. 1: Snack Robot" },
+    "apples-are-sweet":    { ep: "ep01", label: "Ep. 1: Snack Robot" },
+  };
+
+  const hubByVocab = {};
+  (hubCatalog || []).forEach((h) => {
+    if (h && h.vocabId) hubByVocab[h.vocabId] = h;
+  });
+  const unlinkedHub = (hubCatalog || []).filter(
+    (h) => h && h.group === "goeast" && !h.vocabId && ((h.audio && h.audio.length) || h.worksheetHtml)
+  ).slice().reverse();
+
+  const specialIds = ["starred-words", "words-we-added"];
+  const specialLessons = specialIds
+    .map((id) => lessons.find((l) => l.id === id))
+    .filter(Boolean);
+  const regularLessons = [...lessons.filter((l) => !specialIds.includes(l.id))].reverse();
+
+  const unifiedRows = [
+    ...unlinkedHub.map((h) => ({
+      rowId: "hub:" + h.id,
+      title: (h.number ? `L${h.number}: ` : "") + h.title,
+      wordCount: (h.words || []).length || null,
+      vocabId: h.id === "11-how-many-bottles" ? "too-busy-to-sleep" : null,
+      hub: h,
+      story: STORYTIME_BY_LESSON[h.id] || null,
+    })),
+    ...regularLessons.map((l) => {
+      const h = hubByVocab[l.id] || null;
+      return {
+        rowId: l.id,
+        title: (h && h.number ? `L${h.number}: ` : "") + l.title,
+        wordCount: (l.words || []).length,
+        vocabId: l.id,
+        hub: h,
+        story: STORYTIME_BY_LESSON[l.id] || null,
+      };
+    }),
+  ];
+
+  const actBtn = (active, accent) => ({
+    display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 3,
+    padding: "4px 8px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 11.5,
+    border: `1.5px solid ${active ? (accent || C.fox) : C.line}`,
+    background: active ? (accent || C.fox) : "#fff",
+    color: active ? "#fff" : C.ink,
+    textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0,
+  });
+
   return (
     <div>
-      {/* ---- Lessons & Worksheets Quiet Filter Chips ---- */}
-      <div style={{ marginBottom: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <button
-            onClick={() => { setBankOpen((o) => !o); setWsOpen(false); }}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "5px 12px",
-              borderRadius: 999,
-              border: `1px solid ${bankOpen ? C.fox : "rgba(30,36,51,0.14)"}`,
-              background: bankOpen ? "#FFF3EA" : "rgba(255,255,255,0.72)",
-              color: bankOpen ? C.fox : C.muted,
-              fontFamily: "inherit",
-              fontWeight: 700,
-              fontSize: 12.5,
-              cursor: "pointer",
-            }}
-          >
-            <span>📚</span>
-            <span>{summary} · {wordCount} words</span>
-            <span style={{ fontSize: 10, opacity: 0.75 }}>{bankOpen ? "▲" : "▼"}</span>
-          </button>
-
-          {openWorksheet && (
-            <button
-              onClick={() => { setWsOpen((o) => !o); setBankOpen(false); }}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "5px 12px",
-                borderRadius: 999,
-                border: `1px solid ${wsOpen ? C.leaf : "rgba(30,36,51,0.14)"}`,
-                background: wsOpen ? "#EAF7EE" : "rgba(255,255,255,0.72)",
-                color: wsOpen ? "#247032" : C.muted,
-                fontFamily: "inherit",
-                fontWeight: 700,
-                fontSize: 12.5,
-                cursor: "pointer",
-              }}
-            >
-              <span>📝</span>
-              <span>Worksheets</span>
-              <span style={{ fontSize: 10, opacity: 0.75 }}>{wsOpen ? "▲" : "▼"}</span>
-            </button>
-          )}
-        </div>
-
-        {wsOpen && openWorksheet && (
-          <div style={{
-            marginTop: 8,
-            padding: "10px 12px 12px",
-            background: "#fff",
-            border: `1.5px solid ${C.line}`,
-            borderRadius: 16,
-            boxShadow: "0 6px 18px rgba(30,36,51,0.08)",
-          }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-              <span style={{ fontSize: 12, fontWeight: 800, color: C.ink }}>Pick a lesson worksheet to play</span>
-              <a href="worksheets/chinese.html" style={{ fontSize: 11.5, fontWeight: 800, color: C.fox, textDecoration: "none" }}>
-                🖨️ Print page →
-              </a>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, maxHeight: 210, overflowY: "auto", paddingRight: 4 }}>
-              {[...lessons]
-                .filter((l) => l && l.id && !["starred-words", "words-we-added", "wod-history", "my-words"].includes(l.id) && (l.words || []).length > 0)
-                .reverse()
-                .map((l, idx) => (
-                  <button
-                    key={l.id}
-                    onClick={() => { setWsOpen(false); openWorksheet(l.id); }}
-                    style={{
-                      ...chip,
-                      borderRadius: 999,
-                      background: idx < 6 ? "#F5FBF6" : "#fff",
-                      color: C.ink,
-                      borderColor: idx < 6 ? "#BFE3C6" : C.line,
-                    }}
-                  >
-                    📝 {l.title}
-                  </button>
-                ))}
-            </div>
-          </div>
-        )}
+      {/* ---- One Unified Lesson Selector (game scope + per-lesson worksheet, print, audio, inline video) ---- */}
+      <div style={{ marginBottom: 14 }}>
+        <button
+          onClick={() => setBankOpen((o) => !o)}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "6px 13px",
+            borderRadius: 999,
+            border: `1px solid ${bankOpen ? C.fox : "rgba(30,36,51,0.14)"}`,
+            background: bankOpen ? "#FFF3EA" : "rgba(255,255,255,0.78)",
+            color: bankOpen ? C.fox : C.muted,
+            fontFamily: "inherit",
+            fontWeight: 800,
+            fontSize: 12.5,
+            cursor: "pointer",
+          }}
+        >
+          <span>📚</span>
+          <span>{summary} · {wordCount} words</span>
+          <span style={{ fontSize: 10, opacity: 0.75 }}>{bankOpen ? "▲" : "▼"}</span>
+        </button>
 
         {bankOpen && (
           <div style={{
@@ -3227,10 +3228,10 @@ function Home({
             padding: "10px 12px 12px",
             background: "#fff",
             border: `1.5px solid ${C.line}`,
-            borderRadius: 16,
-            boxShadow: "0 6px 18px rgba(30,36,51,0.08)",
+            borderRadius: 18,
+            boxShadow: "0 8px 22px rgba(30,36,51,0.09)",
           }}>
-            {/* quick presets: Recent, All, Clear */}
+            {/* Quick presets + Starred / Added chips for multi-select games */}
             <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap", alignItems: "center" }}>
               <button onClick={selectRecentLessons} style={{ ...miniBtn, borderRadius: 999, borderColor: C.fox, color: C.fox }} title="Last ~3 weeks">
                 🕒 Recent
@@ -3241,76 +3242,187 @@ function Home({
               <button onClick={selectNoLessons} disabled={noneOn} style={{ ...miniBtn, borderRadius: 999, opacity: noneOn ? 0.45 : 1, cursor: noneOn ? "default" : "pointer" }}>
                 ✕ Clear
               </button>
-              <span style={{ marginLeft: "auto", fontSize: 11.5, color: C.muted, fontWeight: 700 }}>
-                {sentenceCount} sent · {wordCount} words
-              </span>
-            </div>
-
-            {/* lesson chips — no leading "+" per Vin's rule */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 7,
-                maxHeight: 190,
-                overflowY: "auto",
-                paddingRight: 4,
-              }}
-            >
-              {(() => {
-                const special = ["starred-words", "words-we-added"];
-                const pinned = special
-                  .map((id) => lessons.find((l) => l.id === id))
-                  .filter(Boolean);
-                const rest = [...lessons.filter((l) => !special.includes(l.id))].reverse();
-                return [...pinned, ...rest];
-              })().map((l) => {
+              {specialLessons.map((l) => {
                 const on = pool.includes(l.id);
                 return (
                   <button
                     key={l.id}
                     onClick={() => toggleLesson(l.id)}
                     style={{
-                      ...chip,
-                      borderRadius: 999,
-                      background: on ? C.leaf : "#fff",
-                      color: on ? "#fff" : C.ink,
-                      borderColor: on ? C.leaf : C.line,
+                      ...miniBtn, borderRadius: 999,
+                      background: on ? C.sun : "#fff",
+                      borderColor: on ? C.sun : C.line,
+                      color: C.ink,
                     }}
                   >
-                    {on ? "✓ " : ""}
-                    {l.title} <span style={{ opacity: 0.72 }}>({l.words.length})</span>
+                    {on ? "✓ " : ""}{l.id === "starred-words" ? "⭐ Starred" : "➕ Added"} ({l.words.length})
                   </button>
                 );
               })}
+              <span style={{ marginLeft: "auto", fontSize: 11.5, color: C.muted, fontWeight: 700 }}>
+                {sentenceCount} sent · {wordCount} words
+              </span>
+            </div>
+
+            {/* Unified per-lesson rows: toggle checkbox for games + 1-tap Worksheet / Print / Audio / Video */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 330, overflowY: "auto", paddingRight: 2 }}>
+              {unifiedRows.map((row) => {
+                const canSelect = !!row.vocabId;
+                const selected = canSelect && pool.includes(row.vocabId);
+                const audioTracks = (row.hub && row.hub.audio) || [];
+                const audioOpen = openAudio && openAudio.rowId === row.rowId;
+                const activeTrack = audioOpen ? (audioTracks[openAudio.trackIdx] || audioTracks[0]) : null;
+                const videoOpen = openVideo === row.rowId;
+                const printHref = row.hub && row.hub.worksheetHtml
+                  ? row.hub.worksheetHtml.replace(/^\.\.\//, "")
+                  : (row.vocabId ? `worksheets/chinese.html#${encodeURIComponent(row.vocabId)}` : null);
+
+                return (
+                  <div
+                    key={row.rowId}
+                    style={{
+                      borderRadius: 12,
+                      border: `1.5px solid ${selected ? "#BFE3C6" : "#EFECE4"}`,
+                      background: selected ? "#F6FCF7" : "#FAF9F6",
+                      padding: "7px 9px",
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      <button
+                        type="button"
+                        onClick={() => canSelect && toggleLesson(row.vocabId)}
+                        disabled={!canSelect}
+                        style={{
+                          flex: 1, minWidth: 140, display: "flex", alignItems: "center", gap: 8,
+                          background: "transparent", border: "none", padding: 0, textAlign: "left",
+                          fontFamily: "inherit", cursor: canSelect ? "pointer" : "default",
+                        }}
+                      >
+                        <span style={{
+                          width: 20, height: 20, borderRadius: 6, flexShrink: 0,
+                          display: "inline-flex", alignItems: "center", justifyContent: "center",
+                          fontSize: 12, fontWeight: 900,
+                          background: selected ? C.leaf : "#fff",
+                          color: selected ? "#fff" : "transparent",
+                          border: `2px solid ${selected ? C.leaf : "#D4CEC0"}`,
+                          opacity: canSelect ? 1 : 0.35,
+                        }}>
+                          ✓
+                        </span>
+                        <span style={{ fontWeight: 800, fontSize: 13.5, color: C.ink, lineHeight: 1.2 }}>
+                          {row.title}
+                          {row.wordCount ? <span style={{ fontWeight: 700, fontSize: 11.5, color: C.muted, marginLeft: 5 }}>({row.wordCount})</span> : null}
+                        </span>
+                      </button>
+
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: 4, flexWrap: "wrap" }}>
+                        {row.vocabId && openWorksheet && (
+                          <button
+                            type="button"
+                            title="Interactive worksheet"
+                            onClick={() => { setBankOpen(false); openWorksheet(row.vocabId); }}
+                            style={actBtn(false, C.leaf)}
+                          >
+                            📝 Play
+                          </button>
+                        )}
+                        {printHref && (
+                          <a
+                            href={printHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Print / view worksheet"
+                            style={actBtn(false, C.fox)}
+                          >
+                            🖨️
+                          </a>
+                        )}
+                        {audioTracks.length > 0 && (
+                          <button
+                            type="button"
+                            title="Play lesson audio inline"
+                            onClick={() => {
+                              setOpenVideo(null);
+                              setOpenAudio(audioOpen ? null : { rowId: row.rowId, trackIdx: 0 });
+                            }}
+                            style={actBtn(audioOpen, C.fox)}
+                          >
+                            🎧
+                          </button>
+                        )}
+                        {row.story && (
+                          <button
+                            type="button"
+                            title={`Watch ${row.story.label} inline`}
+                            onClick={() => {
+                              setOpenAudio(null);
+                              setOpenVideo(videoOpen ? null : row.rowId);
+                            }}
+                            style={actBtn(videoOpen, "#1E3A5F")}
+                          >
+                            📺
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Inline Audio Player for this lesson */}
+                    {audioOpen && activeTrack && (
+                      <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid #E6E1D6" }}>
+                        {audioTracks.length > 1 && (
+                          <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 6 }}>
+                            {audioTracks.map((tr, ti) => (
+                              <button
+                                key={tr.file}
+                                type="button"
+                                onClick={() => setOpenAudio({ rowId: row.rowId, trackIdx: ti })}
+                                style={actBtn(openAudio.trackIdx === ti, C.fox)}
+                              >
+                                {tr.label} {tr.duration ? `(${tr.duration})` : ""}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        <audio
+                          key={activeTrack.file}
+                          controls
+                          autoPlay
+                          playsInline
+                          src={"chinese-lessons/" + activeTrack.file}
+                          style={{ width: "100%", height: 36 }}
+                        />
+                      </div>
+                    )}
+
+                    {/* Inline Video Player (Storytime TV) for this lesson */}
+                    {videoOpen && row.story && (
+                      <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid #E6E1D6" }}>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+                          <span style={{ fontSize: 12, fontWeight: 800, color: "#1E3A5F" }}>📺 {row.story.label}</span>
+                          <a href={"storytime/?ep=" + encodeURIComponent(row.story.ep)} style={{ fontSize: 11.5, fontWeight: 800, color: "#1E3A5F", textDecoration: "none" }}>
+                            Open full TV →
+                          </a>
+                        </div>
+                        <iframe
+                          src={"storytime/?ep=" + encodeURIComponent(row.story.ep)}
+                          title={row.story.label}
+                          style={{ width: "100%", height: 340, border: "1.5px solid #D8DFEA", borderRadius: 12, background: "#0F172A" }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Quiet footer links to full hub & Storytime TV */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginTop: 10, paddingTop: 8, borderTop: "1px solid #EFECE4", fontSize: 11.5, fontWeight: 800 }}>
+              <a href="chinese-lessons/" style={{ color: C.muted, textDecoration: "none" }}>🎧 All audio &amp; Tutor PDFs →</a>
+              <a href="storytime/" style={{ color: "#1E3A5F", textDecoration: "none" }}>📺 All Storytime TV →</a>
             </div>
           </div>
         )}
       </div>
-
-      {/* --- Dec 29: Vin asked for a Chinese Lessons hub like the readings library --- */}
-      <a
-        href="chinese-lessons/"
-        style={{
-          ...storyCard(C.fox),
-          display: "flex",
-          alignItems: "center",
-          gap: 14,
-          padding: "16px 16px",
-          marginBottom: 14,
-          textDecoration: "none",
-          color: C.ink,
-          minHeight: 72,
-        }}
-      >
-        <span style={{ fontSize: 36, lineHeight: 1 }}>🎧</span>
-        <span>
-          <span style={{ display: "block", fontWeight: 800, fontSize: 17 }}>Chinese Lessons</span>
-          <span style={{ display: "block", fontSize: 12.5, color: C.muted, marginTop: 2 }}>
-            Recall, Refresher &amp; Review audio, worksheets, and lesson games
-          </span>
-        </span>
-      </a>
 
       {/* ---- 3 Clear Practice Categories (vertically oriented 3-up grid) ---- */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, marginBottom: 14 }}>
