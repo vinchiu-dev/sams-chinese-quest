@@ -488,57 +488,100 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
   );
 }
 
+// --- Dec 29: Pre-generated neural Mandarin audio (zh-CN-XiaoxiaoNeural) for fluid human voice ---
+let ZH_AUDIO_MANIFEST = null;
+let activeZhAudio = null;
+if (typeof window !== "undefined" && typeof fetch === "function") {
+  fetch("audio/zh/manifest.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((m) => { if (m && typeof m === "object") ZH_AUDIO_MANIFEST = m; })
+    .catch(() => {});
+}
+const findZhAudioId = (text) => {
+  if (!ZH_AUDIO_MANIFEST || !text) return null;
+  const t = String(text).trim();
+  if (ZH_AUDIO_MANIFEST[t]) return ZH_AUDIO_MANIFEST[t];
+  const bare = t.replace(/[。！？!?.,，、\s]+$/g, "");
+  if (bare && ZH_AUDIO_MANIFEST[bare]) return ZH_AUDIO_MANIFEST[bare];
+  if (bare && ZH_AUDIO_MANIFEST[bare + "。"]) return ZH_AUDIO_MANIFEST[bare + "。"];
+  return null;
+};
+
 const speak = (word) => {
-  if (!("speechSynthesis" in window)) return;
-  // Feed the CHARACTERS to the voice when we have them — browser Mandarin voices
-  // pronounce hanzi with better tones than bare pinyin. Sam never sees these;
-  // the screen still shows only pinyin/English.
+  // Feed the CHARACTERS to the voice when we have them — neural audio & Mandarin voices
+  // pronounce hanzi with natural tones. Sam never sees these; the screen shows pinyin/English.
   const text =
     word && typeof word === "object" ? (word.hanzi || word.pinyin) : word;
   if (!text) return;
 
-  const say = () => {
-    try {
-      // Android Chrome can drop a new utterance if cancel() fires right before
-      // speak(); only cancel when something is actually playing.
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-        window.speechSynthesis.cancel();
-      }
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "zh-CN";
-      const slow = loadLS("zh_slow", false);
-      const robot = isRobotVoiceMode();
-      u.rate = slow ? 0.62 : 0.88;
-      // If device only has 1 Mandarin voice, give Robot mode a slightly flatter robotic pitch so the toggle still sounds fun
-      const sameVoice = robot && robotVoice && bestVoice && robotVoice.name === bestVoice.name;
-      u.pitch = sameVoice ? 0.82 : 1.02;
-      const zhChosen = getActiveZhVoice();
-      if (zhChosen) u.voice = zhChosen; // else: let the OS pick a zh voice by lang
-      window.speechSynthesis.speak(u);
-      // Android sometimes leaves the queue paused after a cancel
-      try { window.speechSynthesis.resume(); } catch (e) {}
-    } catch (e) {}
+  // Stop any in-progress neural clip
+  try {
+    if (activeZhAudio) {
+      activeZhAudio.pause();
+      activeZhAudio.currentTime = 0;
+      activeZhAudio = null;
+    }
+  } catch (e) {}
+
+  const sayFallback = () => {
+    if (!("speechSynthesis" in window)) return;
+    const say = () => {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-CN";
+        const slow = loadLS("zh_slow", false);
+        const robot = isRobotVoiceMode();
+        u.rate = slow ? 0.62 : 0.88;
+        const sameVoice = robot && robotVoice && bestVoice && robotVoice.name === bestVoice.name;
+        u.pitch = sameVoice ? 0.82 : 1.02;
+        const zhChosen = getActiveZhVoice();
+        if (zhChosen) u.voice = zhChosen;
+        window.speechSynthesis.speak(u);
+        try { window.speechSynthesis.resume(); } catch (e) {}
+      } catch (e) {}
+    };
+    const hadVoices = window.speechSynthesis.getVoices().length > 0;
+    selectBestVoice();
+    say();
+    if (!hadVoices) {
+      let tries = 0;
+      const retry = () => {
+        tries++;
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
+        selectBestVoice();
+        if (window.speechSynthesis.getVoices().length) { say(); return; }
+        if (tries < 6) setTimeout(retry, 300);
+      };
+      setTimeout(retry, 300);
+    }
   };
 
-  // IMPORTANT (Android Chrome): speak() must run synchronously inside the tap
-  // handler or the utterance is silently dropped. So always try immediately;
-  // only use delayed retries as a fallback if nothing actually started.
-  const hadVoices = window.speechSynthesis.getVoices().length > 0;
-  selectBestVoice();
-  say();
-  // If no voices existed yet, the synchronous attempt may have produced silence.
-  // Retry once voices arrive — but stop as soon as anything is actually playing.
-  if (!hadVoices) {
-    let tries = 0;
-    const retry = () => {
-      tries++;
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
-      selectBestVoice();
-      if (window.speechSynthesis.getVoices().length) { say(); return; }
-      if (tries < 6) setTimeout(retry, 300);
-    };
-    setTimeout(retry, 300);
+  // Prefer fluid human neural audio unless user explicitly toggled Robot voice mode
+  const audioId = !isRobotVoiceMode() ? findZhAudioId(text) : null;
+  if (audioId && typeof Audio !== "undefined") {
+    try {
+      if ("speechSynthesis" in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        window.speechSynthesis.cancel();
+      }
+      const a = new Audio("audio/zh/" + audioId + ".mp3");
+      a.playbackRate = loadLS("zh_slow", false) ? 0.74 : 1.0;
+      activeZhAudio = a;
+      const p = a.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          if (activeZhAudio === a) activeZhAudio = null;
+          sayFallback();
+        });
+      }
+      return;
+    } catch (e) {
+      // fall through to speechSynthesis
+    }
   }
+  sayFallback();
 };
 
 
@@ -1294,9 +1337,10 @@ const takePendingScreen = (allowed) => {
 
 function ChineseApp({ onSwitchLang }) {
   const { lessons: LESSONS, tagMap: SENTENCE_TAG_TO_LESSONS, sentences: SENTENCES } = getVocab();
-  const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "sentence", "swaponeword", "buildsentence", "listen", "wordlist", "car"]));
-  useBackToMenu(screen, setScreen); // home | flashcards | sentence | clock | tone | wordlist
-  useBackToMenu(screen, setScreen);
+  const [screen, setScreen] = useState(() => takePendingScreen(["flashcards", "sentence", "swaponeword", "buildsentence", "listen", "wordlist", "car", "worksheet"]));
+  const [wsLessonId, setWsLessonId] = useState(null);
+  const openWorksheet = (id) => { setWsLessonId(id); setScreen("worksheet"); };
+  useBackToMenu(screen, setScreen); // home | flashcards | sentence | clock | tone | wordlist | worksheet
   const [slow, setSlow] = useState(() => loadLS("zh_slow", false));
   const toggleSlow = () => setSlow((s) => { const n = !s; saveLS("zh_slow", n); return n; });
   const [pool, setPool] = useState(() => {
@@ -1594,7 +1638,15 @@ function ChineseApp({ onSwitchLang }) {
             sentenceCount={activeSentences.length}
             totalCount={listWords.length}
             addCustomWord={addCustomWord}
+            openWorksheet={openWorksheet}
             go={setScreen}
+          />
+        )}
+        {screen === "worksheet" && (
+          <ChineseWorksheet
+            lessonId={wsLessonId}
+            onSelectLesson={setWsLessonId}
+            onHome={() => setScreen("home")}
           />
         )}
         {screen === "say" && (
@@ -1812,6 +1864,535 @@ function BuildCategory({ sentences, starredSentences, toggleSentence, onHome }) 
         <BuildSentence sentences={sentences} starred={starredSentences} toggleSentence={toggleSentence} onHome={onHome} />
       ) : (
         <SwapOneWord onHome={onHome} />
+      )}
+    </div>
+  );
+}
+
+// --- Dec 29: Interactive in-app Chinese Worksheets (matching worksheets/chinese.html 1-to-1) ---
+const WS_SKIP = { "words-we-added": true, "starred-words": true, "wod-history": true, "my-words": true };
+function buildZhWorksheet(vocab, lessonId) {
+  const hash32 = (str) => {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+    return h >>> 0;
+  };
+  const mulberry32 = (a) => () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const shuf = (arr, rnd) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const pickN = (arr, n, rnd) => shuf(arr, rnd).slice(0, Math.min(n, arr.length));
+  const uniqBy = (arr, keyFn) => {
+    const seen = new Set();
+    return arr.filter((x) => { const k = keyFn(x); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+  };
+  const cleanPy = (s) => String(s || "").replace(/[。！？!?.,，、]/g, "").trim();
+  const lowerPy = (s) => cleanPy(s).toLowerCase();
+
+  const lessons = (vocab.lessons || []).filter((l) => l && l.id && !WS_SKIP[l.id] && (l.words || []).length);
+  const indexOf = {};
+  (vocab.lessons || []).forEach((l, i) => { indexOf[l.id] = i; });
+  const lessonIndex = lessons.findIndex((l) => l.id === lessonId);
+  if (lessonIndex < 0) return null;
+  const lesson = lessons[lessonIndex];
+  const rnd = mulberry32(hash32("zh-ws|" + lesson.id + "|v1"));
+
+  const newestOwner = (tag) => {
+    const ids = (vocab.tagMap && vocab.tagMap[tag]) || [];
+    let best = null, bestI = -1;
+    ids.forEach((id) => { const i = indexOf[id]; if (i != null && i > bestI) { bestI = i; best = id; } });
+    return best;
+  };
+  const words = uniqBy((lesson.words || []).filter((w) => w.pinyin && w.en), (w) => lowerPy(w.pinyin));
+  const oldWords = [];
+  for (let i = 0; i < lessonIndex; i++) {
+    (lessons[i].words || []).forEach((w) => {
+      if (w && w.pinyin && w.en) oldWords.push({ ...w, from: lessons[i].title, fromId: lessons[i].id });
+    });
+  }
+  const uniqOld = uniqBy(oldWords, (w) => lowerPy(w.pinyin));
+  const nearby = uniqBy(
+    words.concat(uniqOld.slice(-18)).concat(lessons.slice(Math.max(0, lessonIndex - 3), lessonIndex).flatMap((l) => l.words || [])),
+    (w) => lowerPy(w.pinyin)
+  );
+  const distractorWords = (correct, pool, n) => {
+    const others = pool.filter((w) => lowerPy(w.pinyin) !== lowerPy(correct.pinyin) && (w.en || "") !== (correct.en || ""));
+    return pickN(others, n, rnd);
+  };
+
+  const owned = (vocab.sentences || []).filter((s) => newestOwner(s.tag) === lesson.id);
+  const mention = (vocab.sentences || []).filter((s) =>
+    (lesson.words || []).some((w) => w.hanzi && w.hanzi.length >= 2 && (s.hanzi || "").indexOf(w.hanzi) !== -1)
+  );
+  const phrases = [];
+  (lesson.words || []).forEach((w) => {
+    (w.phrases || []).forEach((p) => {
+      if (p && p.en && p.pinyin) phrases.push({ en: p.en, pinyin: p.pinyin, hanzi: p.hanzi || "", tag: "phrase" });
+    });
+  });
+  const sentences = uniqBy(owned.concat(phrases).concat(mention), (s) => lowerPy(s.pinyin) + "|" + (s.en || "").toLowerCase());
+  const spiral = pickN(uniqOld, Math.min(2, uniqOld.length), rnd);
+
+  const circleWords = pickN(words, Math.min(3, words.length), rnd).map((w) => {
+    const choices = shuf([w].concat(distractorWords(w, nearby.length >= 3 ? nearby : words.concat(uniqOld), 2)), rnd);
+    return { prompt: w.en, emoji: w.emoji || "", answer: w, choices: choices.slice(0, 3) };
+  });
+
+  const longEnough = (s) => s.en && s.pinyin && cleanPy(s.pinyin).split(/\s+/).length >= 3;
+  const ownedLong = owned.filter(longEnough);
+  const sentPoolLong = sentences.filter(longEnough);
+  const sentPool = ownedLong.length >= 2 ? ownedLong : (sentPoolLong.length >= 2 ? sentPoolLong : sentences.filter((s) => s.en && s.pinyin));
+  const circleSents = pickN(sentPool, Math.min(2, sentPool.length), rnd).map((s) => {
+    const others = sentPool.filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin));
+    let choices = shuf([s].concat(pickN(others, 2, rnd)), rnd);
+    if (choices.length < 3) {
+      choices = shuf([s].concat(pickN(sentences.filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin)), 2, rnd)), rnd);
+    }
+    if (choices.length < 3) {
+      choices = shuf([s].concat(pickN((vocab.sentences || []).filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin)), 2, rnd)), rnd);
+    }
+    return { prompt: s.en, answer: s, choices: choices.slice(0, 3) };
+  });
+
+  const matchN = Math.min(4, Math.max(3, words.length >= 4 ? 4 : words.length + Math.min(2, spiral.length)));
+  const matchLeftPool = words.length >= 3 ? words : words.concat(spiral);
+  const matchLeft = pickN(matchLeftPool, Math.min(matchN, matchLeftPool.length), rnd);
+  const matchRight = shuf(matchLeft, rnd);
+
+  const PY_CHAR = "A-Za-züÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛ'";
+  const findBlank = (sentence, wlist) => {
+    const py = sentence.pinyin || "";
+    const ranked = wlist.slice().sort((a, b) => (b.pinyin || "").length - (a.pinyin || "").length);
+    for (const w of ranked) {
+      const token = cleanPy(w.pinyin);
+      if (!token) continue;
+      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp("(^|[^" + PY_CHAR + "])(" + escaped + ")(?=$|[^" + PY_CHAR + "])", "i");
+      if (re.test(py)) {
+        return { word: w, pyBlank: py.replace(re, "$1______") };
+      }
+    }
+    return null;
+  };
+
+  const fillItems = [];
+  const fillPreferredAll = uniqBy(owned.concat(phrases).concat(sentPool), (s) => lowerPy(s.pinyin));
+  const fillPreferredLong = fillPreferredAll.filter((s) => cleanPy(s.pinyin).split(/\s+/).length >= 3);
+  const fillSources = shuf(fillPreferredLong.length >= 2 ? fillPreferredLong : fillPreferredAll, rnd);
+  for (const s of fillSources) {
+    if (fillItems.length >= 2) break;
+    const blank = findBlank(s, words) || findBlank(s, spiral);
+    if (!blank) continue;
+    const bank = shuf(uniqBy([blank.word].concat(distractorWords(blank.word, nearby.concat(words), 6)), (w) => lowerPy(w.pinyin)), rnd).slice(0, 4);
+    fillItems.push({ sentence: s, blank, bank });
+  }
+
+  const bonus = spiral.map((w) => {
+    const choices = shuf([w].concat(distractorWords(w, uniqOld.concat(words), 2)), rnd).slice(0, 3);
+    return { prompt: w.en, from: w.from, answer: w, choices };
+  });
+
+  return { lesson, lessonIndex, lessons, circleWords, circleSents, matchLeft, matchRight, fillItems, bonus };
+}
+
+function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
+  const vocab = getVocab();
+  const allLessons = useMemo(
+    () => (vocab.lessons || []).filter((l) => l && l.id && !WS_SKIP[l.id] && (l.words || []).length),
+    [vocab]
+  );
+  const activeId = lessonId || (allLessons.length ? allLessons[allLessons.length - 1].id : null);
+  const ws = useMemo(() => (activeId ? buildZhWorksheet(vocab, activeId) : null), [vocab, activeId]);
+
+  const [solvedA, setSolvedA] = useState({});
+  const [wrongA, setWrongA] = useState({});
+  const [solvedB, setSolvedB] = useState({});
+  const [wrongB, setWrongB] = useState({});
+  const [matchPick, setMatchPick] = useState(null);
+  const [matchedC, setMatchedC] = useState({});
+  const [wrongC, setWrongC] = useState(null);
+  const [solvedD, setSolvedD] = useState({});
+  const [wrongD, setWrongD] = useState({});
+  const [solvedE, setSolvedE] = useState({});
+  const [wrongE, setWrongE] = useState({});
+  const [celebrated, setCelebrated] = useState(false);
+
+  const resetAll = () => {
+    setSolvedA({}); setWrongA({});
+    setSolvedB({}); setWrongB({});
+    setMatchPick(null); setMatchedC({}); setWrongC(null);
+    setSolvedD({}); setWrongD({});
+    setSolvedE({}); setWrongE({});
+    setCelebrated(false);
+  };
+  useEffect(() => { resetAll(); }, [activeId]);
+
+  if (!ws) return <Center><div style={{ fontSize: 48 }}>📝</div><h2>No worksheet found</h2></Center>;
+
+  const lowerPy = (s) => String(s || "").replace(/[。！？!?.,，、]/g, "").trim().toLowerCase();
+  const totalItems =
+    ws.circleWords.length + ws.circleSents.length + ws.matchLeft.length + ws.fillItems.length + ws.bonus.length;
+  const solvedCount =
+    Object.keys(solvedA).length + Object.keys(solvedB).length + Object.keys(matchedC).length +
+    Object.keys(solvedD).length + Object.keys(solvedE).length;
+  const allDone = totalItems > 0 && solvedCount >= totalItems;
+
+  useEffect(() => {
+    if (allDone && !celebrated) {
+      setCelebrated(true);
+      playApplause();
+      recordEffort();
+    }
+  }, [allDone, celebrated]);
+
+  const speakBtn = (item, label) => (
+    <span
+      role="button"
+      tabIndex={0}
+      title="Tap to hear"
+      onClick={(e) => { e.stopPropagation(); speak(item); }}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); speak(item); } }}
+      style={{
+        display: "inline-flex", alignItems: "center", justifyContent: "center",
+        width: 24, height: 24, borderRadius: 999, background: "rgba(30,36,51,0.08)",
+        fontSize: 12, flexShrink: 0, cursor: "pointer",
+      }}
+    >
+      {label || "🔊"}
+    </span>
+  );
+
+  const pickChoice = (section, idx, choice, answer, setSolved, setWrong, logItem) => {
+    speak(choice);
+    const ok = lowerPy(choice.pinyin) === lowerPy(answer.pinyin);
+    logAttempt({ subject: "chinese", game: "worksheet", item: logItem || answer.pinyin, prompt: answer.en || answer.pinyin, ok });
+    if (ok) {
+      setSolved((p) => ({ ...p, [idx]: choice.pinyin }));
+      playCorrect(solvedCount);
+      recordEffort();
+    } else {
+      playSoftMiss();
+      const key = idx + ":" + choice.pinyin;
+      setWrong((p) => ({ ...p, [key]: true }));
+      setTimeout(() => setWrong((p) => { const n = { ...p }; delete n[key]; return n; }), 700);
+    }
+  };
+
+  const handleMatchRight = (rightWord, rightIdx) => {
+    if (matchPick === null) return;
+    const leftWord = ws.matchLeft[matchPick];
+    const ok = lowerPy(leftWord.pinyin) === lowerPy(rightWord.pinyin);
+    logAttempt({ subject: "chinese", game: "worksheet", item: leftWord.pinyin, prompt: leftWord.en, ok });
+    if (ok) {
+      setMatchedC((p) => ({ ...p, [matchPick]: rightIdx }));
+      setMatchPick(null);
+      playCorrect(solvedCount);
+      speak(leftWord);
+      recordEffort();
+    } else {
+      playSoftMiss();
+      setWrongC(rightIdx);
+      setTimeout(() => setWrongC(null), 600);
+    }
+  };
+
+  const secCard = {
+    background: "#fff",
+    border: `2px solid ${C.line}`,
+    borderRadius: 18,
+    padding: "14px 14px",
+    marginBottom: 12,
+    boxShadow: STORY_SHADOW,
+  };
+
+  const nextLesson = ws.lessonIndex + 1 < allLessons.length ? allLessons[ws.lessonIndex + 1] : null;
+
+  return (
+    <div>
+      {/* Compact worksheet header with lesson dropdown, progress & Print */}
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
+        <select
+          value={activeId}
+          onChange={(e) => onSelectLesson && onSelectLesson(e.target.value)}
+          aria-label="Choose lesson worksheet"
+          style={{
+            flex: 1, minWidth: 180, padding: "8px 12px", borderRadius: 12,
+            border: `2px solid ${C.line}`, background: "#fff", color: C.ink,
+            fontFamily: "inherit", fontWeight: 800, fontSize: 13.5, cursor: "pointer",
+          }}
+        >
+          {[...allLessons].reverse().map((l) => (
+            <option key={l.id} value={l.id}>📝 {l.title}</option>
+          ))}
+        </select>
+        <Badge color={allDone ? C.leaf : C.fox}>⭐ {solvedCount}/{totalItems}</Badge>
+        <a
+          href={"worksheets/chinese.html#" + encodeURIComponent(activeId)}
+          style={{
+            display: "inline-flex", alignItems: "center", gap: 5,
+            padding: "7px 12px", borderRadius: 999, textDecoration: "none",
+            background: "#FFF3EA", border: "1.5px solid #F6D8C4", color: C.fox,
+            fontWeight: 800, fontSize: 12.5,
+          }}
+        >
+          🖨️ Print
+        </a>
+      </div>
+
+      {/* A. Circle the correct word */}
+      {ws.circleWords.length > 0 && (
+        <div style={secCard}>
+          <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 10, color: C.ink }}>A. Tap the right word</div>
+          {ws.circleWords.map((q, i) => {
+            const done = !!solvedA[i];
+            return (
+              <div key={i} style={{ marginBottom: i < ws.circleWords.length - 1 ? 12 : 0 }}>
+                <div style={{ fontWeight: 800, fontSize: 14.5, marginBottom: 6 }}>
+                  {i + 1}. {q.emoji} {q.prompt}
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {q.choices.map((c, ci) => {
+                    const isAns = lowerPy(c.pinyin) === lowerPy(q.answer.pinyin);
+                    const isRight = done && isAns;
+                    const isWrong = !!wrongA[i + ":" + c.pinyin];
+                    return (
+                      <button
+                        key={ci}
+                        onClick={() => !done && pickChoice("A", i, c, q.answer, setSolvedA, setWrongA, q.answer.pinyin)}
+                        style={{
+                          display: "inline-flex", alignItems: "center", gap: 6,
+                          padding: "8px 13px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 15,
+                          border: `2px solid ${isRight ? C.leaf : isWrong ? C.berry : C.line}`,
+                          background: isRight ? "#EAF7EE" : isWrong ? "#FDECEC" : "#fff",
+                          color: isRight ? "#247032" : C.ink,
+                          cursor: done ? "default" : "pointer",
+                        }}
+                      >
+                        {speakBtn(c)}
+                        <span>{c.pinyin}</span>
+                        {isRight && <span>✓</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* B. Circle the correct sentence */}
+      {ws.circleSents.length > 0 && (
+        <div style={secCard}>
+          <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 10, color: C.ink }}>B. Tap the right sentence</div>
+          {ws.circleSents.map((q, i) => {
+            const done = !!solvedB[i];
+            return (
+              <div key={i} style={{ marginBottom: i < ws.circleSents.length - 1 ? 14 : 0 }}>
+                <div style={{ fontWeight: 800, fontSize: 14.5, marginBottom: 6 }}>{i + 1}. {q.prompt}</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+                  {q.choices.map((c, ci) => {
+                    const isAns = lowerPy(c.pinyin) === lowerPy(q.answer.pinyin);
+                    const isRight = done && isAns;
+                    const isWrong = !!wrongB[i + ":" + c.pinyin];
+                    return (
+                      <button
+                        key={ci}
+                        onClick={() => !done && pickChoice("B", i, c, q.answer, setSolvedB, setWrongB, q.answer.pinyin)}
+                        style={{
+                          display: "flex", alignItems: "center", gap: 8, textAlign: "left",
+                          padding: "9px 12px", borderRadius: 14, fontFamily: "inherit", fontWeight: 800, fontSize: 14.5,
+                          border: `2px solid ${isRight ? C.leaf : isWrong ? C.berry : C.line}`,
+                          background: isRight ? "#EAF7EE" : isWrong ? "#FDECEC" : "#fff",
+                          color: isRight ? "#247032" : C.ink,
+                          cursor: done ? "default" : "pointer",
+                        }}
+                      >
+                        {speakBtn(c)}
+                        <span style={{ flex: 1 }}>{c.pinyin}</span>
+                        {isRight && <span>✓</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* C. Match it */}
+      {ws.matchLeft.length > 0 && (
+        <div style={secCard}>
+          <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 10, color: C.ink }}>C. Match it</div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {ws.matchLeft.map((w, i) => {
+                const isMatched = matchedC[i] !== undefined;
+                const isPicked = matchPick === i;
+                return (
+                  <button
+                    key={i}
+                    onClick={() => { speak(w); if (!isMatched) setMatchPick(i); }}
+                    style={{
+                      display: "flex", alignItems: "center", gap: 6, textAlign: "left",
+                      padding: "9px 10px", borderRadius: 12, fontFamily: "inherit", fontWeight: 800, fontSize: 14,
+                      border: `2px solid ${isMatched ? C.leaf : isPicked ? C.fox : C.line}`,
+                      background: isMatched ? "#EAF7EE" : isPicked ? "#FFF3EA" : "#fff",
+                      color: isMatched ? "#247032" : C.ink,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {speakBtn(w)}
+                    <span style={{ flex: 1 }}>{w.emoji} {w.pinyin}</span>
+                    {isMatched && <span>✓</span>}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {ws.matchRight.map((w, i) => {
+                const isMatched = Object.values(matchedC).includes(i);
+                const isWrong = wrongC === i;
+                return (
+                  <button
+                    key={i}
+                    onClick={() => !isMatched && handleMatchRight(w, i)}
+                    style={{
+                      textAlign: "left", padding: "9px 11px", borderRadius: 12,
+                      fontFamily: "inherit", fontWeight: 800, fontSize: 13.5,
+                      border: `2px solid ${isMatched ? C.leaf : isWrong ? C.berry : C.line}`,
+                      background: isMatched ? "#EAF7EE" : isWrong ? "#FDECEC" : "#fff",
+                      color: isMatched ? "#247032" : C.ink,
+                      cursor: isMatched ? "default" : "pointer",
+                      minHeight: 44,
+                    }}
+                  >
+                    {w.en} {isMatched && "✓"}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* D. Fill in the blank */}
+      {ws.fillItems.length > 0 && (
+        <div style={secCard}>
+          <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 10, color: C.ink }}>D. Fill in the blank</div>
+          {ws.fillItems.map((item, i) => {
+            const done = !!solvedD[i];
+            return (
+              <div key={i} style={{ marginBottom: i < ws.fillItems.length - 1 ? 14 : 0 }}>
+                <div style={{ fontWeight: 800, fontSize: 14, color: C.muted, marginBottom: 4 }}>{i + 1}. {item.sentence.en}</div>
+                <div
+                  onClick={() => speak(item.sentence)}
+                  style={{
+                    display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer",
+                    padding: "8px 12px", borderRadius: 12, marginBottom: 8,
+                    background: done ? "#EAF7EE" : "#F8F6F1", border: `1.5px solid ${done ? C.leaf : C.line}`,
+                    fontWeight: 800, fontSize: 15.5, color: done ? "#247032" : C.ink,
+                  }}
+                >
+                  {speakBtn(item.sentence)}
+                  <span>{done ? item.sentence.pinyin : item.blank.pyBlank}</span>
+                  {done && <span>✓</span>}
+                </div>
+                {!done && (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                    {item.bank.map((w, wi) => {
+                      const isWrong = !!wrongD[i + ":" + w.pinyin];
+                      return (
+                        <button
+                          key={wi}
+                          onClick={() => pickChoice("D", i, w, item.blank.word, setSolvedD, setWrongD, item.blank.word.pinyin)}
+                          style={{
+                            display: "inline-flex", alignItems: "center", gap: 6,
+                            padding: "7px 12px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 14.5,
+                            border: `2px dashed ${isWrong ? C.berry : C.ink}`,
+                            background: isWrong ? "#FDECEC" : "#fff",
+                            color: C.ink, cursor: "pointer",
+                          }}
+                        >
+                          {speakBtn(w)}
+                          <span>{w.pinyin}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* E. Bonus review */}
+      {ws.bonus.length > 0 && (
+        <div style={secCard}>
+          <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 10, color: C.ink }}>E. Bonus review</div>
+          {ws.bonus.map((q, i) => {
+            const done = !!solvedE[i];
+            return (
+              <div key={i} style={{ marginBottom: i < ws.bonus.length - 1 ? 12 : 0 }}>
+                <div style={{ fontWeight: 800, fontSize: 14.5, marginBottom: 6 }}>{i + 1}. {q.prompt}</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {q.choices.map((c, ci) => {
+                    const isAns = lowerPy(c.pinyin) === lowerPy(q.answer.pinyin);
+                    const isRight = done && isAns;
+                    const isWrong = !!wrongE[i + ":" + c.pinyin];
+                    return (
+                      <button
+                        key={ci}
+                        onClick={() => !done && pickChoice("E", i, c, q.answer, setSolvedE, setWrongE, q.answer.pinyin)}
+                        style={{
+                          display: "inline-flex", alignItems: "center", gap: 6,
+                          padding: "8px 13px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 15,
+                          border: `2px solid ${isRight ? C.leaf : isWrong ? C.berry : C.line}`,
+                          background: isRight ? "#EAF7EE" : isWrong ? "#FDECEC" : "#fff",
+                          color: isRight ? "#247032" : C.ink,
+                          cursor: done ? "default" : "pointer",
+                        }}
+                      >
+                        {speakBtn(c)}
+                        <span>{c.pinyin}</span>
+                        {isRight && <span>✓</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {allDone && (
+        <div style={{ ...storyCard(C.leaf), padding: "18px 16px", textAlign: "center", marginTop: 14 }}>
+          <div style={{ fontSize: 44 }}>🎉</div>
+          <div style={{ fontWeight: 900, fontSize: 20, marginTop: 4 }}>Worksheet Complete!</div>
+          <div style={{ display: "flex", justifyContent: "center", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
+            <button onClick={resetAll} style={{ ...bigBtn, background: "#EBE5D8", color: C.ink, padding: "10px 18px", fontSize: 14 }}>
+              🔁 Do again
+            </button>
+            {nextLesson && (
+              <button onClick={() => onSelectLesson && onSelectLesson(nextLesson.id)} style={{ ...bigBtn, background: C.leaf, color: "#fff", padding: "10px 18px", fontSize: 14 }}>
+                Next: {nextLesson.title} →
+              </button>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
@@ -2432,9 +3013,10 @@ function Home({
   lessons, pool, toggleLesson,
   selectAllLessons, selectNoLessons, selectRecentLessons,
   wordCount, sentenceCount = 0, totalCount, go,
-  addCustomWord,
+  addCustomWord, openWorksheet,
 }) {
   const [bankOpen, setBankOpen] = useState(false);
+  const [wsOpen, setWsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [bulk, setBulk] = useState("");
@@ -2533,29 +3115,93 @@ function Home({
 
   return (
     <div>
-      {/* ---- Lessons Scope Bar ---- */}
+      {/* ---- Lessons & Worksheets Quiet Filter Chips ---- */}
       <div style={{ marginBottom: 12 }}>
-        <button
-          onClick={() => setBankOpen((o) => !o)}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "5px 12px",
-            borderRadius: 999,
-            border: `1px solid ${bankOpen ? C.fox : "rgba(30,36,51,0.14)"}`,
-            background: bankOpen ? "#FFF3EA" : "rgba(255,255,255,0.72)",
-            color: bankOpen ? C.fox : C.muted,
-            fontFamily: "inherit",
-            fontWeight: 700,
-            fontSize: 12.5,
-            cursor: "pointer",
-          }}
-        >
-          <span>📚</span>
-          <span>{summary} · {wordCount} words</span>
-          <span style={{ fontSize: 10, opacity: 0.75 }}>{bankOpen ? "▲" : "▼"}</span>
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <button
+            onClick={() => { setBankOpen((o) => !o); setWsOpen(false); }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "5px 12px",
+              borderRadius: 999,
+              border: `1px solid ${bankOpen ? C.fox : "rgba(30,36,51,0.14)"}`,
+              background: bankOpen ? "#FFF3EA" : "rgba(255,255,255,0.72)",
+              color: bankOpen ? C.fox : C.muted,
+              fontFamily: "inherit",
+              fontWeight: 700,
+              fontSize: 12.5,
+              cursor: "pointer",
+            }}
+          >
+            <span>📚</span>
+            <span>{summary} · {wordCount} words</span>
+            <span style={{ fontSize: 10, opacity: 0.75 }}>{bankOpen ? "▲" : "▼"}</span>
+          </button>
+
+          {openWorksheet && (
+            <button
+              onClick={() => { setWsOpen((o) => !o); setBankOpen(false); }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "5px 12px",
+                borderRadius: 999,
+                border: `1px solid ${wsOpen ? C.leaf : "rgba(30,36,51,0.14)"}`,
+                background: wsOpen ? "#EAF7EE" : "rgba(255,255,255,0.72)",
+                color: wsOpen ? "#247032" : C.muted,
+                fontFamily: "inherit",
+                fontWeight: 700,
+                fontSize: 12.5,
+                cursor: "pointer",
+              }}
+            >
+              <span>📝</span>
+              <span>Worksheets</span>
+              <span style={{ fontSize: 10, opacity: 0.75 }}>{wsOpen ? "▲" : "▼"}</span>
+            </button>
+          )}
+        </div>
+
+        {wsOpen && openWorksheet && (
+          <div style={{
+            marginTop: 8,
+            padding: "10px 12px 12px",
+            background: "#fff",
+            border: `1.5px solid ${C.line}`,
+            borderRadius: 16,
+            boxShadow: "0 6px 18px rgba(30,36,51,0.08)",
+          }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+              <span style={{ fontSize: 12, fontWeight: 800, color: C.ink }}>Pick a lesson worksheet to play</span>
+              <a href="worksheets/chinese.html" style={{ fontSize: 11.5, fontWeight: 800, color: C.fox, textDecoration: "none" }}>
+                🖨️ Print page →
+              </a>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, maxHeight: 210, overflowY: "auto", paddingRight: 4 }}>
+              {[...lessons]
+                .filter((l) => l && l.id && !["starred-words", "words-we-added", "wod-history", "my-words"].includes(l.id) && (l.words || []).length > 0)
+                .reverse()
+                .map((l, idx) => (
+                  <button
+                    key={l.id}
+                    onClick={() => { setWsOpen(false); openWorksheet(l.id); }}
+                    style={{
+                      ...chip,
+                      borderRadius: 999,
+                      background: idx < 6 ? "#F5FBF6" : "#fff",
+                      color: C.ink,
+                      borderColor: idx < 6 ? "#BFE3C6" : C.line,
+                    }}
+                  >
+                    📝 {l.title}
+                  </button>
+                ))}
+            </div>
+          </div>
+        )}
 
         {bankOpen && (
           <div style={{
