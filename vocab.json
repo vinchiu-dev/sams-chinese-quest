@@ -1,6 +1,6 @@
 {
-  "version": 14,
-  "updated": "2026-12-26",
+  "version": 15,
+  "updated": "2026-12-29",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -3694,6 +3694,790 @@
           ]
         }
       ]
+    },
+    {
+      "id": "xiaotians-mom",
+      "title": "Xiaotian's Mom",
+      "subtitle": "她很忙 — auto-extracted from the Lesson 8 review audio",
+      "source": "auto-extracted",
+      "words": [
+        {
+          "hanzi": "忙",
+          "pinyin": "máng",
+          "en": "busy",
+          "emoji": "🏃",
+          "phrases": [
+            {
+              "en": "She is very busy.",
+              "pinyin": "Tā hěn máng.",
+              "hanzi": "她很忙。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "工作",
+          "pinyin": "gōngzuò",
+          "en": "work; to work",
+          "emoji": "💼",
+          "phrases": [
+            {
+              "en": "a lot of work",
+              "pinyin": "hěn duō gōngzuò",
+              "hanzi": "很多工作"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "很多",
+          "pinyin": "hěn duō",
+          "en": "a lot of",
+          "emoji": "📦",
+          "phrases": [
+            {
+              "en": "a lot of work",
+              "pinyin": "hěn duō gōngzuò",
+              "hanzi": "很多工作"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "起床",
+          "pinyin": "qǐchuáng",
+          "en": "get up",
+          "emoji": "⏰",
+          "phrases": [
+            {
+              "en": "get up at 6:30",
+              "pinyin": "liù diǎn bàn qǐchuáng",
+              "hanzi": "六点半起床"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "每天",
+          "pinyin": "měitiān",
+          "en": "every day",
+          "emoji": "📅",
+          "phrases": [
+            {
+              "en": "every day",
+              "pinyin": "měitiān",
+              "hanzi": "每天"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "早上",
+          "pinyin": "zǎoshang",
+          "en": "morning",
+          "emoji": "🌅",
+          "phrases": [
+            {
+              "en": "in the morning",
+              "pinyin": "zǎoshang",
+              "hanzi": "早上"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "累",
+          "pinyin": "lèi",
+          "en": "tired",
+          "emoji": "😫",
+          "phrases": [
+            {
+              "en": "very tired",
+              "pinyin": "hěn lèi",
+              "hanzi": "很累"
+            }
+          ],
+          "source": "auto-extracted"
+        }
+      ]
+    },
+    {
+      "id": "how-many-bottles",
+      "title": "How Many Bottles",
+      "subtitle": "她每天喝多少蓝蓝水？ — auto-extracted from the Lesson 11 audio, checked against the Lesson 11 worksheet",
+      "source": "auto-extracted",
+      "words": [
+        {
+          "hanzi": "瓶",
+          "pinyin": "píng",
+          "en": "(counting word for bottles)",
+          "emoji": "🧴",
+          "phrases": [
+            {
+              "en": "one bottle of water",
+              "pinyin": "yì píng shuǐ",
+              "hanzi": "一瓶水"
+            },
+            {
+              "en": "one bottle of blue water",
+              "pinyin": "yì píng lánlánshuǐ",
+              "hanzi": "一瓶蓝蓝水"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "多少",
+          "pinyin": "duōshao",
+          "en": "how many; how much",
+          "emoji": "❓",
+          "phrases": [
+            {
+              "en": "how much water?",
+              "pinyin": "duōshao shuǐ?",
+              "hanzi": "多少水？"
+            },
+            {
+              "en": "How much blue water does she drink every day?",
+              "pinyin": "Tā měitiān hē duōshao lánlánshuǐ?",
+              "hanzi": "她每天喝多少蓝蓝水？"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "吃一下",
+          "pinyin": "chī yíxià",
+          "en": "have a bite",
+          "emoji": "🍎",
+          "phrases": [
+            {
+              "en": "Have a bite of this apple.",
+              "pinyin": "Nǐ chī yíxià zhè ge píngguǒ.",
+              "hanzi": "你吃一下这个苹果。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "喝一下",
+          "pinyin": "hē yíxià",
+          "en": "have a drink",
+          "emoji": "🥤",
+          "phrases": [
+            {
+              "en": "Have a drink of the blue water.",
+              "pinyin": "Nǐ hē yíxià lánsè de shuǐ.",
+              "hanzi": "你喝一下蓝色的水。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "蓝蓝水",
+          "pinyin": "lánlánshuǐ",
+          "en": "blue water (the drink in the story)",
+          "emoji": "💙",
+          "phrases": [
+            {
+              "en": "a bottle of blue water",
+              "pinyin": "yì píng lánlánshuǐ",
+              "hanzi": "一瓶蓝蓝水"
+            }
+          ],
+          "source": "auto-extracted"
+        }
+      ]
+    },
+    {
+      "id": "going-to-the-zoo",
+      "title": "Going to the Zoo",
+      "subtitle": "我们去动物园 — auto-extracted from the zoo review audio",
+      "source": "auto-extracted",
+      "words": [
+        {
+          "hanzi": "动物园",
+          "pinyin": "dòngwùyuán",
+          "en": "zoo",
+          "emoji": "🦁",
+          "phrases": [
+            {
+              "en": "Let's go to the zoo.",
+              "pinyin": "Wǒmen qù dòngwùyuán.",
+              "hanzi": "我们去动物园。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "看到",
+          "pinyin": "kàndào",
+          "en": "see; spot",
+          "emoji": "👀",
+          "phrases": [
+            {
+              "en": "I see two monkeys.",
+              "pinyin": "Wǒ kàndào liǎng zhī hóuzi.",
+              "hanzi": "我看到两只猴子。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "好多",
+          "pinyin": "hǎo duō",
+          "en": "so many",
+          "emoji": "✨",
+          "phrases": [
+            {
+              "en": "There are so many fish here.",
+              "pinyin": "Zhèr yǒu hǎo duō yú.",
+              "hanzi": "这儿有好多鱼。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "猴子",
+          "pinyin": "hóuzi",
+          "en": "monkey",
+          "emoji": "🐵",
+          "phrases": [
+            {
+              "en": "two monkeys",
+              "pinyin": "liǎng zhī hóuzi",
+              "hanzi": "两只猴子"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "小鸟",
+          "pinyin": "xiǎoniǎo",
+          "en": "little bird",
+          "emoji": "🐦",
+          "phrases": [
+            {
+              "en": "three birds",
+              "pinyin": "sān zhī niǎo",
+              "hanzi": "三只鸟"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "熊猫",
+          "pinyin": "xióngmāo",
+          "en": "panda",
+          "emoji": "🐼",
+          "phrases": [
+            {
+              "en": "one panda",
+              "pinyin": "yì zhī xióngmāo",
+              "hanzi": "一只熊猫"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "鱼",
+          "pinyin": "yú",
+          "en": "fish",
+          "emoji": "🐟",
+          "phrases": [
+            {
+              "en": "lots of fish",
+              "pinyin": "hěn duō yú",
+              "hanzi": "很多鱼"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "兔子",
+          "pinyin": "tùzi",
+          "en": "rabbit",
+          "emoji": "🐰",
+          "phrases": [
+            {
+              "en": "white rabbit",
+              "pinyin": "báisè de tùzi",
+              "hanzi": "白色的兔子"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "长颈鹿",
+          "pinyin": "chángjǐnglù",
+          "en": "giraffe",
+          "emoji": "🦒",
+          "phrases": [
+            {
+              "en": "The giraffe is very tall.",
+              "pinyin": "Chángjǐnglù gèzi hěn gāo.",
+              "hanzi": "长颈鹿个子很高。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "大象",
+          "pinyin": "dàxiàng",
+          "en": "elephant",
+          "emoji": "🐘",
+          "phrases": [
+            {
+              "en": "The elephant's trunk is very long.",
+              "pinyin": "Dàxiàng de bízi hěn cháng.",
+              "hanzi": "大象的鼻子很长。"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "老虎",
+          "pinyin": "lǎohǔ",
+          "en": "tiger",
+          "emoji": "🐯",
+          "phrases": [
+            {
+              "en": "Where is the tiger?",
+              "pinyin": "Lǎohǔ zài nǎr?",
+              "hanzi": "老虎在哪儿？"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "狮子",
+          "pinyin": "shīzi",
+          "en": "lion",
+          "emoji": "🦁",
+          "phrases": [
+            {
+              "en": "Dad, I see a lion.",
+              "pinyin": "Bàba, wǒ kàndào yì zhī shīzi.",
+              "hanzi": "爸爸，我看到一只狮子。"
+            }
+          ],
+          "source": "auto-extracted"
+        }
+      ]
+    },
+    {
+      "id": "mixed-review",
+      "title": "Mixed Review",
+      "subtitle": "2026-11-23 — words heard in Mixed Review A and B, matched to vocab already in the app",
+      "source": "auto-extracted",
+      "words": [
+        {
+          "hanzi": "三岁",
+          "pinyin": "sān suì",
+          "en": "three years old",
+          "emoji": "3️⃣",
+          "phrases": [
+            {
+              "en": "three years old",
+              "pinyin": "sān suì",
+              "hanzi": "三岁"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "小猫",
+          "pinyin": "xiǎomāo",
+          "en": "kitten",
+          "emoji": "🐱",
+          "phrases": [
+            {
+              "en": "kitten",
+              "pinyin": "xiǎomāo",
+              "hanzi": "小猫"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "熊猫",
+          "pinyin": "xióngmāo",
+          "en": "panda",
+          "emoji": "🐼",
+          "phrases": [
+            {
+              "en": "panda",
+              "pinyin": "xióngmāo",
+              "hanzi": "熊猫"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "弟弟",
+          "pinyin": "dìdi",
+          "en": "little brother",
+          "emoji": "👦",
+          "phrases": [
+            {
+              "en": "little brother",
+              "pinyin": "dìdi",
+              "hanzi": "弟弟"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "姐姐",
+          "pinyin": "jiějie",
+          "en": "big sister",
+          "emoji": "👧",
+          "phrases": [
+            {
+              "en": "big sister",
+              "pinyin": "jiějie",
+              "hanzi": "姐姐"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "客厅",
+          "pinyin": "kètīng",
+          "en": "living room",
+          "emoji": "🛋️",
+          "phrases": [
+            {
+              "en": "living room",
+              "pinyin": "kètīng",
+              "hanzi": "客厅"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "书包",
+          "pinyin": "shūbāo",
+          "en": "backpack",
+          "emoji": "🎒",
+          "phrases": [
+            {
+              "en": "backpack",
+              "pinyin": "shūbāo",
+              "hanzi": "书包"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "卧室",
+          "pinyin": "wòshì",
+          "en": "bedroom",
+          "emoji": "🛏️",
+          "phrases": [
+            {
+              "en": "bedroom",
+              "pinyin": "wòshì",
+              "hanzi": "卧室"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "厨房",
+          "pinyin": "chúfáng",
+          "en": "kitchen",
+          "emoji": "🍳",
+          "phrases": [
+            {
+              "en": "kitchen",
+              "pinyin": "chúfáng",
+              "hanzi": "厨房"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "做饭",
+          "pinyin": "zuò fàn",
+          "en": "to cook",
+          "emoji": "🍲",
+          "phrases": [
+            {
+              "en": "to cook",
+              "pinyin": "zuò fàn",
+              "hanzi": "做饭"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "鱼",
+          "pinyin": "yú",
+          "en": "fish",
+          "emoji": "🐟",
+          "phrases": [
+            {
+              "en": "fish",
+              "pinyin": "yú",
+              "hanzi": "鱼"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "蜡笔",
+          "pinyin": "làbǐ",
+          "en": "crayon",
+          "emoji": "🖍️",
+          "phrases": [
+            {
+              "en": "crayon",
+              "pinyin": "làbǐ",
+              "hanzi": "蜡笔"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "剪刀",
+          "pinyin": "jiǎndāo",
+          "en": "scissors",
+          "emoji": "✂️",
+          "phrases": [
+            {
+              "en": "scissors",
+              "pinyin": "jiǎndāo",
+              "hanzi": "剪刀"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "en": "apple",
+          "emoji": "🍎",
+          "phrases": [
+            {
+              "en": "apple",
+              "pinyin": "píngguǒ",
+              "hanzi": "苹果"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "哥哥",
+          "pinyin": "gēge",
+          "en": "big brother",
+          "emoji": "👦",
+          "phrases": [
+            {
+              "en": "big brother",
+              "pinyin": "gēge",
+              "hanzi": "哥哥"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "课本",
+          "pinyin": "kèběn",
+          "en": "textbook",
+          "emoji": "📘",
+          "phrases": [
+            {
+              "en": "textbook",
+              "pinyin": "kèběn",
+              "hanzi": "课本"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "出生",
+          "pinyin": "chūshēng",
+          "en": "to be born",
+          "emoji": "🎂",
+          "phrases": [
+            {
+              "en": "to be born",
+              "pinyin": "chūshēng",
+              "hanzi": "出生"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "周末",
+          "pinyin": "zhōumò",
+          "en": "weekend",
+          "emoji": "🎉",
+          "phrases": [
+            {
+              "en": "weekend",
+              "pinyin": "zhōumò",
+              "hanzi": "周末"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "妈妈",
+          "pinyin": "māma",
+          "en": "mom",
+          "emoji": "👩",
+          "phrases": [
+            {
+              "en": "mom",
+              "pinyin": "māma",
+              "hanzi": "妈妈"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "裙子",
+          "pinyin": "qúnzi",
+          "en": "dress",
+          "emoji": "👗",
+          "phrases": [
+            {
+              "en": "dress",
+              "pinyin": "qúnzi",
+              "hanzi": "裙子"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "粉色",
+          "pinyin": "fěnsè",
+          "en": "pink",
+          "emoji": "💗",
+          "phrases": [
+            {
+              "en": "pink",
+              "pinyin": "fěnsè",
+              "hanzi": "粉色"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "机器人",
+          "pinyin": "jīqìrén",
+          "en": "robot",
+          "emoji": "🤖",
+          "phrases": [
+            {
+              "en": "robot",
+              "pinyin": "jīqìrén",
+              "hanzi": "机器人"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "玩具",
+          "pinyin": "wánjù",
+          "en": "toy",
+          "emoji": "🧸",
+          "phrases": [
+            {
+              "en": "toy",
+              "pinyin": "wánjù",
+              "hanzi": "玩具"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "星球",
+          "pinyin": "xīngqiú",
+          "en": "planet",
+          "emoji": "🪐",
+          "phrases": [
+            {
+              "en": "planet",
+              "pinyin": "xīngqiú",
+              "hanzi": "星球"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "尺子",
+          "pinyin": "chǐzi",
+          "en": "ruler",
+          "emoji": "📏",
+          "phrases": [
+            {
+              "en": "ruler",
+              "pinyin": "chǐzi",
+              "hanzi": "尺子"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "en": "milk",
+          "emoji": "🥛",
+          "phrases": [
+            {
+              "en": "milk",
+              "pinyin": "niúnǎi",
+              "hanzi": "牛奶"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "小狗",
+          "pinyin": "xiǎogǒu",
+          "en": "puppy",
+          "emoji": "🐶",
+          "phrases": [
+            {
+              "en": "puppy",
+              "pinyin": "xiǎogǒu",
+              "hanzi": "小狗"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "不舒服",
+          "pinyin": "bù shūfu",
+          "en": "not feeling well",
+          "emoji": "🤒",
+          "phrases": [
+            {
+              "en": "not feeling well",
+              "pinyin": "bù shūfu",
+              "hanzi": "不舒服"
+            }
+          ],
+          "source": "auto-extracted"
+        },
+        {
+          "hanzi": "长颈鹿",
+          "pinyin": "chángjǐnglù",
+          "en": "giraffe",
+          "emoji": "🦒",
+          "phrases": [
+            {
+              "en": "giraffe",
+              "pinyin": "chángjǐnglù",
+              "hanzi": "长颈鹿"
+            }
+          ],
+          "source": "auto-extracted"
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -3885,6 +4669,18 @@
     ],
     "notime": [
       "too-busy-to-sleep"
+    ],
+    "xtmom": [
+      "xiaotians-mom"
+    ],
+    "bottles": [
+      "how-many-bottles"
+    ],
+    "zoo": [
+      "going-to-the-zoo"
+    ],
+    "mixedrev": [
+      "mixed-review"
     ]
   },
   "sentences": [
@@ -6341,6 +7137,202 @@
       "pinyin": "Tā měitiān hē yì píng lánlánshuǐ.",
       "hanzi": "她每天喝一瓶蓝蓝水。",
       "tag": "notime"
+    },
+    {
+      "en": "She is very busy.",
+      "pinyin": "Tā hěn máng.",
+      "hanzi": "她很忙。",
+      "tag": "xtmom",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "I get up and eat breakfast every day.",
+      "pinyin": "Wǒ měitiān qǐchuáng chī zǎofàn.",
+      "hanzi": "我每天起床吃早饭。",
+      "tag": "xtmom",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "My mom has a lot of work and is very tired.",
+      "pinyin": "Wǒ māma yǒu hěn duō gōngzuò, hěn lèi.",
+      "hanzi": "我妈妈有很多工作，很累。",
+      "tag": "xtmom",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "My good friend gets up at 6:30.",
+      "pinyin": "Wǒ de hǎo péngyou liù diǎn bàn qǐchuáng.",
+      "hanzi": "我的好朋友六点半起床。",
+      "tag": "xtmom",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "My spider has no work and is not busy.",
+      "pinyin": "Wǒ de zhīzhū méiyǒu gōngzuò, bù máng.",
+      "hanzi": "我的蜘蛛没有工作，不忙。",
+      "tag": "xtmom",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "She drinks a bottle of blue water every day.",
+      "pinyin": "Tā měitiān hē yì píng lánlánshuǐ.",
+      "hanzi": "她每天喝一瓶蓝蓝水。",
+      "tag": "bottles",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "How much blue water does she drink every day?",
+      "pinyin": "Tā měitiān hē duōshao lánlánshuǐ?",
+      "hanzi": "她每天喝多少蓝蓝水？",
+      "tag": "bottles",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Have a bite of this apple. It's really sweet.",
+      "pinyin": "Nǐ chī yíxià zhè ge píngguǒ. Hěn tián.",
+      "hanzi": "你吃一下这个苹果。很甜。",
+      "tag": "bottles",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Have a drink of the blue water.",
+      "pinyin": "Nǐ hē yíxià lánsè de shuǐ.",
+      "hanzi": "你喝一下蓝色的水。",
+      "tag": "bottles",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "I want to go home and drink a bottle of milk.",
+      "pinyin": "Wǒ xiǎng huíjiā hē yì píng niúnǎi.",
+      "hanzi": "我想回家喝一瓶牛奶。",
+      "tag": "bottles",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Let's go to the zoo.",
+      "pinyin": "Wǒmen qù dòngwùyuán.",
+      "hanzi": "我们去动物园。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "I see two monkeys.",
+      "pinyin": "Wǒ kàndào liǎng zhī hóuzi.",
+      "hanzi": "我看到两只猴子。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "The panda is black and white.",
+      "pinyin": "Xióngmāo shì hēisè hé báisè de.",
+      "hanzi": "熊猫是黑色和白色的。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "The giraffe is very tall.",
+      "pinyin": "Chángjǐnglù gèzi hěn gāo.",
+      "hanzi": "长颈鹿个子很高。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "The elephant's trunk is very long.",
+      "pinyin": "Dàxiàng de bízi hěn cháng.",
+      "hanzi": "大象的鼻子很长。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "There are so many fish here.",
+      "pinyin": "Zhèr yǒu hǎo duō yú.",
+      "hanzi": "这儿有好多鱼。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Where is the tiger? Let me look.",
+      "pinyin": "Lǎohǔ zài nǎr? Wǒ kàn yíxià.",
+      "hanzi": "老虎在哪儿？我看一下。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "The little monkey wants to eat a banana.",
+      "pinyin": "Xiǎo hóuzi xiǎng chī xiāngjiāo.",
+      "hanzi": "小猴子想吃香蕉。",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Dad, I see a lion. So cool!",
+      "pinyin": "Bàba, wǒ kàndào yì zhī shīzi. Tài kù le!",
+      "hanzi": "爸爸，我看到一只狮子。太酷了！",
+      "tag": "zoo",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Welcome to my house. This is my bedroom.",
+      "pinyin": "Huānyíng nǐ lái wǒ de jiā. Zhè shì wǒ de wòshì.",
+      "hanzi": "欢迎你来我的家。这是我的卧室。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Mom is cooking in the kitchen.",
+      "pinyin": "Māma zài chúfáng zuò fàn.",
+      "hanzi": "妈妈在厨房做饭。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "My big brother is playing games in the living room.",
+      "pinyin": "Wǒ gēge zài kètīng wán yóuxì.",
+      "hanzi": "我哥哥在客厅玩游戏。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "My little brother is three years old.",
+      "pinyin": "Wǒ dìdi sān suì.",
+      "hanzi": "我弟弟三岁。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Where were you born? I was born in America.",
+      "pinyin": "Nǐ zài nǎ chūshēng? Wǒ zài Měiguó chūshēng.",
+      "hanzi": "你在哪出生？我在美国出生。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Today is the weekend. Let's go play.",
+      "pinyin": "Jīntiān shì zhōumò. Wǒmen qù wán ba.",
+      "hanzi": "今天是周末。我们去玩吧。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "This is my mom.",
+      "pinyin": "Zhè shì wǒ māma.",
+      "hanzi": "这是我妈妈。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "My little sister likes the pink dress.",
+      "pinyin": "Wǒ mèimei xǐhuan fěnsè de qúnzi.",
+      "hanzi": "我妹妹喜欢粉色的裙子。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "I don't feel well. My head hurts.",
+      "pinyin": "Wǒ bù shūfu. Wǒ tóu téng.",
+      "hanzi": "我不舒服。我头疼。",
+      "tag": "mixedrev",
+      "source": "auto-extracted"
     }
   ]
 }

@@ -230,14 +230,17 @@
   }
 
   function lessonSentences(lesson, vocab, indexOf) {
-    const owned = (vocab.sentences || []).filter((s) => newestOwner(s.tag, vocab.tagMap, indexOf) === lesson.id);
+    const hideBottleSent = (s) => lesson.id === "too-busy-to-sleep" && /瓶|多少/.test((s && s.hanzi) || "");
+    const hideHanzi = lesson.id === "too-busy-to-sleep" ? { "瓶": true, "多少": true } : {};
+    const owned = (vocab.sentences || []).filter((s) => newestOwner(s.tag, vocab.tagMap, indexOf) === lesson.id && !hideBottleSent(s));
     const mention = (vocab.sentences || []).filter((s) =>
-      (lesson.words || []).some((w) => w.hanzi && w.hanzi.length >= 2 && (s.hanzi || "").indexOf(w.hanzi) !== -1)
+      !hideBottleSent(s) && (lesson.words || []).some((w) => w.hanzi && w.hanzi.length >= 2 && !hideHanzi[w.hanzi] && (s.hanzi || "").indexOf(w.hanzi) !== -1)
     );
     const phrases = [];
     (lesson.words || []).forEach((w) => {
+      if (hideHanzi[w.hanzi]) return;
       (w.phrases || []).forEach((p) => {
-        if (p && p.en && p.pinyin) phrases.push({ en: p.en, pinyin: p.pinyin, hanzi: p.hanzi || "", tag: "phrase" });
+        if (p && p.en && p.pinyin && !hideBottleSent(p)) phrases.push({ en: p.en, pinyin: p.pinyin, hanzi: p.hanzi || "", tag: "phrase" });
       });
     });
     const all = uniqBy(owned.concat(phrases).concat(mention), (s) => lowerPy(s.pinyin) + "|" + (s.en || "").toLowerCase());
@@ -290,7 +293,9 @@
     const lesson = lessons[lessonIndex];
     const rnd = mulberry32(hash32("zh-ws|" + lesson.id + "|v1"));
     const recent = lessonIndex >= lessons.length - RECENT_N;
-    const words = uniqBy((lesson.words || []).filter((w) => w.pinyin && w.en), (w) => lowerPy(w.pinyin));
+    // --- Dec 29: Lesson 10 print sheet hides Lesson 11 bottle words ---
+    const hideHanzi = lesson.id === "too-busy-to-sleep" ? { "瓶": true, "多少": true } : {};
+    const words = uniqBy((lesson.words || []).filter((w) => w.pinyin && w.en && !hideHanzi[w.hanzi]), (w) => lowerPy(w.pinyin));
     const oldWords = earlierWords(lessons, lessonIndex);
     const nearby = uniqBy(words.concat(oldWords.slice(-18)).concat(lessons.slice(Math.max(0, lessonIndex - 3), lessonIndex).flatMap((l) => l.words || [])), (w) => lowerPy(w.pinyin));
     const sentences = lessonSentences(lesson, vocab, indexOf);
@@ -341,7 +346,7 @@
       if (fillItems.length >= fillN) break;
       const blank = findBlank(s, words) || findBlank(s, spiral);
       if (!blank) continue;
-      const bankWords = shuffle(uniqBy([blank.word].concat(distractorWords(blank.word, nearby.concat(words), 6, rnd)), (w) => lowerPy(w.pinyin)), rnd).slice(0, 4);
+      const bankWords = shuffle([blank.word].concat(distractorWords(blank.word, nearby.concat(words), 3, rnd)), rnd);
       fillItems.push({ sentence: s, blank, bank: bankWords });
     }
     if (fillItems.length < fillN) {
@@ -352,7 +357,7 @@
         const blank = findBlank(phrase, [w]);
         if (!blank) return;
         if (fillItems.some((f) => lowerPy(f.sentence.pinyin) === lowerPy(phrase.pinyin))) return;
-        const bankWords = shuffle(uniqBy([w].concat(distractorWords(w, nearby.concat(words), 6, rnd)), (x) => lowerPy(x.pinyin)), rnd).slice(0, 4);
+        const bankWords = shuffle([w].concat(distractorWords(w, nearby.concat(words), 3, rnd)), rnd);
         fillItems.push({ sentence: phrase, blank, bank: bankWords });
       });
     }

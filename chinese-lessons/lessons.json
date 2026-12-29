@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-29",
   "note": "Catalog for Sam's Chinese Lessons hub. Append one lesson object to add a new lesson. vocabId must match a vocab.json lesson id when the words are already in the app. If vocab is missing, set vocabTodo and leave vocabId empty — the page still shows audio and worksheets. audio[].kind is recall, refresher, review, or extra. worksheetHtml is a printable HTML page; worksheetPdf is optional.",
   "groups": [
@@ -33,7 +33,12 @@
       "date": "2026-11-29",
       "vocabId": "mika-good-friend",
       "audio": [
-        { "kind": "review", "label": "Review", "file": "audio/05-review-my-good-friend.mp3", "duration": "5:59" }
+        {
+          "kind": "review",
+          "label": "Review",
+          "file": "audio/05-review-my-good-friend.mp3",
+          "duration": "5:59"
+        }
       ]
     },
     {
@@ -46,7 +51,12 @@
       "date": "2026-12-02",
       "vocabId": "breakfast-and-lunch",
       "audio": [
-        { "kind": "review", "label": "Review", "file": "audio/06-review-breakfast-and-lunch.mp3", "duration": "6:06" }
+        {
+          "kind": "review",
+          "label": "Review",
+          "file": "audio/06-review-breakfast-and-lunch.mp3",
+          "duration": "6:06"
+        }
       ]
     },
     {
@@ -59,7 +69,12 @@
       "date": "2026-12-15",
       "vocabId": "mika-color-potions",
       "audio": [
-        { "kind": "review", "label": "Review", "file": "audio/07-review-mikas-color-potions.mp3", "duration": "6:08" }
+        {
+          "kind": "review",
+          "label": "Review",
+          "file": "audio/07-review-mikas-color-potions.mp3",
+          "duration": "6:08"
+        }
       ]
     },
     {
@@ -67,14 +82,19 @@
       "group": "goeast",
       "number": 8,
       "title": "Xiaotian's Mom",
-      "subtitle": "Review audio is ready",
+      "subtitle": "She is busy, tired, and gets up early",
       "emoji": "👩",
       "date": "2026-12-16",
-      "vocabId": "",
-      "vocabTodo": "TODO: Lesson 8 Xiaotian's Mom words and sentences are not in vocab.json yet. Add a lesson there, then set vocabId.",
+      "vocabId": "xiaotians-mom",
       "audio": [
-        { "kind": "review", "label": "Review", "file": "audio/08-review-xiaotians-mom.mp3", "duration": "4:04" }
-      ]
+        {
+          "kind": "review",
+          "label": "Review",
+          "file": "audio/08-review-xiaotians-mom.mp3",
+          "duration": "4:04"
+        }
+      ],
+      "vocabSource": "auto-extracted"
     },
     {
       "id": "09-her-busy-day",
@@ -86,8 +106,18 @@
       "date": "2026-12-21",
       "vocabId": "her-busy-day",
       "audio": [
-        { "kind": "recall", "label": "Recall", "file": "audio/09-recall-her-busy-day.mp3", "duration": "5:49" },
-        { "kind": "refresher", "label": "Refresher", "file": "audio/09-refresher-her-busy-day.mp3", "duration": "5:43" }
+        {
+          "kind": "recall",
+          "label": "Recall",
+          "file": "audio/09-recall-her-busy-day.mp3",
+          "duration": "5:49"
+        },
+        {
+          "kind": "refresher",
+          "label": "Refresher",
+          "file": "audio/09-refresher-her-busy-day.mp3",
+          "duration": "5:43"
+        }
       ]
     },
     {
@@ -99,14 +129,28 @@
       "emoji": "😴",
       "date": "2026-12-23",
       "vocabId": "too-busy-to-sleep",
-      "hideHanzi": ["瓶", "多少"],
+      "hideHanzi": [
+        "瓶",
+        "多少"
+      ],
       "vocabNote": "Bottle words píng and duōshao currently sit on the too-busy-to-sleep vocab lesson. This page hides them so Lesson 10 stays on its own words.",
       "worksheetHtml": "../worksheets/chinese-10-too-busy-to-sleep.html",
       "worksheetPdf": "worksheets/10-too-busy-to-sleep.pdf",
       "audio": [
-        { "kind": "recall", "label": "Recall", "file": "audio/10-recall-too-busy-to-sleep.mp3", "duration": "5:54" },
-        { "kind": "refresher", "label": "Refresher", "file": "audio/10-refresher-too-busy-to-sleep.mp3", "duration": "5:00" }
-      ]
+        {
+          "kind": "recall",
+          "label": "Recall",
+          "file": "audio/10-recall-too-busy-to-sleep.mp3",
+          "duration": "5:54"
+        },
+        {
+          "kind": "refresher",
+          "label": "Refresher",
+          "file": "audio/10-refresher-too-busy-to-sleep.mp3",
+          "duration": "5:00"
+        }
+      ],
+      "worksheetClassic": "../worksheets/chinese-10-too-busy-to-sleep.html"
     },
     {
       "id": "11-how-many-bottles",
@@ -116,29 +160,107 @@
       "subtitle": "Blue Water, No Sleep",
       "emoji": "🧴",
       "date": "2026-12-26",
-      "vocabId": "",
-      "vocabTodo": "TODO: Lesson 11 How Many Bottles is not its own vocab.json lesson yet. Bottle words currently sit on too-busy-to-sleep. Add a how-many-bottles lesson, then set vocabId.",
+      "vocabId": "how-many-bottles",
       "worksheetHtml": "../worksheets/chinese-11-bottles-of-blue-water.html",
       "words": [
-        { "hanzi": "瓶", "pinyin": "píng", "en": "bottle (counting word)", "emoji": "🧴", "source": "worksheet" },
-        { "hanzi": "多少", "pinyin": "duōshao", "en": "how many / how much", "emoji": "❓", "source": "worksheet" },
-        { "hanzi": "喝一下", "pinyin": "hē yíxià", "en": "have a drink", "emoji": "🥤", "source": "worksheet" },
-        { "hanzi": "吃一下", "pinyin": "chī yíxià", "en": "have a bite", "emoji": "🍎", "source": "worksheet" },
-        { "hanzi": "东西真多", "pinyin": "dōngxi zhēn duō", "en": "so many things", "emoji": "📦", "source": "worksheet" },
-        { "hanzi": "蓝色的水", "pinyin": "lánsè de shuǐ", "en": "blue water", "emoji": "💧", "source": "worksheet" },
-        { "hanzi": "蓝蓝水", "pinyin": "lánlánshuǐ", "en": "blue water (drink name)", "emoji": "💙", "source": "worksheet" }
+        {
+          "hanzi": "瓶",
+          "pinyin": "píng",
+          "en": "bottle (counting word)",
+          "emoji": "🧴",
+          "source": "worksheet"
+        },
+        {
+          "hanzi": "多少",
+          "pinyin": "duōshao",
+          "en": "how many / how much",
+          "emoji": "❓",
+          "source": "worksheet"
+        },
+        {
+          "hanzi": "喝一下",
+          "pinyin": "hē yíxià",
+          "en": "have a drink",
+          "emoji": "🥤",
+          "source": "worksheet"
+        },
+        {
+          "hanzi": "吃一下",
+          "pinyin": "chī yíxià",
+          "en": "have a bite",
+          "emoji": "🍎",
+          "source": "worksheet"
+        },
+        {
+          "hanzi": "东西真多",
+          "pinyin": "dōngxi zhēn duō",
+          "en": "so many things",
+          "emoji": "📦",
+          "source": "worksheet"
+        },
+        {
+          "hanzi": "蓝色的水",
+          "pinyin": "lánsè de shuǐ",
+          "en": "blue water",
+          "emoji": "💧",
+          "source": "worksheet"
+        },
+        {
+          "hanzi": "蓝蓝水",
+          "pinyin": "lánlánshuǐ",
+          "en": "blue water (drink name)",
+          "emoji": "💙",
+          "source": "worksheet"
+        }
       ],
       "sentences": [
-        { "en": "She drinks a bottle of blue water every day.", "pinyin": "Tā měitiān hē yì píng lánlánshuǐ.", "hanzi": "她每天喝一瓶蓝蓝水。", "source": "worksheet" },
-        { "en": "How much blue water does she drink every day?", "pinyin": "Tā měitiān hē duōshao lánlánshuǐ?", "hanzi": "她每天喝多少蓝蓝水？", "source": "worksheet" },
-        { "en": "Is your mom busy?", "pinyin": "Nǐ māma máng ma?", "hanzi": "你妈妈忙吗？", "source": "worksheet" },
-        { "en": "Have a look — so many things!", "pinyin": "Nǐ kàn yíxià, dōngxi zhēn duō!", "hanzi": "你看一下，东西真多！", "source": "worksheet" }
+        {
+          "en": "She drinks a bottle of blue water every day.",
+          "pinyin": "Tā měitiān hē yì píng lánlánshuǐ.",
+          "hanzi": "她每天喝一瓶蓝蓝水。",
+          "source": "worksheet"
+        },
+        {
+          "en": "How much blue water does she drink every day?",
+          "pinyin": "Tā měitiān hē duōshao lánlánshuǐ?",
+          "hanzi": "她每天喝多少蓝蓝水？",
+          "source": "worksheet"
+        },
+        {
+          "en": "Is your mom busy?",
+          "pinyin": "Nǐ māma máng ma?",
+          "hanzi": "你妈妈忙吗？",
+          "source": "worksheet"
+        },
+        {
+          "en": "Have a look — so many things!",
+          "pinyin": "Nǐ kàn yíxià, dōngxi zhēn duō!",
+          "hanzi": "你看一下，东西真多！",
+          "source": "worksheet"
+        }
       ],
       "audio": [
-        { "kind": "review", "label": "Review", "file": "audio/11-review-blue-water-no-sleep.mp3", "duration": "4:32" },
-        { "kind": "recall", "label": "Recall", "file": "audio/11-recall-how-many-bottles.mp3", "duration": "7:10" },
-        { "kind": "refresher", "label": "Refresher", "file": "audio/11-refresher-how-many-bottles.mp3", "duration": "6:40" }
-      ]
+        {
+          "kind": "review",
+          "label": "Review",
+          "file": "audio/11-review-blue-water-no-sleep.mp3",
+          "duration": "4:32"
+        },
+        {
+          "kind": "recall",
+          "label": "Recall",
+          "file": "audio/11-recall-how-many-bottles.mp3",
+          "duration": "7:10"
+        },
+        {
+          "kind": "refresher",
+          "label": "Refresher",
+          "file": "audio/11-refresher-how-many-bottles.mp3",
+          "duration": "6:40"
+        }
+      ],
+      "vocabSource": "auto-extracted",
+      "worksheetClassic": "../worksheets/chinese-11-bottles-of-blue-water.html"
     },
     {
       "id": "extra-teacher-is-tall",
@@ -149,21 +271,31 @@
       "date": "2026-11-19",
       "vocabId": "mika-tall-teacher",
       "audio": [
-        { "kind": "extra", "label": "Review", "file": "audio/extra-teacher-is-tall.mp3", "duration": "7:00" }
+        {
+          "kind": "extra",
+          "label": "Review",
+          "file": "audio/extra-teacher-is-tall.mp3",
+          "duration": "7:00"
+        }
       ]
     },
     {
       "id": "extra-going-to-the-zoo",
       "group": "extra",
       "title": "Going to the Zoo",
-      "subtitle": "Unnumbered review from Nov 23",
+      "subtitle": "Animals at the zoo",
       "emoji": "🐼",
       "date": "2026-11-23",
-      "vocabId": "",
-      "vocabTodo": "TODO: Going to the Zoo words and sentences are not in vocab.json yet. Add a lesson there, then set vocabId.",
+      "vocabId": "going-to-the-zoo",
       "audio": [
-        { "kind": "extra", "label": "Review", "file": "audio/extra-going-to-the-zoo.mp3", "duration": "5:59" }
-      ]
+        {
+          "kind": "extra",
+          "label": "Review",
+          "file": "audio/extra-going-to-the-zoo.mp3",
+          "duration": "5:59"
+        }
+      ],
+      "vocabSource": "auto-extracted"
     },
     {
       "id": "extra-mixed-review-a",
@@ -172,11 +304,17 @@
       "subtitle": "2026-11-23 · first Drive file",
       "emoji": "🔀",
       "date": "2026-11-23",
-      "vocabId": "",
-      "vocabTodo": "TODO: Mixed Review is a spiral across older lessons, so it has no single vocab.json lesson.",
+      "vocabId": "mixed-review",
       "audio": [
-        { "kind": "extra", "label": "Mixed Review", "file": "audio/extra-mixed-review-2026-11-23-a.mp3", "duration": "6:22" }
-      ]
+        {
+          "kind": "extra",
+          "label": "Mixed Review",
+          "file": "audio/extra-mixed-review-2026-11-23-a.mp3",
+          "duration": "6:22"
+        }
+      ],
+      "vocabSource": "auto-extracted",
+      "worksheetGroup": "mixed-review"
     },
     {
       "id": "extra-mixed-review-b",
@@ -185,11 +323,17 @@
       "subtitle": "2026-11-23 · second Drive file",
       "emoji": "🔁",
       "date": "2026-11-23",
-      "vocabId": "",
-      "vocabTodo": "TODO: Mixed Review is a spiral across older lessons, so it has no single vocab.json lesson.",
+      "vocabId": "mixed-review",
       "audio": [
-        { "kind": "extra", "label": "Mixed Review", "file": "audio/extra-mixed-review-2026-11-23-b.mp3", "duration": "6:34" }
-      ]
+        {
+          "kind": "extra",
+          "label": "Mixed Review",
+          "file": "audio/extra-mixed-review-2026-11-23-b.mp3",
+          "duration": "6:34"
+        }
+      ],
+      "vocabSource": "auto-extracted",
+      "worksheetGroup": "mixed-review"
     }
   ],
   "tutorWorksheets": [
