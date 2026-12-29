@@ -2,13 +2,16 @@
 import { G, H, initView, initInput, readMove, tickCore, view, camera } from './core.js';
 import { ui, $ } from './ui.js';
 import { startAudio, suspend, audio } from './audio.js';
-import { loadAll, store, cur, pickSlot, getBrain, saveNow, recheck } from './save.js';
+import { loadAll, store, cur, begin, arrive, getBrain, saveNow } from './save.js';
 import * as SC from './screens.js';
 import * as ST from './stage.js';
 import * as FO from './foes.js';
 import { U } from './gfx.js';
 import { early } from './world.js';
 import { turn, watchTurn } from './turn.js';
+import { loadContent } from './sam/content.js';
+import { feed } from './sam/brain.js';
+import { startSync, saved, sync } from './sam/progress.js';
 
 export function step(dt) { // one slice of game time
   ui.tick(dt); readMove(); if (!G.paused) { let d = dt * G.slow; if (G.stop > 0) { G.stop -= dt; d = dt * 0.04; } G.dt = d; tickCore(d); G.tick?.(d); if (H.combo > (H.comboBest || 0)) H.comboBest = H.combo; G.parts?.update(d); } else U.uTime.value += dt;
@@ -45,11 +48,10 @@ async function boot() {
   try { if (window.self !== window.top) document.documentElement.classList.add('framed'); } catch { document.documentElement.classList.add('framed'); }
   const c = $('#game'); try { initView(c); } catch (e) { $('#loading').innerHTML = '<b>Oh no!</b><p>This device cannot draw 3D. Try a newer iPad, phone or computer.</p>'; return; }
   c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); saveNow(true); location.reload(); }); initInput(c); const go = () => startAudio(); for (const ev of ['pointerdown', 'pointerup', 'keydown', 'touchend']) document.addEventListener(ev, go, { capture: true });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (cur()) saveNow(true); suspend(true); if (G.mode === 'stage' && !ui.open) G.onPause(); } else { suspend(false); if (G.mode === 'menu') recheck().then(ch => { if (ch && document.querySelector('.map')) SC.map(); }); else recheck(); } }); addEventListener('pagehide', () => { if (cur()) saveNow(true); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (cur()) saveNow(true); suspend(true); if (G.mode === 'stage' && !ui.open) G.onPause(); } else { suspend(false); sync(); } }); addEventListener('pagehide', () => { if (cur()) saveNow(true); });
   // letters, the list of sounds and his saved games come in side by side. Only a test waits for them: the title is built at once, behind the loading picture
-  const sounds = async () => { const v = await fetch('audio/files.json').then(r => r.ok ? r.json() : null); if (v) { const A = await import('./audio.js'); Object.assign(A.musicFiles, v.music || {}); Object.assign(A.voiceFiles, v.voice || {}); } };
-  early(0); const test = location.hash === '#test', all = Promise.all([document.fonts.load("40px 'Lilita One'"), document.fonts.load("800 20px 'Nunito'"), loadAll(), sounds()].map(p => p.catch(() => { }))); mark('start'); if (test) await all; if (test) { window.WB = { core: await import('./core.js'), G, H, step, draw, view, SC, ST, FO, store, cur, pickSlot, getBrain, saveNow, ui, tune, quality, setQ }; }
+  loadAll(); store.onSave = saved; const words = loadContent(feed).then(feed); SC.wait4.words = words; SC.wait4.game = startSync({ get: cur, arrive });
+  early(0); const test = location.hash === '#test', all = Promise.all([document.fonts.load("40px 'Lilita One'"), document.fonts.load("800 20px 'Nunito'"), document.fonts.load("800 40px 'Tone'", 'nǐ hǎo'), words].map(p => p.catch(() => { }))); mark('start'); if (test) await all; if (test) { window.WB = { core: await import('./core.js'), G, H, step, draw, view, SC, ST, FO, store, cur, begin, getBrain, saveNow, ui, tune, quality, setQ }; }
   if (test) { document.body.classList.add('booted'); ui.fade(false); await SC.title(); window.ready = true; } else { ui.ready = () => ready() ? Promise.resolve() : new Promise(r => waiters.push(r)); SC.title(); requestAnimationFrame(loop); }
-  setTimeout(() => import('./teacher/talk.js').then(t => t.wakeTeacher()).catch(() => { }), test ? 0 : 3000); // the AI teacher is a bonus: it never holds up the title
 }
 boot();

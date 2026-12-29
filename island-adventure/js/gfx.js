@@ -120,9 +120,11 @@ export class VB { // voxel builder
 }
 
 // ---------- text in the world ----------
+// The big letters have no pinyin tone marks, so a word with one is written in a rounded font that has them all.
+export const TONES = /[\u00c0-\u00d6\u00d9-\u00f6\u00f9-\u01ff]/; const fam = (s) => TONES.test(s) ? "'Tone', 'Nunito', sans-serif" : "'Lilita One', 'Arial Black', sans-serif";
 const txCache = new Map();
 export function textTexture(text, o = {}) {
-  const { size = 110, color = '#fff', stroke = '#1c2340', sw = 20, bg = null, pad = 26, font = "'Lilita One', 'Arial Black', sans-serif", border = null, radius = 40 } = o;
+  const { size = 110, color = '#fff', stroke = '#1c2340', sw = 20, bg = null, pad = 26, font = fam(text), border = null, radius = 40 } = o;
   const k = text + '|' + [size, color, stroke, sw, bg, pad, border, radius].join(); if (txCache.has(k)) return txCache.get(k);
   const c = document.createElement('canvas'), x = c.getContext('2d'); x.font = `${size}px ${font}`;
   const w = Math.ceil(x.measureText(text).width + pad * 2 + sw), h = Math.ceil(size * 1.16 + pad); c.width = Math.max(w, bg ? h : 8); c.height = h;
@@ -140,6 +142,7 @@ export function label(text, h = 0.8, o = {}) {
   s.renderOrder = 20; s.userData.h = h; s.scale.set(h * t.userData.ar, h, 1); s.userData.text = text; s.userData.o = o; return s;
 }
 export function setLabel(s, text, o) { if (s.userData.text === text && !o) return; const oo = o || s.userData.o; const t = textTexture(text, oo); s.material.map = t; s.userData.text = text; s.userData.o = oo; s.scale.set(s.userData.h * t.userData.ar, s.userData.h, 1); }
+export function fitLabel(s, max) { const k = Math.min(1, max / s.scale.x); s.scale.multiplyScalar(k); return s; } // a long word gets smaller instead of covering its neighbour
 let cubeG = null;
 function softCube() { // a cube with round edges that keeps its picture on every side
   if (cubeG) return cubeG; const g = cubeG = new T.BoxGeometry(1, 1, 1, 6, 6, 6), p = g.attributes.position, n = g.attributes.normal, v = new T.Vector3(), c = new T.Vector3(), R = 0.13;
@@ -150,7 +153,7 @@ const mixHex = (h, to, k) => '#' + new T.Color(h).lerp(new T.Color(to), k).getHe
 export function numberCube(n, color = '#ffb52e', size = 0.72, ink = '#3a2205', big = 1) { // the block he throws
   const c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d'), s = String(n), g = x.createLinearGradient(0, 0, 0, 192); g.addColorStop(0, mixHex(color, '#ffffff', 0.22)); g.addColorStop(0.55, color); g.addColorStop(1, mixHex(color, '#000000', 0.14)); x.fillStyle = g; x.fillRect(0, 0, 192, 192);
   x.lineJoin = 'round'; x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 9; rr(x, 20, 20, 152, 152, 26); x.stroke(); x.strokeStyle = 'rgba(0,0,0,.10)'; x.lineWidth = 4; rr(x, 27, 27, 138, 138, 21); x.stroke();
-  x.font = `${(s.length > 2 ? 80 : s.length > 1 ? 110 : 134) * big}px 'Lilita One','Arial Black',sans-serif`; { const wide = x.measureText(s).width, room = big > 1 ? 176 : 148; if (wide > room) x.font = x.font.replace(/[\d.]+px/, (q) => `${Math.floor(parseFloat(q) * room / wide)}px`); } /* 70,016 has to fit, too */ x.textAlign = 'center'; x.textBaseline = 'middle'; if (big > 1) { x.lineWidth = 30; x.strokeStyle = '#1a2140'; x.strokeText(s, 96, 104); x.fillStyle = '#fff'; } else { x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText(s, 96, 108); x.fillStyle = ink; } x.fillText(s, 96, 104);
+  x.font = `${(s.length > 2 ? 80 : s.length > 1 ? 110 : 134) * big}px ${fam(s)}`; { const wide = x.measureText(s).width, room = big > 1 ? 176 : 148; if (wide > room) x.font = x.font.replace(/[\d.]+px/, (q) => `${Math.floor(parseFloat(q) * room / wide)}px`); } /* 70,016 has to fit, too */ x.textAlign = 'center'; x.textBaseline = 'middle'; if (big > 1) { x.lineWidth = 30; x.strokeStyle = '#1a2140'; x.strokeText(s, 96, 104); x.fillStyle = '#fff'; } else { x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText(s, 96, 108); x.fillStyle = ink; } x.fillText(s, 96, 104);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
   const k = big > 1 ? 0.3 : 0.4, mt = dress(new T.MeshStandardMaterial({ map: t, color: big > 1 ? '#c4c4c4' : '#ffffff', roughness: 0.34, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: k }), { world: false }); mt.customProgramCacheKey = () => 'numbercube';
   const m = new T.Mesh(softCube(), mt); m.scale.setScalar(size); const holder = new T.Group(); m.castShadow = true; holder.add(m); return holder;

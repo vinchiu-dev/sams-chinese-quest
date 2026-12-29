@@ -95,5 +95,23 @@ export const sayFact = (f, text, then) => sayParts(factParts(f), text, then);
 export function say(text, id, then) {
   if (!st.voice) { then?.(); return; } hush(); if (id && voiceFiles[id] && ctx) { const my = ++vq; loadV(id).then(b => { if (my !== vq) return; duck(); const s = ctx.createBufferSource(); s.buffer = b; s.connect(voxG); s.start(); vox = [s]; s.onended = () => { if (my === vq) { unduck(); then?.(); } }; }).catch(() => speak(text, then)); return; } speak(text, then);
 }
-function speak(text, then) { try { const s = window.speechSynthesis; if (!s) { then?.(); return; } if (!voicePick) { const v = s.getVoices().filter(v => /^en/i.test(v.lang)); voicePick = v.find(v => /samantha|ava|allison|google us english|aria|jenny/i.test(v.name)) || v.find(v => /en[-_]US/i.test(v.lang)) || v[0]; } const u = new SpeechSynthesisUtterance(text); if (voicePick) u.voice = voicePick; u.rate = 0.95; u.pitch = 1.15; if (then) { const my = vq; u.onend = () => { if (my === vq) then(); }; } s.speak(u); } catch { } }
+function speakPick(s) { const v = s.getVoices().filter(v => /^en/i.test(v.lang)); voicePick = v.find(v => /samantha|ava|allison|google us english|aria|jenny/i.test(v.name)) || v.find(v => /en[-_]US/i.test(v.lang)) || v[0]; }
+function speak(text, then) { try { const s = window.speechSynthesis; if (!s) { then?.(); return; } if (!voicePick) speakPick(s); const u = new SpeechSynthesisUtterance(text); if (voicePick) u.voice = voicePick; u.rate = 0.95; u.pitch = 1.15; if (then) { const my = vq; u.onend = () => { if (my === vq) then(); }; } s.speak(u); } catch { } }
 export function hush() { vq++; try { window.speechSynthesis?.cancel(); } catch { } for (const s of vox || []) { try { s.onended = null; s.stop(); } catch { } } if (vox) unduck(); vox = null; }
+
+// ---------- Sam's words: Mandarin and slow English (Dec 29). The voice is picked the way the main app picks it, and his settings there count here too ----------
+const appSet = (k, d) => { try { const v = localStorage.getItem('samquest_' + k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const zhVoices = () => { try { return (window.speechSynthesis?.getVoices() || []).filter(v => /^(zh|cmn)/i.test(v.lang) && !/hk|yue|cantonese/i.test(v.lang + v.name)); } catch { return []; } };
+const zhScore = (v) => { const n = v.name.toLowerCase(), l = (v.lang || '').toLowerCase(); let s = 0; if (/natural|neural|premium|enhanced|siri|wavenet|online|network/.test(n)) s += 55; if (v.localService === false) s += 35; if (/xiaoxiao|xiaoyi|xiaohan|yaoyao|huihui|tingting|ting-ting|lili|meijia|google 普通话|female|女/.test(n)) s += 40; if (/^(zh.cn|cmn)/.test(l)) s += 15; if (/yunxi|yunyang|kangkang|yunjian|male|男/.test(n) && !/female/.test(n)) s -= 45; if (/compact|espeak/.test(n)) s -= 25; return s; };
+export const hasMandarin = () => zhVoices().length > 0;
+function zhVoice() { const l = zhVoices().sort((a, b) => zhScore(b) - zhScore(a)), want = appSet('zh_voice_pref', ''); if (appSet('zh_voice_mode', 'natural') === 'robot') return l.at(-1); return (want && l.find(v => v.name === want)) || l[0]; }
+// One line after the other: { zh: characters, audio?: a recorded clip of the readings } or { en: text, slow }. A voice that never says "done" cannot hang the game.
+export function sayLines(lines, then) {
+  if (!st.voice || !lines?.length) { then?.(); return; } hush(); const my = vq; let i = 0; duck();
+  const next = () => {
+    if (my !== vq) return; const q = lines[i++]; if (!q) { unduck(); then?.(); return; } let over = false; const done = () => { if (!over) { over = true; clearTimeout(guard); setTimeout(next, 120); } }, guard = setTimeout(done, 2500 + (q.en || q.zh).length * (q.zh ? 420 : 110));
+    const talk = () => { try { const s = window.speechSynthesis; if (!s) return done(); const u = new SpeechSynthesisUtterance(q.zh || q.en); if (q.zh) { const v = zhVoice(); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = appSet('zh_slow', false) ? 0.62 : 0.88; u.pitch = 1.02; } else { if (!voicePick) speakPick(s); if (voicePick) u.voice = voicePick; u.lang = 'en-US'; u.rate = q.slow ? 0.7 : 0.95; u.pitch = 1.1; } u.onend = u.onerror = done; s.speak(u); s.resume?.(); } catch { done(); } };
+    if (q.audio && ctx?.state === 'running') clip(q.audio).then(b => { if (my !== vq) return; const s = ctx.createBufferSource(); s.buffer = b; s.connect(voxG); s.onended = done; s.start(); vox = [s]; }, talk); else talk();
+  }; next();
+}
+const clip = async (f) => { const id = 'zh:' + f; if (vbuf[id]) return vbuf[id]; const t = await fetch('../readings/' + f).then(r => { if (!r.ok) throw 0; return r.text(); }), raw = atob(t.replace(/^data:[^,]*,/, '').replace(/\s/g, '')); return (vbuf[id] = await ctx.decodeAudioData(Uint8Array.from(raw, c => c.charCodeAt(0)).buffer)); };

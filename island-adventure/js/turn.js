@@ -3,7 +3,7 @@
 // Somebody whose phone cannot turn takes the small link and plays upright. That holds until the phone is sideways once.
 import { suspend, hush } from './audio.js';
 
-const NARROW = '(orientation: portrait) and (max-width: 599px)', KEY = 'wb-upright';
+const NARROW = '(orientation: portrait) and (max-width: 599px)', KEY = 'samquest_island_upright';
 export const turn = { on: false, back: null };
 let page = null, go = null, anyway = false;
 const keep = (v) => { anyway = v; try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch { /* private window: it holds for today */ } };
@@ -14,10 +14,9 @@ function show() {
   page = document.createElement('div');
   page.id = 'turnme';
   page.setAttribute('role', 'dialog');
-  page.innerHTML = `<div class="tpic"><div class="tblip"></div>${PHONE}</div><h1>Turn me sideways!</h1><p>Then there is room for all the monsters.</p><button>Play this way anyway</button>`;
+  page.innerHTML = `<div class="tpic">${PHONE}</div><h1>Turn me sideways!</h1><p>Then there is room for all the monsters.</p><button>Play this way anyway</button>`;
   page.querySelector('button').onclick = () => { keep(true); look(); };
   document.body.append(page);
-  import('./teacher/face.js').then((f) => { const b = page?.querySelector('.tblip'); if (b) b.innerHTML = f.blip(); }, () => {});
 }
 function look() {
   const upright = matchMedia(NARROW).matches;
@@ -36,7 +35,6 @@ function look() {
     suspend(false);
     go?.();
   }
-  dispatchEvent(new Event('wb-turn')); // the voice in school stops and starts with it
 }
 export function watchTurn() {
   try { anyway = localStorage.getItem(KEY) === '1'; } catch { /* no storage */ }

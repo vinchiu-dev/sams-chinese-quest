@@ -15,7 +15,7 @@ export const HATS = {
   cap: { name: 'Red cap', cost: 0 },
   pot: { name: 'Cooking pot', cost: 40 },
   party: { name: 'Party hat', cost: 60 },
-  viking: { name: 'Viking helmet', cost: 90 },
+  beetle: { name: 'Beetle helmet', cost: 90 },
   chef: { name: 'Chef hat', cost: 110 },
   shark: { name: 'Shark hat', cost: 140 },
   crown: { name: 'Gold crown', cost: 200 },
@@ -161,9 +161,9 @@ const HAT = {
       c.ball(0.085, 0.085, 0.085, sin(a) * q, 1.07 + cos(a * 1.7) * 0.06, cos(a) * q, i % 2 ? '#ffffff' : '#fff0a8', { k: 'wool', b: 1 });
     }
   },
-  viking(c) {
+  beetle(c) {
     const R = cup(0.51, 0.5, 0.44, -0.04);
-    c.hull(R, 0, 0, 0, '#a4aebf', { k: 'metal', e: 3.2, seg: 26, steps: 8 });
+    c.hull(R, 0, 0, 0, '#2f9e62', { k: 'gloss', e: 3.2, seg: 26, steps: 8 });
     c.hull(
       [
         { y: -0.075, w: 0.535, d: 0.525 },
@@ -209,8 +209,8 @@ const HAT = {
           [s * 0.8, 0.62, 0.02],
         ],
         [0.12, 0.115, 0.085, 0.012],
-        '#fff1d0',
-        { k: 'horn', seg: 14, steps: 10, c2: '#e8c98f' },
+        '#3a2b4a',
+        { k: 'horn', seg: 14, steps: 10, c2: '#1f1830' },
       ).ring(0.125, 0.03, s * 0.53, 0.145, 0, '#dd9f34', { k: 'gold', rot: [0, 0, 1.45], seg: 18, sides: 6 });
     }
   },
@@ -802,11 +802,13 @@ export function makeHero(look = {}) {
     L = {
       hat: look.hat || 'cap',
       long: !!look.long,
+      sam: !!look.sam, // Dec 29: Vin asked for a hero who looks like Sam (short straight bangs, tarantula shirt, gray pants, red shoes, a big grin)
       gold: !!gold,
       skin: gold ? '#ffd65a' : (look.skin ?? SKINS[0]),
       hair: gold ? '#f0a820' : (look.hair ?? HAIRS[0]),
       shirt: gold ? '#ffb81f' : (look.shirt ?? SHIRTS[0]),
-      dark: gold ? '#d89410' : '#34457d',
+      dark: gold ? '#d89410' : look.sam ? '#a3a8b4' : '#34457d',
+      shoe: gold ? '#d89410' : look.sam ? '#e2352e' : '',
     },
     root = new T.Group(),
     rig = {},
@@ -830,7 +832,7 @@ export function makeHero(look = {}) {
   }
   for (const m of ['smile', 'open', 'grin']) B(m, head, 0, 0, 0.452);
   sculpt(root, rig, 'hero' + JSON.stringify(L), (c) => heroClay(c, L), {
-    form: 'hero' + L.hat + L.long,
+    form: 'hero' + L.hat + L.long + L.sam,
     pose: (r) => {
       r.aL.rotation.z = -0.9;
       r.aR.rotation.z = 0.9;
@@ -840,8 +842,9 @@ export function makeHero(look = {}) {
   const hold = group(body, 0, 1.0, 0.6),
     mouth = { smile: rig.smile, open: rig.open, grin: rig.grin };
   show(rig.open, false);
-  show(rig.grin, false);
-  root.userData = { rig, body, head, chest, aL: rig.aL, aR: rig.aR, lL: rig.lL, lR: rig.lR, eyes: [rig.eL, rig.eR], hat: rig.hat, hold, mouth, brow: [rig.bL, rig.bR] };
+  show(rig.grin, L.sam);
+  show(rig.smile, !L.sam);
+  root.userData = { sam: L.sam, rig, body, head, chest, aL: rig.aL, aR: rig.aR, lL: rig.lL, lR: rig.lR, eyes: [rig.eL, rig.eR], hat: rig.hat, hold, mouth, brow: [rig.bL, rig.bR] };
   root.clone = () => frozen(root);
   return root; // the rainbow ghosts are still copies of him
 }
@@ -865,7 +868,7 @@ function heroClay(c, L) {
       mul(L.shirt, 0.82),
       { ...cl, e: 4, thick: 0.02, seg: 24, steps: 2 },
     );
-  c.box(0.6, 0.2, 0.41, 0, -0.27, 0, L.dark, { k: 'denim', r: 0.09, b: 2 })
+  c.box(0.6, 0.2, 0.41, 0, -0.27, 0, L.dark, { k: L.sam ? 'cloth' : 'denim', r: 0.09, b: 2 })
     .hull(
       [
         { y: -0.29, w: 0.318, d: 0.222 },
@@ -879,14 +882,16 @@ function heroClay(c, L) {
     )
     .box(0.17, 0.14, 0.05, 0, -0.247, 0.232, '#ffd23f', { k: 'gold', r: 0.03 })
     .box(0.09, 0.065, 0.055, 0, -0.247, 0.234, '#7a4a28', { k: 'leather', r: 0.015, b: 1, occ: false });
-  c.ring(0.17, 0.035, 0, 0.29, 0.0, mul(L.shirt, 0.82), { k: 'knit', seg: 20, sides: 6 }).pad(oval(0.125, 0.115, 16, 3.4), 0.025, 0, 0.07, 0.232, '#fffaf0', {
+  c.ring(0.17, 0.035, 0, 0.29, 0.0, mul(L.shirt, 0.82), { k: 'knit', seg: 20, sides: 6 });
+  if (L.sam) tarantula(c, 0, 0.045, 0.247, L.gold);
+  else c.pad(oval(0.125, 0.115, 16, 3.4), 0.025, 0, 0.07, 0.232, '#fffaf0', {
     ...cl,
     bev: 0.01,
     bs: 1,
     occ: false,
     rot: [-0.04, 0, 0],
   });
-  starPad(c, 0, 0.068, 0.25, 0.083, '#ffc628', { k: 'cloth', deep: 0.025, rot: [-0.04, 0, 0] });
+  if (!L.sam) starPad(c, 0, 0.068, 0.25, 0.083, '#ffc628', { k: 'cloth', deep: 0.025, rot: [-0.04, 0, 0] });
   // backpack: straps you can see from the front, bedroll on top, treasure poking out
   for (const s of [-1, 1])
     c.tube(
@@ -971,7 +976,7 @@ function heroClay(c, L) {
   // face
   for (const t of ['L', 'R']) {
     c.on('e' + t);
-    pillEye(c, 0.17, 0.245, '#8a5a34', { n: 18 });
+    pillEye(c, 0.17, 0.245, L.sam ? '#4f2f1c' : '#8a5a34', { n: 18 });
   }
   for (const [t, s] of [
     ['L', -1],
@@ -1074,10 +1079,10 @@ function heroClay(c, L) {
         mix(L.dark, '#ffffff', 0.28),
         { k: 'denim', e: 3.4, thick: 0.03, seg: 18, steps: 2 },
       )
-      .box(0.29, 0.17, 0.4, 0, -0.11, 0.055, '#ffffff', { k: 'smooth', r: 0.08, b: 2, rough: 0.4 })
-      .box(0.305, 0.062, 0.425, 0, -0.187, 0.057, L.gold ? L.dark : mix(L.shirt, '#ffffff', 0.05), { k: 'rubber', r: 0.026, b: 1 })
-      .box(0.25, 0.1, 0.12, 0, -0.142, 0.222, L.gold ? L.dark : '#eef1f7', { k: 'rubber', r: 0.045, b: 1, occ: false });
-    for (const z of [0.07, 0.12, 0.17]) c.box(0.15, 0.022, 0.026, 0, -0.022 - (z - 0.07) * 0.42, z, L.gold ? L.dark : mix(L.shirt, '#ffffff', 0.05), { r: 0.01, b: 1, occ: false });
+      .box(0.29, 0.17, 0.4, 0, -0.11, 0.055, L.shoe || '#ffffff', { k: 'smooth', r: 0.08, b: 2, rough: 0.4 })
+      .box(0.305, 0.062, 0.425, 0, -0.187, 0.057, L.gold ? L.dark : L.sam ? '#24252e' : mix(L.shirt, '#ffffff', 0.05), { k: 'rubber', r: 0.026, b: 1 })
+      .box(0.25, 0.1, 0.12, 0, -0.142, 0.222, L.gold ? L.dark : L.shoe || '#eef1f7', { k: 'rubber', r: 0.045, b: 1, occ: false });
+    for (const z of [0.07, 0.12, 0.17]) c.box(0.15, 0.022, 0.026, 0, -0.022 - (z - 0.07) * 0.42, z, L.gold ? L.dark : L.sam ? '#24252e' : mix(L.shirt, '#ffffff', 0.05), { r: 0.01, b: 1, occ: false });
     c.tube(
       [
         [s * 0.146, -0.13, -0.04],
@@ -1085,7 +1090,7 @@ function heroClay(c, L) {
         [s * 0.146, -0.14, 0.1],
       ],
       0.012,
-      L.gold ? L.dark : L.shirt,
+      L.gold ? L.dark : L.sam ? '#24252e' : L.shirt,
       { seg: 4, steps: 5, occ: false },
     );
   }
@@ -1093,13 +1098,30 @@ function heroClay(c, L) {
   if (HAT[L.hat]) HAT[L.hat](c);
   c.only = null;
 }
+// the spider on Sam's shirt: a round orange one with red knees
+function tarantula(c, x, y, z, gold) {
+  const o = { k: 'cloth', occ: false, ao: 0 },
+    A = gold ? '#fff0b0' : '#ff9a2e',
+    K = gold ? '#ffe07a' : '#e8402f';
+  for (const s of [-1, 1])
+    for (let i = 0; i < 4; i++) {
+      const a = 0.95 - i * 0.62, // front legs up, back legs down
+        kx = x + s * 0.082,
+        ky = y + 0.03 + Math.sin(a) * 0.075 + 0.022,
+        ex = x + s * (0.135 - Math.abs(i - 1.5) * 0.012),
+        ey = y + 0.018 + Math.sin(a) * 0.15 - 0.012;
+      c.tube([[x + s * 0.02, y + 0.03, z], [kx, ky, z + 0.008], [ex, ey, z - 0.004]], [0.013, 0.015, 0.009], i % 2 ? A : K, { ...o, seg: 6, steps: 6 });
+    }
+  c.ball(0.052, 0.06, 0.026, x, y - 0.03, z, A, { ...o, b: 2 }).ball(0.036, 0.036, 0.026, x, y + 0.052, z + 0.003, K, { ...o, b: 2 });
+  for (const s of [-1, 1]) c.ball(0.009, 0.009, 0.007, x + s * 0.014, y + 0.066, z + 0.028, '#fffaf0', { ...o, b: 1 });
+}
 function hairClay(c, L) {
   // big soft clumps, like toy hair. Under a hat it keeps low
   const h = { k: 'hair', grad: 0.2 },
     H = L.hair,
     bare = L.hat === 'none' || L.hat === 'party' || L.hat === 'toilet',
     lock = (pts, r, o = {}) => c.tube(pts, r, H, { ...h, seg: 8, steps: 5, flat: [1, 0.7], ...o });
-  if (bare) c.box(1.0, 0.3, 0.93, 0, 0.8, -0.015, H, { ...h, r: 0.14, b: 2, n: 3, puff: [0, 0.05, 0] });
+  if (bare) c.box(1.0, 0.3, 0.93, 0, 0.8, -0.015, H, { ...h, r: L.sam ? 0.15 : 0.14, b: L.sam ? 3 : 2, n: L.sam ? 5 : 3, puff: [0, L.sam ? 0.11 : 0.05, 0] });
   else c.box(0.985, 0.2, 0.91, 0, 0.74, -0.015, H, { ...h, r: 0.095, b: 1 });
   c.box(0.98, 0.5, 0.24, 0, 0.6, -0.36, H, { ...h, r: 0.11, b: 2 });
   for (const s of [-1, 1]) {
@@ -1107,7 +1129,7 @@ function hairClay(c, L) {
       [
         [s * 0.47, 0.76, 0.13],
         [s * 0.49, 0.62, 0.13],
-        [s * 0.482, 0.47, 0.11],
+        [s * 0.482, L.sam ? 0.55 : 0.47, 0.11],
       ],
       [0.1, 0.095, 0.035],
       { flat: [0.5, 1.1], up: [0, 0, 1] },
@@ -1116,7 +1138,7 @@ function hairClay(c, L) {
       [
         [s * 0.47, 0.76, -0.16],
         [s * 0.495, 0.56, -0.19],
-        [s * 0.48, 0.36, -0.22],
+        [s * 0.48, L.sam ? 0.47 : 0.36, -0.22],
       ],
       [0.15, 0.15, 0.05],
       { flat: [0.45, 1.15], up: [0, 0, 1] },
@@ -1128,12 +1150,21 @@ function hairClay(c, L) {
       lock(
         [
           [x, 0.55, -0.42],
-          [x * 1.04, 0.34, -0.48],
-          [x * 1.06 + (i % 2 ? 0.04 : -0.04), 0.2, -0.45],
+          [x * 1.04, L.sam ? 0.42 : 0.34, -0.48],
+          [x * 1.06 + (i % 2 ? 0.04 : -0.04), L.sam ? 0.3 : 0.2, -0.45],
         ],
         [0.16, 0.14, 0.045],
       );
     }
+  if (L.sam) {
+    // straight and short: a smooth top, and bangs cut a little unevenly across the forehead
+    const top = bare ? 0.88 : 0.77;
+    [0.655, 0.615, 0.64, 0.6, 0.635, 0.61, 0.65, 0.675].forEach((y, i) => {
+      const x = (i - 3.5) * 0.121;
+      lock([[x * 0.94, top, 0.36], [x, 0.76, 0.462], [x * 1.01 - 0.012, y + 0.02, 0.476]], [0.075, 0.08, 0.034], { flat: [1.05, 0.5] });
+    });
+    return;
+  }
   // fringe, swept to one side
   for (const [x, dx, y, r] of [
     [-0.33, -0.09, 0.6, 0.125],
@@ -1306,10 +1337,10 @@ export function animHero(h, s, t, dt) {
     u.body.scale.set(1 + e * 0.5 - hp * 0.3, 1 - e + hp * 0.4, 1 + e * 0.5 - hp * 0.3);
   }
   // face
-  const m = s.cheer || s.wild ? 'grin' : s.throwT > 0 || s.air || kn > 0.1 || s.sad || s.scare ? 'open' : 'smile';
+  const m = s.cheer || s.wild ? 'grin' : s.throwT > 0 || s.air || kn > 0.1 || s.sad || s.scare ? 'open' : u.sam ? 'grin' : 'smile';
   for (const q in u.mouth) show(u.mouth[q], q === m);
   u.brow.forEach((b, i) => {
-    b.position.y = near(b.position.y, 0.6 + (m === 'open' ? 0.05 : m === 'grin' ? 0.06 : 0) + (still && i ? Math.max(0, Math.sin(t * 0.7) - 0.8) * 0.16 : 0), dt, 22);
+    b.position.y = near(b.position.y, 0.6 + (m === 'open' ? 0.05 : m === 'grin' ? (u.sam ? 0.02 : 0.06) : 0) + (still && i ? Math.max(0, Math.sin(t * 0.7) - 0.8) * 0.16 : 0), dt, 22);
     b.rotation.z = near(b.rotation.z, (i ? 1 : -1) * (s.sad ? -0.35 : s.spin > 0 || s.wild ? 0.3 : s.scare ? -0.3 : -0.08), dt, 22);
   });
   // he looks at the hungry monster, or glances about when nothing is going on
