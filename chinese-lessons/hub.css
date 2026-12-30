@@ -137,6 +137,28 @@ h1 {
 }
 .pill.warm { background: #FFF3EA; color: var(--color-accent-warm); }
 .pill.todo { background: var(--color-surface-sunken); color: var(--color-muted); }
+.story-video {
+  background: var(--color-surface);
+  border: var(--border-card) solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-200);
+  margin-bottom: var(--space-200);
+  box-shadow: var(--shadow-card);
+}
+.video-label {
+  margin: var(--space-0) 0 var(--space-150);
+  font-weight: 800;
+  font-size: var(--text-lg);
+}
+.story-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: var(--color-text);
+}
+.video-play { margin-top: var(--space-150); width: 100%; }
+.video-label[hidden] { display: none; }
 .player {
   background: var(--color-surface);
   border: var(--border-card) solid var(--color-border);
