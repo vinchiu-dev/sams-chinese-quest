@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "updated": "2026-12-29",
   "lessons": [
     {
@@ -4478,6 +4478,84 @@
           "source": "auto-extracted"
         }
       ]
+    },
+    {
+      "id": "big-eyes-small-mouth",
+      "title": "Big Eyes, Small Nose and Mouth",
+      "subtitle": "眼睛大大的 — auto-extracted from the Nov 18 story video",
+      "source": "auto-extracted",
+      "words": [
+        {
+          "hanzi": "眼睛",
+          "pinyin": "yǎnjing",
+          "en": "eyes",
+          "emoji": "👀",
+          "source": "auto-extracted",
+          "phrases": [
+            {
+              "en": "The eyes are big.",
+              "pinyin": "Yǎnjing dà dà de.",
+              "hanzi": "眼睛大大的。"
+            }
+          ]
+        },
+        {
+          "hanzi": "鼻子",
+          "pinyin": "bízi",
+          "en": "nose",
+          "emoji": "👃",
+          "source": "auto-extracted",
+          "phrases": [
+            {
+              "en": "The nose is small.",
+              "pinyin": "Bízi xiǎo xiǎo de.",
+              "hanzi": "鼻子小小的。"
+            }
+          ]
+        },
+        {
+          "hanzi": "嘴巴",
+          "pinyin": "zuǐba",
+          "en": "mouth",
+          "emoji": "👄",
+          "source": "auto-extracted",
+          "phrases": [
+            {
+              "en": "The mouth is small.",
+              "pinyin": "Zuǐba xiǎo xiǎo de.",
+              "hanzi": "嘴巴小小的。"
+            }
+          ]
+        },
+        {
+          "hanzi": "大",
+          "pinyin": "dà",
+          "en": "big",
+          "emoji": "🔵",
+          "source": "auto-extracted",
+          "phrases": [
+            {
+              "en": "big eyes",
+              "pinyin": "dà yǎnjing",
+              "hanzi": "大眼睛"
+            }
+          ]
+        },
+        {
+          "hanzi": "小",
+          "pinyin": "xiǎo",
+          "en": "small",
+          "emoji": "🔹",
+          "source": "auto-extracted",
+          "phrases": [
+            {
+              "en": "small mouth",
+              "pinyin": "xiǎo zuǐba",
+              "hanzi": "小嘴巴"
+            }
+          ]
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -4681,6 +4759,9 @@
     ],
     "mixedrev": [
       "mixed-review"
+    ],
+    "face": [
+      "big-eyes-small-mouth"
     ]
   },
   "sentences": [
@@ -7332,6 +7413,27 @@
       "pinyin": "Wǒ bù shūfu. Wǒ tóu téng.",
       "hanzi": "我不舒服。我头疼。",
       "tag": "mixedrev",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "Is this me?",
+      "pinyin": "Zhè shì wǒ ma?",
+      "hanzi": "这是我吗？",
+      "tag": "face",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "The eyes are big.",
+      "pinyin": "Yǎnjing dà dà de.",
+      "hanzi": "眼睛大大的。",
+      "tag": "face",
+      "source": "auto-extracted"
+    },
+    {
+      "en": "The nose and mouth are small.",
+      "pinyin": "Bízi hé zuǐba xiǎo xiǎo de.",
+      "hanzi": "鼻子和嘴巴小小的。",
+      "tag": "face",
       "source": "auto-extracted"
     }
   ]

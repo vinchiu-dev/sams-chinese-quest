@@ -224,18 +224,78 @@
     var words = wordsFor(vocab, lesson);
     var sentences = lesson.sentences && lesson.sentences.length ? lesson.sentences : sentencesFor(vocab, lesson);
     var html = '<header class="hero"><p class="kicker">' +
-      (lesson.number ? "Lesson " + lesson.number : "Extra listening") +
+      (lesson.number ? "Lesson " + lesson.number : (lesson.group === "earlier" ? "Earlier lesson" : "Extra listening")) +
       "</p><h1>" + esc(lesson.emoji || "") + " " + esc(lesson.title) + "</h1>" +
       '<p class="lead">' + esc(lesson.subtitle || "") + "</p></header>";
-    html += '<section class="section"><h2>Listen</h2><p class="blurb">Tap play. Recall is the quiz, Refresher is the easy review, Review is the older lesson track.</p><div id="players"></div></section>';
+    if (lesson.videos && lesson.videos.length) {
+      html += '<section class="section"><h2>Story video</h2><p class="blurb">Tap play. This is the short story for this lesson.</p><div id="videos"></div></section>';
+    }
+    if (lesson.audio && lesson.audio.length) {
+      html += '<section class="section"><h2>Listen</h2><p class="blurb">Tap play. Recall is the quiz, Refresher is the easy review, Review is the older lesson track.</p><div id="players"></div></section>';
+    }
     html += '<section class="section"><h2>Worksheet</h2><div class="actions" id="print-actions"></div></section>';
     html += '<section class="section"><h2>Games for this lesson</h2><div id="games"></div></section>';
     html += '<section class="section"><h2>Word Bank</h2><div id="bank"></div></section>';
     html += '<section class="section no-print"><button class="btn fox" type="button" id="done-btn">I finished this lesson</button></section>';
     mount.innerHTML = html;
 
+    var videoBox = document.getElementById("videos");
+    if (videoBox) {
+      (lesson.videos || []).forEach(function (clip) {
+        var wrap = document.createElement("div");
+        wrap.className = "story-video";
+        var label = document.createElement("p");
+        label.className = "video-label";
+        label.textContent = clip.label || (clip.kind === "sam" ? "Story video (made for Sam)" : "Story video");
+        if ((lesson.videos || []).length === 1 && label.textContent === "Story video") label.hidden = true;
+        var video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.preload = "metadata";
+        video.poster = clip.poster || "";
+        video.src = clip.file;
+        video.setAttribute("aria-label", label.textContent + ": " + lesson.title);
+        var logged = false;
+        video.addEventListener("play", function () {
+          document.querySelectorAll("video").forEach(function (other) { if (other !== video) other.pause(); });
+          document.querySelectorAll(".player").forEach(function (p) { if (p._audio) p._audio.pause(); });
+          if (!logged && window.ZhLessonProgress) {
+            logged = true;
+            window.ZhLessonProgress.log({
+              kind: "video_play", subject: "chinese", game: "story-video",
+              item: lesson.id, prompt: lesson.title + " · " + label.textContent, skill: "chinese story video"
+            });
+          }
+        });
+        video.addEventListener("ended", function () {
+          if (window.ZhLessonProgress) {
+            window.ZhLessonProgress.log({
+              kind: "video_done", subject: "chinese", game: "story-video",
+              item: lesson.id, prompt: lesson.title + " · " + label.textContent, skill: "chinese story video"
+            });
+          }
+        });
+        var playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "btn primary video-play";
+        playBtn.textContent = "▶ Play story";
+        playBtn.addEventListener("click", function () {
+          if (video.paused) video.play().catch(function () {});
+          else video.pause();
+        });
+        video.addEventListener("play", function () { playBtn.textContent = "❚❚ Pause story"; });
+        video.addEventListener("pause", function () { playBtn.textContent = "▶ Play story"; });
+        wrap.appendChild(label);
+        wrap.appendChild(video);
+        wrap.appendChild(playBtn);
+        videoBox.appendChild(wrap);
+      });
+    }
+
     var players = document.getElementById("players");
-    (lesson.audio || []).forEach(function (track) { players.appendChild(renderPlayer(track, lesson)); });
+    if (players) (lesson.audio || []).forEach(function (track) { players.appendChild(renderPlayer(track, lesson)); });
 
     var printBox = document.getElementById("print-actions");
     if (lesson.vocabId) {

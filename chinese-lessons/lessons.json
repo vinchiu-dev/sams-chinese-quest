@@ -1,8 +1,14 @@
 {
-  "version": 2,
+  "version": 3,
   "updated": "2026-12-29",
   "note": "Catalog for Sam's Chinese Lessons hub. Append one lesson object to add a new lesson. vocabId must match a vocab.json lesson id when the words are already in the app. If vocab is missing, set vocabTodo and leave vocabId empty — the page still shows audio and worksheets. audio[].kind is recall, refresher, review, or extra. worksheetHtml is a printable HTML page; worksheetPdf is optional.",
   "groups": [
+    {
+      "id": "earlier",
+      "title": "Earlier lessons",
+      "emoji": "📘",
+      "blurb": "Story videos from before the numbered Saturday lessons."
+    },
     {
       "id": "goeast",
       "title": "Saturday Chinese lessons",
@@ -39,6 +45,14 @@
           "file": "audio/05-review-my-good-friend.mp3",
           "duration": "5:59"
         }
+      ],
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/05-my-good-friend.mp4",
+          "poster": "posters/05-my-good-friend.jpg"
+        }
       ]
     },
     {
@@ -57,6 +71,14 @@
           "file": "audio/06-review-breakfast-and-lunch.mp3",
           "duration": "6:06"
         }
+      ],
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/06-breakfast-and-lunch.mp4",
+          "poster": "posters/06-breakfast-and-lunch.jpg"
+        }
       ]
     },
     {
@@ -74,6 +96,20 @@
           "label": "Review",
           "file": "audio/07-review-mikas-color-potions.mp3",
           "duration": "6:08"
+        }
+      ],
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/07-color-potions-a.mp4",
+          "poster": "posters/07-color-potions-a.jpg"
+        },
+        {
+          "kind": "teacher",
+          "label": "Story video · second version",
+          "file": "video/07-color-potions-b.mp4",
+          "poster": "posters/07-color-potions-b.jpg"
         }
       ]
     },
@@ -94,7 +130,15 @@
           "duration": "4:04"
         }
       ],
-      "vocabSource": "auto-extracted"
+      "vocabSource": "auto-extracted",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/08-xiaotians-mom.mp4",
+          "poster": "posters/08-xiaotians-mom.jpg"
+        }
+      ]
     },
     {
       "id": "09-her-busy-day",
@@ -117,6 +161,14 @@
           "label": "Refresher",
           "file": "audio/09-refresher-her-busy-day.mp3",
           "duration": "5:43"
+        }
+      ],
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/09-her-busy-day.mp4",
+          "poster": "posters/09-her-busy-day.jpg"
         }
       ]
     },
@@ -150,7 +202,15 @@
           "duration": "5:00"
         }
       ],
-      "worksheetClassic": "../worksheets/chinese-10-too-busy-to-sleep.html"
+      "worksheetClassic": "../worksheets/chinese-10-too-busy-to-sleep.html",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/10-too-busy-to-sleep.mp4",
+          "poster": "posters/10-too-busy-to-sleep.jpg"
+        }
+      ]
     },
     {
       "id": "11-how-many-bottles",
@@ -260,7 +320,15 @@
         }
       ],
       "vocabSource": "auto-extracted",
-      "worksheetClassic": "../worksheets/chinese-11-bottles-of-blue-water.html"
+      "worksheetClassic": "../worksheets/chinese-11-bottles-of-blue-water.html",
+      "videos": [
+        {
+          "kind": "sam",
+          "label": "Story video (made for Sam)",
+          "file": "video/11-how-many-bottles-sam.mp4",
+          "poster": "posters/11-how-many-bottles-sam.jpg"
+        }
+      ]
     },
     {
       "id": "extra-teacher-is-tall",
@@ -276,6 +344,14 @@
           "label": "Review",
           "file": "audio/extra-teacher-is-tall.mp3",
           "duration": "7:00"
+        }
+      ],
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/teacher-is-tall.mp4",
+          "poster": "posters/teacher-is-tall.jpg"
         }
       ]
     },
@@ -295,7 +371,15 @@
           "duration": "5:59"
         }
       ],
-      "vocabSource": "auto-extracted"
+      "vocabSource": "auto-extracted",
+      "videos": [
+        {
+          "kind": "sam",
+          "label": "Story video (made for Sam)",
+          "file": "video/zoo-sam.mp4",
+          "poster": "posters/zoo-sam.jpg"
+        }
+      ]
     },
     {
       "id": "extra-mixed-review-a",
@@ -334,6 +418,133 @@
       ],
       "vocabSource": "auto-extracted",
       "worksheetGroup": "mixed-review"
+    },
+    {
+      "id": "early-puppy-and-kitten",
+      "group": "earlier",
+      "title": "A Puppy and a Kitten",
+      "subtitle": "Teacher story video",
+      "emoji": "🐶",
+      "date": "2026-10-24",
+      "vocabId": "puppy-and-kitten",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/early-puppy-and-kitten.mp4",
+          "poster": "posters/early-puppy-and-kitten.jpg"
+        }
+      ],
+      "audio": []
+    },
+    {
+      "id": "early-kitten-wants-the-bird",
+      "group": "earlier",
+      "title": "The Kitten Wants the Bird",
+      "subtitle": "Teacher story video",
+      "emoji": "🐦",
+      "date": "2026-10-28",
+      "vocabId": "kitten-bird-fish",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/early-kitten-wants-the-bird.mp4",
+          "poster": "posters/early-kitten-wants-the-bird.jpg"
+        }
+      ],
+      "audio": []
+    },
+    {
+      "id": "early-what-is-this",
+      "group": "earlier",
+      "title": "What Is This?",
+      "subtitle": "Teacher story video",
+      "emoji": "🍜",
+      "date": "2026-10-31",
+      "vocabId": "what-is-this-food",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/early-what-is-this.mp4",
+          "poster": "posters/early-what-is-this.jpg"
+        }
+      ],
+      "audio": []
+    },
+    {
+      "id": "early-lots-of-fruit",
+      "group": "earlier",
+      "title": "Lots of Fruit!",
+      "subtitle": "Teacher story video",
+      "emoji": "🍉",
+      "date": "2026-11-04",
+      "vocabId": "lots-of-fruit",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/early-lots-of-fruit.mp4",
+          "poster": "posters/early-lots-of-fruit.jpg"
+        }
+      ],
+      "audio": []
+    },
+    {
+      "id": "early-apples-are-sweet",
+      "group": "earlier",
+      "title": "Apples Are Sweet",
+      "subtitle": "Teacher story video",
+      "emoji": "🍎",
+      "date": "2026-11-07",
+      "vocabId": "apples-are-sweet",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/early-apples-are-sweet.mp4",
+          "poster": "posters/early-apples-are-sweet.jpg"
+        }
+      ],
+      "audio": []
+    },
+    {
+      "id": "early-who-is-he-she",
+      "group": "earlier",
+      "title": "Who Is He? Who Is She?",
+      "subtitle": "Teacher story video",
+      "emoji": "🧑‍🏫",
+      "date": "2026-11-11",
+      "vocabId": "who-is-he-she",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/early-who-is-he-she.mp4",
+          "poster": "posters/early-who-is-he-she.jpg"
+        }
+      ],
+      "audio": []
+    },
+    {
+      "id": "early-big-eyes-small-mouth",
+      "group": "earlier",
+      "title": "Big Eyes, Small Nose and Mouth",
+      "subtitle": "Teacher story video",
+      "emoji": "👀",
+      "date": "2026-11-18",
+      "vocabId": "big-eyes-small-mouth",
+      "videos": [
+        {
+          "kind": "teacher",
+          "label": "Story video",
+          "file": "video/early-big-eyes-small-mouth.mp4",
+          "poster": "posters/early-big-eyes-small-mouth.jpg"
+        }
+      ],
+      "audio": [],
+      "vocabSource": "auto-extracted"
     }
   ],
   "tutorWorksheets": [

@@ -78,7 +78,8 @@
           (l.audio || []).forEach(function (a) {
             html += '<span class="pill">' + esc(a.label) + (a.duration ? " · " + esc(a.duration) : "") + "</span>";
           });
-          if (l.worksheetHtml || l.worksheetPdf) html += '<span class="pill warm">Worksheet</span>';
+          if (l.videos && l.videos.length) html += '<span class="pill">Video</span>';
+          if (l.vocabId || l.worksheetHtml || l.worksheetPdf) html += '<span class="pill warm">Worksheet</span>';
           if (l.vocabId || (l.words && l.words.length)) html += '<span class="pill">Games</span>';
           else html += '<span class="pill todo">Listen</span>';
           if (rec.done) html += '<span class="pill">Done</span>';

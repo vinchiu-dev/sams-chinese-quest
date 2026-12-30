@@ -32,7 +32,8 @@ Live hub: https://vinchiu-dev.github.io/sams-chinese-quest/chinese-lessons/
 - `vocabId`: must match `vocab.json` `lessons[].id`. Games then open the existing Chinese games scoped to that lesson.
 - If the words are not in `vocab.json` yet, leave `vocabId` empty and set `vocabTodo` to a clear TODO. Audio and worksheets still show.
 - Optional `words` / `sentences` on the lesson object are used for the on-page Word Bank and mini games when `vocabId` is empty. Mark worksheet-derived items with `"source": "worksheet"`.
-- `group`: `goeast`, `extra`, or `tutor`.
+- `group`: `goeast`, `extra`, `tutor`, or `earlier`.
+- Optional `videos`: `[{ "kind": "teacher"|"sam", "label": "Story video", "file": "video/….mp4", "poster": "posters/….jpg" }]`. Use the label `Story video (made for Sam)` when `kind` is `sam`.
 
 Bump `version` and `updated` when you change the file.
 
@@ -41,4 +42,4 @@ Bump `version` and `updated` when you change the file.
 - `index.html` — lesson list
 - `lesson.html?id=10-too-busy-to-sleep` — one lesson (the `id` matches `lessons.json`)
 
-Progress (audio played, games opened, lesson finished) is stored in `samquest_zh_lessons` and in spaced-repetition records `zhlesson:<id>`, then synced with the rest of the app through Google Sign-In. Activity Log kinds match readings: `chinese_lesson_open`, `audio_play`, `audio_done`, `chinese_game_open`, `chinese_lesson_done`.
+Progress (audio played, games opened, lesson finished) is stored in `samquest_zh_lessons` and in spaced-repetition records `zhlesson:<id>`, then synced with the rest of the app through Google Sign-In. Activity Log kinds match readings: `chinese_lesson_open`, `audio_play`, `audio_done`, `video_play`, `video_done`, `chinese_game_open`, `chinese_lesson_done`.
