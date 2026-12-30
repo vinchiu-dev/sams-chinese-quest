@@ -1192,7 +1192,7 @@ const onProgressChange = (fn) => {
   _progressListeners.push(fn);
   return () => { _progressListeners = _progressListeners.filter((f) => f !== fn); };
 };
-const bumpProgress = () => { _progressListeners.forEach((f) => { try { f(); } catch (e) {} }); };
+const bumpProgress = (fromRemote = false) => { _progressListeners.forEach((f) => { try { f(fromRemote); } catch (e) {} }); };
 
 
 // For values where REMOVAL matters (unstarring a word, deselecting a lesson),
@@ -1329,6 +1329,7 @@ const mergeRemoteProgress = (remote) => {
     });
     saveLS("zh_lessons", mine);
   }
+  bumpProgress(true);
 };
 
 // Dec 30: One-time synced baseline (10 existing chips + 1 for completed Island Adventure round = 11).
@@ -1460,7 +1461,7 @@ function ChineseApp({ onSwitchLang }) {
   }, [trouble, archived, starredSentences, customWords]);
 
   // catch progress written outside React state (word of day, chips, SRS…)
-  useEffect(() => onProgressChange(() => syncAll(setSyncStatus)), []);
+  useEffect(() => onProgressChange((fromRemote) => { if (!fromRemote) syncAll(setSyncStatus); }), []);
 
   const applyRemoteZh = React.useCallback(() => {
     setTrouble(new Set(loadLS("trouble", [])));
@@ -1477,7 +1478,7 @@ function ChineseApp({ onSwitchLang }) {
   useEffect(() => {
     pullRemoteProgress().then((remote) => {
       mergeRemoteProgress(remote);
-      markPulled();
+      markPulled(remote);
       if (!remote) return;
       // reflect the merged values in this screen's state
       setTrouble(new Set(loadLS("trouble", [])));
@@ -6673,7 +6674,7 @@ function EnglishApp({ onSwitchLang }) {
     syncAll(setSyncStatus);
   }, [starred, mastered, myWords]);
 
-  useEffect(() => onProgressChange(() => syncAll(setSyncStatus)), []);
+  useEffect(() => onProgressChange((fromRemote) => { if (!fromRemote) syncAll(setSyncStatus); }), []);
 
   const applyRemoteEn = React.useCallback(() => {
     setStarred(new Set(loadLS("en_starred", [])));
@@ -6685,7 +6686,7 @@ function EnglishApp({ onSwitchLang }) {
   useEffect(() => {
     pullRemoteProgress().then((remote) => {
       mergeRemoteProgress(remote);
-      markPulled();
+      markPulled(remote);
       if (!remote) return;
       if (remote.en_starred) setStarred((p) => new Set([...p, ...remote.en_starred]));
       if (remote.en_mastered) setMastered((p) => new Set([...p, ...remote.en_mastered]));
@@ -8096,7 +8097,7 @@ function MathApp({ onSwitchLang }) {
     saveLS("math_sets", sets); syncAll(setSyncStatus);
   }, [sets]);
   useEffect(() => { saveTimed("math_missed", [...missed]); syncAll(setSyncStatus); }, [missed]);
-  useEffect(() => onProgressChange(() => syncAll(setSyncStatus)), []);
+  useEffect(() => onProgressChange((fromRemote) => { if (!fromRemote) syncAll(setSyncStatus); }), []);
 
   const applyRemoteMath = React.useCallback(() => {
     setSets(loadLS("math_sets", ["add10"]));
@@ -8108,7 +8109,7 @@ function MathApp({ onSwitchLang }) {
   useEffect(() => {
     pullRemoteProgress().then((remote) => {
       mergeRemoteProgress(remote);
-      markPulled();
+      markPulled(remote);
       if (!remote) return;
       setSets(loadLS("math_sets", ["add10"]));
       setMissed(new Set(loadMathMissed()));
@@ -10595,7 +10596,7 @@ function useLiveSync(applyRemote, setStatus) {
     const pull = () => {
       pullRemoteProgress().then((remote) => {
         mergeRemoteProgress(remote);
-        markPulled();
+        markPulled(remote);
         if (remote) { applyRemote(); setStatus && setStatus("synced"); }
       });
     };
@@ -10630,12 +10631,12 @@ function useLiveSync(applyRemote, setStatus) {
 function ChipsApp({ onSwitchLang }) {
   const [, force] = useState(0);
   const bump = React.useCallback(() => force((x) => x + 1), []);
-  useEffect(() => onProgressChange(() => { syncAll(); bump(); }), [bump]);
+  useEffect(() => onProgressChange((fromRemote) => { if (!fromRemote) syncAll(); bump(); }), [bump]);
   useLiveSync(bump);
   useEffect(() => {
     pullRemoteProgress().then((remote) => {
       mergeRemoteProgress(remote);
-      markPulled();
+      markPulled(remote);
       if (remote) bump();
     });
   }, [bump]);
