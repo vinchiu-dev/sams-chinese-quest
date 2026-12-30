@@ -233,6 +233,28 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 @media (max-width: 599px) { .lesson-video { padding: var(--space-150); } .reading .lesson-video-title { font-size: var(--text-md); } }
 @media print { .lesson-video { display: none; } }
 .real-video .lesson-video-footer { justify-content: space-between; align-items: center; gap: var(--space-150); flex-wrap: wrap; font-weight: 700; color: var(--color-text); }
+/* Dec 30: vertical Short, with its caption beside it on wider screens. */
+.real-short-layout { display: flex; flex-direction: column; align-items: center; gap: var(--space-200); }
+.real-video-short .real-short-frame { width: 100%; max-width: calc(var(--space-500) * 9); margin: 0 auto; }
+.real-video-short .real-short-frame iframe { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.reading .real-short-copy { width: 100%; margin: 0; max-width: none; text-align: center; }
+.reading .real-short-name { font-family: var(--font-sans); font-size: var(--text-xl); font-weight: 800; line-height: var(--leading-snug); color: var(--color-text); margin: 0 0 var(--space-100); }
+.reading .real-short-text { font-size: var(--text-md); line-height: var(--leading-normal); margin: 0; color: var(--color-text); }
+.reading .real-short-source { font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--color-muted); margin: var(--space-100) 0 0; }
+.real-video-short .real-short-copy a, .real-video-short .lesson-video-footer a { min-height: var(--touch-min); }
+.reading .real-video-short .lesson-video-footer { justify-content: center; align-items: center; text-align: center; margin: var(--space-200) 0 0; padding-top: var(--space-100); border-top: var(--border-hairline) solid var(--color-border); }
+.real-video-short .lesson-video-footer a { justify-content: center; text-align: center; }
+.real-short-copy a { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-muted); text-decoration: underline; text-underline-offset: var(--space-050); }
+.real-short-copy a:focus-visible { outline: var(--border-card) solid var(--color-focus-ring); outline-offset: var(--space-050); }
+@media (min-width: 840px) {
+  .real-short-layout { display: grid; grid-template-columns: calc(var(--space-500) * 9) minmax(0, 1fr); justify-content: center; align-items: center; gap: var(--space-400); padding-block: var(--space-100); }
+  .reading .real-short-copy { background: var(--color-sky-tint); padding: var(--space-400); border-radius: var(--radius-lg); text-align: left; }
+  .reading .real-short-name { font-size: var(--text-2xl); margin-bottom: var(--space-200); }
+  .reading .real-short-text { font-size: var(--text-xl); }
+}
+@media (max-width: 839px) and (min-width: 600px) {
+  .reading .real-short-copy { max-width: calc(var(--space-1000) * 6); }
+}
 </style>
 <style>
 .cover img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
@@ -259,12 +281,20 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 
   <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
   <!-- Dec 29: Vin asked for real footage where seeing the real thing beats an animation. -->
-  <figure class="lesson-video real-video" id="real-video">
+  <figure class="lesson-video real-video real-video-short" id="real-video">
     <p class="lesson-video-title" id="real-video-title">🥋 See the real thing</p>
-    <div class="lesson-video-frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/y5j_EPy0SNU?rel=0" title="Bruce On Bruce (Bruce Lee, official channel)" aria-labelledby="real-video-title" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <div class="real-short-layout">
+      <div class="lesson-video-frame real-short-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/-_q9Xsx-P5U?rel=0" title="Be Water, My Friend (Bruce Lee, official channel)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="real-short-copy">
+        <p class="real-short-name">Be Water, My Friend</p>
+        <p class="real-short-text">Watch the real Bruce Lee share his advice: be flexible, like water. 🌊</p>
+        <p class="real-short-source">Official Bruce Lee channel<br>25-second video</p>
+        <a href="https://www.youtube.com/shorts/-_q9Xsx-P5U" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      </div>
     </div>
-    <figcaption class="lesson-video-footer">Watch the real Bruce Lee! 🥋<a href="https://www.youtube.com/watch?v=y5j_EPy0SNU" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
+    <figcaption class="lesson-video-footer"><a href="https://www.youtube.com/watch?v=y5j_EPy0SNU" target="_blank" rel="noopener noreferrer">Want more? Watch Bruce Lee in his own words (longer) ↗</a></figcaption>
   </figure>
 
   <figure class="lesson-video" id="lesson-video">

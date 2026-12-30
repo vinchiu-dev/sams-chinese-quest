@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note": "Readings that use a real existing video (usually YouTube) because seeing the real thing is more inspiring or teaches better than a generated NotebookLM animation. Vin asked for this on Dec 29, 2026 (examples: real Bruce Lee clips, real SpaceX launches, the Moon going around Earth causing an eclipse). The daily NotebookLM video pipeline must SKIP every slug listed in skipNotebookLMVideo: do not generate or embed a new NotebookLM Cinematic video for it. placement 'replace' = the real clip took the place of the NotebookLM video slot. placement 'add' = the real clip was added above/beside the existing NotebookLM video, which stays. Spelling and quizzes for 'replace' readings come from the reading and its audio overview. To add a topic, append an entry here and embed the clip in readings/<slug>.html as <figure class=\"lesson-video real-video\"> with a youtube-nocookie.com iframe.",
   "skipNotebookLMVideo": [
     "biography-bruce-lee",
@@ -18,8 +18,9 @@
       "videoMode": "real",
       "placement": "add",
       "videos": [
-        { "title": "Bruce On Bruce", "channel": "Bruce Lee (official)", "url": "https://www.youtube.com/watch?v=y5j_EPy0SNU", "embed": "https://www.youtube-nocookie.com/embed/y5j_EPy0SNU", "duration": "1:53" }
-      ]
+        {"title": "Be Water, My Friend", "channel": "Bruce Lee (official)", "url": "https://www.youtube.com/shorts/-_q9Xsx-P5U", "embed": "https://www.youtube-nocookie.com/embed/-_q9Xsx-P5U", "duration": "0:25", "orientation": "vertical"}
+      ],
+      "watchMore": {"title": "Bruce On Bruce", "channel": "Bruce Lee (official)", "url": "https://www.youtube.com/watch?v=y5j_EPy0SNU", "duration": "1:53"}
     },
     {
       "slug": "biography-elon-musk",
