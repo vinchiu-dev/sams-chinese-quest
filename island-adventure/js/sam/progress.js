@@ -42,21 +42,53 @@ export function answered(p, a) {
   dirty();
 }
 
+// ---------- money chips (synced across all devices via SamSync) ----------
+const CHIP_BASELINE_KEY = 'chips:baseline_20261230';
+export function ensureChipBaseline() {
+  const m = ls('srs', {});
+  if (m[CHIP_BASELINE_KEY]) return false;
+  m[CHIP_BASELINE_KEY] = { lvl: 1, seen: 1, right: 1, wrong: 0, last: Date.now() };
+  set('srs', m); cache = null;
+  const curChips = Number(ls('chips', 0)) || 0;
+  if (curChips < 11) {
+    const delta = 11 - curChips;
+    set('chips', 11);
+    set('chips_at', Date.now());
+    const log = ls('chipLog', []) || [];
+    log.unshift({ at: Date.now(), amount: delta, note: 'Starting balance (10 + 1 Island Adventure round)' });
+    set('chipLog', log.slice(0, 100));
+  }
+  dirty();
+  return true;
+}
+export function awardChip(note = 'Island Adventure round') {
+  const next = (Number(ls('chips', 0)) || 0) + 1;
+  set('chips', next);
+  set('chips_at', Date.now());
+  const log = ls('chipLog', []) || [];
+  log.unshift({ at: Date.now(), amount: 1, note });
+  set('chipLog', log.slice(0, 100));
+  dirty();
+  clearTimeout(timer);
+  timer = setTimeout(sync, 400);
+  return next;
+}
+
 // ---------- the saved game online ----------
 let game = null, channel = null, pulled = false, sent = 0, timer = 0, busy = null; const S = () => window.SamSync;
 export const signedIn = () => !!S()?.isSignedIn?.();
 const put = () => { const s = game?.get(); if (!s?.at) return; const m = ls('srs', {}); if ((m[SAVE]?.last || 0) >= s.at) return; m[SAVE] = { lvl: 0, seen: 0, right: 0, wrong: 0, last: s.at, save: packSave(s) }; set('srs', m); cache = null; };
 const take = () => { const c = ls('srs', {})[SAVE]?.save; return c ? !!game?.arrive(unpackSave(c)) : false; };
 const got = (d) => { const s = game?.get(); merge(d); const at = d?.srs?.[SAVE]?.save?.at; if (s && at && (at === sent || at === s.at)) { s.base = at; return false; } return take(); };
-async function pull() { if (!signedIn()) return false; try { const d = await S().get('progress'); if (d && typeof d === 'object') got(d); pulled = true; return true; } catch { return false; } }
+async function pull() { if (!signedIn()) return false; try { const d = await S().get('progress'); if (d && typeof d === 'object') got(d); pulled = true; ensureChipBaseline(); return true; } catch { return false; } }
 // Look first, then send, so two devices never write over each other. Never a partial payload, never before the first look.
 export function sync() { clearTimeout(timer); timer = 0; if (!signedIn()) return Promise.resolve(false); return busy ||= (async () => { try { if (!await pull()) return false; put(); await S().push('progress'); return true; } finally { busy = null; } })(); }
 function dirty() { put(); if (!S()) return; S().setPending?.('progress', true); if (channel) channel.dirty = true; /* leaving the page now still sends it */ if (!timer) timer = setTimeout(sync, 45000); }
 export function saved(s, hard) { put(); dirty(); if (hard && s) { clearTimeout(timer); timer = setTimeout(sync, 400); } }
 // g: { get() -> the save, arrive(copy) -> true when it changed what is on screen }. Resolves when his online game is here, or after `ms`.
 export function startSync(g, ms = 4000) {
-  game = g; take(); if (!S()) return Promise.resolve(false);
+  game = g; take(); if (!S()) { ensureChipBaseline(); return Promise.resolve(false); }
   channel = S().register('progress', { delay: 2500, getData: () => { if (!pulled) return null; put(); sent = game.get()?.at || 0; return { store: 'progress', data: collect() }; }, onMerged: (r) => { if (r?.data) got(r.data); } });
-  S().onAuth?.((d) => { if (d?.signedIn !== false) sync(); }); if (!signedIn()) return Promise.resolve(false); return Promise.race([sync(), new Promise(r => setTimeout(() => r(false), ms))]);
+  S().onAuth?.((d) => { if (d?.signedIn !== false) sync(); }); if (!signedIn()) { ensureChipBaseline(); return Promise.resolve(false); } return Promise.race([sync(), new Promise(r => setTimeout(() => r(false), ms))]);
 }
 export const mountSignIn = (el) => { if (S()?.mountAuthUI) S().mountAuthUI(el, { oneTap: false }); else el.textContent = 'Sync is not available here.'; };

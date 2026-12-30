@@ -8,7 +8,7 @@ import { ui, $, I, esc, tapOn } from './ui.js';
 import { SAM, store, cur, begin, saveNow, getBrain, quests, bump, wipe, today, PLANS, TWISTS, dailyIsland } from './save.js';
 import { SUBJECTS } from './sam/brain.js';
 import { TOP } from './sam/words.js';
-import { mountSignIn, signedIn } from './sam/progress.js';
+import { mountSignIn, signedIn, awardChip } from './sam/progress.js';
 import { G, H, view, wait, tw, E, rnd, pick, clamp, newScene, splat, spawnHero, heroUpdate, camera, ambient, gemsUpdate, parts, box, unbox, ring, dropGems, floorAt, shake, pop3, drop } from './core.js';
 import { burpFx } from './foes.js';
 import { startStage, leaveStage, stageState, powerCards, BLOCKS } from './stage.js';
@@ -119,6 +119,8 @@ export async function finale() {
 const count = (el, to) => { const t0 = performance.now(), k = () => { const q = Math.min(1, (performance.now() - t0) / 700); if (!el.isConnected) return; el.textContent = Math.round(to * q); if (q < 1) requestAnimationFrame(k); }; k(); };
 G.onStageDone = async (st) => {
   const s = cur(), o = st.o, q0 = bump('stage'); if (q0) G.questDone(q0);
+  const chipTotal = awardChip('Island Adventure round');
+  ui.toast(`+1 🪙 Money chip! (${chipTotal} total)`, 'small warn');
   if (o.daily) return dailyDone(st);
   if (o.endless) { s.stat.best = Math.max(s.stat.best, o.floor); const sum = { burps: (o.sum?.burps || 0) + st.freed, gems: (o.sum?.gems || 0) + st.gems }, carry = { w: st.w, pw: { ...G.pw }, hp: H.hp, wild: H.wild, kos: st.kos, sum }, on = () => endless(o.floor + 1, carry); if (o.floor % 3 === 0) { s.gems += 40; carry.sum.gems += 40; for (const k of ['stone', 'gold', 'tnt', 'glow']) s.blocks[k] = (s.blocks[k] || 0) + 3; carry.hp += 2; sfx('chest'); say('A treasure chest!', 'v_chest'); ui.banner('TREASURE!', '40 gems, 12 blocks and 2 hearts', 1700, 'gold'); await wait(1.8); } saveNow(true); restCheck(); return s.egg.warm >= 30 ? hatch(on) : on(); }
   const book = o.gold ? s.gstars : s.stars, key = `${st.w}-${st.i - 1}`, had = book[key] || 0, firstBoss = st.i === 5 && book[key] == null, ending = st.i === 5 && st.w === 5 && !o.gold && !s.gold, got = 1 | (st.snail ? 2 : 0) | (H.comboBest >= 6 ? 4 : 0); book[key] = had | got; if (firstBoss) { s.egg.warm = 30; s.egg.rar = Math.max(s.egg.rar, o.gold ? 2 : 1); s.egg.w = st.w; } if (ending) { s.gold = 1; if (!s.hats.includes('crown')) s.hats.push('crown'); } saveNow(true); if (ending) return finale(); const learn = [...new Set(st.learned)].filter(Boolean), all = got | had;

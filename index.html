@@ -1226,6 +1226,7 @@ let _pulledOnce = false;
 const markPulled = (remote) => {
   const first = !_pulledOnce;
   _pulledOnce = true;
+  ensureChipBaseline();
   // After the first successful pull, upload this device's merged copy once so
   // changes made offline (or before sync existed) reach the other devices.
   if (first && remote) scheduleSync(collectProgress());
@@ -1328,6 +1329,25 @@ const mergeRemoteProgress = (remote) => {
     });
     saveLS("zh_lessons", mine);
   }
+};
+
+// Dec 30: One-time synced baseline (10 existing chips + 1 for completed Island Adventure round = 11).
+// Stored in srs so it syncs across devices and never runs twice or overwrites future earn/spend.
+const CHIP_BASELINE_KEY = "chips:baseline_20261230";
+const ensureChipBaseline = () => {
+  const s = loadSrs();
+  if (s[CHIP_BASELINE_KEY]) return false;
+  s[CHIP_BASELINE_KEY] = { lvl: 1, seen: 1, right: 1, wrong: 0, last: Date.now() };
+  saveSrs(s);
+  const cur = getChips();
+  if (cur < 11) {
+    const delta = 11 - cur;
+    saveTimed("chips", 11);
+    logChips({ amount: delta, note: "Starting balance (10 + 1 Island Adventure round)" });
+  }
+  bumpProgress();
+  try { syncAll(); } catch (e) {}
+  return true;
 };
 
 // ---- Dec 11: Vin asked to unify the whole app with the readings/index.html storybook style ----
