@@ -220,6 +220,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .lesson-video { margin: var(--space-400) 0; padding: var(--space-200); background: var(--color-bg); border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
 .reading .lesson-video-title { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 800; line-height: var(--leading-snug); color: var(--color-text); margin: 0 0 var(--space-150); max-width: none; }
 .lesson-video video { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16/9; border-radius: var(--radius-md); background: #000; display: block; object-fit: contain; }
+.lesson-video iframe { width: 100%; max-width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(--radius-md); background: #000; display: block; }
 .reading .lesson-video-footer { display: flex; justify-content: flex-end; margin: var(--space-100) 0 0; max-width: none; }
 .lesson-video-footer a { display: inline-flex; align-items: center; min-height: var(--touch-min-compact); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-muted); text-decoration: underline; text-underline-offset: var(--space-050); }
 .lesson-video-footer a:focus-visible { outline: var(--border-card) solid var(--color-focus-ring); outline-offset: var(--space-050); }
@@ -231,6 +232,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .lesson-video-play[aria-busy="true"] { cursor: progress; }
 @media (max-width: 599px) { .lesson-video { padding: var(--space-150); } .reading .lesson-video-title { font-size: var(--text-md); } }
 @media print { .lesson-video { display: none; } }
+.real-video .lesson-video-footer { justify-content: space-between; align-items: center; gap: var(--space-150); flex-wrap: wrap; font-weight: 700; color: var(--color-text); }
 </style>
 <style>
 .cover img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
@@ -256,15 +258,13 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   <p>Elon's story is full of big, hard problems, wild ideas, and plenty of failures. Let's find out how a boy who read a lot of books grew up to build rockets that can land themselves.</p>
 
   <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
-  <figure class="lesson-video" id="lesson-video">
-    <p class="lesson-video-title" id="lesson-video-title">Watch: Elon Musk – The Idea Mechanic (5:59)</p>
+  <!-- Dec 29: Vin asked for real footage where seeing the real thing beats an animation. -->
+  <figure class="lesson-video real-video" id="real-video">
+    <p class="lesson-video-title" id="real-video-title">🎬 Watch the real thing</p>
     <div class="lesson-video-frame">
-      <video playsinline preload="metadata" aria-labelledby="lesson-video-title" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;display:block;">
-        Your browser does not support inline video.
-      </video>
-      <button type="button" class="lesson-video-play" aria-label="Play video: Elon Musk – The Idea Mechanic"><span class="lesson-video-play-label"><span class="lesson-video-play-icon" aria-hidden="true">▶</span><span class="lesson-video-status" aria-live="polite">Play video</span></span></button>
+      <iframe src="https://www.youtube-nocookie.com/embed/hI9HQfCAw64?rel=0" title="Starship's Fifth Flight Test (SpaceX, official channel)" aria-labelledby="real-video-title" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
-    <figcaption class="lesson-video-footer"><a href="https://notebook.google.com/notebook/28299058-f274-486d-8fca-55de27fc7272" target="_blank" rel="noopener noreferrer">Open in NotebookLM ↗</a></figcaption>
+    <figcaption class="lesson-video-footer">Watch a real SpaceX Starship launch, and the tower catching the booster! 🚀<a href="https://www.youtube.com/watch?v=hI9HQfCAw64" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
   </figure>
 
   <h2><span class="n">1</span>A Boy Who Read Everything</h2>

@@ -220,6 +220,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .lesson-video { margin: var(--space-400) 0; padding: var(--space-200); background: var(--color-bg); border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
 .reading .lesson-video-title { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 800; line-height: var(--leading-snug); color: var(--color-text); margin: 0 0 var(--space-150); max-width: none; }
 .lesson-video video { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16/9; border-radius: var(--radius-md); background: #000; display: block; object-fit: contain; }
+.lesson-video iframe { width: 100%; max-width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(--radius-md); background: #000; display: block; }
 .reading .lesson-video-footer { display: flex; justify-content: flex-end; margin: var(--space-100) 0 0; max-width: none; }
 .lesson-video-footer a { display: inline-flex; align-items: center; min-height: var(--touch-min-compact); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-muted); text-decoration: underline; text-underline-offset: var(--space-050); }
 .lesson-video-footer a:focus-visible { outline: var(--border-card) solid var(--color-focus-ring); outline-offset: var(--space-050); }
@@ -231,6 +232,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .lesson-video-play[aria-busy="true"] { cursor: progress; }
 @media (max-width: 599px) { .lesson-video { padding: var(--space-150); } .reading .lesson-video-title { font-size: var(--text-md); } }
 @media print { .lesson-video { display: none; } }
+.real-video .lesson-video-footer { justify-content: space-between; align-items: center; gap: var(--space-150); flex-wrap: wrap; font-weight: 700; color: var(--color-text); }
 </style>
 <style>
 .cover img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
@@ -256,6 +258,15 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   <p>Bruce Lee was more than a movie star. He was a thinker, a teacher, and a person who kept going when things were hard. Let's learn about his <mark class="w" data-say="discipline">discipline</mark>, his grit, and his famous idea: "Be water."</p>
 
   <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
+  <!-- Dec 29: Vin asked for real footage where seeing the real thing beats an animation. -->
+  <figure class="lesson-video real-video" id="real-video">
+    <p class="lesson-video-title" id="real-video-title">🥋 See the real thing</p>
+    <div class="lesson-video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/y5j_EPy0SNU?rel=0" title="Bruce On Bruce (Bruce Lee, official channel)" aria-labelledby="real-video-title" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <figcaption class="lesson-video-footer">Watch the real Bruce Lee! 🥋<a href="https://www.youtube.com/watch?v=y5j_EPy0SNU" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
+  </figure>
+
   <figure class="lesson-video" id="lesson-video">
     <p class="lesson-video-title" id="lesson-video-title">Watch: Bruce Lee – Discipline, Grit and Being Like Water (5:01)</p>
     <div class="lesson-video-frame">

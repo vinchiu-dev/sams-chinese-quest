@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "note": "Readings that use a real existing video (usually YouTube) because seeing the real thing is more inspiring or teaches better than a generated NotebookLM animation. Vin asked for this on Dec 29, 2026 (examples: real Bruce Lee clips, real SpaceX launches, the Moon going around Earth causing an eclipse). The daily NotebookLM video pipeline must SKIP every slug listed in skipNotebookLMVideo: do not generate or embed a new NotebookLM Cinematic video for it. placement 'replace' = the real clip took the place of the NotebookLM video slot. placement 'add' = the real clip was added above/beside the existing NotebookLM video, which stays. Spelling and quizzes for 'replace' readings come from the reading and its audio overview. To add a topic, append an entry here and embed the clip in readings/<slug>.html as <figure class=\"lesson-video real-video\"> with a youtube-nocookie.com iframe.",
+  "skipNotebookLMVideo": [
+    "biography-bruce-lee",
+    "biography-elon-musk",
+    "moon-phases",
+    "newtons-third-law",
+    "sonic-booms",
+    "spacex-sam-the-part-owner",
+    "spacex-terafab-to-dyson-sphere",
+    "spacex-why-become-multi-planetary"
+  ],
+  "topics": [
+    {
+      "slug": "biography-bruce-lee",
+      "videoMode": "real",
+      "placement": "add",
+      "videos": [
+        { "title": "Bruce On Bruce", "channel": "Bruce Lee (official)", "url": "https://www.youtube.com/watch?v=y5j_EPy0SNU", "embed": "https://www.youtube-nocookie.com/embed/y5j_EPy0SNU", "duration": "1:53" }
+      ]
+    },
+    {
+      "slug": "biography-elon-musk",
+      "videoMode": "real",
+      "placement": "replace",
+      "videos": [
+        { "title": "Starship's Fifth Flight Test", "channel": "SpaceX (official)", "url": "https://www.youtube.com/watch?v=hI9HQfCAw64", "embed": "https://www.youtube-nocookie.com/embed/hI9HQfCAw64", "duration": "3:28" }
+      ]
+    },
+    {
+      "slug": "sonic-booms",
+      "videoMode": "real",
+      "placement": "replace",
+      "videos": [
+        { "title": "NASA Captures First Air-to-Air Images of Supersonic Shockwave Interaction in Flight", "channel": "NASA Armstrong Flight Research Center", "url": "https://www.youtube.com/watch?v=443RLEnu_UI", "embed": "https://www.youtube-nocookie.com/embed/443RLEnu_UI", "duration": "1:00" }
+      ]
+    },
+    {
+      "slug": "newtons-third-law",
+      "videoMode": "real",
+      "placement": "replace",
+      "videos": [
+        { "title": "Starship's Fifth Flight Test", "channel": "SpaceX (official)", "url": "https://www.youtube.com/watch?v=hI9HQfCAw64", "embed": "https://www.youtube-nocookie.com/embed/hI9HQfCAw64", "duration": "3:28" }
+      ]
+    },
+    {
+      "slug": "spacex-sam-the-part-owner",
+      "videoMode": "real",
+      "placement": "add",
+      "videos": [
+        { "title": "Starship's Fifth Flight Test", "channel": "SpaceX (official)", "url": "https://www.youtube.com/watch?v=hI9HQfCAw64", "embed": "https://www.youtube-nocookie.com/embed/hI9HQfCAw64", "duration": "3:28" }
+      ]
+    },
+    {
+      "slug": "spacex-why-become-multi-planetary",
+      "videoMode": "real",
+      "placement": "add",
+      "videos": [
+        { "title": "Making Life Multi-Planetary", "channel": "SpaceX (official)", "url": "https://www.youtube.com/watch?v=T43sbhCKvBY", "embed": "https://www.youtube-nocookie.com/embed/T43sbhCKvBY", "duration": "1:24" }
+      ]
+    },
+    {
+      "slug": "spacex-terafab-to-dyson-sphere",
+      "videoMode": "real",
+      "placement": "add",
+      "videos": [
+        { "title": "Starship's Fifth Flight Test", "channel": "SpaceX (official)", "url": "https://www.youtube.com/watch?v=hI9HQfCAw64", "embed": "https://www.youtube-nocookie.com/embed/hI9HQfCAw64", "duration": "3:28" }
+      ]
+    },
+    {
+      "slug": "moon-phases",
+      "videoMode": "real",
+      "placement": "add",
+      "videos": [
+        { "title": "NASA | Understanding Lunar Eclipses", "channel": "NASA Goddard", "url": "https://www.youtube.com/watch?v=lNi5UFpales", "embed": "https://www.youtube-nocookie.com/embed/lNi5UFpales", "duration": "1:58" },
+        { "title": "Super Blue Moon Lunar Eclipse", "channel": "NASA Video", "url": "https://www.youtube.com/watch?v=X1sJPtwWigE", "embed": "https://www.youtube-nocookie.com/embed/X1sJPtwWigE", "duration": "3:45" }
+      ]
+    }
+  ]
+}

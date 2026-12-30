@@ -219,6 +219,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .lesson-video { margin: var(--space-400) 0; padding: var(--space-200); background: var(--color-bg); border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
 .reading .lesson-video-title { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 800; line-height: var(--leading-snug); color: var(--color-text); margin: 0 0 var(--space-150); max-width: none; }
 .lesson-video video { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16/9; border-radius: var(--radius-md); background: #000; display: block; object-fit: contain; }
+.lesson-video iframe { width: 100%; max-width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(--radius-md); background: #000; display: block; }
 .reading .lesson-video-footer { display: flex; justify-content: flex-end; margin: var(--space-100) 0 0; max-width: none; }
 .lesson-video-footer a { display: inline-flex; align-items: center; min-height: var(--touch-min-compact); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-muted); text-decoration: underline; text-underline-offset: var(--space-050); }
 .lesson-video-footer a:focus-visible { outline: var(--border-card) solid var(--color-focus-ring); outline-offset: var(--space-050); }
@@ -230,6 +231,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .lesson-video-play[aria-busy="true"] { cursor: progress; }
 @media (max-width: 599px) { .lesson-video { padding: var(--space-150); } .reading .lesson-video-title { font-size: var(--text-md); } }
 @media print { .lesson-video { display: none; } }
+.real-video .lesson-video-footer { justify-content: space-between; align-items: center; gap: var(--space-150); flex-wrap: wrap; font-weight: 700; color: var(--color-text); }
 </style>
 <style>
 .cover img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
@@ -255,15 +257,13 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   <p>You already know that sound is a <mark class="old" data-say="vibration">vibration</mark> that travels through the air as waves of squeezed air, and that short, fast vibrations make high notes. Today we follow those sound waves up into the sky, where jets fly faster than sound itself. Get ready for piled-up waves, a boom that never stops, a cloud shaped like a cone, and a plane with a nose as long as a needle.</p>
 
   <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
-  <figure class="lesson-video" id="lesson-video">
-    <p class="lesson-video-title" id="lesson-video-title">Watch: The Sneaky Dart: How NASA&#x27;s X-59 Beats the Boom (4:37)</p>
+  <!-- Dec 29: Vin asked for real footage where seeing the real thing beats an animation. -->
+  <figure class="lesson-video real-video" id="real-video">
+    <p class="lesson-video-title" id="real-video-title">🎬 Watch the real thing</p>
     <div class="lesson-video-frame">
-      <video playsinline preload="metadata" aria-labelledby="lesson-video-title" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;display:block;">
-        Your browser does not support inline video.
-      </video>
-      <button type="button" class="lesson-video-play" aria-label="Play video: The Sneaky Dart: How NASA&#x27;s X-59 Beats the Boom"><span class="lesson-video-play-label"><span class="lesson-video-play-icon" aria-hidden="true">▶</span><span class="lesson-video-status" aria-live="polite">Play video</span></span></button>
+      <iframe src="https://www.youtube-nocookie.com/embed/443RLEnu_UI?rel=0" title="NASA Captures First Air-to-Air Images of Supersonic Shockwave Interaction in Flight (NASA Armstrong Flight Research Center)" aria-labelledby="real-video-title" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
-    <figcaption class="lesson-video-footer"><a href="https://notebook.google.com/notebook/5cb8ddee-ce52-435f-a8f9-1f83f64cfd8e" target="_blank" rel="noopener noreferrer">Open in NotebookLM ↗</a></figcaption>
+    <figcaption class="lesson-video-footer">See real shock waves from supersonic jets, photographed by NASA! ✈️<a href="https://www.youtube.com/watch?v=443RLEnu_UI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figcaption>
   </figure>
 
   <h2><span class="n">1</span>Refresher: Sound Is Squeezed Air on the Move</h2>

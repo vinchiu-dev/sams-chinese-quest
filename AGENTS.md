@@ -221,3 +221,18 @@ rewriting history, or touching `progress.json`.
 Short and direct: what changed, how you checked it, whether it's confirmed live, and
 "reload the app". Explain any new button in one sentence. Flag anything uncertain
 (e.g. a tone you couldn't verify) instead of guessing.
+
+## Real video clips in readings (`readings/real-video-topics.json`)
+
+Dec 29, 2026: Vin asked that some readings play an existing real video inline (real Bruce Lee
+clips, real SpaceX launches, NASA eclipse footage/explainers) instead of, or beside, a generated
+NotebookLM "Cinematic" video, because seeing the real thing is more inspiring.
+
+- `readings/real-video-topics.json` is the skip list. `skipNotebookLMVideo` is an array of reading
+  slugs (matching `readings/library.json` ids). **The daily NotebookLM video pipeline must skip
+  every slug in that array** and not generate or embed a NotebookLM video for it.
+- `topics[]` records each slug's `videoMode: "real"`, `placement` (`replace` = the real clip took
+  the NotebookLM slot; `add` = the real clip sits above the kept NotebookLM video), and the clips.
+- Real clips are embedded as `<figure class="lesson-video real-video">` with a
+  `https://www.youtube-nocookie.com/embed/<id>` iframe (responsive 16:9) and a short kid caption.
+  Check `https://www.youtube.com/oembed?url=...&format=json` returns 200 before embedding.
