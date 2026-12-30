@@ -804,8 +804,8 @@ const loadSrs = () => loadLS(SRS_KEY, {});
 const saveSrs = (s) => saveLS(SRS_KEY, s);
 
 const DAY = 86400000;
-// how long a word at each level can rest before it's due again
-const LEVEL_REST = [0, 1, 2, 4, 8, 16];
+// Expanding spaced-repetition intervals (days) per mastery level: same day -> 1d -> 3d -> 7d -> 14d -> 30d
+const LEVEL_REST = [0, 1, 3, 7, 14, 30];
 
 const srsRecord = (key, correct) => {
   const s = loadSrs();
@@ -817,6 +817,31 @@ const srsRecord = (key, correct) => {
   s[key] = cur;
   saveSrs(s);
   bumpProgress();
+};
+
+// True when a previously practiced item is due (or overdue) for spaced review.
+const srsIsDue = (key) => {
+  const s = loadSrs();
+  const r = s[key];
+  if (!r || !r.seen) return false;
+  if (r.lvl === 0 && (r.wrong || 0) > 0) return true;
+  const restDays = LEVEL_REST[r.lvl] || 1;
+  return (Date.now() - (r.last || 0)) / DAY >= restDays;
+};
+
+// Priority score for pulling earlier-lesson words back into spaced review (higher = bring back sooner).
+const srsReviewScore = (key, troubleSet) => {
+  const starred = troubleSet && troubleSet.has && troubleSet.has(key);
+  const s = loadSrs();
+  const r = s[key];
+  let score = starred ? 50 : 0;
+  if (r && r.seen) {
+    const restDays = LEVEL_REST[r.lvl] || 1;
+    const overdue = (Date.now() - (r.last || 0)) / DAY / restDays;
+    if (overdue >= 1) score += 20 + Math.min(20, overdue * 4);
+    score += (5 - (r.lvl || 0)) * 2 + Math.min(12, (r.wrong || 0) * 3);
+  }
+  return score;
 };
 
 // Weight = how badly this item needs practice. Higher = pick more often.
@@ -831,7 +856,7 @@ const srsWeight = (key) => {
   const daysSince = (Date.now() - (r.last || 0)) / DAY;
   const overdue = daysSince / restDays;   // >1 means it's due
   const base = 6 - r.lvl;                 // low level = needs work
-  return Math.max(0.4, base * (overdue >= 1 ? 1.8 : 0.5) + (r.wrong || 0) * 0.6);
+  return Math.max(0.4, base * (overdue >= 1 ? 2.4 : 0.45) + (r.wrong || 0) * 0.75);
 };
 
 // Weighted random pick, avoiding an immediate repeat where possible.
@@ -851,7 +876,7 @@ const srsPick = (items, keyOf, avoidKey) => {
   return list[list.length - 1];
 };
 
-// Order a whole deck so shaky words come first (used by flip cards).
+// Order a whole deck so shaky / overdue words come first (used by flip cards).
 const srsOrder = (items, keyOf) =>
   [...items].sort((a, b) => srsWeight(keyOf(b)) - srsWeight(keyOf(a)));
 
@@ -1585,11 +1610,32 @@ function ChineseApp({ onSwitchLang }) {
       return true;
     });
   };
-  const activeWords = dedupe(
+  const [mixReview, setMixReviewRaw] = useState(() => loadLS("zh_mix_review", true));
+  const toggleMixReview = () => setMixReviewRaw((v) => { const n = !v; saveLS("zh_mix_review", n); return n; });
+
+  const selectedWords = dedupe(
     allLessons.filter((l) => pool.includes(l.id))
       .flatMap((l) => l.words)
       .filter(notHidden)
   );
+  const selectedKeys = new Set(selectedWords.map((w) => w.pinyin || w.hanzi || w.en));
+  // Interleaved spaced review (~20%, up to 4 due/starred older words) when >=1 lesson is active
+  const dueReviewWords = (() => {
+    if (!selectedWords.length) return [];
+    const cap = Math.min(4, Math.max(2, Math.round(selectedWords.length * 0.2)));
+    const candidates = dedupe(
+      LESSONS.filter((l) => !pool.includes(l.id) && !SPECIAL_LESSON_IDS.includes(l.id))
+        .flatMap((l) => (l.words || []).map((w) => ({ ...w, isSpacedReview: true })))
+        .filter((w) => notHidden(w) && !selectedKeys.has(w.pinyin || w.hanzi || w.en))
+        .filter((w) => trouble.has(w.pinyin) || srsIsDue(w.pinyin))
+    );
+    return candidates
+      .sort((a, b) => srsReviewScore(b.pinyin, trouble) - srsReviewScore(a.pinyin, trouble))
+      .slice(0, cap);
+  })();
+  const activeWords = mixReview && selectedWords.length > 0
+    ? dedupe([...selectedWords, ...dueReviewWords])
+    : selectedWords;
 
   const listWords = dedupe(
     allLessons
@@ -1670,6 +1716,9 @@ function ChineseApp({ onSwitchLang }) {
             totalCount={listWords.length}
             addCustomWord={addCustomWord}
             openWorksheet={openWorksheet}
+            mixReview={mixReview}
+            toggleMixReview={toggleMixReview}
+            dueReviewCount={dueReviewWords.length}
             go={setScreen}
           />
         )}
@@ -1949,8 +1998,9 @@ function buildZhWorksheet(vocab, lessonId) {
   const words = uniqBy((lesson.words || []).filter((w) => w.pinyin && w.en && !hideHanzi[w.hanzi]), (w) => lowerPy(w.pinyin));
   const oldWords = [];
   for (let i = 0; i < lessonIndex; i++) {
+    const gap = lessonIndex - i;
     (lessons[i].words || []).forEach((w) => {
-      if (w && w.pinyin && w.en) oldWords.push({ ...w, from: lessons[i].title, fromId: lessons[i].id });
+      if (w && w.pinyin && w.en) oldWords.push({ ...w, from: lessons[i].title, fromId: lessons[i].id, gap });
     });
   }
   const uniqOld = uniqBy(oldWords, (w) => lowerPy(w.pinyin));
@@ -1976,7 +2026,41 @@ function buildZhWorksheet(vocab, lessonId) {
     });
   });
   const sentences = uniqBy(owned.concat(phrases).concat(mention), (s) => lowerPy(s.pinyin) + "|" + (s.en || "").toLowerCase());
-  const spiral = pickN(uniqOld, Math.min(2, uniqOld.length), rnd);
+
+  // --- Dec 30: SRS-driven Spaced Review (up to 4 earlier-lesson words: starred/overdue first, then expanding horizons 1-2 / 3-6 / 7+ lessons back) ---
+  const troubleSet = new Set(loadLS("trouble", []) || []);
+  const spiral = [];
+  const spiralSeen = new Set();
+  const addSpiral = (w, reason) => {
+    if (!w || spiral.length >= 4) return;
+    const k = lowerPy(w.pinyin);
+    if (!k || spiralSeen.has(k)) return;
+    spiralSeen.add(k);
+    spiral.push({ ...w, reviewTag: reason });
+  };
+  // 1) Up to 2 highest-priority starred or SRS-overdue words from earlier lessons
+  const dueOld = uniqOld
+    .filter((w) => troubleSet.has(w.pinyin) || srsIsDue(w.pinyin))
+    .sort((a, b) => srsReviewScore(b.pinyin, troubleSet) - srsReviewScore(a.pinyin, troubleSet));
+  dueOld.slice(0, 2).forEach((w) => addSpiral(w, troubleSet.has(w.pinyin) ? "⭐ tricky" : "⏰ due"));
+  // 2) Fill remaining slots across expanding time horizons (recent 1-2, medium 3-6, long-term 7+ lessons back)
+  [
+    uniqOld.filter((w) => w.gap <= 2),
+    uniqOld.filter((w) => w.gap >= 3 && w.gap <= 6),
+    uniqOld.filter((w) => w.gap >= 7),
+    uniqOld,
+  ].forEach((bucket) => {
+    if (spiral.length >= 4 || !bucket.length) return;
+    const avail = bucket.filter((w) => !spiralSeen.has(lowerPy(w.pinyin)));
+    if (avail.length) {
+      const picked = pickN(avail, 1, rnd)[0];
+      addSpiral(picked, picked.from);
+    }
+  });
+  if (spiral.length < 4 && uniqOld.length > spiral.length) {
+    pickN(uniqOld.filter((w) => !spiralSeen.has(lowerPy(w.pinyin))), 4 - spiral.length, rnd)
+      .forEach((w) => addSpiral(w, w.from));
+  }
 
   const circleWords = pickN(words, Math.min(3, words.length), rnd).map((w) => {
     const choices = shuf([w].concat(distractorWords(w, nearby.length >= 3 ? nearby : words.concat(uniqOld), 2)), rnd);
@@ -2110,6 +2194,8 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
   const pickChoice = (section, idx, choice, answer, setSolved, setWrong, logItem) => {
     speak(choice);
     const ok = lowerPy(choice.pinyin) === lowerPy(answer.pinyin);
+    const srsKey = section === "B" ? (answer.en || answer.pinyin) : answer.pinyin;
+    if (srsKey) srsRecord(srsKey, ok);
     logAttempt({ subject: "chinese", game: "worksheet", item: logItem || answer.pinyin, prompt: answer.en || answer.pinyin, ok });
     if (ok) {
       setSolved((p) => ({ ...p, [idx]: choice.pinyin }));
@@ -2127,6 +2213,7 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
     if (matchPick === null) return;
     const leftWord = ws.matchLeft[matchPick];
     const ok = lowerPy(leftWord.pinyin) === lowerPy(rightWord.pinyin);
+    if (leftWord.pinyin) srsRecord(leftWord.pinyin, ok);
     logAttempt({ subject: "chinese", game: "worksheet", item: leftWord.pinyin, prompt: leftWord.en, ok });
     if (ok) {
       setMatchedC((p) => ({ ...p, [matchPick]: rightIdx }));
@@ -2373,15 +2460,19 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
         </div>
       )}
 
-      {/* E. Bonus review */}
+      {/* E. Spaced review (earlier lessons + due/tricky words) */}
       {ws.bonus.length > 0 && (
         <div style={secCard}>
-          <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 10, color: C.ink }}>E. Bonus review</div>
+          <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 10, color: C.ink }}>E. Spaced review · keep old words fresh</div>
           {ws.bonus.map((q, i) => {
             const done = !!solvedE[i];
+            const tag = (q.answer && q.answer.reviewTag) || q.from;
             return (
               <div key={i} style={{ marginBottom: i < ws.bonus.length - 1 ? 12 : 0 }}>
-                <div style={{ fontWeight: 800, fontSize: 14.5, marginBottom: 6 }}>{i + 1}. {q.prompt}</div>
+                <div style={{ fontWeight: 800, fontSize: 14.5, marginBottom: 6 }}>
+                  {i + 1}. {q.prompt}
+                  {tag && <span style={{ fontSize: 11.5, fontWeight: 700, color: C.muted, marginLeft: 6 }}>({tag})</span>}
+                </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {q.choices.map((c, ci) => {
                     const isAns = lowerPy(c.pinyin) === lowerPy(q.answer.pinyin);
@@ -3049,6 +3140,7 @@ function Home({
   selectAllLessons, selectNoLessons, selectRecentLessons,
   wordCount, sentenceCount = 0, totalCount, go,
   addCustomWord, openWorksheet,
+  mixReview = true, toggleMixReview, dueReviewCount = 0,
 }) {
   const [bankOpen, setBankOpen] = useState(false);
   const [hubCatalog, setHubCatalog] = useState([]);
@@ -3276,6 +3368,20 @@ function Home({
                   </button>
                 );
               })}
+              {toggleMixReview && dueReviewCount > 0 && (
+                <button
+                  onClick={toggleMixReview}
+                  title="Automatically mix ~20% overdue/starred words from earlier lessons into games for spaced repetition"
+                  style={{
+                    ...miniBtn, borderRadius: 999,
+                    background: mixReview ? "#EAF7EE" : "#fff",
+                    borderColor: mixReview ? C.leaf : C.line,
+                    color: mixReview ? "#247032" : C.muted,
+                  }}
+                >
+                  {mixReview ? "✓ " : ""}🔁 +{dueReviewCount} due review
+                </button>
+              )}
               <span style={{ marginLeft: "auto", fontSize: 11.5, color: C.muted, fontWeight: 700 }}>
                 {sentenceCount} sent · {wordCount} words
               </span>

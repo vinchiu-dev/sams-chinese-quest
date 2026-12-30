@@ -236,3 +236,12 @@ NotebookLM "Cinematic" video, because seeing the real thing is more inspiring.
 - Real clips are embedded as `<figure class="lesson-video real-video">` with a
   `https://www.youtube-nocookie.com/embed/<id>` iframe (responsive 16:9) and a short kid caption.
   Check `https://www.youtube.com/oembed?url=...&format=json` returns 200 before embedding.
+
+## Spaced Repetition & Retention Standard (Dec 30, 2026)
+
+Apply these learning-science defaults across all games, worksheets, and Storytime cartoons:
+- **Expanding intervals:** `LEVEL_REST = [0, 1, 3, 7, 14, 30]` days in `index.html` and `worksheets/chinese.html`. Every interactive worksheet answer also calls `srsRecord()` so worksheets and games share one memory schedule.
+- **80/20 interleaving in games:** When >=1 Chinese lesson is selected and `zh_mix_review` is ON (default), weave ~20% (up to 4) SRS-overdue / ⭐ starred words from earlier lessons into `activeWords`. Clearing all lessons still yields 0 words.
+- **Spaced review in worksheets (Section E):** Include 4 earlier-lesson review items — prioritizing Sam's ⭐ tricky and SRS-overdue words first, then sampling across expanding time horizons (1–2 lessons ago, 3–6 lessons ago, 7+ lessons ago). Any new custom lesson worksheet HTML should follow the same ~75–80% current lesson / ~20–25% spaced-review mix.
+- **Storytime cartoons:** Target 75–85% `vocab.json` words, spotlighting the newest lesson while weaving in overdue / earlier-lesson vocabulary naturally in story dialogue.
+

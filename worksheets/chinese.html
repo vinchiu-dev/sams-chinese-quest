@@ -252,11 +252,72 @@
   function earlierWords(lessons, lessonIndex) {
     const out = [];
     for (let i = 0; i < lessonIndex; i++) {
+      const gap = lessonIndex - i;
       (lessons[i].words || []).forEach((w) => {
-        if (w && w.pinyin && w.en) out.push(Object.assign({ from: lessons[i].title, fromId: lessons[i].id }, w));
+        if (w && w.pinyin && w.en) out.push(Object.assign({ from: lessons[i].title, fromId: lessons[i].id, gap }, w));
       });
     }
     return uniqBy(out, (w) => lowerPy(w.pinyin));
+  }
+
+  function loadJsonLS(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  const WS_REST = [0, 1, 3, 7, 14, 30];
+  function pickSpacedSpiral(oldWords, count, rnd) {
+    const srs = loadJsonLS("srs", {}) || {};
+    const troubleSet = new Set(loadJsonLS("trouble", []) || []);
+    const now = Date.now();
+    const DAY = 86400000;
+    const isDue = (py) => {
+      const r = srs[py];
+      if (!r || !r.seen) return false;
+      if (r.lvl === 0 && (r.wrong || 0) > 0) return true;
+      return (now - (r.last || 0)) / DAY >= (WS_REST[r.lvl] || 1);
+    };
+    const scoreOf = (py) => {
+      const r = srs[py];
+      let sc = troubleSet.has(py) ? 50 : 0;
+      if (r && r.seen) {
+        const overdue = (now - (r.last || 0)) / DAY / (WS_REST[r.lvl] || 1);
+        if (overdue >= 1) sc += 20 + Math.min(20, overdue * 4);
+        sc += (5 - (r.lvl || 0)) * 2 + Math.min(12, (r.wrong || 0) * 3);
+      }
+      return sc;
+    };
+    const out = [];
+    const seen = new Set();
+    const add = (w, tag) => {
+      if (!w || out.length >= count) return;
+      const k = lowerPy(w.pinyin);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push(Object.assign({ reviewTag: tag }, w));
+    };
+    // 1) Up to 2 highest-priority starred or SRS-overdue words
+    oldWords.filter((w) => troubleSet.has(w.pinyin) || isDue(w.pinyin))
+      .sort((a, b) => scoreOf(b.pinyin) - scoreOf(a.pinyin))
+      .slice(0, 2)
+      .forEach((w) => add(w, troubleSet.has(w.pinyin) ? "⭐ tricky" : "⏰ due"));
+    // 2) Fill remaining slots across expanding time horizons (1-2, 3-6, 7+ lessons back)
+    [
+      oldWords.filter((w) => w.gap <= 2),
+      oldWords.filter((w) => w.gap >= 3 && w.gap <= 6),
+      oldWords.filter((w) => w.gap >= 7),
+      oldWords,
+    ].forEach((bucket) => {
+      if (out.length >= count || !bucket.length) return;
+      const avail = bucket.filter((w) => !seen.has(lowerPy(w.pinyin)));
+      if (avail.length) {
+        const picked = pickN(avail, 1, rnd)[0];
+        add(picked, picked.from);
+      }
+    });
+    if (out.length < count) {
+      pickN(oldWords.filter((w) => !seen.has(lowerPy(w.pinyin))), count - out.length, rnd)
+        .forEach((w) => add(w, w.from));
+    }
+    return out;
   }
 
   function distractorWords(correct, pool, n, rnd) {
@@ -299,7 +360,7 @@
     const oldWords = earlierWords(lessons, lessonIndex);
     const nearby = uniqBy(words.concat(oldWords.slice(-18)).concat(lessons.slice(Math.max(0, lessonIndex - 3), lessonIndex).flatMap((l) => l.words || [])), (w) => lowerPy(w.pinyin));
     const sentences = lessonSentences(lesson, vocab, indexOf);
-    const spiral = pickN(oldWords, Math.min(2, oldWords.length), rnd);
+    const spiral = pickSpacedSpiral(oldWords, Math.min(4, oldWords.length), rnd);
 
     const circleWordN = 3;
     const circleSentN = 2;
@@ -439,10 +500,11 @@
     });
     html += `</div>`;
 
-    html += `<div class="sec"><div class="sec-title"><span>E. Bonus Review · earlier words</span><span class="hint">Keep old words fresh!</span></div>`;
+    html += `<div class="sec"><div class="sec-title"><span>E. Spaced Review · earlier words</span><span class="hint">Keep old words fresh!</span></div>`;
     if (!ws.bonus.length) html += `<div class="bonus-row">This is one of the first lessons — you're building the foundation. 🌟</div>`;
     ws.bonus.forEach((q, i) => {
-      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(q.prompt)} <span class="hint">(${esc(q.from)})</span></div><div class="choices">${q.choices.map((c) => choiceHtml(c, q.answer.pinyin, true)).join("")}</div></div>`;
+      const tag = (q.answer && q.answer.reviewTag) || q.from;
+      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(q.prompt)} <span class="hint">(${esc(tag)})</span></div><div class="choices">${q.choices.map((c) => choiceHtml(c, q.answer.pinyin, true)).join("")}</div></div>`;
     });
     html += `</div>`;
 
