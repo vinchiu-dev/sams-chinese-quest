@@ -72,8 +72,14 @@ function tick() {
     step++; next += sp; }
 }
 // ---------- voice ----------
-// Dot has recorded lines, plus every number and math word, so any problem can be read in the same voice.
+// Dot has recorded human-sounding neural lines (en-US-AnaNeural), plus every number and math word, so any problem can be read in the same natural voice.
 export const voiceFiles = {}; const vbuf = {}; let vox = null, voicePick = null, vq = 0;
+if (typeof window !== 'undefined' && typeof fetch === 'function') {
+  fetch('assets/voice/manifest.json')
+    .then(r => (r.ok ? r.json() : null))
+    .then(ids => { if (Array.isArray(ids)) for (const id of ids) voiceFiles[id] = 'assets/voice/' + id + '.mp3'; })
+    .catch(() => {});
+}
 const numClips = (n) => n < 20 ? ['n' + n] : n < 100 ? ['n' + Math.floor(n / 10) * 10, ...(n % 10 ? ['n' + n % 10] : [])] : n < 1000 ? ['n' + Math.floor(n / 100), 'n100', ...(n % 100 ? numClips(n % 100) : [])] : [];
 // A line is a list of numbers and clip names, like [9, 'plus', 6, 'is', 15].
 export function factParts(f) {
@@ -89,14 +95,18 @@ const loadV = (id) => { const h = vbuf[id]; if (h) { delete vbuf[id]; vbuf[id] =
 function duck() { if (!ctx || !st.music) return; const g = musG.gain; g.cancelScheduledValues(N()); g.setTargetAtTime(0.16, N(), 0.08); } function unduck() { if (!ctx || !st.music) return; musG.gain.setTargetAtTime(0.42, N(), 0.4); }
 export async function sayParts(parts, text, then) {
   if (!st.voice) { then?.(); return; } const ids = parts.flatMap(q => typeof q === 'number' ? numClips(q) : [q]); if (!ctx || ctx.state !== 'running' || !ids.length || ids.some(i => !voiceFiles[i])) return say(text, null, then); hush(); const my = ++vq; let bufs; try { bufs = await Promise.all(ids.map(loadV)); } catch { return speak(text, then); } if (my !== vq) return; duck();
-  let t = N() + 0.03; vox = []; ids.forEach((id, i) => { const q = ctx.createBufferSource(), nx = ids[i + 1]; q.buffer = bufs[i]; q.connect(voxG); q.start(t); vox.push(q); t += bufs[i].duration + (nx && /^n\d/.test(id) && nx === 'n100' ? -0.06 : nx && /^n[2-9]0$|^n100$/.test(id) && /^n\d/.test(nx) ? -0.06 : 0.04); }); vox.at(-1).onended = () => { if (my === vq) { unduck(); vox = null; then?.(); } };
+  let t = N() + 0.03; vox = []; ids.forEach((id, i) => { const q = ctx.createBufferSource(), nx = ids[i + 1]; q.buffer = bufs[i]; q.connect(voxG); q.start(t); vox.push(q); t += bufs[i].duration + (nx && /^n\d/.test(id) && nx === 'n100' ? -0.06 : nx && /^n[2-9]0$|^n100$/.test(id) && /^n\d/.test(nx) ? -0.06 : 0.02); }); vox.at(-1).onended = () => { if (my === vq) { unduck(); vox = null; then?.(); } };
 }
 export const sayFact = (f, text, then) => sayParts(factParts(f), text, then);
 export function say(text, id, then) {
   if (!st.voice) { then?.(); return; } hush(); if (id && voiceFiles[id] && ctx) { const my = ++vq; loadV(id).then(b => { if (my !== vq) return; duck(); const s = ctx.createBufferSource(); s.buffer = b; s.connect(voxG); s.start(); vox = [s]; s.onended = () => { if (my === vq) { unduck(); then?.(); } }; }).catch(() => speak(text, then)); return; } speak(text, then);
 }
-function speakPick(s) { const v = s.getVoices().filter(v => /^en/i.test(v.lang)); voicePick = v.find(v => /samantha|ava|allison|google us english|aria|jenny/i.test(v.name)) || v.find(v => /en[-_]US/i.test(v.lang)) || v[0]; }
-function speak(text, then) { try { const s = window.speechSynthesis; if (!s) { then?.(); return; } if (!voicePick) speakPick(s); const u = new SpeechSynthesisUtterance(text); if (voicePick) u.voice = voicePick; u.rate = 0.95; u.pitch = 1.15; if (then) { const my = vq; u.onend = () => { if (my === vq) then(); }; } s.speak(u); } catch { } }
+const enScore = (v) => { const n = (v.name || '').toLowerCase(), l = (v.lang || '').toLowerCase(); let s = 0; if (/natural|neural|premium|enhanced|siri|wavenet|online|network/.test(n)) s += 60; if (v.localService === false) s += 35; if (/google us english|aria|jenny|ana|ava|samantha|allison|susan|michelle|zoe|nicky/.test(n)) s += 40; if (/^en[-_]us/.test(l)) s += 15; if (/compact|espeak|fred|albert|zarvox|trinoids|whisper/.test(n)) s -= 40; return s; };
+function speakPick(s) { const v = (s.getVoices() || []).filter(v => /^en/i.test(v.lang)); if (v.length) voicePick = v.sort((a, b) => enScore(b) - enScore(a))[0]; }
+if (typeof window !== 'undefined' && window.speechSynthesis) {
+  window.speechSynthesis.addEventListener?.('voiceschanged', () => speakPick(window.speechSynthesis));
+}
+function speak(text, then) { try { const s = window.speechSynthesis; if (!s) { then?.(); return; } speakPick(s); const u = new SpeechSynthesisUtterance(text); if (voicePick) u.voice = voicePick; u.lang = 'en-US'; u.rate = 0.94; u.pitch = 1.0; if (then) { const my = vq; u.onend = () => { if (my === vq) then(); }; } s.speak(u); s.resume?.(); } catch { } }
 export function hush() { vq++; try { window.speechSynthesis?.cancel(); } catch { } for (const s of vox || []) { try { s.onended = null; s.stop(); } catch { } } if (vox) unduck(); vox = null; }
 
 // ---------- Sam's words: Mandarin and slow English (Dec 29). The voice is picked the way the main app picks it, and his settings there count here too ----------
@@ -110,7 +120,7 @@ export function sayLines(lines, then) {
   if (!st.voice || !lines?.length) { then?.(); return; } hush(); const my = vq; let i = 0; duck();
   const next = () => {
     if (my !== vq) return; const q = lines[i++]; if (!q) { unduck(); then?.(); return; } let over = false; const done = () => { if (!over) { over = true; clearTimeout(guard); setTimeout(next, 120); } }, guard = setTimeout(done, 2500 + (q.en || q.zh).length * (q.zh ? 420 : 110));
-    const talk = () => { try { const s = window.speechSynthesis; if (!s) return done(); const u = new SpeechSynthesisUtterance(q.zh || q.en); if (q.zh) { const v = zhVoice(); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = appSet('zh_slow', false) ? 0.62 : 0.88; u.pitch = 1.02; } else { if (!voicePick) speakPick(s); if (voicePick) u.voice = voicePick; u.lang = 'en-US'; u.rate = q.slow ? 0.7 : 0.95; u.pitch = 1.1; } u.onend = u.onerror = done; s.speak(u); s.resume?.(); } catch { done(); } };
+    const talk = () => { try { const s = window.speechSynthesis; if (!s) return done(); const u = new SpeechSynthesisUtterance(q.zh || q.en); if (q.zh) { const v = zhVoice(); u.lang = 'zh-CN'; if (v) u.voice = v; u.rate = appSet('zh_slow', false) ? 0.62 : 0.88; u.pitch = 1.02; } else { speakPick(s); if (voicePick) u.voice = voicePick; u.lang = 'en-US'; u.rate = q.slow ? 0.78 : 0.94; u.pitch = 1.0; } u.onend = u.onerror = done; s.speak(u); s.resume?.(); } catch { done(); } };
     if (q.audio && ctx?.state === 'running') clip(q.audio).then(b => { if (my !== vq) return; const s = ctx.createBufferSource(); s.buffer = b; s.connect(voxG); s.onended = done; s.start(); vox = [s]; }, talk); else talk();
   }; next();
 }
