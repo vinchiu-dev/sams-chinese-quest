@@ -206,6 +206,22 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 .sp-link a { color: var(--muted, #4A5A6E); text-decoration: none; border-bottom: 1px dotted currentColor; }
 .sp-link a:focus-visible { outline: 3px solid var(--tangerine, #E07A16); outline-offset: 2px; }
 @media print { .sp-link { display: none !important; } }
+
+/* Dec 27: Vin asked for an inline video overview in the reading. */
+.lesson-video { margin: var(--space-400) 0; padding: var(--space-200); background: var(--color-bg); border: var(--border-hairline) solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); }
+.reading .lesson-video-title { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 800; line-height: var(--leading-snug); color: var(--color-text); margin: 0 0 var(--space-150); max-width: none; }
+.lesson-video video { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16/9; border-radius: var(--radius-md); background: #000; display: block; object-fit: contain; }
+.reading .lesson-video-footer { display: flex; justify-content: flex-end; margin: var(--space-100) 0 0; max-width: none; }
+.lesson-video-footer a { display: inline-flex; align-items: center; min-height: var(--touch-min-compact); font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-muted); text-decoration: underline; text-underline-offset: var(--space-050); }
+.lesson-video-footer a:focus-visible { outline: var(--border-card) solid var(--color-focus-ring); outline-offset: var(--space-050); }
+.lesson-video-frame { position: relative; }
+.lesson-video-play { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: var(--space-200); border: 0; border-radius: var(--radius-md); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.lesson-video-play[hidden] { display: none; }
+.lesson-video-play-label { display: inline-flex; align-items: center; gap: var(--space-100); min-height: var(--touch-min); padding: var(--space-100) var(--space-250); border-radius: var(--radius-pill); background: var(--color-bg); color: var(--color-text); box-shadow: var(--shadow-drawer); font-family: var(--font-sans); font-size: var(--text-md); font-weight: 800; line-height: var(--leading-snug); }
+.lesson-video-play:focus-visible { outline: var(--border-card) solid var(--color-focus-ring); outline-offset: calc(-1 * var(--space-050)); }
+.lesson-video-play[aria-busy="true"] { cursor: progress; }
+@media (max-width: 599px) { .lesson-video { padding: var(--space-150); } .reading .lesson-video-title { font-size: var(--text-md); } }
+@media print { .lesson-video { display: none; } }
 </style></head><body>
 <div class="wrap">
 <a class="ds-lib-back" href="./">← All reading lessons</a>
@@ -222,6 +238,18 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 <div class="reading">
   <p>One day Sam asked a question that made Dad stop and smile: <b>“Why does time exist?”</b> That is not a small question. Grown-up scientists ask it too. Today we are going to explore it together, one clue at a time.</p>
   <p>We will also find out something else. Often the smartest thing a person can do is not to have the answer, but to ask the <i>right question</i>. You are about to see that you already did.</p>
+
+  <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
+  <figure class="lesson-video" id="lesson-video">
+    <p class="lesson-video-title" id="lesson-video-title">Watch: The Mystery of the Swinging String (4:32)</p>
+    <div class="lesson-video-frame">
+      <video playsinline preload="metadata" aria-labelledby="lesson-video-title" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;display:block;">
+        Your browser does not support inline video.
+      </video>
+      <button type="button" class="lesson-video-play" aria-label="Play video: The Mystery of the Swinging String"><span class="lesson-video-play-label"><span class="lesson-video-play-icon" aria-hidden="true">▶</span><span class="lesson-video-status" aria-live="polite">Play video</span></span></button>
+    </div>
+    <figcaption class="lesson-video-footer"><a href="https://notebook.google.com/notebook/fa0cd1ac-034d-4e92-98af-956290d4ad25" target="_blank" rel="noopener noreferrer">Open in NotebookLM ↗</a></figcaption>
+  </figure>
 
   <h2><span class="n">1</span>What is time?</h2>
   <p>Think of a photograph. Nothing in it moves. The ball stays in the air and the dog never lands. Now think of a movie. Things move, and that is how you know time is passing. <b>Time is how we keep track of change.</b> If nothing ever changed, there would be nothing to tell you that a moment had gone by.</p>
@@ -444,4 +472,94 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
 })();
 </script>
 <script src="extras.js" defer></script>
+<!-- Dec 27: inline video decoded from text files, as with the existing audio overviews. -->
+<script>
+(function () {
+  var card=document.getElementById("lesson-video");
+  if (!card) return;
+  var video=card.querySelector("video");
+  var button=card.querySelector(".lesson-video-play");
+  var status=card.querySelector(".lesson-video-status");
+  var parts=["video/why-does-time-exist.part01.b64", "video/why-does-time-exist.part02.b64", "video/why-does-time-exist.part03.b64", "video/why-does-time-exist.part04.b64", "video/why-does-time-exist.part05.b64", "video/why-does-time-exist.part06.b64", "video/why-does-time-exist.part07.b64", "video/why-does-time-exist.part08.b64", "video/why-does-time-exist.part09.b64", "video/why-does-time-exist.part10.b64", "video/why-does-time-exist.part11.b64", "video/why-does-time-exist.part12.b64"];
+  var loading=false;
+  var ready=false;
+
+  function decode(text) {
+    var clean=text.trim();
+    if (typeof Uint8Array.fromBase64 === "function") return Uint8Array.fromBase64(clean);
+    var bin=atob(clean);
+    var bytes=new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }
+  function getText(path) {
+    return fetch(path).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    });
+  }
+  getText("video/why-does-time-exist-poster.jpg.b64").then(function (text) {
+    video.poster=URL.createObjectURL(new Blob([decode(text)],{type:"image/jpeg"}));
+  }).catch(function () { /* The video can still play without its poster. */ });
+
+  button.addEventListener("click",function () {
+    if (loading || ready) return;
+    loading=true;
+    button.setAttribute("aria-busy","true");
+    status.textContent="Loading video…";
+
+    // Unlock this video element during the tap for iPhone and iPad Safari.
+    try {
+      video.src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANcbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAAHgAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAod0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAB4AAAEAAABAAAAAAH/bWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAyAAAABgBVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABqm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAWpzdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MS4xOS4xMDEgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADAMg8SJZYAQAGaOvjyyLA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAL7iAAAAAAAAABhzdHRzAAAAAAAAAAEAAAADAAACAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAKGN0dHMAAAAAAAAAAwAAAAEAAAQAAAAAAQAABgAAAAABAAACAAAAABxzdHNjAAAAAAAAAAEAAAABAAAAAwAAAAEAAAAgc3RzegAAAAAAAAAAAAAAAwAAAsUAAAAMAAAADAAAABRzdGNvAAAAAAAAAAEAAAOMAAAAYXVkdGEAAABZbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAsaWxzdAAAACSpdG9vAAAAHGRhdGEAAAABAAAAAExhdmY2MS43LjEwMwAAAAhmcmVlAAAC5W1kYXQAAAKuBgX//6rcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MSByZWY9MyBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgzOjB4MTEzIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0xLjAwOjAuMDAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0xIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS0yIHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTMgYl9weXJhbWlkPTIgYl9hZGFwdD0xIGJfYmlhcz0wIGRpcmVjdD0xIHdlaWdodGI9MSBvcGVuX2dvcD0wIHdlaWdodHA9MiBrZXlpbnQ9MjUwIGtleWludF9taW49MjUgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAPZYiEADP//vbsvgU2FMjBAAAACEGaImxCv/7AAAAACAGeQXkK/8SB";
+      video.muted=true;
+      var unlock=video.play();
+      if (unlock && unlock.catch) unlock.catch(function () {});
+    } catch (e) {}
+
+    var done=0;
+    var failed=false;
+    Promise.all(parts.map(function (path) {
+      return getText(path).then(function (text) {
+        var bytes=decode(text);
+        done++;
+        if (loading && !failed) status.textContent="Loading video… " + Math.round(done/parts.length*100) + "%";
+        return bytes;
+      }).catch(function (err) {
+        failed=true;
+        throw err;
+      });
+    })).then(function (chunks) {
+      var blob=new Blob(chunks,{type:"video/mp4"});
+      video.pause();
+      video.src=URL.createObjectURL(blob);
+      video.muted=false;
+      video.controls=true;
+      video.load();
+      ready=true;
+      loading=false;
+      button.hidden=true;
+      button.removeAttribute("aria-busy");
+      var started=video.play();
+      if (started && started.catch) started.catch(function () {
+        // Native controls remain available if the browser requires another tap.
+        video.focus();
+      });
+    }).catch(function () {
+      loading=false;
+      button.removeAttribute("aria-busy");
+      status.textContent="Try playing again";
+      video.pause();
+      video.muted=false;
+    });
+  });
+  video.addEventListener("play",function () {
+    document.querySelectorAll("audio, video").forEach(function (media) {
+      if (media!==video && !media.paused) media.pause();
+    });
+  });
+  document.addEventListener("play",function (e) {
+    if ((e.target.tagName==="AUDIO" || e.target.tagName==="VIDEO") && e.target!==video && !video.paused) video.pause();
+  },true);
+})();
+</script>
 </body></html>
