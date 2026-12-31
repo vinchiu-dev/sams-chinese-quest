@@ -1988,6 +1988,662 @@
           "en": "Goodnight, good friends! Goodbye!"
         }
       ]
+    },
+    {
+      "id": "ep07",
+      "number": 7,
+      "title": "Ep. 7: The Beach Boba Stand Disaster!",
+      "zhTitle": "第七集：海边奶茶店大乱！",
+      "desc": "At Little Crab's sunny beach boba stand, Tangtang's kung-fu tea shaking sets off a foaming milk tea volcano, a giant LEGO vacuum-straw, and beach-ball-sized bouncing boba pearls!",
+      "thumb": "ep07/s04.jpg",
+      "audio": "ep07/audio.mp3",
+      "duration": 481.45,
+      "scenes": [
+        {
+          "img": "ep07/s01.jpg",
+          "start": 0.0,
+          "end": 55.7
+        },
+        {
+          "img": "ep07/s02.jpg",
+          "start": 55.7,
+          "end": 114.12
+        },
+        {
+          "img": "ep07/s03.jpg",
+          "start": 114.12,
+          "end": 178.76
+        },
+        {
+          "img": "ep07/s04.jpg",
+          "start": 178.76,
+          "end": 246.33
+        },
+        {
+          "img": "ep07/s05.jpg",
+          "start": 246.33,
+          "end": 309.08
+        },
+        {
+          "img": "ep07/s06.jpg",
+          "start": 309.08,
+          "end": 371.45
+        },
+        {
+          "img": "ep07/s07.jpg",
+          "start": 371.45,
+          "end": 428.03
+        },
+        {
+          "img": "ep07/s08.jpg",
+          "start": 428.03,
+          "end": 481.45
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.4,
+          "end": 7.3,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán, Xiǎojī hé Tángtáng!",
+          "en": "Hello everyone! Welcome to Lanlan, Xiaoji, and Tangtang!"
+        },
+        {
+          "start": 8.5,
+          "end": 16.9,
+          "py": "Dì qī jí: Hǎibiān Nǎichá Diàn Dà Luàn! Jīntiān tiānqì zhēn hǎo, tāmen qù hǎibiān wán!",
+          "en": "Episode 7: The Beach Boba Stand Disaster! The weather is great today—they're going to the beach!"
+        },
+        {
+          "start": 18.1,
+          "end": 24.49,
+          "py": "Wā! Kuài kàn! Hǎibiān yǒu yí ge xiǎoxiǎo de nǎichá diàn!",
+          "en": "Whoa! Look fast! There's a little milk tea stand on the beach!"
+        },
+        {
+          "start": 25.84,
+          "end": 31.53,
+          "py": "Dīdī! Nà shì shéi? Xiǎo Pángxiè zài hē shénme?",
+          "en": "Beep-beep! Who is that? What is Little Crab drinking?"
+        },
+        {
+          "start": 33.27,
+          "end": 42.87,
+          "py": "Nǐmen hǎo! Wǒ shì Xiǎo Pángxiè! Wǒ zài hē nǎichá! Hěn hǎohē, hěn tián!",
+          "en": "Hello! I'm Little Crab! I'm drinking milk tea! It's delicious and sweet!"
+        },
+        {
+          "start": 44.87,
+          "end": 53.55,
+          "py": "Hā! Wǒ yě xǐhuan hǎibiān! Dàjiā zài hē shénme? Wǒ yě yào kàn yíkàn!",
+          "en": "Ha! I love the beach too! What is everyone drinking? Let me take a look!"
+        },
+        {
+          "start": 55.7,
+          "end": 61.37,
+          "py": "Xiǎo Pángxiè, wǒ xiǎng hē nǎichá! Wǒ xiǎng hē zhège!",
+          "en": "Little Crab, I want to drink milk tea! I want to drink this one!"
+        },
+        {
+          "start": 62.72,
+          "end": 68.36,
+          "py": "Qǐngwèn, yì bēi nǎichá duōshao qián? Wǒ yǒu qián!",
+          "en": "Excuse me, how much is a cup of milk tea? I have money!"
+        },
+        {
+          "start": 69.71,
+          "end": 77.32,
+          "py": "Yì bēi nǎichá wǔ kuài qián! Yì bēi chá sān kuài qián, yì bēi shuǐ yí kuài qián!",
+          "en": "A cup of milk tea is five dollars! A cup of tea is three dollars, and a cup of water is one dollar!"
+        },
+        {
+          "start": 78.67,
+          "end": 85.65,
+          "py": "Dīdī! Wǒ yǒu qián! Wǒ xiǎng mǎi yì bēi chá, hái xiǎng mǎi yì bēi shuǐ!",
+          "en": "Beep-beep! I have money! I want to buy a cup of tea and a cup of water too!"
+        },
+        {
+          "start": 87.0,
+          "end": 94.1,
+          "py": "Tài hǎo le! Jīntiān wǒ hǎo máng a, yào zuò hǎoduō bēi nǎichá hé chá!",
+          "en": "Awesome! I'm so busy today—I have to make so many cups of milk tea and tea!"
+        },
+        {
+          "start": 96.1,
+          "end": 104.07,
+          "py": "Búyòng máng! Búyòng pà! Kàn wǒ de gōngfu! Wǒ lái bāng nǐ yáo nǎichá!",
+          "en": "No need to be busy! Don't worry! Watch my kung fu! I'll help you shake the milk tea!"
+        },
+        {
+          "start": 105.42,
+          "end": 111.97,
+          "py": "Āiyā! Tángtáng, xiǎoxīn yìdiǎn! Búyào tài kuài ya!",
+          "en": "Uh-oh! Tangtang, be careful! Don't go too fast!"
+        },
+        {
+          "start": 114.77,
+          "end": 121.54,
+          "py": "Tángtáng tiào jìn diàn lǐ, yì shǒu ná yí ge bēizi, kāishǐ zhuànquān yáo nǎichá!",
+          "en": "Tangtang jumps behind the counter, grabs shakers in every arm, and spins like a tornado shaking milk tea!"
+        },
+        {
+          "start": 123.44,
+          "end": 135.73,
+          "py": "Hēi! Hā! Yì bēi! Liǎng bēi! Sān bēi! Sì bēi nǎichá! Kuài kuài kuài!",
+          "en": "Hey! Ha! One cup! Two cups! Three cups! Four cups of milk tea! Faster, faster, faster!"
+        },
+        {
+          "start": 137.47,
+          "end": 146.13,
+          "py": "Wā a! Tài kuài le! Bēizi fēi qǐlái le! Zhēnzhū dàochù dōu shì!",
+          "en": "Whoa! Too fast! The cups are flying! Boba pearls are everywhere!"
+        },
+        {
+          "start": 147.48,
+          "end": 154.9,
+          "py": "Tiān na! Tā zài zuò shénme?! Nǎichá xiàng pēnquán yíyàng pēn chūlái le!",
+          "en": "Oh my goodness! What is he doing?! Milk tea is spraying out like a fountain!"
+        },
+        {
+          "start": 156.64,
+          "end": 166.31,
+          "py": "Jǐngbào! Jǐngbào! Pàopao tài duō le! Yì bēi, liǎng bēi, shí bēi dōu mǎn chūlái le!",
+          "en": "Alert! Alert! Too many bubbles! One cup, two cups, ten cups are all overflowing!"
+        },
+        {
+          "start": 167.66,
+          "end": 176.61,
+          "py": "Hāhāhā! Búyòng xiè! Zhè bēi nǎichá yídìng chāojí dà, chāojí tián!",
+          "en": "Hahaha! You're welcome! This cup of milk tea will definitely be super big and super sweet!"
+        },
+        {
+          "start": 179.46,
+          "end": 187.72,
+          "py": "Hōnglóng! Pàopao yuè biàn yuè dà, nǎichá diàn biànchéng le yí zuò chāojí dà nǎichá huǒshān!",
+          "en": "Boom! The foam grows bigger and bigger—the shop turns into a giant milk tea volcano!"
+        },
+        {
+          "start": 188.92,
+          "end": 196.79,
+          "py": "Hāhāhā! Wǒ de màozi shàng quán shì báibái de nǎichá pàopao! Zhēn hǎowán!",
+          "en": "Hahaha! My hard hat is covered in white milk tea foam! That's so funny!"
+        },
+        {
+          "start": 198.79,
+          "end": 205.51,
+          "py": "Búyào pà! Wǒ lái bāngmáng! Kàn wǒ de chāojí Lègāo dà xīguǎn!",
+          "en": "Don't worry! I'll help! Behold my super giant LEGO vacuum straw!"
+        },
+        {
+          "start": 207.51,
+          "end": 214.5,
+          "py": "Xiǎojī kāidòng dà xīguǎn, hūlu hūlu xī pàopao, kěshì xīlì tài dà la!",
+          "en": "Xiaoji starts the giant straw, slurping up foam—but the suction is way too strong!"
+        },
+        {
+          "start": 216.09,
+          "end": 226.09,
+          "py": "Āiyā! Wǒ de cǎomào! Dà xīguǎn bǎ wǒ de màozi xī zǒu la! Háiyǒu tàiyángsǎn!",
+          "en": "Oh no! My straw hat! The giant straw sucked up my hat! And the beach umbrella too!"
+        },
+        {
+          "start": 228.14,
+          "end": 236.33,
+          "py": "Jiùmìng ya! Lián wǒ yě guà zài dà xīguǎn shàng le! Zhège dà xīguǎn duōshao qián?!",
+          "en": "Help! Even I'm stuck on the giant straw! How much does this giant straw cost?!"
+        },
+        {
+          "start": 237.68,
+          "end": 244.18,
+          "py": "Xiǎojī, kuài tíng xiàlái! Dà xīguǎn yào pēn chū dà zhēnzhū la!",
+          "en": "Xiaoji, stop fast! The giant straw is about to shoot out giant boba pearls!"
+        },
+        {
+          "start": 247.03,
+          "end": 256.1,
+          "py": "Pēng! Pēng! Pēng! Dà zhēnzhū xiàng píqiú yíyàng, zài shātān shàng tán lái tán qù!",
+          "en": "Boing! Boing! Boing! Giant boba pearls bounce all over the sandy beach like beach balls!"
+        },
+        {
+          "start": 258.0,
+          "end": 267.51,
+          "py": "Wāhāhā! Kuài kàn wǒ! Wǒ zài qí yì kē chāojí dà de zhēnzhū! Zhēn gāo a!",
+          "en": "Wahaha! Look at me! I'm riding a giant boba pearl! It's so high!"
+        },
+        {
+          "start": 269.25,
+          "end": 278.73,
+          "py": "Dīdī! Kàn wǒ de pàopao húzi! Wǒ huì jiēzhù sān ge dà zhēnzhū! Yī, èr, sān!",
+          "en": "Beep-beep! Look at my foam mustache! I can juggle three giant pearls! One, two, three!"
+        },
+        {
+          "start": 280.08,
+          "end": 286.53,
+          "py": "Hāhā, zhè kē zhēnzhū zhēn dà! Bǐ wǒ de dà yǎnjing hái yào dà!",
+          "en": "Haha, this boba pearl is huge! Even bigger than my big eyes!"
+        },
+        {
+          "start": 287.88,
+          "end": 297.22,
+          "py": "Hāhāhā! Wǒ cónglái méi jiànguò zhème dà de zhēnzhū! Shātān shàng de rén dōu zài xiào!",
+          "en": "Hahaha! I've never seen boba pearls this big! Everyone on the beach is laughing!"
+        },
+        {
+          "start": 299.27,
+          "end": 306.93,
+          "py": "Zhège dà zhēnzhū duōshao qián? Hāhā, búyòng qián, dàjiā yìqǐ wán!",
+          "en": "How much is this giant boba pearl? Haha, it's free—everyone play together!"
+        },
+        {
+          "start": 309.68,
+          "end": 317.04,
+          "py": "Xiǎo hǎiguī, xiǎo hǎi'ōu hé xiǎogǒu kàndào zhème hǎowán, quándōu pǎo lái mǎi nǎichá la!",
+          "en": "A sea turtle, a seagull, and a puppy saw all the fun and ran over to buy milk tea!"
+        },
+        {
+          "start": 318.24,
+          "end": 327.44,
+          "py": "Huānyíng! Huānyíng! Nǐmen xiǎng hē shénme? Wǒmen yǒu nǎichá, chá hé shuǐ!",
+          "en": "Welcome! Welcome! What would you like to drink? We have milk tea, tea, and water!"
+        },
+        {
+          "start": 328.79,
+          "end": 337.23,
+          "py": "Xiǎogǒu xiǎng hē yì bēi shuǐ! Xiǎo hǎiguī xiǎng hē yì bēi chá! Xiǎo hǎi'ōu xiǎng hē zhège!",
+          "en": "The puppy wants a cup of water! The sea turtle wants a cup of tea! The seagull wants this one!"
+        },
+        {
+          "start": 338.97,
+          "end": 347.61,
+          "py": "Qǐngwèn zhège duōshao qián? Wǔ kuài qián! Xièxie nǐ! Zhè shì yì bēi hǎohē de nǎichá!",
+          "en": "How much is this one? Five dollars! Thank you! Here is a yummy cup of milk tea!"
+        },
+        {
+          "start": 348.96,
+          "end": 358.85,
+          "py": "Kàn! Zhè cì wǒ mànmàn de ná! Yì bēi, liǎng bēi, sān bēi, yì bēi dōu méi sǎ!",
+          "en": "Look! This time I'm carrying them slowly! One cup, two cups, three cups—not a single drop spilled!"
+        },
+        {
+          "start": 360.8,
+          "end": 369.3,
+          "py": "Tài bàng le! Xièxie nǐmen bāngmáng! Jīntiān wǒ de nǎichá diàn zuì rènào le!",
+          "en": "Amazing! Thank you for helping! Today my milk tea shop is the liveliest ever!"
+        },
+        {
+          "start": 371.45,
+          "end": 380.09,
+          "py": "Xiàwǔ le, tàiyáng nuǎnnuǎn de. Sì ge hǎo péngyou zuò zài shātān tǎnzi shàng yìqǐ yěcān.",
+          "en": "It's afternoon and the sun is warm. The four good friends sit on a beach blanket for a picnic."
+        },
+        {
+          "start": 381.29,
+          "end": 388.44,
+          "py": "Lái, zhè shì wǒ qǐng dàjiā hē de! Búyòng qián! Gānbēi!",
+          "en": "Here, these drinks are on me! No money needed! Cheers!"
+        },
+        {
+          "start": 389.79,
+          "end": 398.09,
+          "py": "Wǒ hē yíxià! Wā, yì bēi nǎichá zhēn tián! Wǒ hǎo xǐhuan hē nǎichá!",
+          "en": "Let me have a drink! Whoa, a cup of milk tea is so sweet! I love drinking milk tea!"
+        },
+        {
+          "start": 399.44,
+          "end": 406.88,
+          "py": "Wǒ zài hē yì bēi chá! Chá yě hěn xiāng! Wǒmen hái kěyǐ chī yíxià xiǎo bǐnggān!",
+          "en": "I'm drinking a cup of tea! Tea smells great too! And we can have a bite of cookies!"
+        },
+        {
+          "start": 408.23,
+          "end": 416.71,
+          "py": "Dīdī! Wǒ zài hē yì bēi shuǐ! Hǎifēng chuī guòlái, hé hǎo péngyou zài yìqǐ zhēn kāixīn!",
+          "en": "Beep-beep! I'm drinking a cup of water! With the ocean breeze and good friends, I'm so happy!"
+        },
+        {
+          "start": 418.06,
+          "end": 425.88,
+          "py": "Xiàcì yéye hé bàba lái hǎibiān, wǒmen yě yào mǎi yì bēi chá hé yì bēi nǎichá gěi tāmen!",
+          "en": "Next time Grandpa and Dad come to the beach, let's buy a cup of tea and a cup of milk tea for them too!"
+        },
+        {
+          "start": 428.63,
+          "end": 436.02,
+          "py": "Tàiyáng mànmàn luò xiàlái le, dàhǎi biànchéng le jīnhuángsè. Gāi huíjiā la!",
+          "en": "The sun slowly sets and the ocean turns golden. Time to go home!"
+        },
+        {
+          "start": 437.22,
+          "end": 444.97,
+          "py": "Xièxie nǐmen! Xiàcì zài lái wǒ de hǎibiān nǎichá diàn wán o! Zàijiàn!",
+          "en": "Thank you! Come visit my beach milk tea stand again next time! Goodbye!"
+        },
+        {
+          "start": 446.32,
+          "end": 453.81,
+          "py": "Jīntiān wǒmen xuéhuì le: nǎichá, yì bēi, chá, duōshao qián, zhège!",
+          "en": "Today we learned: milk tea, a cup of, tea, how much money, and this one!"
+        },
+        {
+          "start": 455.86,
+          "end": 464.14,
+          "py": "Āiyā! Pūtōng! Zěnme hái yǒu yì kē tiáopí de xiǎo zhēnzhū tán dào wǒ tóu shàng le?!",
+          "en": "Whoa! Boing! Why is there still one cheeky little boba pearl bouncing onto my head?!"
+        },
+        {
+          "start": 465.88,
+          "end": 472.27,
+          "py": "Hāhāhā! Tángtáng, nà kē zhēnzhū yě xiǎng gēn nǐ huíjiā hē nǎichá ne!",
+          "en": "Hahaha! Tangtang, that boba pearl wants to go home with you and drink milk tea too!"
+        },
+        {
+          "start": 474.22,
+          "end": 479.45,
+          "py": "Xiǎopéngyou men, wǒmen xià jí zàijiàn! Bàibài!",
+          "en": "See you next episode, kids! Bye-bye!"
+        }
+      ]
+    },
+    {
+      "id": "ep08",
+      "number": 8,
+      "title": "Ep. 8: The Mountain Tea Train!",
+      "zhTitle": "第八集：高山小火车喝茶记！",
+      "desc": "Aboard Panda Conductor's snowy mountain steam train, Tangtang tries a kung-fu tea walk, launching six cups into a wobbling tower on Xiaoji's LEGO head!",
+      "thumb": "ep08/s04.jpg",
+      "audio": "ep08/audio.mp3",
+      "duration": 435.69,
+      "scenes": [
+        {
+          "img": "ep08/s01.jpg",
+          "start": 0.0,
+          "end": 68.39
+        },
+        {
+          "img": "ep08/s02.jpg",
+          "start": 68.39,
+          "end": 145.36
+        },
+        {
+          "img": "ep08/s03.jpg",
+          "start": 145.36,
+          "end": 216.32
+        },
+        {
+          "img": "ep08/s04.jpg",
+          "start": 216.32,
+          "end": 288.54
+        },
+        {
+          "img": "ep08/s05.jpg",
+          "start": 288.54,
+          "end": 363.43
+        },
+        {
+          "img": "ep08/s06.jpg",
+          "start": 363.43,
+          "end": 435.69
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.4,
+          "end": 7.3,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán, Xiǎojī hé Tángtáng!",
+          "en": "Hello everyone! Welcome to Lanlan, Xiaoji, and Tangtang!"
+        },
+        {
+          "start": 9.3,
+          "end": 19.36,
+          "py": "Dì bā jí: Gāoshān Xiǎo Huǒchē Hē Chá Jì! Jīntiān xiàxuě le, tāmen yào qù zuò hóngsè de gāoshān xiǎo huǒchē!",
+          "en": "Episode 8: The Mountain Tea Train! It's snowy today, and they're going to ride the red mountain steam train!"
+        },
+        {
+          "start": 20.56,
+          "end": 28.12,
+          "py": "Wā! Zhè liàng hóngsè de xiǎo huǒchē zhēn dà! Báibái de yān mào chūlái le!",
+          "en": "Whoa! This red train is so big! White steam is puffing right out!"
+        },
+        {
+          "start": 30.27,
+          "end": 38.91,
+          "py": "Wūwū! Nǐmen hǎo! Wǒ shì Xióngmāo Chēzhǎng! Huānyíng shàng huǒchē!",
+          "en": "Choo-choo! Hello! I'm Panda Conductor! Welcome aboard the train!"
+        },
+        {
+          "start": 40.26,
+          "end": 47.84,
+          "py": "Dīdī! Xióngmāo Chēzhǎng nǐ hǎo! Wàimiàn hǎo lěng a, huǒchē lǐmiàn nuǎnhuo ma?",
+          "en": "Beep-beep! Hello Panda Conductor! It's so cold outside—is it warm inside the train?"
+        },
+        {
+          "start": 49.84,
+          "end": 57.09,
+          "py": "Hā! Wǒ zuì xǐhuan zuò gāoshān huǒchē le! Wǒmen kuài shàngqù ba!",
+          "en": "Ha! I love riding the mountain train! Let's hop aboard fast!"
+        },
+        {
+          "start": 58.44,
+          "end": 66.24,
+          "py": "Qǐng zuò hǎo! Xiǎo huǒchē yào chūfā qù gāoshān dǐng shàng kàn xuěshān hé pùbù la!",
+          "en": "Please take your seats! The train is heading up the mountain to see snowy peaks and waterfalls!"
+        },
+        {
+          "start": 68.39,
+          "end": 78.93,
+          "py": "Huǒchē kāidòng la! Chuāngwài yǒu gāogāo de xuěshān hé dà pùbù. Xióngmāo Chēzhǎng tuīzhe xiǎo cháchē zǒu guòlái le.",
+          "en": "The train rolls along! Outside are snowy peaks and a waterfall. Panda Conductor pushes a tea cart down the aisle."
+        },
+        {
+          "start": 80.73,
+          "end": 88.38,
+          "py": "Rè chá! Nǎichá! Shuǐ! Qǐngwèn dàjiā xiǎng hē shénme?",
+          "en": "Hot tea! Milk tea! Water! What would everyone like to drink?"
+        },
+        {
+          "start": 89.73,
+          "end": 97.75,
+          "py": "Wā, chē shàng hái yǒu chá! Wǒ xiǎng hē yì bēi chá! Yì bēi chá duōshao qián?",
+          "en": "Whoa, there's tea on the train! I want to drink a cup of tea! How much is a cup of tea?"
+        },
+        {
+          "start": 99.1,
+          "end": 106.06,
+          "py": "Yì bēi chá sān kuài qián, yì bēi nǎichá wǔ kuài qián, yì bēi shuǐ yí kuài qián!",
+          "en": "A cup of tea is three dollars, a cup of milk tea is five dollars, and a cup of water is one dollar!"
+        },
+        {
+          "start": 107.41,
+          "end": 114.2,
+          "py": "Wǒ yǒu qián! Yéye zuì xǐhuan hē chá, wǒ yě xiǎng hē yì bēi rè chá!",
+          "en": "I have money! Grandpa loves drinking tea, and I want to drink a cup of hot tea too!"
+        },
+        {
+          "start": 115.55,
+          "end": 122.66,
+          "py": "Dīdī! Wǒ xiǎng hē zhège! Wǒ xiǎng mǎi yì bēi nǎichá hé yì bēi shuǐ!",
+          "en": "Beep-beep! I want to drink this one! I want to buy a cup of milk tea and a cup of water!"
+        },
+        {
+          "start": 124.66,
+          "end": 134.93,
+          "py": "Děngděng! Xióngmāo Chēzhǎng hǎo máng ya! Ràng wǒ yòng gōngfu bāng dàjiā duān chá ba! Kàn wǒ de!",
+          "en": "Wait! Panda Conductor is so busy! Let me use kung fu to serve everyone's tea! Watch me!"
+        },
+        {
+          "start": 136.28,
+          "end": 143.21,
+          "py": "Āiyā! Huǒchē zài yáohuàng ne, Tángtáng, nǐ xiǎoxīn yìdiǎn ya!",
+          "en": "Uh-oh! The train is shaking—Tangtang, be careful!"
+        },
+        {
+          "start": 146.01,
+          "end": 154.15,
+          "py": "Tángtáng dānjiǎo zhànzhe, jǔzhe mǎnmǎn yì pán chá hé nǎichá, dàyáo-dàbǎi de zǒuguò chēxiāng!",
+          "en": "Tangtang stands on one foot, holding a tray stacked high with tea and milk tea, strutting down the aisle!"
+        },
+        {
+          "start": 155.35,
+          "end": 165.38,
+          "py": "Hēihēi! Kàn wǒ wěn bu wěn! Yì bēi chá, liǎng bēi nǎichá, sān bēi shuǐ, yìdiǎn dōu bú huàng!",
+          "en": "Hehe! See how steady I am! A cup of tea, two cups of milk tea, three cups of water—not wobbling at all!"
+        },
+        {
+          "start": 167.53,
+          "end": 175.19,
+          "py": "Kěshì jiù zài zhè shí, huǒchē kāi shàng le yí zuò wānwān de dàqiáo! Kuāngdāng kuāngdāng!",
+          "en": "Just then, the train zooms onto a curvy mountain bridge! Clackety-clack!"
+        },
+        {
+          "start": 177.09,
+          "end": 184.84,
+          "py": "Wā a! Hǎo huàng ya! Suǒyǒu de bēizi dōu fēi dào tiān shàng qù la!",
+          "en": "Whoa! It's so bumpy! All the cups are flying up into the air!"
+        },
+        {
+          "start": 186.58,
+          "end": 196.64,
+          "py": "Āiyāyā! Wǒ de chá! Wǒ de nǎichá! Háiyǒu wǒ de shuǐ! Yào diào xiàlái la!",
+          "en": "Oh dear! My tea! My milk tea! And my water! They're going to fall!"
+        },
+        {
+          "start": 197.99,
+          "end": 205.67,
+          "py": "Xiǎojī! Kuài kàn shàngmiàn! Bēizi diào xiàlái le! Kuài jiēzhù tāmen!",
+          "en": "Xiaoji! Look up! The cups are falling! Catch them fast!"
+        },
+        {
+          "start": 207.67,
+          "end": 214.17,
+          "py": "Dīdī! Chāojí Lègāo jiē bēizi móshì qǐdòng! Wǒ lái la!",
+          "en": "Beep-beep! Super LEGO cup-catching mode activated! Here I come!"
+        },
+        {
+          "start": 217.02,
+          "end": 228.08,
+          "py": "Pēng! Pā! Dīng! Xiǎojī tài lìhai le—liù ge bēizi yí ge dié yí ge, quán luò zài tā de Lègāo tóu shàng!",
+          "en": "Boing! Pop! Ding! Xiaoji is amazing—all six cups stack one on top of another right on his LEGO head!"
+        },
+        {
+          "start": 229.28,
+          "end": 238.93,
+          "py": "Dīdī! Wǒ jiēzhù le! Yì bēi, liǎng bēi, sān bēi, sì bēi, wǔ bēi, liù bēi!",
+          "en": "Beep-beep! I caught them! One, two, three, four, five, six cups!"
+        },
+        {
+          "start": 240.98,
+          "end": 248.95,
+          "py": "Kěshì… hǎo gāo ya! Wǒ de tóu zài zuǒ yáo yòu huàng! Búyào dòng, qiānwàn búyào dòng!",
+          "en": "But… it's so tall! My head is wobbling left and right! Don't move, whatever you do!"
+        },
+        {
+          "start": 250.95,
+          "end": 259.73,
+          "py": "Búyào pà! Wǒ bàozhù nǐ de tuǐ bāng nǐ fúwěn! Āiyā, zěnme yuè fú yuè huàng le?!",
+          "en": "Don't worry! I'll hug your legs to steady you! Whoa, why is it wobbling even more?!"
+        },
+        {
+          "start": 261.08,
+          "end": 270.04,
+          "py": "Hāhā, kuài kàn! Wǒ ná le yí ge dà zhěntou gēnzhe pǎo! Xiǎotù hé xiǎo sōngshǔ dōu zài pāishǒu!",
+          "en": "Haha, look! I grabbed a big pillow and I'm running beside you! The bunnies and squirrel are cheering!"
+        },
+        {
+          "start": 271.78,
+          "end": 279.17,
+          "py": "Xiǎotù xiàozhe wèn: Tā zài zuò shénme? Zhè kě zhēn shì zuì bàng de zájì biǎoyǎn!",
+          "en": "The little bunny laughs and asks: What is he doing? This is the best acrobat show ever!"
+        },
+        {
+          "start": 280.37,
+          "end": 286.39,
+          "py": "Zhè bú shì biǎoyǎn ya! Zhè bēi nǎichá kuài yào tiàotiàowǔ diào xiàlái la!",
+          "en": "This isn't a show! This cup of milk tea is about to dance right off the top!"
+        },
+        {
+          "start": 289.34,
+          "end": 297.74,
+          "py": "Wū— wū—! Huǒchē chōng chū le shāndòng! Xióngmāo Chēzhǎng chuīxiǎng le dà shàozi!",
+          "en": "Toot—toot! The train zooms out of the mountain tunnel! Panda Conductor blows his big whistle!"
+        },
+        {
+          "start": 299.33,
+          "end": 310.37,
+          "py": "Hū—! Yí zhèn báiyān chuī guòlái, zuì shàngmiàn nà bēi rè chá fēi le qǐlái… zhèngzhèng hǎo luò zài Lánlán de huángsè ānquánmào shàng!",
+          "en": "Whoosh! A puff of steam blows in, the top teacup flies up… and lands perfectly upright on Lanlan's yellow hard hat!"
+        },
+        {
+          "start": 312.27,
+          "end": 320.91,
+          "py": "Wā! Kuài kàn wǒ de màozi! Yì bēi chá zhàn zài wǒ de tóu shàng, yì dī shuǐ dōu méi sǎ!",
+          "en": "Whoa! Look at my hat! A cup of tea is standing on my head and not a single drop spilled!"
+        },
+        {
+          "start": 322.86,
+          "end": 333.4,
+          "py": "Tài shénqí le! Dàjiā dōu zài gǔzhǎng! Xiǎo húli hé xiǎoxióng yě xiǎng hē yì bēi chá hé yì bēi nǎichá!",
+          "en": "Magical! Everyone is clapping! The little fox and bear want a cup of tea and a cup of milk tea too!"
+        },
+        {
+          "start": 334.75,
+          "end": 343.89,
+          "py": "Dīdī! Ānquán zhuólù! Zhè bēi chá sān kuài qián, nà bēi nǎichá wǔ kuài qián, shéi xiǎng hē zhège?",
+          "en": "Beep-beep! Safe landing! This cup of tea is three dollars, that milk tea is five dollars—who wants this one?"
+        },
+        {
+          "start": 345.24,
+          "end": 352.78,
+          "py": "Hāhāhā! Wǒ gāngcái kě shì gōngfu dà bāngmáng! Dàjiā shuō duì bu duì?",
+          "en": "Hahaha! My kung fu was a huge help just now! Right, everyone?"
+        },
+        {
+          "start": 354.13,
+          "end": 361.28,
+          "py": "Hāhā, duì duì duì! Búguò xiàcì háishì ràng Xióngmāo Chēzhǎng tuī xiǎochē ba!",
+          "en": "Haha, sure, sure! Though next time let's let Panda Conductor push the tea cart!"
+        },
+        {
+          "start": 364.03,
+          "end": 371.9,
+          "py": "Huǒchē dào le gāoshān dǐng! Xīyáng zhào zài xuěshān shàng, jīncàncàn de, zhēn měi a!",
+          "en": "The train reaches the mountain summit! The sunset shines golden on the snowy peaks—so beautiful!"
+        },
+        {
+          "start": 373.1,
+          "end": 380.76,
+          "py": "Xièxie nǐmen dài lái de huānxiào! Yì rén yì bēi rè chá, miǎnfèi qǐng dàjiā hē!",
+          "en": "Thank you for all the laughs! One cup of hot tea for everyone—on the house!"
+        },
+        {
+          "start": 382.11,
+          "end": 390.41,
+          "py": "Wǒ hē yíxià! Wā, gāoshān shàng de rè chá zhēn hǎohē, yìdiǎn yě bù lěng le!",
+          "en": "Let me take a sip! Whoa, hot tea on the mountain tastes so good—I'm not cold at all!"
+        },
+        {
+          "start": 391.76,
+          "end": 399.3,
+          "py": "Dīdī! Wǒmen zài gāoshān shàng hē chá, hē nǎichá, hē shuǐ, zhēn kāixīn!",
+          "en": "Beep-beep! Drinking tea, milk tea, and water on the mountain is so much fun!"
+        },
+        {
+          "start": 401.35,
+          "end": 411.84,
+          "py": "Hāhāhā! Nǐmen kàn wǒ de xīn màozi! Yì bēi xiǎoxiǎo chá dǐng zài tóu shàng, zhè dǐng màozi duōshao qián?",
+          "en": "Hahaha! Look at my new hat! A tiny cup of tea balanced on my head—how much is this hat?"
+        },
+        {
+          "start": 413.19,
+          "end": 423.05,
+          "py": "Hāhā, búyòng qián! Jīntiān wǒmen xuéhuì le: yì bēi chá, nǎichá, duōshao qián, wǒ xiǎng hē zhège!",
+          "en": "Haha, it's free! Today we practiced: a cup of tea, milk tea, how much money, and I want to drink this one!"
+        },
+        {
+          "start": 425.0,
+          "end": 433.69,
+          "py": "Xiǎopéngyou men, gāoshān xiǎo huǒchē zhī lǚ jiéshù la! Wǒmen xià jí zàijiàn! Bàibài!",
+          "en": "Kids, our mountain train adventure is over! See you next episode! Bye-bye!"
+        }
+      ]
     }
   ]
 }

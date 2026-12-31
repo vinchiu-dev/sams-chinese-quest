@@ -1,0 +1,76 @@
+{
+  "number": "12",
+  "title": "Ordering Milk Tea",
+  "new": [
+    {
+      "en": "milk tea",
+      "zh": "奶茶",
+      "ex_zh": "我想喝奶茶。",
+      "ex_en": "I want to drink milk tea."
+    },
+    {
+      "en": "a cup of milk tea",
+      "zh": "一杯奶茶",
+      "ex_zh": "一杯奶茶多少钱？",
+      "ex_en": "How much is a cup of milk tea?"
+    },
+    {
+      "en": "tea",
+      "zh": "一杯茶",
+      "ex_zh": "爷爷在喝一杯茶。",
+      "ex_en": "Grandpa is drinking a cup of tea."
+    },
+    {
+      "en": "how much money",
+      "zh": "多少钱",
+      "ex_zh": "这个多少钱？",
+      "ex_en": "How much is this one?"
+    },
+    {
+      "en": "money",
+      "zh": "我有钱",
+      "ex_zh": "我有钱，我想买奶茶。",
+      "ex_en": "I have money, I want to buy milk tea."
+    },
+    {
+      "en": "this one",
+      "zh": "这个",
+      "ex_zh": "我想喝这个。",
+      "ex_en": "I want to drink this one."
+    }
+  ],
+  "recent": [
+    { "en": "one bottle of water", "zh": "一瓶水" },
+    { "en": "how many or how much", "zh": "多少" },
+    { "en": "have a drink", "zh": "喝一下" },
+    { "en": "have a bite", "zh": "吃一下" },
+    { "en": "time", "zh": "时间" },
+    { "en": "don't have", "zh": "没有" },
+    { "en": "don't need to go", "zh": "不用去" },
+    { "en": "very busy", "zh": "很忙" }
+  ],
+  "older": [
+    { "en": "a cup of water", "zh": "一杯水" },
+    { "en": "milk", "zh": "牛奶" },
+    { "en": "grandpa", "zh": "爷爷" },
+    { "en": "to buy", "zh": "我想买" },
+    { "en": "to like", "zh": "喜欢" },
+    { "en": "big eyes", "zh": "大眼睛" },
+    { "en": "small mouth", "zh": "小嘴巴" },
+    { "en": "good friend", "zh": "好朋友" },
+    { "en": "little puppy", "zh": "小狗" },
+    { "en": "apples are very sweet", "zh": "苹果很甜" }
+  ],
+  "check": [
+    "milk tea",
+    "a cup of milk tea",
+    "tea",
+    "how much money",
+    "this one",
+    "one bottle of water",
+    "have a drink",
+    "very busy",
+    "grandpa",
+    "a cup of water"
+  ]
+}
