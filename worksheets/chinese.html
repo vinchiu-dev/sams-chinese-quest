@@ -362,25 +362,31 @@
     const sentences = lessonSentences(lesson, vocab, indexOf);
     const spiral = pickSpacedSpiral(oldWords, Math.min(4, oldWords.length), rnd);
 
-    const circleWordN = 3;
-    const circleSentN = 2;
-    const matchN = Math.min(4, Math.max(3, words.length >= 4 ? 4 : words.length + Math.min(2, spiral.length)));
-    const fillN = 2;
+    // --- Dec 31: Vin asked to lengthen worksheets ~40-50%, sprinkle ~15% earlier-lesson vocab,
+    //     and culminate in a "Say It in Chinese!" section (words + easy sentences) with Answer Key at the bottom. ---
+    const circleWordN = 4;
+    const circleSentN = 3;
+    const matchN = Math.min(5, Math.max(4, words.length >= 4 ? 5 : words.length + Math.min(2, spiral.length)));
+    const fillN = 3;
 
-    const circleWords = pickN(words, Math.min(circleWordN, words.length), rnd).map((w) => {
+    const circleWordBase = pickN(words, Math.min(circleWordN, words.length), rnd);
+    const circleWordPool = spiral.length && circleWordBase.length >= 3
+      ? shuffle(circleWordBase.slice(0, 3).concat([spiral[0]]), rnd)
+      : circleWordBase;
+    const circleWords = circleWordPool.map((w) => {
       const choices = shuffle([w].concat(distractorWords(w, nearby.length >= 3 ? nearby : words.concat(oldWords), 2, rnd)), rnd);
       while (choices.length < 3 && oldWords.length) {
         const extra = oldWords[Math.floor(rnd() * oldWords.length)];
         if (!choices.some((c) => lowerPy(c.pinyin) === lowerPy(extra.pinyin))) choices.push(extra);
         else break;
       }
-      return { prompt: w.en, emoji: w.emoji || "", answer: w, choices: choices.slice(0, 3) };
+      return { prompt: w.en, emoji: w.emoji || "", from: w.reviewTag || w.from || "", answer: w, choices: choices.slice(0, 3) };
     });
 
     const longEnough = (s) => s.en && s.pinyin && cleanPy(s.pinyin).split(/\s+/).length >= 3;
     const ownedLong = (sentences.owned || []).filter(longEnough);
     const sentPoolLong = sentences.filter(longEnough);
-    const sentPool = ownedLong.length >= 2 ? ownedLong : (sentPoolLong.length >= 2 ? sentPoolLong : sentences.filter((s) => s.en && s.pinyin));
+    const sentPool = ownedLong.length >= 3 ? ownedLong : (sentPoolLong.length >= 3 ? sentPoolLong : sentences.filter((s) => s.en && s.pinyin));
     const circleSents = pickN(sentPool, Math.min(circleSentN, sentPool.length), rnd).map((s) => {
       const others = sentPool.filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin));
       let choices = shuffle([s].concat(pickN(others, 2, rnd)), rnd);
@@ -395,14 +401,14 @@
       return { prompt: s.en, answer: s, choices: choices.slice(0, 3) };
     });
 
-    const matchLeftPool = words.length >= 3 ? words : words.concat(spiral);
+    const matchLeftPool = uniqBy(words.concat(spiral.slice(1, 3)), (w) => lowerPy(w.pinyin));
     const matchLeft = pickN(matchLeftPool, Math.min(matchN, matchLeftPool.length), rnd);
     const matchRight = shuffle(matchLeft, rnd);
 
     const fillItems = [];
     const fillPreferredAll = uniqBy((sentences.owned || []).concat(sentences.phrases || []).concat(sentPool), (s) => lowerPy(s.pinyin));
     const fillPreferredLong = fillPreferredAll.filter((s) => cleanPy(s.pinyin).split(/\s+/).length >= 3);
-    const fillSources = shuffle(fillPreferredLong.length >= 2 ? fillPreferredLong : fillPreferredAll, rnd);
+    const fillSources = shuffle(fillPreferredLong.length >= 3 ? fillPreferredLong : fillPreferredAll, rnd);
     for (const s of fillSources) {
       if (fillItems.length >= fillN) break;
       const blank = findBlank(s, words) || findBlank(s, spiral);
@@ -423,14 +429,25 @@
       });
     }
 
-    const bonus = spiral.map((w) => {
+    const bonus = spiral.slice(0, 3).map((w) => {
       const choices = shuffle([w].concat(distractorWords(w, oldWords.concat(words), 2, rnd)), rnd).slice(0, 3);
       return { prompt: w.en, from: w.from, answer: w, choices };
     });
 
+    const sayNewWords = pickN(words, Math.min(4, words.length), rnd);
+    const sayReviewWord = spiral.find((w) => !sayNewWords.some((nw) => lowerPy(nw.pinyin) === lowerPy(w.pinyin)));
+    const sayWords = (sayReviewWord ? sayNewWords.slice(0, 4).concat([sayReviewWord]) : sayNewWords).map((w) => ({
+      en: w.en, emoji: w.emoji || "", pinyin: w.pinyin, hanzi: w.hanzi || "", from: w.reviewTag || w.from || "",
+    }));
+    const easySents = uniqBy((sentences.owned || []).concat(sentences.phrases || []), (s) => lowerPy(s.pinyin))
+      .filter((s) => s.en && s.pinyin && cleanPy(s.pinyin).split(/\s+/).length <= 10)
+      .sort((a, b) => cleanPy(a.pinyin).length - cleanPy(b.pinyin).length);
+    const saySents = pickN(easySents.length >= 3 ? easySents.slice(0, 8) : sentPool, Math.min(4, easySents.length || sentPool.length), rnd)
+      .map((s) => ({ en: s.en, pinyin: s.pinyin, hanzi: s.hanzi || "" }));
+
     return {
       lesson, lessonIndex, total: lessons.length, recent,
-      circleWords, circleSents, matchLeft, matchRight, fillItems, bonus,
+      circleWords, circleSents, matchLeft, matchRight, fillItems, bonus, sayWords, saySents,
     };
   }
 
@@ -454,7 +471,7 @@
     html += `<div class="sec"><div class="sec-title"><span>A. Circle the correct word</span><span class="hint">Read the English. Circle one.</span></div>`;
     if (!ws.circleWords.length) html += `<div class="prompt">No words in this lesson yet.</div>`;
     ws.circleWords.forEach((q, i) => {
-      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(q.emoji)} ${esc(q.prompt)}</div><div class="choices">${q.choices.map((c) => choiceHtml(c, q.answer.pinyin, true)).join("")}</div></div>`;
+      html += `<div class="q"><div class="prompt">${i + 1}. ${esc(q.emoji)} ${esc(q.prompt)}${q.from ? ` <span class="hint">(${esc(q.from)})</span>` : ""}</div><div class="choices">${q.choices.map((c) => choiceHtml(c, q.answer.pinyin, true)).join("")}</div></div>`;
     });
     html += `</div>`;
 
@@ -468,13 +485,13 @@
       });
       html += `</div>`;
     });
-    html += `</div><div class="foot"><span>Page 1 of 2 · Take your time and say each sentence out loud!</span><span>Daddy School · Chinese</span></div></section>`;
+    html += `</div><div class="foot"><span>Page 1 of 3 · Take your time and say each sentence out loud!</span><span>Daddy School · Chinese</span></div></section>`;
 
     html += `<section class="sheet" id="sheet-2">
       <div class="sheet-head">
         <div>
           <h2 class="sheet-title">🦊 ${esc(L.title)}</h2>
-          <div class="sheet-sub">Chinese worksheet ${num} of ${ws.total} · page 2 of 2</div>
+          <div class="sheet-sub">Chinese worksheet ${num} of ${ws.total} · page 2 of 3</div>
         </div>
         <div class="meta">⭐ Stars: <span></span></div>
       </div>`;
@@ -498,7 +515,16 @@
         ${item.blank.hzBlank ? `<div class="blank-line">${esc(item.blank.hzBlank)}</div>` : ""}
       </div>`;
     });
-    html += `</div>`;
+    html += `</div><div class="foot"><span>Page 2 of 3 · Great work, Sam!</span><span>Daddy School · Chinese</span></div></section>`;
+
+    html += `<section class="sheet" id="sheet-3">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title">🦊 ${esc(L.title)}</h2>
+          <div class="sheet-sub">Chinese worksheet ${num} of ${ws.total} · page 3 of 3</div>
+        </div>
+        <div class="meta">🗣️ Spoken check: <span></span></div>
+      </div>`;
 
     html += `<div class="sec"><div class="sec-title"><span>E. Spaced Review · earlier words</span><span class="hint">Keep old words fresh!</span></div>`;
     if (!ws.bonus.length) html += `<div class="bonus-row">This is one of the first lessons — you're building the foundation. 🌟</div>`;
@@ -508,7 +534,22 @@
     });
     html += `</div>`;
 
-    html += `<div class="foot"><span>Every circle and line is useful practice. Great work, Sam!</span><span>Daddy School · Chinese</span></div></section>`;
+    html += `<div class="sec shade"><div class="sec-title"><span>F. Say it in Chinese!</span><span class="hint">Say each one out loud, then check the box.</span></div>`;
+    if (ws.sayWords.length) {
+      html += `<div class="prompt" style="margin-bottom:6px">Part 1 · Say these words in Chinese:</div>`;
+      ws.sayWords.forEach((w, i) => {
+        html += `<div class="bonus-row">☐ ${i + 1}. ${esc(w.emoji)} ${esc(w.en)}${w.from ? ` <span class="hint">(${esc(w.from)})</span>` : ""}</div>`;
+      });
+    }
+    if (ws.saySents.length) {
+      html += `<div class="prompt" style="margin:10px 0 6px">Part 2 · Say these sentences in Chinese:</div>`;
+      ws.saySents.forEach((s, i) => {
+        html += `<div class="bonus-row">☐ ${i + 1}. ${esc(s.en)}</div>`;
+      });
+    }
+    html += `</div>`;
+
+    html += `<div class="foot"><span>Every circle, line, and spoken sentence builds your Chinese! Great work, Sam!</span><span>Daddy School · Chinese</span></div></section>`;
     if (withKey !== false) html += renderKey(ws);
     return html;
   }
@@ -524,6 +565,8 @@
     });
     ws.fillItems.forEach((item, i) => html += `<li>D${i + 1}. ${esc(cleanPy(item.blank.word.pinyin))} ${esc(item.blank.word.hanzi || "")}</li>`);
     ws.bonus.forEach((q, i) => html += `<li>E${i + 1}. ${esc(cleanPy(q.answer.pinyin))} ${esc(q.answer.hanzi || "")} = ${esc(q.prompt)}</li>`);
+    ws.sayWords.forEach((w, i) => html += `<li>F1-${i + 1}. ${esc(w.en)} → <b>${esc(cleanPy(w.pinyin))}</b> ${esc(w.hanzi || "")}</li>`);
+    ws.saySents.forEach((s, i) => html += `<li>F2-${i + 1}. ${esc(s.en)} → <b>${esc(s.pinyin)}</b> ${esc(s.hanzi || "")}</li>`);
     html += `</ol></section>`;
     return html;
   }

@@ -2083,16 +2083,24 @@ function buildZhWorksheet(vocab, lessonId) {
       .forEach((w) => addSpiral(w, w.from));
   }
 
-  const circleWords = pickN(words, Math.min(3, words.length), rnd).map((w) => {
+  // --- Dec 31: Vin asked to lengthen worksheets ~40-50%, sprinkle ~15% earlier-lesson vocab,
+  //     and culminate in a "Say It in Chinese!" recall section (words + easy sentences) with an Answer Key at the bottom. ---
+  const wordTarget = Math.min(4, words.length);
+  const circleWordBase = pickN(words, wordTarget, rnd);
+  // Sprinkle 1 earlier-lesson word into Section A when available (~15-20% review mix)
+  const circleWordPool = spiral.length && circleWordBase.length >= 3
+    ? shuf(circleWordBase.slice(0, 3).concat([spiral[0]]), rnd)
+    : circleWordBase;
+  const circleWords = circleWordPool.map((w) => {
     const choices = shuf([w].concat(distractorWords(w, nearby.length >= 3 ? nearby : words.concat(uniqOld), 2)), rnd);
-    return { prompt: w.en, emoji: w.emoji || "", answer: w, choices: choices.slice(0, 3) };
+    return { prompt: w.en, emoji: w.emoji || "", from: w.reviewTag || w.from || "", answer: w, choices: choices.slice(0, 3) };
   });
 
   const longEnough = (s) => s.en && s.pinyin && cleanPy(s.pinyin).split(/\s+/).length >= 3;
   const ownedLong = owned.filter(longEnough);
   const sentPoolLong = sentences.filter(longEnough);
-  const sentPool = ownedLong.length >= 2 ? ownedLong : (sentPoolLong.length >= 2 ? sentPoolLong : sentences.filter((s) => s.en && s.pinyin));
-  const circleSents = pickN(sentPool, Math.min(2, sentPool.length), rnd).map((s) => {
+  const sentPool = ownedLong.length >= 3 ? ownedLong : (sentPoolLong.length >= 3 ? sentPoolLong : sentences.filter((s) => s.en && s.pinyin));
+  const circleSents = pickN(sentPool, Math.min(3, sentPool.length), rnd).map((s) => {
     const others = sentPool.filter((x) => lowerPy(x.pinyin) !== lowerPy(s.pinyin));
     let choices = shuf([s].concat(pickN(others, 2, rnd)), rnd);
     if (choices.length < 3) {
@@ -2104,8 +2112,8 @@ function buildZhWorksheet(vocab, lessonId) {
     return { prompt: s.en, answer: s, choices: choices.slice(0, 3) };
   });
 
-  const matchN = Math.min(4, Math.max(3, words.length >= 4 ? 4 : words.length + Math.min(2, spiral.length)));
-  const matchLeftPool = words.length >= 3 ? words : words.concat(spiral);
+  const matchN = Math.min(5, Math.max(4, words.length >= 4 ? 5 : words.length + Math.min(2, spiral.length)));
+  const matchLeftPool = uniqBy(words.concat(spiral.slice(1, 3)), (w) => lowerPy(w.pinyin));
   const matchLeft = pickN(matchLeftPool, Math.min(matchN, matchLeftPool.length), rnd);
   const matchRight = shuf(matchLeft, rnd);
 
@@ -2128,21 +2136,36 @@ function buildZhWorksheet(vocab, lessonId) {
   const fillItems = [];
   const fillPreferredAll = uniqBy(owned.concat(phrases).concat(sentPool), (s) => lowerPy(s.pinyin));
   const fillPreferredLong = fillPreferredAll.filter((s) => cleanPy(s.pinyin).split(/\s+/).length >= 3);
-  const fillSources = shuf(fillPreferredLong.length >= 2 ? fillPreferredLong : fillPreferredAll, rnd);
+  const fillSources = shuf(fillPreferredLong.length >= 3 ? fillPreferredLong : fillPreferredAll, rnd);
   for (const s of fillSources) {
-    if (fillItems.length >= 2) break;
+    if (fillItems.length >= 3) break;
     const blank = findBlank(s, words) || findBlank(s, spiral);
     if (!blank) continue;
     const bank = shuf([blank.word].concat(distractorWords(blank.word, nearby.concat(words), 3)), rnd);
     fillItems.push({ sentence: s, blank, bank });
   }
 
-  const bonus = spiral.map((w) => {
+  const bonus = spiral.slice(0, 3).map((w) => {
     const choices = shuf([w].concat(distractorWords(w, uniqOld.concat(words), 2)), rnd).slice(0, 3);
     return { prompt: w.en, from: w.from, answer: w, choices };
   });
 
-  return { lesson, lessonIndex, lessons, circleWords, circleSents, matchLeft, matchRight, fillItems, bonus };
+  // F. Culminating "Say It in Chinese!" — recall recent vocab + easy sentences aloud
+  const sayNewWords = pickN(words, Math.min(4, words.length), rnd);
+  const sayReviewWord = spiral.find((w) => !sayNewWords.some((nw) => lowerPy(nw.pinyin) === lowerPy(w.pinyin)));
+  const sayWords = (sayReviewWord ? sayNewWords.slice(0, 4).concat([sayReviewWord]) : sayNewWords).map((w) => ({
+    en: w.en, emoji: w.emoji || "", pinyin: w.pinyin, hanzi: w.hanzi || "",
+    from: w.reviewTag || w.from || "",
+  }));
+
+  // Pick 3-4 approachable (short/medium) sentences for spoken recall
+  const easySents = uniqBy(owned.concat(phrases), (s) => lowerPy(s.pinyin))
+    .filter((s) => s.en && s.pinyin && cleanPy(s.pinyin).split(/\s+/).length <= 10)
+    .sort((a, b) => cleanPy(a.pinyin).length - cleanPy(b.pinyin).length);
+  const saySents = pickN(easySents.length >= 3 ? easySents.slice(0, 8) : sentPool, Math.min(4, easySents.length || sentPool.length), rnd)
+    .map((s) => ({ en: s.en, pinyin: s.pinyin, hanzi: s.hanzi || "" }));
+
+  return { lesson, lessonIndex, lessons, circleWords, circleSents, matchLeft, matchRight, fillItems, bonus, sayWords, saySents };
 }
 
 function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
@@ -2165,6 +2188,9 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
   const [wrongD, setWrongD] = useState({});
   const [solvedE, setSolvedE] = useState({});
   const [wrongE, setWrongE] = useState({});
+  const [saidF1, setSaidF1] = useState({});
+  const [saidF2, setSaidF2] = useState({});
+  const [showKey, setShowKey] = useState(false);
   const [celebrated, setCelebrated] = useState(false);
 
   const resetAll = () => {
@@ -2173,6 +2199,8 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
     setMatchPick(null); setMatchedC({}); setWrongC(null);
     setSolvedD({}); setWrongD({});
     setSolvedE({}); setWrongE({});
+    setSaidF1({}); setSaidF2({});
+    setShowKey(false);
     setCelebrated(false);
   };
   useEffect(() => { resetAll(); }, [activeId]);
@@ -2181,10 +2209,12 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
 
   const lowerPy = (s) => String(s || "").replace(/[。！？!?.,，、]/g, "").trim().toLowerCase();
   const totalItems =
-    ws.circleWords.length + ws.circleSents.length + ws.matchLeft.length + ws.fillItems.length + ws.bonus.length;
+    ws.circleWords.length + ws.circleSents.length + ws.matchLeft.length +
+    ws.fillItems.length + ws.bonus.length + ws.sayWords.length + ws.saySents.length;
   const solvedCount =
     Object.keys(solvedA).length + Object.keys(solvedB).length + Object.keys(matchedC).length +
-    Object.keys(solvedD).length + Object.keys(solvedE).length;
+    Object.keys(solvedD).length + Object.keys(solvedE).length +
+    Object.keys(saidF1).length + Object.keys(saidF2).length;
   const allDone = totalItems > 0 && solvedCount >= totalItems;
 
   useEffect(() => {
@@ -2302,6 +2332,7 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
               <div key={i} style={{ marginBottom: i < ws.circleWords.length - 1 ? 12 : 0 }}>
                 <div style={{ fontWeight: 800, fontSize: 14.5, marginBottom: 6 }}>
                   {i + 1}. {q.emoji} {q.prompt}
+                  {q.from && <span style={{ fontSize: 11.5, fontWeight: 700, color: C.muted, marginLeft: 6 }}>({q.from})</span>}
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                   {q.choices.map((c, ci) => {
@@ -2525,6 +2556,115 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
         </div>
       )}
 
+      {/* F. Culminating "Say it in Chinese!" (words + easy sentences) */}
+      {(ws.sayWords.length > 0 || ws.saySents.length > 0) && (
+        <div style={{ ...secCard, borderColor: C.fox, background: "#FFFBF6" }}>
+          <div style={{ fontWeight: 900, fontSize: 16, marginBottom: 4, color: C.fox }}>
+            🗣️ F. Say it in Chinese!
+          </div>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: C.muted, marginBottom: 12 }}>
+            Try saying each one out loud first! Tap <b>I said it!</b> when you finish (or scroll to the Answer Key at the bottom to check).
+          </div>
+
+          {ws.sayWords.length > 0 && (
+            <div style={{ marginBottom: ws.saySents.length > 0 ? 14 : 0 }}>
+              <div style={{ fontWeight: 800, fontSize: 13.5, color: C.ink, marginBottom: 8 }}>
+                Part 1 · Say these words in Chinese
+              </div>
+              {ws.sayWords.map((w, i) => {
+                const done = !!saidF1[i];
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap",
+                      padding: "9px 11px", borderRadius: 12, marginBottom: 7,
+                      background: done ? "#EAF7EE" : "#fff",
+                      border: `2px solid ${done ? C.leaf : C.line}`,
+                    }}
+                  >
+                    <div style={{ fontWeight: 800, fontSize: 14.5, color: C.ink }}>
+                      {i + 1}. {w.emoji} {w.en}
+                      {w.from && <span style={{ fontSize: 11, fontWeight: 700, color: C.muted, marginLeft: 6 }}>({w.from})</span>}
+                      {done && <div style={{ fontSize: 13.5, color: "#247032", marginTop: 2 }}>{w.pinyin}</div>}
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                      {done && speakBtn(w)}
+                      <button
+                        onClick={() => {
+                          if (done) return;
+                          speak(w);
+                          if (w.pinyin) srsRecord(w.pinyin, true);
+                          logAttempt({ subject: "chinese", game: "worksheet", item: w.pinyin, prompt: w.en, ok: true });
+                          setSaidF1((p) => ({ ...p, [i]: true }));
+                          playCorrect(solvedCount);
+                          recordEffort();
+                        }}
+                        style={{
+                          padding: "7px 12px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 13,
+                          border: "none", cursor: done ? "default" : "pointer",
+                          background: done ? C.leaf : C.fox, color: "#fff",
+                        }}
+                      >
+                        {done ? "✓ Said it!" : "🗣️ I said it!"}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {ws.saySents.length > 0 && (
+            <div>
+              <div style={{ fontWeight: 800, fontSize: 13.5, color: C.ink, marginBottom: 8 }}>
+                Part 2 · Say these sentences in Chinese
+              </div>
+              {ws.saySents.map((s, i) => {
+                const done = !!saidF2[i];
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap",
+                      padding: "9px 11px", borderRadius: 12, marginBottom: 7,
+                      background: done ? "#EAF7EE" : "#fff",
+                      border: `2px solid ${done ? C.leaf : C.line}`,
+                    }}
+                  >
+                    <div style={{ fontWeight: 800, fontSize: 14.5, color: C.ink, flex: 1, minWidth: 160 }}>
+                      {i + 1}. {s.en}
+                      {done && <div style={{ fontSize: 13.5, color: "#247032", marginTop: 2 }}>{s.pinyin}</div>}
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                      {done && speakBtn(s)}
+                      <button
+                        onClick={() => {
+                          if (done) return;
+                          speak(s);
+                          if (s.en || s.pinyin) srsRecord(s.en || s.pinyin, true);
+                          logAttempt({ subject: "chinese", game: "worksheet", item: s.pinyin, prompt: s.en, ok: true });
+                          setSaidF2((p) => ({ ...p, [i]: true }));
+                          playCorrect(solvedCount);
+                          recordEffort();
+                        }}
+                        style={{
+                          padding: "7px 12px", borderRadius: 999, fontFamily: "inherit", fontWeight: 800, fontSize: 13,
+                          border: "none", cursor: done ? "default" : "pointer",
+                          background: done ? C.leaf : C.fox, color: "#fff",
+                        }}
+                      >
+                        {done ? "✓ Said it!" : "🗣️ I said it!"}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
       {allDone && (
         <div style={{ ...storyCard(C.leaf), padding: "18px 16px", textAlign: "center", marginTop: 14 }}>
           <div style={{ fontSize: 44 }}>🎉</div>
@@ -2539,6 +2679,50 @@ function ChineseWorksheet({ lessonId, onSelectLesson, onHome }) {
               </button>
             )}
           </div>
+        </div>
+      )}
+
+      {/* Scroll-down Answer Key at the very bottom for checking Section F */}
+      {(ws.sayWords.length > 0 || ws.saySents.length > 0) && (
+        <div style={{ ...secCard, marginTop: 18, background: "#F8F6F1" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+            <div style={{ fontWeight: 800, fontSize: 14, color: C.muted }}>🔑 Answer Key · Say it in Chinese</div>
+            <button
+              onClick={() => setShowKey((v) => !v)}
+              style={{
+                padding: "6px 12px", borderRadius: 999, border: `1.5px solid ${C.line}`,
+                background: "#fff", color: C.ink, fontFamily: "inherit", fontWeight: 800, fontSize: 12.5, cursor: "pointer",
+              }}
+            >
+              {showKey ? "Hide answers" : "Check answers"}
+            </button>
+          </div>
+          {showKey && (
+            <div style={{ marginTop: 10, fontSize: 13.5, lineHeight: 1.6 }}>
+              {ws.sayWords.length > 0 && (
+                <div style={{ marginBottom: 8 }}>
+                  <div style={{ fontWeight: 800, color: C.ink, marginBottom: 4 }}>Words:</div>
+                  {ws.sayWords.map((w, i) => (
+                    <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
+                      {speakBtn(w)}
+                      <span><b>{i + 1}. {w.en}</b> → <span style={{ color: "#247032", fontWeight: 800 }}>{w.pinyin}</span></span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {ws.saySents.length > 0 && (
+                <div>
+                  <div style={{ fontWeight: 800, color: C.ink, marginBottom: 4 }}>Sentences:</div>
+                  {ws.saySents.map((s, i) => (
+                    <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
+                      {speakBtn(s)}
+                      <span><b>{i + 1}. {s.en}</b> → <span style={{ color: "#247032", fontWeight: 800 }}>{s.pinyin}</span></span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>
