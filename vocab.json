@@ -1,6 +1,6 @@
 {
-  "version": 16,
-  "updated": "2026-12-29",
+  "version": 17,
+  "updated": "2026-12-31",
   "lessons": [
     {
       "id": "little-fox-school-supplies",
@@ -4556,6 +4556,126 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ordering-milk-tea",
+      "title": "Ordering Milk Tea",
+      "subtitle": "我想喝奶茶 — ordering drinks & asking how much",
+      "words": [
+        {
+          "hanzi": "奶茶",
+          "pinyin": "nǎichá",
+          "en": "milk tea",
+          "emoji": "🧋",
+          "phrases": [
+            {
+              "en": "a cup of milk tea",
+              "pinyin": "yì bēi nǎichá",
+              "hanzi": "一杯奶茶"
+            },
+            {
+              "en": "I want to drink milk tea.",
+              "pinyin": "Wǒ xiǎng hē nǎichá.",
+              "hanzi": "我想喝奶茶。"
+            }
+          ]
+        },
+        {
+          "hanzi": "杯",
+          "pinyin": "bēi",
+          "en": "(counting word for cups) cup of",
+          "emoji": "🥤",
+          "phrases": [
+            {
+              "en": "a cup of milk tea",
+              "pinyin": "yì bēi nǎichá",
+              "hanzi": "一杯奶茶"
+            },
+            {
+              "en": "a cup of tea",
+              "pinyin": "yì bēi chá",
+              "hanzi": "一杯茶"
+            },
+            {
+              "en": "a cup of water",
+              "pinyin": "yì bēi shuǐ",
+              "hanzi": "一杯水"
+            }
+          ]
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "en": "tea",
+          "emoji": "🍵",
+          "phrases": [
+            {
+              "en": "a cup of tea",
+              "pinyin": "yì bēi chá",
+              "hanzi": "一杯茶"
+            },
+            {
+              "en": "Grandpa is drinking tea.",
+              "pinyin": "Yéye zài hē chá.",
+              "hanzi": "爷爷在喝茶。"
+            }
+          ]
+        },
+        {
+          "hanzi": "多少钱",
+          "pinyin": "duōshao qián",
+          "en": "how much money?",
+          "emoji": "💰",
+          "phrases": [
+            {
+              "en": "How much is a cup of milk tea?",
+              "pinyin": "Yì bēi nǎichá duōshao qián?",
+              "hanzi": "一杯奶茶多少钱？"
+            },
+            {
+              "en": "How much is this one?",
+              "pinyin": "Zhège duōshao qián?",
+              "hanzi": "这个多少钱？"
+            }
+          ]
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "en": "money",
+          "emoji": "💵",
+          "phrases": [
+            {
+              "en": "how much money?",
+              "pinyin": "duōshao qián?",
+              "hanzi": "多少钱？"
+            },
+            {
+              "en": "I have money.",
+              "pinyin": "Wǒ yǒu qián.",
+              "hanzi": "我有钱。"
+            }
+          ]
+        },
+        {
+          "hanzi": "这个",
+          "pinyin": "zhège",
+          "en": "this one",
+          "emoji": "👉",
+          "phrases": [
+            {
+              "en": "I want to drink this one.",
+              "pinyin": "Wǒ xiǎng hē zhège.",
+              "hanzi": "我想喝这个。"
+            },
+            {
+              "en": "How much is this one?",
+              "pinyin": "Zhège duōshao qián?",
+              "hanzi": "这个多少钱？"
+            }
+          ]
+        }
+      ]
     }
   ],
   "tagMap": {
@@ -4762,6 +4882,9 @@
     ],
     "face": [
       "big-eyes-small-mouth"
+    ],
+    "milktea": [
+      "ordering-milk-tea"
     ]
   },
   "sentences": [
@@ -7435,6 +7558,42 @@
       "hanzi": "鼻子和嘴巴小小的。",
       "tag": "face",
       "source": "auto-extracted"
+    },
+    {
+      "en": "What is he drinking? He is drinking milk tea.",
+      "pinyin": "Tā zài hē shénme? Tā zài hē nǎichá.",
+      "hanzi": "他在喝什么？他在喝奶茶。",
+      "tag": "milktea"
+    },
+    {
+      "en": "I want to drink milk tea.",
+      "pinyin": "Wǒ xiǎng hē nǎichá.",
+      "hanzi": "我想喝奶茶。",
+      "tag": "milktea"
+    },
+    {
+      "en": "I want to drink this one.",
+      "pinyin": "Wǒ xiǎng hē zhège.",
+      "hanzi": "我想喝这个。",
+      "tag": "milktea"
+    },
+    {
+      "en": "How much is a cup of milk tea?",
+      "pinyin": "Yì bēi nǎichá duōshao qián?",
+      "hanzi": "一杯奶茶多少钱？",
+      "tag": "milktea"
+    },
+    {
+      "en": "Grandpa is drinking a cup of tea.",
+      "pinyin": "Yéye zài hē yì bēi chá.",
+      "hanzi": "爷爷在喝一杯茶。",
+      "tag": "milktea"
+    },
+    {
+      "en": "We buy a cup of water and a cup of milk tea.",
+      "pinyin": "Wǒmen mǎi yì bēi shuǐ hé yì bēi nǎichá.",
+      "hanzi": "我们买一杯水和一杯奶茶。",
+      "tag": "milktea"
     }
   ]
 }
