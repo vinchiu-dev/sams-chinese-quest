@@ -69,7 +69,8 @@
         "value"
       ],
       "worksheet": "pricing-3d-printed-products-spelling.html",
-      "audioUrl": "",
+      "audioUrl": "https://notebook.google.com/notebook/95652339-4ed1-485e-a3b2-8b0cdb291c22",
+      "audioFile": "audio/pricing-3d-printed-products.mp3.part01.b64#parts=4",
       "newest": true
     },
     {
@@ -101,7 +102,8 @@
         "Bambu Lab"
       ],
       "worksheet": "how-3d-printers-work-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "https://notebook.google.com/notebook/05b53ff5-c961-436d-91dd-3efc2ddee45e",
+      "audioFile": "audio/how-3d-printers-work.mp3.part01.b64#parts=3"
     },
     {
       "id": "sensors-and-i2c",
@@ -132,7 +134,9 @@
         "mantis"
       ],
       "worksheet": "sensors-and-i2c-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "https://notebook.google.com/notebook/2f9966dd-f325-4750-8c0a-d44f88d93eed",
+      "videoUrl": "https://notebook.google.com/notebook/2f9966dd-f325-4750-8c0a-d44f88d93eed",
+      "audioFile": "audio/sensors-and-i2c.mp3.part01.b64#parts=7"
     },
     {
       "id": "addressable-leds",
@@ -162,7 +166,8 @@
         "lamp"
       ],
       "worksheet": "addressable-leds-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "https://notebook.google.com/notebook/c2b856ee-ffad-4fe7-bdfa-3850a427891a",
+      "audioFile": "audio/addressable-leds.mp3.part01.b64#parts=5"
     },
     {
       "id": "electricity-loops",
@@ -191,7 +196,8 @@
         "switch"
       ],
       "worksheet": "electricity-loops-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "https://notebook.google.com/notebook/7e95b3c1-5097-400d-bf65-2c582bb9bd90",
+      "audioFile": "audio/electricity-loops.mp3.part01.b64#parts=8"
     },
     {
       "id": "microcontrollers",
@@ -221,7 +227,9 @@
         "3D printing"
       ],
       "worksheet": "microcontrollers-spelling.html",
-      "audioUrl": ""
+      "audioUrl": "https://notebook.google.com/notebook/2d7a7a7c-b858-4025-8c73-a6393fd6ecf9",
+      "videoUrl": "https://notebook.google.com/notebook/2d7a7a7c-b858-4025-8c73-a6393fd6ecf9",
+      "audioFile": "audio/microcontrollers.mp3.part01.b64#parts=9"
     },
     {
       "id": "tickling",
