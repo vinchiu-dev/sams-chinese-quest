@@ -10,7 +10,8 @@
     "sonic-booms",
     "spacex-sam-the-part-owner",
     "spacex-terafab-to-dyson-sphere",
-    "spacex-why-become-multi-planetary"
+    "spacex-why-become-multi-planetary",
+    "how-3d-printers-work"
   ],
   "topics": [
     {
@@ -78,6 +79,15 @@
         { "title": "NASA | Understanding Lunar Eclipses", "channel": "NASA Goddard", "url": "https://www.youtube.com/watch?v=lNi5UFpales", "embed": "https://www.youtube-nocookie.com/embed/lNi5UFpales", "duration": "1:58" },
         { "title": "Super Blue Moon Lunar Eclipse", "channel": "NASA Video", "url": "https://www.youtube.com/watch?v=X1sJPtwWigE", "embed": "https://www.youtube-nocookie.com/embed/X1sJPtwWigE", "duration": "3:45" }
       ]
+    },
+    {
+      "slug": "how-3d-printers-work",
+      "videoMode": "real",
+      "placement": "replace",
+      "videos": [
+        { "title": "How 3D Printers Work | How Things Work with Kamri Noel", "channel": "Nat Geo Kids", "url": "https://www.youtube.com/watch?v=HlvK6DLwCz4", "embed": "https://www.youtube-nocookie.com/embed/HlvK6DLwCz4", "duration": "2:42" }
+      ],
+      "watchMore": {"title": "Awesome 3D Printed Things! (timelapse episode 11)", "channel": "WildRoseBuilds", "url": "https://www.youtube.com/watch?v=qpv4-tfkipw", "duration": "4:40"}
     }
   ]
 }

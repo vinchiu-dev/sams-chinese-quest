@@ -1,6 +1,6 @@
 {
   "version": 6,
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "note": "Catalog for Sam's reading library. Add a new lesson by appending one object to readings. category must match a categories.id. audioUrl is optional: paste a NotebookLM Audio Overview share link and the library card plus the lesson page will show a 🎧 Audio Overview pill. worksheet is optional: the printable spelling companion filename.",
   "categories": [
     {
@@ -42,6 +42,188 @@
   ],
   "readings": [
     {
+      "id": "pricing-3d-printed-products",
+      "chineseWord": {
+        "hanzi": "价",
+        "pinyin": "jià",
+        "meaning": "price",
+        "audio": "audio/chinese/pricing-3d-printed-products.mp3.b64"
+      },
+      "href": "pricing-3d-printed-products.html",
+      "title": "Pricing 3D-Printed Products – Cost, Time and Profit",
+      "hook": "How to work out what a 3D-printed pet product costs to make from filament, electricity and time, and how to choose a fair price.",
+      "date": "Jan 1, 2027",
+      "accent": "#C8922A",
+      "thumb": "thumbs/pricing-3d-printed-products.svg",
+      "thumbAlt": "Small 3D-printed robot figures on a red surface in front of a 3D printer",
+      "category": "business-money",
+      "keywords": [
+        "price",
+        "pricing",
+        "cost",
+        "profit",
+        "business",
+        "3D printing",
+        "filament",
+        "pet products",
+        "value"
+      ],
+      "worksheet": "pricing-3d-printed-products-spelling.html",
+      "audioUrl": "",
+      "newest": true
+    },
+    {
+      "id": "how-3d-printers-work",
+      "chineseWord": {
+        "hanzi": "层",
+        "pinyin": "céng",
+        "meaning": "layer",
+        "audio": "audio/chinese/how-3d-printers-work.mp3.b64"
+      },
+      "href": "how-3d-printers-work.html",
+      "title": "How 3D Printers Work – Layers, Heat, PLA and PETG",
+      "hook": "How a 3D printer melts filament and stacks layers, how PLA and PETG differ, and what walls, infill and supports do.",
+      "date": "Jan 1, 2027",
+      "accent": "#155E6B",
+      "thumb": "thumbs/how-3d-printers-work.svg",
+      "thumbAlt": "A desktop 3D printer with an enclosed case and a filament spool, with a print in progress",
+      "category": "everyday-science",
+      "keywords": [
+        "3D printer",
+        "3D printing",
+        "PLA",
+        "PETG",
+        "filament",
+        "nozzle",
+        "layers",
+        "infill",
+        "supports",
+        "Bambu Lab"
+      ],
+      "worksheet": "how-3d-printers-work-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "sensors-and-i2c",
+      "chineseWord": {
+        "hanzi": "测",
+        "pinyin": "cè",
+        "meaning": "to measure",
+        "audio": "audio/chinese/sensors-and-i2c.mp3.b64"
+      },
+      "href": "sensors-and-i2c.html",
+      "title": "Sensors and I2C – How Your Bug Weather Reporter Reads the Air",
+      "hook": "How the BME280 sensor feels temperature, humidity and air pressure, and how boards take turns talking on shared wires.",
+      "date": "Jan 1, 2027",
+      "accent": "#1F5C45",
+      "thumb": "thumbs/sensors-and-i2c.svg",
+      "thumbAlt": "A small 3D-printed box with a tiny glowing screen next to terrariums holding a tarantula and an orchid mantis",
+      "category": "everyday-science",
+      "keywords": [
+        "sensor",
+        "BME280",
+        "humidity",
+        "pressure",
+        "temperature",
+        "I2C",
+        "address",
+        "OLED",
+        "tarantula",
+        "mantis"
+      ],
+      "worksheet": "sensors-and-i2c-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "addressable-leds",
+      "chineseWord": {
+        "hanzi": "光",
+        "pinyin": "guāng",
+        "meaning": "light",
+        "audio": "audio/chinese/addressable-leds.mp3.b64"
+      },
+      "href": "addressable-leds.html",
+      "title": "Addressable LEDs – Mixing Light to Make a Glowing Hearth",
+      "hook": "How 30 tiny LEDs mix red, green and blue light, how each pixel gets its own color message, and how Wi-Fi carries your phone's choice.",
+      "date": "Jan 1, 2027",
+      "accent": "#B8322A",
+      "thumb": "thumbs/addressable-leds.svg",
+      "thumbAlt": "A 3D-printed Viking-style lantern glowing like a campfire beside a smartphone showing a color wheel",
+      "category": "physics-space",
+      "keywords": [
+        "LED",
+        "RGB",
+        "addressable",
+        "pixel",
+        "color mixing",
+        "Wi-Fi",
+        "GPIO",
+        "Valheim",
+        "lamp"
+      ],
+      "worksheet": "addressable-leds-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "electricity-loops",
+      "chineseWord": {
+        "hanzi": "电",
+        "pinyin": "diàn",
+        "meaning": "electricity",
+        "audio": "audio/chinese/electricity-loops.mp3.b64"
+      },
+      "href": "electricity-loops.html",
+      "title": "Electricity Loops – Power, Ground and Complete Circuits",
+      "hook": "Why electricity only flows around a complete loop, what voltage and current mean, and why your lamp has a 450 mA limit.",
+      "date": "Jan 1, 2027",
+      "accent": "#B5651D",
+      "thumb": "thumbs/electricity-loops.svg",
+      "thumbAlt": "A small board wired to a coiled strip of glowing LEDs inside a translucent 3D-printed lamp shade, with a USB charger",
+      "category": "physics-space",
+      "keywords": [
+        "electricity",
+        "circuit",
+        "voltage",
+        "current",
+        "ground",
+        "loop",
+        "milliamp",
+        "switch"
+      ],
+      "worksheet": "electricity-loops-spelling.html",
+      "audioUrl": ""
+    },
+    {
+      "id": "microcontrollers",
+      "chineseWord": {
+        "hanzi": "脑",
+        "pinyin": "nǎo",
+        "meaning": "brain",
+        "audio": "audio/chinese/microcontrollers.mp3.b64"
+      },
+      "href": "microcontrollers.html",
+      "title": "Microcontrollers – Tiny Robot Brains for Your 3D Prints",
+      "hook": "How a chip smaller than a cracker runs your glowing Valheim hearth lamp and your bug weather reporter, with inputs, outputs, code and memory.",
+      "date": "Jan 1, 2027",
+      "accent": "#1B7F8C",
+      "thumb": "thumbs/microcontrollers.svg",
+      "thumbAlt": "A tiny square microcontroller board on a wooden desk beside a spool of translucent filament and a small 3D-printed lantern glowing warm orange",
+      "category": "everyday-science",
+      "keywords": [
+        "microcontroller",
+        "ESP32",
+        "computer",
+        "input",
+        "output",
+        "code",
+        "memory",
+        "robot brain",
+        "3D printing"
+      ],
+      "worksheet": "microcontrollers-spelling.html",
+      "audioUrl": ""
+    },
+    {
       "id": "tickling",
       "chineseWord": {
         "hanzi": "痒",
@@ -79,7 +261,6 @@
       "worksheet": "tickling-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/d27feb98-48f4-469d-b7d7-746ccbee7aa4",
       "audioFile": "audio/tickling.mp3.b64",
-      "newest": true,
       "videoUrl": "https://notebook.google.com/notebook/d27feb98-48f4-469d-b7d7-746ccbee7aa4"
     },
     {

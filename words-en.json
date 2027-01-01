@@ -1,6 +1,6 @@
 {
-  "version": 53,
-  "updated": "2026-12-26",
+  "version": 54,
+  "updated": "2027-01-01",
   "lists": [
     {
       "id": "en-starter-1",
@@ -4629,6 +4629,102 @@
           "definition": "something you sense that causes your body to react",
           "example": "A bright light is a stimulus that makes your eyes blink.",
           "emoji": "⚡"
+        },
+        {
+          "word": "microcontroller",
+          "definition": "a tiny computer built to do one job, like running a lamp",
+          "example": "The microcontroller in the lamp tells the LEDs which colors to glow.",
+          "emoji": "🤖"
+        },
+        {
+          "word": "input",
+          "definition": "information or energy that goes into something",
+          "example": "The sensor sends input to the microcontroller.",
+          "emoji": "📥"
+        },
+        {
+          "word": "output",
+          "definition": "something that comes out or what a machine makes happen",
+          "example": "The glowing LEDs are the output of the lamp.",
+          "emoji": "📤"
+        },
+        {
+          "word": "memory",
+          "definition": "the part of a computer that keeps instructions and information",
+          "example": "The board keeps its program in memory after it is unplugged.",
+          "emoji": "🧠"
+        },
+        {
+          "word": "program",
+          "definition": "a list of instructions that tells a computer what to do",
+          "example": "The program tells the bug box to check the air every 2 seconds.",
+          "emoji": "📝"
+        },
+        {
+          "word": "voltage",
+          "definition": "the push that moves electricity through a circuit",
+          "example": "A USB charger gives 5 volts of voltage.",
+          "emoji": "🔋"
+        },
+        {
+          "word": "ground",
+          "definition": "the return path that brings electricity back around a loop",
+          "example": "The black ground wire brings electricity back to the board.",
+          "emoji": "⬇️"
+        },
+        {
+          "word": "conductor",
+          "definition": "a material, such as metal, that lets electricity flow through it",
+          "example": "The coin is a conductor, so the flashlight lit up.",
+          "emoji": "🪙"
+        },
+        {
+          "word": "addressable",
+          "definition": "able to be controlled separately, like houses with their own addresses",
+          "example": "Each addressable LED can glow a different color.",
+          "emoji": "🏠"
+        },
+        {
+          "word": "pixel",
+          "definition": "one tiny dot of light in a screen or on an LED strip",
+          "example": "The small screen has 8,192 pixels.",
+          "emoji": "▫️"
+        },
+        {
+          "word": "primary",
+          "definition": "first or most basic, like the basic colors that mix to make others",
+          "example": "Red, green and blue are the primary colors of light.",
+          "emoji": "🎨"
+        },
+        {
+          "word": "address",
+          "definition": "a name or number that shows where something is or which one it is",
+          "example": "The sensor answers to its own address on the shared wires.",
+          "emoji": "🏷️"
+        },
+        {
+          "word": "filament",
+          "definition": "a long, thin thread of material, like the plastic string used in 3D printing",
+          "example": "The printer pulled filament from the spool.",
+          "emoji": "🧵"
+        },
+        {
+          "word": "infill",
+          "definition": "the pattern of plastic inside a 3D print between the walls",
+          "example": "More infill makes a print stronger and heavier.",
+          "emoji": "🕸️"
+        },
+        {
+          "word": "layer",
+          "definition": "a thin, flat piece lying on top of or under another",
+          "example": "The printer adds one layer of plastic at a time.",
+          "emoji": "🥞"
+        },
+        {
+          "word": "support",
+          "definition": "to hold something up, or a piece that holds up part of a print",
+          "example": "We peeled the supports off the printed box.",
+          "emoji": "🏗️"
         }
       ]
     }
