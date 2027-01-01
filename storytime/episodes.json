@@ -2644,6 +2644,1038 @@
           "en": "Kids, our mountain train adventure is over! See you next episode! Bye-bye!"
         }
       ]
+    },
+    {
+      "id": "ep09",
+      "number": 9,
+      "title": "Ep. 9: The Underwater Aquarium Cafe!",
+      "zhTitle": "第九集：海底水族馆奶茶派对！",
+      "desc": "Includes an 80%-speed Picture Refresher warm-up! Then dive into Uncle Octopus's underwater glass-tunnel cafe for floating rainbow tea bubbles, a smiling whale shark, and silly foam hats!",
+      "thumb": "ep09/s04.jpg",
+      "audio": "ep09/audio.mp3",
+      "duration": 603.06,
+      "scenes": [
+        {
+          "img": "ep09/r00_splash.jpg",
+          "start": 0.0,
+          "end": 16.35
+        },
+        {
+          "img": "ep09/r_w01.jpg",
+          "start": 16.35,
+          "end": 25.55
+        },
+        {
+          "img": "ep09/r_w02.jpg",
+          "start": 25.55,
+          "end": 34.77
+        },
+        {
+          "img": "ep09/r_w03.jpg",
+          "start": 34.77,
+          "end": 43.76
+        },
+        {
+          "img": "ep09/r_w04.jpg",
+          "start": 43.76,
+          "end": 52.86
+        },
+        {
+          "img": "ep09/r_w05.jpg",
+          "start": 52.86,
+          "end": 62.37
+        },
+        {
+          "img": "ep09/r_w06.jpg",
+          "start": 62.37,
+          "end": 71.48
+        },
+        {
+          "img": "ep09/r00_splash.jpg",
+          "start": 71.48,
+          "end": 79.16
+        },
+        {
+          "img": "ep09/r_s01.jpg",
+          "start": 79.16,
+          "end": 91.54
+        },
+        {
+          "img": "ep09/r_s02.jpg",
+          "start": 91.54,
+          "end": 103.12
+        },
+        {
+          "img": "ep09/r_s03.jpg",
+          "start": 103.12,
+          "end": 118.82
+        },
+        {
+          "img": "ep09/r_s04.jpg",
+          "start": 118.82,
+          "end": 130.05
+        },
+        {
+          "img": "ep09/r_s05.jpg",
+          "start": 130.05,
+          "end": 145.42
+        },
+        {
+          "img": "ep09/r00_splash.jpg",
+          "start": 145.42,
+          "end": 157.62
+        },
+        {
+          "img": "ep09/s01.jpg",
+          "start": 157.62,
+          "end": 217.64
+        },
+        {
+          "img": "ep09/s02.jpg",
+          "start": 217.64,
+          "end": 274.75
+        },
+        {
+          "img": "ep09/s03.jpg",
+          "start": 274.75,
+          "end": 339.53
+        },
+        {
+          "img": "ep09/s04.jpg",
+          "start": 339.53,
+          "end": 390.61
+        },
+        {
+          "img": "ep09/s05.jpg",
+          "start": 390.61,
+          "end": 444.45
+        },
+        {
+          "img": "ep09/s06.jpg",
+          "start": 444.45,
+          "end": 500.41
+        },
+        {
+          "img": "ep09/s07.jpg",
+          "start": 500.41,
+          "end": 548.74
+        },
+        {
+          "img": "ep09/s08.jpg",
+          "start": 548.74,
+          "end": 603.06
+        }
+      ],
+      "cues": [
+        {
+          "start": 0.6,
+          "end": 15.65,
+          "py": "Ep. 9 Pre-Cartoon Refresher (80% speed)",
+          "en": "Warm up with 6 words & 5 sentences before the cartoon!"
+        },
+        {
+          "start": 16.35,
+          "end": 23.55,
+          "py": "nǎichá",
+          "en": "milk tea"
+        },
+        {
+          "start": 25.55,
+          "end": 32.77,
+          "py": "duōshao qián?",
+          "en": "how much money?"
+        },
+        {
+          "start": 34.77,
+          "end": 41.76,
+          "py": "yú",
+          "en": "fish"
+        },
+        {
+          "start": 43.76,
+          "end": 50.86,
+          "py": "dà yǎnjing",
+          "en": "big eyes"
+        },
+        {
+          "start": 52.86,
+          "end": 60.37,
+          "py": "lánsè de shuǐ",
+          "en": "blue water"
+        },
+        {
+          "start": 62.37,
+          "end": 69.48,
+          "py": "hǎo péngyou",
+          "en": "good friend"
+        },
+        {
+          "start": 72.08,
+          "end": 78.56,
+          "py": "Sentence Preview",
+          "en": "Listen for these 5 sentences in the cartoon!"
+        },
+        {
+          "start": 79.16,
+          "end": 89.04,
+          "py": "Wǒ xiǎng hē yì bēi nǎichá.",
+          "en": "I want to drink a cup of milk tea."
+        },
+        {
+          "start": 91.54,
+          "end": 100.62,
+          "py": "Yì bēi chá duōshao qián?",
+          "en": "How much is a cup of tea?"
+        },
+        {
+          "start": 103.12,
+          "end": 116.32,
+          "py": "Kàn! Hěn duō yú zài yóuyǒng!",
+          "en": "Look! So many fish are swimming!"
+        },
+        {
+          "start": 118.82,
+          "end": 127.55,
+          "py": "Tā de yǎnjing zhēn dà!",
+          "en": "Its eyes are really big!"
+        },
+        {
+          "start": 130.05,
+          "end": 142.92,
+          "py": "Wǒmen xǐhuan hē nǎichá hé chī píngguǒ!",
+          "en": "We like drinking milk tea and eating apples!"
+        },
+        {
+          "start": 146.02,
+          "end": 156.82,
+          "py": "🎬 Cartoon Time!",
+          "en": "Listen for the words & sentences we just practiced!"
+        },
+        {
+          "start": 158.22,
+          "end": 163.9,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán, Xiǎojī hé Tángtáng!",
+          "en": "Hello everyone! Welcome to Lanlan, Xiaoji, and Tangtang!"
+        },
+        {
+          "start": 165.05,
+          "end": 174.08,
+          "py": "Dì jiǔ jí: Hǎidǐ Shuǐzúguǎn Nǎichá Pàiduì! Jīntiān sān ge hǎo péngyou qù le yí ge hǎidǐ shuǐzúguǎn!",
+          "en": "Episode 9: The Underwater Aquarium Cafe! Today the three good friends visit an underwater aquarium!"
+        },
+        {
+          "start": 175.23,
+          "end": 184.52,
+          "py": "Wā! Kuài kàn! Bōli wàimiàn quán shì lánsè de shuǐ! Kàn! Hěn duō yú zài yóuyǒng!",
+          "en": "Whoa! Look fast! Outside the glass is all blue water! Look! So many fish are swimming!"
+        },
+        {
+          "start": 185.82,
+          "end": 192.73,
+          "py": "Dīdī! Yǒu huángsè de xiǎoyú, yǒu hóngsè de yú, háiyǒu yì zhī dà hǎiguī!",
+          "en": "Beep-beep! There are yellow fish, red fish, and a big sea turtle!"
+        },
+        {
+          "start": 194.42,
+          "end": 205.65,
+          "py": "Nǐmen hǎo! Huānyíng guānglín! Wǒ shì Zhāngyú Shūshu! Zhèlǐ yǒu nǎichá, chá, shuǐ hé xiǎo dàngāo!",
+          "en": "Hello! Welcome! I'm Uncle Octopus! We have milk tea, tea, water, and little cakes!"
+        },
+        {
+          "start": 207.6,
+          "end": 215.59,
+          "py": "Wāhāhā! Zhāngyú Shūshu yǒu bā zhī shǒu! Zhèlǐ zhēn dà, zhēn hǎowán!",
+          "en": "Wahaha! Uncle Octopus has eight arms! This place is so big and fun!"
+        },
+        {
+          "start": 217.64,
+          "end": 224.87,
+          "py": "Zhāngyú Shūshu, wǒ xiǎng hē yì bēi nǎichá! Qǐngwèn yì bēi nǎichá duōshao qián?",
+          "en": "Uncle Octopus, I want to drink a cup of milk tea! How much is a cup of milk tea?"
+        },
+        {
+          "start": 226.17,
+          "end": 233.49,
+          "py": "Yì bēi nǎichá wǔ kuài qián! Yì bēi chá sān kuài qián, yì bēi shuǐ yí kuài qián!",
+          "en": "A cup of milk tea is five dollars! A cup of tea is three dollars, and a cup of water is one dollar!"
+        },
+        {
+          "start": 234.79,
+          "end": 240.64,
+          "py": "Wǒ yǒu qián! Wǒ mǎi yì bēi nǎichá! Wǒ xiǎng hē zhège!",
+          "en": "I have money! I'll buy a cup of milk tea! I want to drink this one!"
+        },
+        {
+          "start": 241.94,
+          "end": 250.82,
+          "py": "Dīdī! Yì bēi chá duōshao qián? Sān kuài qián! Wǒ yě xiǎng hē yì bēi chá hé yì bēi shuǐ!",
+          "en": "Beep-beep! How much is a cup of tea? Three dollars! I want a cup of tea and a cup of water too!"
+        },
+        {
+          "start": 252.51,
+          "end": 260.91,
+          "py": "Zhāngyú Shūshu bā zhī shǒu yìqǐ dòng, yìbiān pāo bēizi, yìbiān zuò nǎichá, kuài de xiàng móshù yíyàng!",
+          "en": "Uncle Octopus moves all eight arms at once, juggling cups while making milk tea like magic!"
+        },
+        {
+          "start": 262.71,
+          "end": 272.7,
+          "py": "Hēnghēng! Zhāngyú Shūshu, nǐ hǎo kuài! Kěshì wǒ de gōngfu gèng kuài! Wǒmen lái bǐsài zuò bēizi ba!",
+          "en": "Hmph! Uncle Octopus, you're fast—but my kung fu is faster! Let's have a drink-making race!"
+        },
+        {
+          "start": 275.4,
+          "end": 285.36,
+          "py": "Bǐsài kāishǐ la! Zhāngyú Shūshu tóngshí yáo bā bēi nǎichá, Tángtáng zhàn zài dèngzi shàng fēngkuáng yáo bēizi!",
+          "en": "The race begins! Uncle Octopus shakes eight cups at once while Tangtang shakes shakers wildly on a stool!"
+        },
+        {
+          "start": 287.21,
+          "end": 297.98,
+          "py": "Yì bēi! Liǎng bēi! Sān bēi! Sì bēi! Kàn wǒ yáo de duō kuài! Wǒ yìdiǎn yě bú lèi!",
+          "en": "One cup! Two cups! Three cups! Four cups! Look how fast I shake! I'm not tired at all!"
+        },
+        {
+          "start": 299.28,
+          "end": 309.65,
+          "py": "Hāhāhā! Wǒ hǎo máng a! Hóng yánsè, huáng yánsè, lǜ yánsè de nǎichá quándōu zuòhǎo la!",
+          "en": "Hahaha! I'm so busy! Red, yellow, and green drinks are all ready!"
+        },
+        {
+          "start": 311.34,
+          "end": 319.36,
+          "py": "Dīdī! Zhège cǎihóng dà ànniǔ shì shénme? Wǒ xiǎng àn yíxià, ràng nǎichá biànchéng pàopao!",
+          "en": "Beep-beep! What is this big rainbow button? Let me press it to make bubble tea bubbles!"
+        },
+        {
+          "start": 320.66,
+          "end": 328.0,
+          "py": "Děngděng, Xiǎojī! Búyào àn! Nàge ànniǔ huì pēn chū chāojí dà pàopao!",
+          "en": "Wait, Xiaoji! Don't press it! That button blasts giant bubbles!"
+        },
+        {
+          "start": 330.0,
+          "end": 337.63,
+          "py": "Pā! Dīngdōng! Jīqì pēn chū le jǐbǎi ge yòu dà yòu liàng de cǎihóng pàopao!",
+          "en": "Pop! Ding-dong! The machine blasts hundreds of huge shiny rainbow bubbles!"
+        },
+        {
+          "start": 340.23,
+          "end": 348.97,
+          "py": "Hū—! Sān ge chāojí dà cǎihóng pàopao bǎ Lánlán, Xiǎojī hé Tángtáng quándōu piāo dào kōngzhōng la!",
+          "en": "Whoosh! Three giant rainbow bubbles lift Lanlan, Xiaoji, and Tangtang right up into the air!"
+        },
+        {
+          "start": 350.12,
+          "end": 357.56,
+          "py": "Wāhāhā! Wǒ piāo qǐlái le! Wǒ zài pàopao lǐmiàn hē nǎichá, zhēn hǎowán!",
+          "en": "Wahaha! I'm floating! I'm drinking milk tea inside a bubble—so fun!"
+        },
+        {
+          "start": 359.56,
+          "end": 368.51,
+          "py": "Dīdī! Wǒ dàoguòlái le! Wǒ de tóu zài xiàmiàn, jiǎo zài shàngmiàn! Háihǎo wǒ de shuǐ méi sǎ!",
+          "en": "Beep-beep! I'm upside down! My head is down and my feet are up! Good thing my water didn't spill!"
+        },
+        {
+          "start": 369.81,
+          "end": 378.09,
+          "py": "Kuài kàn wàimiàn! Yì tiáo dà shāyú hé yì zhī hǎiguī zài kàn wǒmen! Tā de yǎnjing zhēn dà!",
+          "en": "Look outside! A big shark and a sea turtle are watching us! Its eyes are really big!"
+        },
+        {
+          "start": 379.39,
+          "end": 388.56,
+          "py": "Hāhāhā! Dà shāyú hǎoxiàng zài wèn: Tāmen zài hē shénme? Wǒ yě xiǎng hē yì bēi nǎichá!",
+          "en": "Hahaha! The shark looks like it's asking: What are they drinking? I want a cup of milk tea too!"
+        },
+        {
+          "start": 391.26,
+          "end": 400.59,
+          "py": "Pàopao yuè piāo yuè gāo, yìzhí piāo dào bōli wūdǐng! Yì tiáo jùdà de jīngshā xiàozhe yóu guòlái dǎ zhāohu!",
+          "en": "The bubbles float higher and higher up to the glass roof! A huge smiling whale shark swims over to say hi!"
+        },
+        {
+          "start": 402.13,
+          "end": 410.27,
+          "py": "Wā! Zhè tiáo dàyú zhēn dà! Tā de zuǐba hǎo dà, kěshì tā zài duì wǒmen xiào ne!",
+          "en": "Whoa! This giant fish is huge! Its mouth is so big, and it's smiling at us!"
+        },
+        {
+          "start": 411.57,
+          "end": 421.58,
+          "py": "Āiyā! Wǒ de qián yě zài pàopao lǐ piāo qǐlái le! Yí kuài, liǎng kuài, sān kuài, sì kuài, wǔ kuài!",
+          "en": "Whoa! My coins are floating inside my bubble too! One, two, three, four, five dollars!"
+        },
+        {
+          "start": 423.58,
+          "end": 431.98,
+          "py": "Kàn wǒ de pàopao kōngzhōng gōngfu! Liù tiáo tuǐ yìqǐ tī, yì bēi nǎichá wěnwěn ná zài shǒulǐ!",
+          "en": "Watch my mid-air bubble kung fu! All six legs kicking while holding my milk tea steady!"
+        },
+        {
+          "start": 433.98,
+          "end": 442.4,
+          "py": "Dīdī! Pàopao xiàng bèngchuáng yíyàng! Tán yíxià, zài tán yíxià! Tài kāixīn le!",
+          "en": "Beep-beep! The bubbles are like a trampoline! Bounce once, bounce again! So happy!"
+        },
+        {
+          "start": 444.84,
+          "end": 455.43,
+          "py": "Pā! Pā! Pā! Dà pàopao qīngqīng pò le, sān ge hǎo péngyou ruǎnruǎn de luò zài le cǎihóng pàopao diànzi shàng!",
+          "en": "Pop! Pop! Pop! The giant bubbles gently pop and the three friends land softly on fluffy foam cushions!"
+        },
+        {
+          "start": 457.28,
+          "end": 466.23,
+          "py": "Hāhāhā! Kuài kàn wǒ de tóu! Wǒ dài le yì dǐng fěnhóngsè hé lánsè de chāojí dà pàopao màozi!",
+          "en": "Hahaha! Look at my head! I'm wearing a giant pink-and-blue foam wig hat!"
+        },
+        {
+          "start": 467.92,
+          "end": 475.67,
+          "py": "Dīdī! Wǒ zhǎngchū le yì bǎ báibái de dà húzi! Wǒ xiànzài xiàng bu xiàng Shèngdàn Yéye?",
+          "en": "Beep-beep! I grew a big white foam beard! Do I look like Santa Grandpa now?"
+        },
+        {
+          "start": 476.97,
+          "end": 486.19,
+          "py": "Hāhā, wǒ de huángsè màozi shàng yě yǒu yì dǐng liàngjīngjīng de pàopao huángguān! Zhège huángguān duōshao qián?",
+          "en": "Haha, my yellow hard hat has a sparkly foam crown too! How much does this crown cost?"
+        },
+        {
+          "start": 488.09,
+          "end": 498.36,
+          "py": "Hāhāhā! Búyòng qián! Jīntiān pàopao pàiduì tài yǒuqù le, dàjiā kuài zuò xiàlái hē chá chī diǎnxīn ba!",
+          "en": "Hahaha! It's free! Today's bubble party was so fun—come sit down for tea and snacks!"
+        },
+        {
+          "start": 500.41,
+          "end": 510.49,
+          "py": "Sì ge hǎo péngyou wéizhe yuánzhuō zuò xiàlái. Zhuō shàng yǒu nǎichá, rè chá, shuǐ, hóng píngguǒ hé xiǎo dàngāo!",
+          "en": "The four good friends sit around the table with milk tea, hot tea, water, red apples, and cake!"
+        },
+        {
+          "start": 511.64,
+          "end": 519.1,
+          "py": "Wǒmen xǐhuan hē nǎichá hé chī píngguǒ! Nǐ chī yíxià zhège píngguǒ, zhēn tián!",
+          "en": "We like drinking milk tea and eating apples! Have a bite of this apple—it's so sweet!"
+        },
+        {
+          "start": 520.4,
+          "end": 527.65,
+          "py": "Wǒ hē yíxià rè chá, zài chī yíxià xiǎo dàngāo! Gēn hǎo péngyou zài yìqǐ zhēn xìngfú!",
+          "en": "Let me sip my hot tea and have a bite of cake! Being with good friends is the best!"
+        },
+        {
+          "start": 528.95,
+          "end": 536.63,
+          "py": "Dīdī! Gānbēi! Hǎidǐ shuǐzúguǎn de yú hé hǎiguī yě zài péi wǒmen hē chá ne!",
+          "en": "Beep-beep! Cheers! Even the aquarium fish and sea turtles are having tea with us!"
+        },
+        {
+          "start": 538.53,
+          "end": 546.69,
+          "py": "Xièxie nǐmen lái wán! Xiàcì dài yéye, bàba hé māma yìqǐ lái hē nǎichá ba!",
+          "en": "Thank you for visiting! Next time bring Grandpa, Dad, and Mom for milk tea too!"
+        },
+        {
+          "start": 549.34,
+          "end": 557.55,
+          "py": "Shíjiān guò de zhēn kuài, gāi huíjiā la! Dàjiā názhe nǎichá gēn Zhāngyú Shūshu shuō zàijiàn.",
+          "en": "Time flew by so fast—time to go home! Everyone waves goodbye to Uncle Octopus with their milk tea."
+        },
+        {
+          "start": 558.7,
+          "end": 566.16,
+          "py": "Zàijiàn, hǎo péngyou men! Huānyíng xiàcì zài lái shuǐzúguǎn nǎichá diàn!",
+          "en": "Goodbye, good friends! Come back to the aquarium cafe next time!"
+        },
+        {
+          "start": 568.16,
+          "end": 578.07,
+          "py": "Āiyā! Pūtōng! Zěnme yòu yǒu yí ge dà pàopao bǎ wǒ piāo qǐlái la? Kuài lāzhù wǒ de liù tiáo tuǐ!",
+          "en": "Whoa! Boing! Why did one more giant bubble float me up again?! Quick, grab my six legs!"
+        },
+        {
+          "start": 579.37,
+          "end": 586.12,
+          "py": "Hāhāhā! Tángtáng, nǐ zuòzhe pàopao fēi huíjiā, dōu búyòng zǒulù la!",
+          "en": "Hahaha! Tangtang, you can float home in a bubble—no need to even walk!"
+        },
+        {
+          "start": 587.81,
+          "end": 596.3,
+          "py": "Dīdī! Xiǎopéngyou men, gāngcái fùxí de cí hé jùzi nǐ dōu tīngdào le ma? Wǒmen xià jí zàijiàn!",
+          "en": "Beep-beep! Kids, did you hear all the words and sentences we reviewed? See you next episode!"
+        },
+        {
+          "start": 598.2,
+          "end": 601.16,
+          "py": "Bàibài! Zàijiàn!",
+          "en": "Bye-bye! See you!"
+        }
+      ]
+    },
+    {
+      "id": "ep09b",
+      "number": 10,
+      "title": "Ep. 9B: Underwater Aquarium (Interspersed Review!)",
+      "zhTitle": "第九集B：海底水族馆（边看边复习版）",
+      "desc": "Alternate interactive format! Each 2-scene mini-act opens with a quick 80%-speed warm-up of 2 words + 1 sentence, plays the scenes right away, and finishes with a quick spoken check!",
+      "thumb": "ep09/s04.jpg",
+      "audio": "ep09b/audio.mp3",
+      "duration": 715.23,
+      "scenes": [
+        {
+          "img": "ep09b/splash.jpg",
+          "start": 0.0,
+          "end": 16.27
+        },
+        {
+          "img": "ep09b/a1_w1.jpg",
+          "start": 16.27,
+          "end": 32.43
+        },
+        {
+          "img": "ep09b/a1_w2.jpg",
+          "start": 32.43,
+          "end": 41.33
+        },
+        {
+          "img": "ep09b/a1_s.jpg",
+          "start": 41.33,
+          "end": 58.29
+        },
+        {
+          "img": "ep09/s01.jpg",
+          "start": 58.29,
+          "end": 118.26
+        },
+        {
+          "img": "ep09/s02.jpg",
+          "start": 118.26,
+          "end": 175.32
+        },
+        {
+          "img": "ep09b/a1_q.jpg",
+          "start": 175.32,
+          "end": 188.22
+        },
+        {
+          "img": "ep09b/a1_r.jpg",
+          "start": 188.22,
+          "end": 194.69
+        },
+        {
+          "img": "ep09b/a2_w1.jpg",
+          "start": 194.69,
+          "end": 210.63
+        },
+        {
+          "img": "ep09b/a2_w2.jpg",
+          "start": 210.63,
+          "end": 219.43
+        },
+        {
+          "img": "ep09b/a2_s.jpg",
+          "start": 219.43,
+          "end": 235.31
+        },
+        {
+          "img": "ep09/s03.jpg",
+          "start": 235.31,
+          "end": 300.05
+        },
+        {
+          "img": "ep09/s04.jpg",
+          "start": 300.05,
+          "end": 351.07
+        },
+        {
+          "img": "ep09b/a2_q.jpg",
+          "start": 351.07,
+          "end": 363.3
+        },
+        {
+          "img": "ep09b/a2_r.jpg",
+          "start": 363.3,
+          "end": 369.17
+        },
+        {
+          "img": "ep09b/a3_w1.jpg",
+          "start": 369.17,
+          "end": 384.8
+        },
+        {
+          "img": "ep09b/a3_w2.jpg",
+          "start": 384.8,
+          "end": 393.72
+        },
+        {
+          "img": "ep09b/a3_s.jpg",
+          "start": 393.72,
+          "end": 410.15
+        },
+        {
+          "img": "ep09/s05.jpg",
+          "start": 410.15,
+          "end": 463.95
+        },
+        {
+          "img": "ep09/s06.jpg",
+          "start": 463.95,
+          "end": 519.85
+        },
+        {
+          "img": "ep09b/a3_q.jpg",
+          "start": 519.85,
+          "end": 533.07
+        },
+        {
+          "img": "ep09b/a3_r.jpg",
+          "start": 533.07,
+          "end": 538.93
+        },
+        {
+          "img": "ep09b/a4_w1.jpg",
+          "start": 538.93,
+          "end": 554.76
+        },
+        {
+          "img": "ep09b/a4_w2.jpg",
+          "start": 554.76,
+          "end": 563.3
+        },
+        {
+          "img": "ep09b/a4_s.jpg",
+          "start": 563.3,
+          "end": 583.32
+        },
+        {
+          "img": "ep09/s07.jpg",
+          "start": 583.32,
+          "end": 631.61
+        },
+        {
+          "img": "ep09/s08.jpg",
+          "start": 631.61,
+          "end": 685.87
+        },
+        {
+          "img": "ep09b/a4_q.jpg",
+          "start": 685.87,
+          "end": 699.35
+        },
+        {
+          "img": "ep09b/a4_r.jpg",
+          "start": 699.35,
+          "end": 705.94
+        },
+        {
+          "img": "ep09b/splash.jpg",
+          "start": 705.94,
+          "end": 715.23
+        }
+      ],
+      "cues": [
+        {
+          "start": 0.6,
+          "end": 15.67,
+          "py": "Ep. 9B · Interactive Interspersed Edition",
+          "en": "Warm up before each part, then hear it in the story!"
+        },
+        {
+          "start": 23.22,
+          "end": 30.63,
+          "py": "lánsè de shuǐ",
+          "en": "blue water"
+        },
+        {
+          "start": 32.43,
+          "end": 39.53,
+          "py": "nǎichá",
+          "en": "milk tea"
+        },
+        {
+          "start": 41.33,
+          "end": 51.22,
+          "py": "Wǒ xiǎng hē yì bēi nǎichá.",
+          "en": "I want to drink a cup of milk tea."
+        },
+        {
+          "start": 58.89,
+          "end": 64.58,
+          "py": "Nǐmen hǎo! Huānyíng kàn Lánlán, Xiǎojī hé Tángtáng!",
+          "en": "Hello everyone! Welcome to Lanlan, Xiaoji, and Tangtang!"
+        },
+        {
+          "start": 65.73,
+          "end": 74.75,
+          "py": "Dì jiǔ jí: Hǎidǐ Shuǐzúguǎn Nǎichá Pàiduì! Jīntiān sān ge hǎo péngyou qù le yí ge hǎidǐ shuǐzúguǎn!",
+          "en": "Episode 9: The Underwater Aquarium Cafe! Today the three good friends visit an underwater aquarium!"
+        },
+        {
+          "start": 75.9,
+          "end": 85.19,
+          "py": "Wā! Kuài kàn! Bōli wàimiàn quán shì lánsè de shuǐ! Kàn! Hěn duō yú zài yóuyǒng!",
+          "en": "Whoa! Look fast! Outside the glass is all blue water! Look! So many fish are swimming!"
+        },
+        {
+          "start": 86.49,
+          "end": 93.4,
+          "py": "Dīdī! Yǒu huángsè de xiǎoyú, yǒu hóngsè de yú, háiyǒu yì zhī dà hǎiguī!",
+          "en": "Beep-beep! There are yellow fish, red fish, and a big sea turtle!"
+        },
+        {
+          "start": 95.09,
+          "end": 106.32,
+          "py": "Nǐmen hǎo! Huānyíng guānglín! Wǒ shì Zhāngyú Shūshu! Zhèlǐ yǒu nǎichá, chá, shuǐ hé xiǎo dàngāo!",
+          "en": "Hello! Welcome! I'm Uncle Octopus! We have milk tea, tea, water, and little cakes!"
+        },
+        {
+          "start": 108.27,
+          "end": 116.26,
+          "py": "Wāhāhā! Zhāngyú Shūshu yǒu bā zhī shǒu! Zhèlǐ zhēn dà, zhēn hǎowán!",
+          "en": "Wahaha! Uncle Octopus has eight arms! This place is so big and fun!"
+        },
+        {
+          "start": 118.26,
+          "end": 125.49,
+          "py": "Zhāngyú Shūshu, wǒ xiǎng hē yì bēi nǎichá! Qǐngwèn yì bēi nǎichá duōshao qián?",
+          "en": "Uncle Octopus, I want to drink a cup of milk tea! How much is a cup of milk tea?"
+        },
+        {
+          "start": 126.79,
+          "end": 134.11,
+          "py": "Yì bēi nǎichá wǔ kuài qián! Yì bēi chá sān kuài qián, yì bēi shuǐ yí kuài qián!",
+          "en": "A cup of milk tea is five dollars! A cup of tea is three dollars, and a cup of water is one dollar!"
+        },
+        {
+          "start": 135.41,
+          "end": 141.26,
+          "py": "Wǒ yǒu qián! Wǒ mǎi yì bēi nǎichá! Wǒ xiǎng hē zhège!",
+          "en": "I have money! I'll buy a cup of milk tea! I want to drink this one!"
+        },
+        {
+          "start": 142.56,
+          "end": 151.44,
+          "py": "Dīdī! Yì bēi chá duōshao qián? Sān kuài qián! Wǒ yě xiǎng hē yì bēi chá hé yì bēi shuǐ!",
+          "en": "Beep-beep! How much is a cup of tea? Three dollars! I want a cup of tea and a cup of water too!"
+        },
+        {
+          "start": 153.13,
+          "end": 161.53,
+          "py": "Zhāngyú Shūshu bā zhī shǒu yìqǐ dòng, yìbiān pāo bēizi, yìbiān zuò nǎichá, kuài de xiàng móshù yíyàng!",
+          "en": "Uncle Octopus moves all eight arms at once, juggling cups while making milk tea like magic!"
+        },
+        {
+          "start": 163.33,
+          "end": 173.32,
+          "py": "Hēnghēng! Zhāngyú Shūshu, nǐ hǎo kuài! Kěshì wǒ de gōngfu gèng kuài! Wǒmen lái bǐsài zuò bēizi ba!",
+          "en": "Hmph! Uncle Octopus, you're fast—but my kung fu is faster! Let's have a drink-making race!"
+        },
+        {
+          "start": 175.87,
+          "end": 184.42,
+          "py": "Quick Check!",
+          "en": "How much is a cup of tea?"
+        },
+        {
+          "start": 188.82,
+          "end": 193.89,
+          "py": "Yì bēi chá duōshao qián?",
+          "en": "How much is a cup of tea?"
+        },
+        {
+          "start": 201.63,
+          "end": 208.83,
+          "py": "hěn máng",
+          "en": "very busy"
+        },
+        {
+          "start": 210.63,
+          "end": 217.63,
+          "py": "dà yǎnjing",
+          "en": "big eyes"
+        },
+        {
+          "start": 219.43,
+          "end": 228.17,
+          "py": "Tā de yǎnjing zhēn dà!",
+          "en": "Its eyes are really big!"
+        },
+        {
+          "start": 235.96,
+          "end": 245.92,
+          "py": "Bǐsài kāishǐ la! Zhāngyú Shūshu tóngshí yáo bā bēi nǎichá, Tángtáng zhàn zài dèngzi shàng fēngkuáng yáo bēizi!",
+          "en": "The race begins! Uncle Octopus shakes eight cups at once while Tangtang shakes shakers wildly on a stool!"
+        },
+        {
+          "start": 247.77,
+          "end": 258.55,
+          "py": "Yì bēi! Liǎng bēi! Sān bēi! Sì bēi! Kàn wǒ yáo de duō kuài! Wǒ yìdiǎn yě bú lèi!",
+          "en": "One cup! Two cups! Three cups! Four cups! Look how fast I shake! I'm not tired at all!"
+        },
+        {
+          "start": 259.85,
+          "end": 270.21,
+          "py": "Hāhāhā! Wǒ hǎo máng a! Hóng yánsè, huáng yánsè, lǜ yánsè de nǎichá quándōu zuòhǎo la!",
+          "en": "Hahaha! I'm so busy! Red, yellow, and green drinks are all ready!"
+        },
+        {
+          "start": 271.9,
+          "end": 279.92,
+          "py": "Dīdī! Zhège cǎihóng dà ànniǔ shì shénme? Wǒ xiǎng àn yíxià, ràng nǎichá biànchéng pàopao!",
+          "en": "Beep-beep! What is this big rainbow button? Let me press it to make bubble tea bubbles!"
+        },
+        {
+          "start": 281.22,
+          "end": 288.56,
+          "py": "Děngděng, Xiǎojī! Búyào àn! Nàge ànniǔ huì pēn chū chāojí dà pàopao!",
+          "en": "Wait, Xiaoji! Don't press it! That button blasts giant bubbles!"
+        },
+        {
+          "start": 290.56,
+          "end": 298.2,
+          "py": "Pā! Dīngdōng! Jīqì pēn chū le jǐbǎi ge yòu dà yòu liàng de cǎihóng pàopao!",
+          "en": "Pop! Ding-dong! The machine blasts hundreds of huge shiny rainbow bubbles!"
+        },
+        {
+          "start": 300.75,
+          "end": 309.48,
+          "py": "Hū—! Sān ge chāojí dà cǎihóng pàopao bǎ Lánlán, Xiǎojī hé Tángtáng quándōu piāo dào kōngzhōng la!",
+          "en": "Whoosh! Three giant rainbow bubbles lift Lanlan, Xiaoji, and Tangtang right up into the air!"
+        },
+        {
+          "start": 310.63,
+          "end": 318.07,
+          "py": "Wāhāhā! Wǒ piāo qǐlái le! Wǒ zài pàopao lǐmiàn hē nǎichá, zhēn hǎowán!",
+          "en": "Wahaha! I'm floating! I'm drinking milk tea inside a bubble—so fun!"
+        },
+        {
+          "start": 320.07,
+          "end": 329.02,
+          "py": "Dīdī! Wǒ dàoguòlái le! Wǒ de tóu zài xiàmiàn, jiǎo zài shàngmiàn! Háihǎo wǒ de shuǐ méi sǎ!",
+          "en": "Beep-beep! I'm upside down! My head is down and my feet are up! Good thing my water didn't spill!"
+        },
+        {
+          "start": 330.32,
+          "end": 338.6,
+          "py": "Kuài kàn wàimiàn! Yì tiáo dà shāyú hé yì zhī hǎiguī zài kàn wǒmen! Tā de yǎnjing zhēn dà!",
+          "en": "Look outside! A big shark and a sea turtle are watching us! Its eyes are really big!"
+        },
+        {
+          "start": 339.9,
+          "end": 349.07,
+          "py": "Hāhāhā! Dà shāyú hǎoxiàng zài wèn: Tāmen zài hē shénme? Wǒ yě xiǎng hē yì bēi nǎichá!",
+          "en": "Hahaha! The shark looks like it's asking: What are they drinking? I want a cup of milk tea too!"
+        },
+        {
+          "start": 351.62,
+          "end": 359.5,
+          "py": "Quick Check!",
+          "en": "milk tea"
+        },
+        {
+          "start": 363.9,
+          "end": 368.37,
+          "py": "nǎichá",
+          "en": "milk tea"
+        },
+        {
+          "start": 376.12,
+          "end": 383.0,
+          "py": "yú",
+          "en": "fish"
+        },
+        {
+          "start": 384.8,
+          "end": 391.92,
+          "py": "duōshao qián?",
+          "en": "how much money?"
+        },
+        {
+          "start": 393.72,
+          "end": 403.01,
+          "py": "Zhège huángguān duōshao qián?",
+          "en": "How much is this crown?"
+        },
+        {
+          "start": 410.8,
+          "end": 420.14,
+          "py": "Pàopao yuè piāo yuè gāo, yìzhí piāo dào bōli wūdǐng! Yì tiáo jùdà de jīngshā xiàozhe yóu guòlái dǎ zhāohu!",
+          "en": "The bubbles float higher and higher up to the glass roof! A huge smiling whale shark swims over to say hi!"
+        },
+        {
+          "start": 421.68,
+          "end": 429.81,
+          "py": "Wā! Zhè tiáo dàyú zhēn dà! Tā de zuǐba hǎo dà, kěshì tā zài duì wǒmen xiào ne!",
+          "en": "Whoa! This giant fish is huge! Its mouth is so big, and it's smiling at us!"
+        },
+        {
+          "start": 431.11,
+          "end": 441.12,
+          "py": "Āiyā! Wǒ de qián yě zài pàopao lǐ piāo qǐlái le! Yí kuài, liǎng kuài, sān kuài, sì kuài, wǔ kuài!",
+          "en": "Whoa! My coins are floating inside my bubble too! One, two, three, four, five dollars!"
+        },
+        {
+          "start": 443.12,
+          "end": 451.52,
+          "py": "Kàn wǒ de pàopao kōngzhōng gōngfu! Liù tiáo tuǐ yìqǐ tī, yì bēi nǎichá wěnwěn ná zài shǒulǐ!",
+          "en": "Watch my mid-air bubble kung fu! All six legs kicking while holding my milk tea steady!"
+        },
+        {
+          "start": 453.52,
+          "end": 461.95,
+          "py": "Dīdī! Pàopao xiàng bèngchuáng yíyàng! Tán yíxià, zài tán yíxià! Tài kāixīn le!",
+          "en": "Beep-beep! The bubbles are like a trampoline! Bounce once, bounce again! So happy!"
+        },
+        {
+          "start": 464.34,
+          "end": 474.92,
+          "py": "Pā! Pā! Pā! Dà pàopao qīngqīng pò le, sān ge hǎo péngyou ruǎnruǎn de luò zài le cǎihóng pàopao diànzi shàng!",
+          "en": "Pop! Pop! Pop! The giant bubbles gently pop and the three friends land softly on fluffy foam cushions!"
+        },
+        {
+          "start": 476.77,
+          "end": 485.72,
+          "py": "Hāhāhā! Kuài kàn wǒ de tóu! Wǒ dài le yì dǐng fěnhóngsè hé lánsè de chāojí dà pàopao màozi!",
+          "en": "Hahaha! Look at my head! I'm wearing a giant pink-and-blue foam wig hat!"
+        },
+        {
+          "start": 487.41,
+          "end": 495.16,
+          "py": "Dīdī! Wǒ zhǎngchū le yì bǎ báibái de dà húzi! Wǒ xiànzài xiàng bu xiàng Shèngdàn Yéye?",
+          "en": "Beep-beep! I grew a big white foam beard! Do I look like Santa Grandpa now?"
+        },
+        {
+          "start": 496.46,
+          "end": 505.68,
+          "py": "Hāhā, wǒ de huángsè màozi shàng yě yǒu yì dǐng liàngjīngjīng de pàopao huángguān! Zhège huángguān duōshao qián?",
+          "en": "Haha, my yellow hard hat has a sparkly foam crown too! How much does this crown cost?"
+        },
+        {
+          "start": 507.58,
+          "end": 517.85,
+          "py": "Hāhāhā! Búyòng qián! Jīntiān pàopao pàiduì tài yǒuqù le, dàjiā kuài zuò xiàlái hē chá chī diǎnxīn ba!",
+          "en": "Hahaha! It's free! Today's bubble party was so fun—come sit down for tea and snacks!"
+        },
+        {
+          "start": 520.4,
+          "end": 529.27,
+          "py": "Quick Check!",
+          "en": "don't need money (it's free)"
+        },
+        {
+          "start": 533.67,
+          "end": 538.13,
+          "py": "búyòng qián",
+          "en": "don't need money (it's free)"
+        },
+        {
+          "start": 545.95,
+          "end": 552.96,
+          "py": "hǎo péngyou",
+          "en": "good friend"
+        },
+        {
+          "start": 554.76,
+          "end": 561.5,
+          "py": "shíjiān",
+          "en": "time"
+        },
+        {
+          "start": 563.3,
+          "end": 576.16,
+          "py": "Wǒmen xǐhuan hē nǎichá hé chī píngguǒ!",
+          "en": "We like drinking milk tea and eating apples!"
+        },
+        {
+          "start": 583.32,
+          "end": 593.4,
+          "py": "Sì ge hǎo péngyou wéizhe yuánzhuō zuò xiàlái. Zhuō shàng yǒu nǎichá, rè chá, shuǐ, hóng píngguǒ hé xiǎo dàngāo!",
+          "en": "The four good friends sit around the table with milk tea, hot tea, water, red apples, and cake!"
+        },
+        {
+          "start": 594.55,
+          "end": 602.02,
+          "py": "Wǒmen xǐhuan hē nǎichá hé chī píngguǒ! Nǐ chī yíxià zhège píngguǒ, zhēn tián!",
+          "en": "We like drinking milk tea and eating apples! Have a bite of this apple—it's so sweet!"
+        },
+        {
+          "start": 603.32,
+          "end": 610.57,
+          "py": "Wǒ hē yíxià rè chá, zài chī yíxià xiǎo dàngāo! Gēn hǎo péngyou zài yìqǐ zhēn xìngfú!",
+          "en": "Let me sip my hot tea and have a bite of cake! Being with good friends is the best!"
+        },
+        {
+          "start": 611.87,
+          "end": 619.55,
+          "py": "Dīdī! Gānbēi! Hǎidǐ shuǐzúguǎn de yú hé hǎiguī yě zài péi wǒmen hē chá ne!",
+          "en": "Beep-beep! Cheers! Even the aquarium fish and sea turtles are having tea with us!"
+        },
+        {
+          "start": 621.45,
+          "end": 629.61,
+          "py": "Xièxie nǐmen lái wán! Xiàcì dài yéye, bàba hé māma yìqǐ lái hē nǎichá ba!",
+          "en": "Thank you for visiting! Next time bring Grandpa, Dad, and Mom for milk tea too!"
+        },
+        {
+          "start": 632.21,
+          "end": 640.41,
+          "py": "Shíjiān guò de zhēn kuài, gāi huíjiā la! Dàjiā názhe nǎichá gēn Zhāngyú Shūshu shuō zàijiàn.",
+          "en": "Time flew by so fast—time to go home! Everyone waves goodbye to Uncle Octopus with their milk tea."
+        },
+        {
+          "start": 641.56,
+          "end": 649.03,
+          "py": "Zàijiàn, hǎo péngyou men! Huānyíng xiàcì zài lái shuǐzúguǎn nǎichá diàn!",
+          "en": "Goodbye, good friends! Come back to the aquarium cafe next time!"
+        },
+        {
+          "start": 651.03,
+          "end": 660.94,
+          "py": "Āiyā! Pūtōng! Zěnme yòu yǒu yí ge dà pàopao bǎ wǒ piāo qǐlái la? Kuài lāzhù wǒ de liù tiáo tuǐ!",
+          "en": "Whoa! Boing! Why did one more giant bubble float me up again?! Quick, grab my six legs!"
+        },
+        {
+          "start": 662.24,
+          "end": 668.98,
+          "py": "Hāhāhā! Tángtáng, nǐ zuòzhe pàopao fēi huíjiā, dōu búyòng zǒulù la!",
+          "en": "Hahaha! Tangtang, you can float home in a bubble—no need to even walk!"
+        },
+        {
+          "start": 670.67,
+          "end": 679.17,
+          "py": "Dīdī! Xiǎopéngyou men, gāngcái fùxí de cí hé jùzi nǐ dōu tīngdào le ma? Wǒmen xià jí zàijiàn!",
+          "en": "Beep-beep! Kids, did you hear all the words and sentences we reviewed? See you next episode!"
+        },
+        {
+          "start": 681.07,
+          "end": 684.02,
+          "py": "Bàibài! Zàijiàn!",
+          "en": "Bye-bye! See you!"
+        },
+        {
+          "start": 686.42,
+          "end": 695.55,
+          "py": "Quick Check!",
+          "en": "I want to drink a cup of milk tea."
+        },
+        {
+          "start": 699.95,
+          "end": 705.14,
+          "py": "Wǒ xiǎng hē yì bēi nǎichá.",
+          "en": "I want to drink a cup of milk tea."
+        },
+        {
+          "start": 706.49,
+          "end": 714.43,
+          "py": "太棒了！Tài bàng le!",
+          "en": "Amazing work today, Sam!"
+        }
+      ]
     }
   ]
 }

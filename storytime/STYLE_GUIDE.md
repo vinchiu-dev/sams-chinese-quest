@@ -27,20 +27,23 @@ Always keep the warm storybook watercolor-and-ink cartoon illustration style (cl
   3. **Abdomen (round fuzzy back body)**: solid bright **orange** (fuzzy tangerine/rusty orange, no blue stripes).
 - **Personality**: Curious, cheerful, enthusiastic inventor and builder.
 
-### 2. Xiǎojī (小机) — LEGO-Brick Robot
-- **Visuals**: Cheerful LEGO-brick robot with a yellow LEGO head, glowing cyan screen face (eyes + smile), red/yellow/blue LEGO brick torso, grey/red/blue articulated arms with claw hands, little top antenna.
+### 2. Xiǎojī (小机) — LEGO-Brick Robot *(updated 2027-01-01)*
+- **Reference image**: `storytime/refs/xiaoji-orig.jpg` (ALWAYS pass this alongside `lanlan-gbb.jpg` and `mantis.jpg`!)
+- **Visuals (must match original Ep. 1–6 design)**: Square yellow LEGO-brick head with LEGO studs on top, **blue round ear disks** on both sides, a **blue brick base + grey antenna with a blue ball tip** on top, dark screen face with glowing cyan oval eyes and smile, boxy red/yellow/blue LEGO brick torso with an **8-stud yellow LEGO brick on his belly**, grey-jointed arms with **red 4-stud LEGO forearms and BLUE C-shaped claw hands**, yellow/blue LEGO legs, and chunky red-and-blue LEGO brick feet.
 - **Personality**: Loyal best friend, literal-minded, earnestly tries to help (often triggering funny malfunctions).
 
-### 3. Tángtáng (螳螳) — Praying Mantis *(new main character, added 2026-12-27)*
+### 3. Tángtáng (螳螳) — Praying Mantis *(updated 2027-01-01)*
 - **Reference image**: `storytime/refs/mantis.jpg`
-- **Visuals**: Adorable, goofy leafy-green **praying mantis** standing upright at the same cute cartoon height as Lanlan and Xiaoji, with a clean bare triangular head (no headband, no nostrils), big wide expressive cartoon eyes, two long curved antennae, folded spiny raptorial front arms, and folded leaf-like wings.
+- **Visuals**: Adorable, goofy leafy-green **praying mantis** standing upright at the same cute cartoon height as Lanlan and Xiaoji, with a clean bare triangular head (no headband, no nostrils), big wide expressive cartoon eyes, two long curved antennae, folded leaf-like wings, and **ALL SIX LEGS clearly visible and complete**: 2 folded spiny raptorial front arms + **4 slender walking legs** (2 middle legs + 2 back legs — NEVER missing a leg!).
 - **Personality**: Over-the-top dramatic, enthusiastic action-hero / martial-arts energy — jumps in to "save the day" with exaggerated moves that accidentally make silly situations even funnier and keep the gag rolling!
 
-## 3. Technical Specs (unchanged)
+## 3. Pre-Cartoon Refresher + Technical Specs *(updated 2027-01-01)*
 
-- ~7–8 min episode spotlighting the newest lesson's words (75–85% `vocab.json` + common everyday Mandarin words).
-- Multi-voice Mandarin narration at **75% slower pacing** + cartoon SFX.
-- Stacked tone-marked yellow Pinyin + white English subtitles.
+- **Formal Pre-Cartoon Refresher (~2–2.5 min) BEFORE the cartoon**: Open every video with clean formal Picture Refresher cards (warm cream background, orange pill badge, big tone-marked Pinyin + English, no hanzi) at **80% slow speed** (matching the cartoon's clear Mandarin pacing) previewing key words and sentences Sam is **about to hear in the cartoon**, pulling across all of his `vocab.json` vocabulary.
+- **Cartoon thumbnail**: Always keep the **enticing cartoon illustration** as the episode thumbnail (`thumb` in `episodes.json` and YouTube cover) — never a dry text title card.
+- **Cartoon segment**: ~7 min episode spotlighting target + review `vocab.json` words (75–85% `vocab.json` + common everyday Mandarin words).
+- Multi-voice Mandarin narration at **75–80% slower pacing** + cartoon SFX.
+- Stacked tone-marked yellow Pinyin + white English subtitles on cartoon scenes.
 - Crisp static 1080p panels + 0.35s crossfades (**no `zoompan` jitter**).
 - 1080p H.264 Main + 48 kHz stereo AAC MP4 under **50 MB** (`-tune stillimage -crf 25`), verified 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`).
 - Upload MP4 to Google Drive `Daddy School → Chinese Storytime` (`1V4PDG2azhgnYLx4QFLaCxSLXOP4FxR0y`) and add web assets (`1280×720` JPEGs + 96 kbps MP3 + cues) to `storytime/episodes.json`.
