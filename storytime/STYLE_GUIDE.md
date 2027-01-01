@@ -37,13 +37,17 @@ Always keep the warm storybook watercolor-and-ink cartoon illustration style (cl
 - **Visuals**: Adorable, goofy leafy-green **praying mantis** standing upright at the same cute cartoon height as Lanlan and Xiaoji, with a clean bare triangular head (no headband, no nostrils), big wide expressive cartoon eyes, two long curved antennae, folded leaf-like wings, and **ALL SIX LEGS clearly visible and complete**: 2 folded spiny raptorial front arms + **4 slender walking legs** (2 middle legs + 2 back legs — NEVER missing a leg!).
 - **Personality**: Over-the-top dramatic, enthusiastic action-hero / martial-arts energy — jumps in to "save the day" with exaggerated moves that accidentally make silly situations even funnier and keep the gag rolling!
 
-## 3. Pre-Cartoon Refresher + Technical Specs *(updated 2027-01-01)*
+### 4. Rotating Bug Ensemble *(added 2027-01-01)*
+Introduce a **new bug character every 2–3 episodes** and rotate characters in and out like an ensemble (not every character needs to appear in every episode!).
+- **Dòudòu (豆豆) — Rhinoceros Beetle** (`storytime/refs/doudou-beetle.jpg`, debuted Ep. 10): Glossy mahogany-brown cartoon rhinoceros beetle with a big curved rhino horn, big expressive cartoon eyes, red explorer scarf, and **all 6 proper insect legs** (2 front arms + 4 walking legs). Gentle giant who loves lifting ridiculously heavy things!
 
-- **Formal Pre-Cartoon Refresher (~2–2.5 min) BEFORE the cartoon**: Open every video with clean formal Picture Refresher cards (warm cream background, orange pill badge, big tone-marked Pinyin + English, no hanzi) at **80% slow speed** (matching the cartoon's clear Mandarin pacing) previewing key words and sentences Sam is **about to hear in the cartoon**, pulling across all of his `vocab.json` vocabulary.
+## 3. Interspersed Review + Technical Specs *(updated 2027-01-01)*
+
+- **No meta-primer at the start**: Jump straight into the first warm-up or scene — do NOT explain how the video/review works at the beginning.
+- **Speed**: Keep **English at normal 100% speed** (`+0%`), and slow **ONLY Chinese pronunciation to 80% speed** (`-20%`).
+- **Clear speaker cuts**: Generate dedicated close-up character shots (1 per speaking character) alongside wide action panels, and **cut to the speaking character's close-up** whenever they talk (plus a subtle speaker badge) so Sam always knows who is speaking!
+- **Interspersed review segments with 10-second spoken recall**: Give Sam an English sentence and prompt him to say the Chinese, give a full **10-second pause**, and show clear on-screen text telling him **"Pause the video if you need more time ⏸️"**, then chime and reveal the Pinyin + 80%-speed Mandarin.
+- **Bigger English subtitles**: Use large, bold, easy-to-read English subtitles (`Fontsize 46` in 1080p ASS) stacked cleanly beneath tone-marked yellow Pinyin (`Fontsize 48`).
 - **Cartoon thumbnail**: Always keep the **enticing cartoon illustration** as the episode thumbnail (`thumb` in `episodes.json` and YouTube cover) — never a dry text title card.
-- **Cartoon segment**: ~7 min episode spotlighting target + review `vocab.json` words (75–85% `vocab.json` + common everyday Mandarin words).
-- Multi-voice Mandarin narration at **75–80% slower pacing** + cartoon SFX.
-- Stacked tone-marked yellow Pinyin + white English subtitles on cartoon scenes.
-- Crisp static 1080p panels + 0.35s crossfades (**no `zoompan` jitter**).
-- 1080p H.264 Main + 48 kHz stereo AAC MP4 under **50 MB** (`-tune stillimage -crf 25`), verified 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`).
+- Crisp static 1080p panels (no `zoompan` jitter), H.264 Main + 48 kHz stereo AAC MP4 under **50 MB** (`-tune stillimage -crf 25`), verified 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`).
 - Upload MP4 to Google Drive `Daddy School → Chinese Storytime` (`1V4PDG2azhgnYLx4QFLaCxSLXOP4FxR0y`) and add web assets (`1280×720` JPEGs + 96 kbps MP3 + cues) to `storytime/episodes.json`.

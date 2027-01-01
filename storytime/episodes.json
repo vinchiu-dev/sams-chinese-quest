@@ -3676,6 +3676,377 @@
           "en": "Amazing work today, Sam!"
         }
       ]
+    },
+    {
+      "id": "ep10",
+      "number": 11,
+      "title": "Ep. 10: Doudou's Jungle Watermelon Picnic!",
+      "zhTitle": "第十集：豆豆的丛林大西瓜！",
+      "desc": "Meet new bug friend Doudou the Rhinoceros Beetle! Features speaker close-up cuts, normal-speed English + 80%-speed Chinese, 10-second spoken recall checks, and bigger English subtitles!",
+      "thumb": "ep10/w3.jpg",
+      "audio": "ep10/audio.mp3",
+      "duration": 327.24,
+      "scenes": [
+        {
+          "img": "ep10/w3.jpg",
+          "start": 0.0,
+          "end": 1.2
+        },
+        {
+          "img": "ep10/a1_w1.jpg",
+          "start": 1.2,
+          "end": 9.67
+        },
+        {
+          "img": "ep10/a1_w2.jpg",
+          "start": 9.67,
+          "end": 18.13
+        },
+        {
+          "img": "ep10/w1.jpg",
+          "start": 18.13,
+          "end": 29.64
+        },
+        {
+          "img": "ep10/c_doudou.jpg",
+          "start": 29.64,
+          "end": 39.31
+        },
+        {
+          "img": "ep10/c_lanlan.jpg",
+          "start": 39.31,
+          "end": 47.51
+        },
+        {
+          "img": "ep10/c_doudou.jpg",
+          "start": 47.51,
+          "end": 58.0
+        },
+        {
+          "img": "ep10/c_xiaoji.jpg",
+          "start": 58.0,
+          "end": 66.25
+        },
+        {
+          "img": "ep10/c_lanlan.jpg",
+          "start": 66.25,
+          "end": 74.22
+        },
+        {
+          "img": "ep10/a1_q.jpg",
+          "start": 74.22,
+          "end": 90.74
+        },
+        {
+          "img": "ep10/a1_r.jpg",
+          "start": 90.74,
+          "end": 101.17
+        },
+        {
+          "img": "ep10/a2_w1.jpg",
+          "start": 101.17,
+          "end": 109.68
+        },
+        {
+          "img": "ep10/a2_w2.jpg",
+          "start": 109.68,
+          "end": 118.15
+        },
+        {
+          "img": "ep10/w1.jpg",
+          "start": 118.15,
+          "end": 126.33
+        },
+        {
+          "img": "ep10/c_doudou.jpg",
+          "start": 126.33,
+          "end": 137.53
+        },
+        {
+          "img": "ep10/c_lanlan.jpg",
+          "start": 137.53,
+          "end": 145.61
+        },
+        {
+          "img": "ep10/c_doudou.jpg",
+          "start": 145.61,
+          "end": 153.41
+        },
+        {
+          "img": "ep10/w3.jpg",
+          "start": 153.41,
+          "end": 164.59
+        },
+        {
+          "img": "ep10/c_xiaoji.jpg",
+          "start": 164.59,
+          "end": 175.29
+        },
+        {
+          "img": "ep10/c_lanlan.jpg",
+          "start": 175.29,
+          "end": 183.85
+        },
+        {
+          "img": "ep10/a2_q.jpg",
+          "start": 183.85,
+          "end": 200.94
+        },
+        {
+          "img": "ep10/a2_r.jpg",
+          "start": 200.94,
+          "end": 212.29
+        },
+        {
+          "img": "ep10/a3_w1.jpg",
+          "start": 212.29,
+          "end": 220.76
+        },
+        {
+          "img": "ep10/a3_w2.jpg",
+          "start": 220.76,
+          "end": 229.22
+        },
+        {
+          "img": "ep10/w3.jpg",
+          "start": 229.22,
+          "end": 240.01
+        },
+        {
+          "img": "ep10/c_xiaoji.jpg",
+          "start": 240.01,
+          "end": 248.38
+        },
+        {
+          "img": "ep10/c_doudou.jpg",
+          "start": 248.38,
+          "end": 257.65
+        },
+        {
+          "img": "ep10/c_lanlan.jpg",
+          "start": 257.65,
+          "end": 266.64
+        },
+        {
+          "img": "ep10/c_doudou.jpg",
+          "start": 266.64,
+          "end": 276.19
+        },
+        {
+          "img": "ep10/c_xiaoji.jpg",
+          "start": 276.19,
+          "end": 285.28
+        },
+        {
+          "img": "ep10/w1.jpg",
+          "start": 285.28,
+          "end": 297.05
+        },
+        {
+          "img": "ep10/a3_q.jpg",
+          "start": 297.05,
+          "end": 314.98
+        },
+        {
+          "img": "ep10/a3_r.jpg",
+          "start": 314.98,
+          "end": 327.24
+        }
+      ],
+      "cues": [
+        {
+          "start": 1.2,
+          "end": 7.87,
+          "py": "xīguā",
+          "en": "watermelon"
+        },
+        {
+          "start": 9.67,
+          "end": 16.33,
+          "py": "hǎo péngyou",
+          "en": "good friend"
+        },
+        {
+          "start": 18.7,
+          "end": 28.64,
+          "py": "Jīntiān tiānqì zhēn hǎo! Lánlán hé Xiǎojī lái dào cónglín pùbù biān, rènshi le yí wèi xīn péngyou—Dújiǎoxiān Dòudòu!",
+          "en": "The weather is great today! Lanlan and Xiaoji meet a new friend by the jungle waterfall—Doudou the Rhinoceros Beetle!"
+        },
+        {
+          "start": 30.0,
+          "end": 38.16,
+          "py": "Nǐmen hǎo! Wǒ shì Dòudòu! Wǒ yǒu liù tiáo tuǐ hé yí ge chāojí dà de jiǎo!",
+          "en": "Hello! I'm Doudou! I have six legs and a super big horn!"
+        },
+        {
+          "start": 39.31,
+          "end": 46.36,
+          "py": "Wā, Dòudòu nǐ hǎo! Nǐ de jiǎo zhēn dà! Nǐ tóu shàng dǐngzhe shénme?",
+          "en": "Whoa, hi Doudou! Your horn is really big! What are you balancing on your head?"
+        },
+        {
+          "start": 47.51,
+          "end": 56.85,
+          "py": "Zhè shì yí ge dà yěcān lán! Lǐmiàn yǒu dà xīguā, hóng píngguǒ, pútáo, háiyǒu nǎichá hé niúnǎi!",
+          "en": "This is a big picnic basket! Inside are a big watermelon, red apples, grapes, milk tea, and milk!"
+        },
+        {
+          "start": 58.36,
+          "end": 65.1,
+          "py": "Dīdī! Wǒ xiǎng chī xīguā hé píngguǒ! Wǒ yě hěn xiǎng hē yì bēi nǎichá!",
+          "en": "Beep-beep! I want to eat watermelon and apples! And I really want a cup of milk tea!"
+        },
+        {
+          "start": 66.25,
+          "end": 73.07,
+          "py": "Hǎo péngyou yìqǐ yěcān zhēn kāixīn! Wǒmen kuài bǎ xīguā ná chūlái ba!",
+          "en": "Having a picnic with good friends is so fun! Let's take out the watermelon!"
+        },
+        {
+          "start": 74.82,
+          "end": 80.74,
+          "py": "Your turn! (Pause if you need more time)",
+          "en": "I want to eat watermelon and apples."
+        },
+        {
+          "start": 91.34,
+          "end": 100.27,
+          "py": "Wǒ xiǎng chī xīguā hé píngguǒ.",
+          "en": "I want to eat watermelon and apples."
+        },
+        {
+          "start": 101.17,
+          "end": 107.88,
+          "py": "pútáo",
+          "en": "purple grapes"
+        },
+        {
+          "start": 109.68,
+          "end": 116.35,
+          "py": "zhēn dà",
+          "en": "really big"
+        },
+        {
+          "start": 118.15,
+          "end": 125.33,
+          "py": "Dòudòu náchū yí ge lǜsè de chāojí dà xīguā, jiāo'ào de bǎ tā jǔ dào zìjǐ de dà jiǎo shàng!",
+          "en": "Doudou pulls out a giant green watermelon and proudly lifts it onto his big horn!"
+        },
+        {
+          "start": 126.95,
+          "end": 136.38,
+          "py": "Kuài kàn wǒ! Zhège xīguā zhēn dà! Wǒ yìdiǎn yě bú lèi, wǒ hái néng zài ná píngguǒ hé pútáo!",
+          "en": "Look at me! This watermelon is really big! I'm not tired at all—I can hold apples and grapes too!"
+        },
+        {
+          "start": 137.53,
+          "end": 144.46,
+          "py": "Wā! Dòudòu lìqi hǎo dà ya! Kěshì… nǐ bízi zěnme zài dòng?",
+          "en": "Whoa! Doudou is so strong! Wait… why is your nose wiggling?"
+        },
+        {
+          "start": 145.97,
+          "end": 152.26,
+          "py": "Āiyā… yǒu yì zhī xiǎo húdié fēi guòlái le… ā… ā… ā-tì!!",
+          "en": "Uh-oh… a little butterfly tickled me… ah… ah… ACHOO!!"
+        },
+        {
+          "start": 154.08,
+          "end": 163.59,
+          "py": "Pēng! Dòudòu dǎ le yí ge chāojí dà pēntì! Dà xīguā, hóng píngguǒ hé pútáo quándōu fēi dào tiān shàng qù la!",
+          "en": "BOOM! Doudou lets out a giant sneeze! The huge watermelon, red apples, and grapes all fly into the sky!"
+        },
+        {
+          "start": 165.26,
+          "end": 174.14,
+          "py": "Jǐngbào! Jǐngbào! Xīguā fēi qǐlái le! Píngguǒ hé pútáo xiàng xiàyǔ yíyàng diào xiàlái la!",
+          "en": "Alert! Alert! The watermelon is flying! Apples and grapes are raining down like rain!"
+        },
+        {
+          "start": 175.29,
+          "end": 182.7,
+          "py": "Hāhāhā! Kuài pǎo! Xiǎojī, kuài yòng nǐ de lánsè dà zhuǎzi jiēzhù xīguā!",
+          "en": "Hahaha! Run! Xiaoji, catch the watermelon with your big blue claws!"
+        },
+        {
+          "start": 184.45,
+          "end": 190.94,
+          "py": "Your turn! (Pause if you need more time)",
+          "en": "This watermelon is really big and really sweet!"
+        },
+        {
+          "start": 201.54,
+          "end": 211.39,
+          "py": "Zhège xīguā zhēn dà, zhēn tián!",
+          "en": "This watermelon is really big and really sweet!"
+        },
+        {
+          "start": 212.29,
+          "end": 218.96,
+          "py": "chī yíxià",
+          "en": "have a bite"
+        },
+        {
+          "start": 220.76,
+          "end": 227.42,
+          "py": "hē yíxià",
+          "en": "have a drink"
+        },
+        {
+          "start": 229.84,
+          "end": 239.01,
+          "py": "Pūtōng! Dà xīguā luò zài ruǎnruǎn de cǎodì shàng gǔn le sān quān, tíng zài le pùbù pángbiān, yìdiǎn dōu méi huài!",
+          "en": "Boing! The giant watermelon bounces onto the soft grass, rolls three times, and stops by the waterfall—completely fine!"
+        },
+        {
+          "start": 240.37,
+          "end": 247.23,
+          "py": "Dīdī! Wǒ jiēzhù le sān ge hóng píngguǒ hé yí chuàn pútáo! Tài bàng le!",
+          "en": "Beep-beep! I caught three red apples and a bunch of grapes! Awesome!"
+        },
+        {
+          "start": 248.38,
+          "end": 256.5,
+          "py": "Hāhā, duìbuqǐ! Wǒ de dà pēntì chàdiǎn bǎ yěcān biànchéng kōngzhōng shuǐguǒ pàiduì!",
+          "en": "Haha, sorry! My big sneeze almost turned our picnic into a flying fruit party!"
+        },
+        {
+          "start": 258.22,
+          "end": 265.49,
+          "py": "Méiguānxi! Kuài zuò xiàlái ba! Nǐ chī yíxià zhège xīguā, zhēn tián!",
+          "en": "No problem! Come sit down! Have a bite of this watermelon—it's so sweet!"
+        },
+        {
+          "start": 266.64,
+          "end": 275.04,
+          "py": "Wā, xīguā zhēn tián! Nǐ hē yíxià nǎichá! Zhè bēi nǎichá yě zhēn tián!",
+          "en": "Whoa, the watermelon is so sweet! Have a drink of milk tea! This cup of milk tea is super sweet too!"
+        },
+        {
+          "start": 276.19,
+          "end": 284.13,
+          "py": "Dīdī! Wǒ zài hē yì bēi shuǐ! Gēn Lánlán hé Dòudòu zài cónglín yěcān zhēn kāixīn!",
+          "en": "Beep-beep! I'm drinking a cup of water! Having a jungle picnic with Lanlan and Doudou is so fun!"
+        },
+        {
+          "start": 285.85,
+          "end": 296.05,
+          "py": "Hāhāhā! Yì kē tiáopí de xiǎo pútáo zhènghǎo luò zài Dòudòu de jiǎojiān shàng! Xiǎopéngyou men, wǒmen xià jí zàijiàn!",
+          "en": "Hahaha! One cheeky little grape lands right on the tip of Doudou's horn! See you next episode, kids!"
+        },
+        {
+          "start": 297.65,
+          "end": 304.98,
+          "py": "Your turn! (Pause if you need more time)",
+          "en": "Have a drink of milk tea! It is very sweet!"
+        },
+        {
+          "start": 315.58,
+          "end": 326.34,
+          "py": "Nǐ hē yíxià nǎichá! Zhēn tián!",
+          "en": "Have a drink of milk tea! It is very sweet!"
+        }
+      ]
     }
   ]
 }
