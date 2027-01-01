@@ -271,7 +271,17 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   <p><b>Your Greenbottle Blue tarantula sits quietly in her terrarium.</b> Nearby, your orchid mantis waits on a twig. Is the air warm enough? Is it damp enough? Your Live Bug Weather Reporter knows, and it shows the answer on a tiny glowing screen.</p>
   <p>The reporter has a small <b><mark class="w" data-say="sensor">sensor</mark></b> called a BME280. <a class="photo" href="https://commons.wikimedia.org/w/index.php?search=BME280+sensor&amp;title=Special:MediaSearch&amp;type=image" target="_blank" rel="noopener noreferrer">🔎 See a photo of BME280 sensor</a> A sensor is a part that detects something in the world and turns it into information a microcontroller can use. This one sensor can feel three things about the air. Let's see how.</p>
 
-  <!-- NotebookLM Cinematic video slot: the daily video pipeline inserts the inline video here. -->
+  <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
+  <figure class="lesson-video" id="lesson-video">
+    <p class="lesson-video-title" id="lesson-video-title">Watch: Sensors and I2C – How Your Bug Weather Reporter Reads the Air (6:46)</p>
+    <div class="lesson-video-frame">
+      <video playsinline preload="metadata" aria-labelledby="lesson-video-title" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;display:block;">
+        Your browser does not support inline video.
+      </video>
+      <button type="button" class="lesson-video-play" aria-label="Play video: Sensors and I2C – How Your Bug Weather Reporter Reads the Air"><span class="lesson-video-play-label"><span class="lesson-video-play-icon" aria-hidden="true">▶</span><span class="lesson-video-status" aria-live="polite">Play video</span></span></button>
+    </div>
+    <figcaption class="lesson-video-footer"><a href="https://notebook.google.com/notebook/2f9966dd-f325-4750-8c0a-d44f88d93eed" target="_blank" rel="noopener noreferrer">Open in NotebookLM ↗</a></figcaption>
+  </figure>
 
   <h2><span class="n">1</span>Feeling Temperature</h2>
   <p>Everything is made of tiny particles called atoms and molecules. These particles are always moving. When they move faster, things are warmer. When they move slower, things are cooler.</p>
@@ -494,7 +504,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   else init();
 })();
 </script>
-<script src="extras.js" defer></script>
+<script src="extras.js?v=20270101-chunked-audio" defer></script>
 <!-- Dec 27: inline video decoded from text files, as with the existing audio overviews. -->
 <script>
 (function () {
@@ -503,7 +513,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   var video=card.querySelector("video");
   var button=card.querySelector(".lesson-video-play");
   var status=card.querySelector(".lesson-video-status");
-  var parts=["video/tickling.part01.b64", "video/tickling.part02.b64", "video/tickling.part03.b64", "video/tickling.part04.b64", "video/tickling.part05.b64", "video/tickling.part06.b64", "video/tickling.part07.b64", "video/tickling.part08.b64", "video/tickling.part09.b64", "video/tickling.part10.b64", "video/tickling.part11.b64", "video/tickling.part12.b64"];
+  var parts=["video/sensors-and-i2c.part01.b64", "video/sensors-and-i2c.part02.b64", "video/sensors-and-i2c.part03.b64", "video/sensors-and-i2c.part04.b64", "video/sensors-and-i2c.part05.b64", "video/sensors-and-i2c.part06.b64", "video/sensors-and-i2c.part07.b64", "video/sensors-and-i2c.part08.b64", "video/sensors-and-i2c.part09.b64", "video/sensors-and-i2c.part10.b64", "video/sensors-and-i2c.part11.b64", "video/sensors-and-i2c.part12.b64", "video/sensors-and-i2c.part13.b64"];
   var loading=false;
   var ready=false;
 
@@ -521,7 +531,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
       return res.text();
     });
   }
-  getText("video/tickling-poster.jpg.b64").then(function (text) {
+  getText("video/sensors-and-i2c-poster.jpg.b64").then(function (text) {
     video.poster=URL.createObjectURL(new Blob([decode(text)],{type:"image/jpeg"}));
   }).catch(function () { /* The video can still play without its poster. */ });
 

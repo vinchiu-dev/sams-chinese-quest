@@ -271,7 +271,17 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   <p><b>Deep in a Viking hall, a hearth fire crackles.</b> In your room, your 3D-printed Valheim hearth lamp crackles too, glowing orange and yellow like real flames. Nobody is holding a match. A tiny board hidden in the base is running the whole show.</p>
   <p>That tiny board is a <b><mark class="w" data-say="microcontroller">microcontroller</mark></b>. Yours is called a QT Py ESP32-S3, and it is about the size of a cracker. <a class="photo" href="https://commons.wikimedia.org/w/index.php?search=Adafruit+QT+Py+ESP32-S3+microcontroller+board&amp;title=Special:MediaSearch&amp;type=image" target="_blank" rel="noopener noreferrer">🔎 See a photo of Adafruit QT Py ESP32-S3 microcontroller board</a> It is the brain of your lamp, and a second one is the brain of your Live Bug Weather Reporter. How can something so small be a brain? Let's find out.</p>
 
-  <!-- NotebookLM Cinematic video slot: the daily video pipeline inserts the inline video here. -->
+  <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
+  <figure class="lesson-video" id="lesson-video">
+    <p class="lesson-video-title" id="lesson-video-title">Watch: Microcontrollers – Tiny Robot Brains for Your 3D Prints (4:08)</p>
+    <div class="lesson-video-frame">
+      <video playsinline preload="metadata" aria-labelledby="lesson-video-title" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;display:block;">
+        Your browser does not support inline video.
+      </video>
+      <button type="button" class="lesson-video-play" aria-label="Play video: Microcontrollers – Tiny Robot Brains for Your 3D Prints"><span class="lesson-video-play-label"><span class="lesson-video-play-icon" aria-hidden="true">▶</span><span class="lesson-video-status" aria-live="polite">Play video</span></span></button>
+    </div>
+    <figcaption class="lesson-video-footer"><a href="https://notebook.google.com/notebook/2d7a7a7c-b858-4025-8c73-a6393fd6ecf9" target="_blank" rel="noopener noreferrer">Open in NotebookLM ↗</a></figcaption>
+  </figure>
 
   <h2><span class="n">1</span>A Computer That Does One Job</h2>
   <p>Your laptop is like a giant Swiss Army knife. It can play Valheim, open videos, show photos and run math games, sometimes all at the same time. It has a big screen, a keyboard and lots of memory.</p>
@@ -500,7 +510,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   else init();
 })();
 </script>
-<script src="extras.js" defer></script>
+<script src="extras.js?v=20270101-chunked-audio" defer></script>
 <!-- Dec 27: inline video decoded from text files, as with the existing audio overviews. -->
 <script>
 (function () {
@@ -509,7 +519,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   var video=card.querySelector("video");
   var button=card.querySelector(".lesson-video-play");
   var status=card.querySelector(".lesson-video-status");
-  var parts=["video/tickling.part01.b64", "video/tickling.part02.b64", "video/tickling.part03.b64", "video/tickling.part04.b64", "video/tickling.part05.b64", "video/tickling.part06.b64", "video/tickling.part07.b64", "video/tickling.part08.b64", "video/tickling.part09.b64", "video/tickling.part10.b64", "video/tickling.part11.b64", "video/tickling.part12.b64"];
+  var parts=["video/microcontrollers.part01.b64", "video/microcontrollers.part02.b64", "video/microcontrollers.part03.b64", "video/microcontrollers.part04.b64", "video/microcontrollers.part05.b64", "video/microcontrollers.part06.b64", "video/microcontrollers.part07.b64", "video/microcontrollers.part08.b64", "video/microcontrollers.part09.b64", "video/microcontrollers.part10.b64", "video/microcontrollers.part11.b64", "video/microcontrollers.part12.b64"];
   var loading=false;
   var ready=false;
 
@@ -527,7 +537,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
       return res.text();
     });
   }
-  getText("video/tickling-poster.jpg.b64").then(function (text) {
+  getText("video/microcontrollers-poster.jpg.b64").then(function (text) {
     video.poster=URL.createObjectURL(new Blob([decode(text)],{type:"image/jpeg"}));
   }).catch(function () { /* The video can still play without its poster. */ });
 

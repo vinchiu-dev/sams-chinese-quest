@@ -51,7 +51,7 @@
     document.head.appendChild(s);
   }
 
-  var LISTEN_LABELS = { "audio/tickling.mp3.b64": "6:01", "audio/domino-physics.mp3.b64": "3:38", "audio/biography-elon-musk.mp3.b64": "4:02", "audio/biography-bruce-lee.mp3.b64": "4:11", "audio/spacex-why-become-multi-planetary.mp3.b64": "3:49", "audio/merchants-and-trade.mp3.b64": "5:43", "audio/spacex-sam-the-part-owner.mp3.b64": "5:12", "audio/world-religions-and-spirituality.mp3.b64": "5:17" };
+  var LISTEN_LABELS = { "audio/tickling.mp3.b64": "6:01", "audio/domino-physics.mp3.b64": "3:38", "audio/biography-elon-musk.mp3.b64": "4:02", "audio/biography-bruce-lee.mp3.b64": "4:11", "audio/spacex-why-become-multi-planetary.mp3.b64": "3:49", "audio/merchants-and-trade.mp3.b64": "5:43", "audio/spacex-sam-the-part-owner.mp3.b64": "5:12", "audio/world-religions-and-spirituality.mp3.b64": "5:17" , "audio/microcontrollers.mp3.part01.b64#parts=9": "57:10", "audio/electricity-loops.mp3.part01.b64#parts=8": "47:35", "audio/addressable-leds.mp3.part01.b64#parts=5": "30:56", "audio/sensors-and-i2c.mp3.part01.b64#parts=7": "43:38", "audio/how-3d-printers-work.mp3.part01.b64#parts=3": "17:15", "audio/pricing-3d-printed-products.mp3.part01.b64#parts=4": "21:50" };
   // 0.1 s of silence: played synchronously inside the tap so iPad Safari unlocks this
   // <audio> element and still allows play() after the async fetch finishes.
   var SILENT_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/83DAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAADKQBaWlpaWlpaWlpaWlpaWlpae3t7e3t7e3t7e3t7e3t7e3ucnJycnJycnJycnJycnJycvb29vb29vb29vb29vb29vb3e3t7e3t7e3t7e3t7e3t7e3v////////////////////8AAAAATGF2YzYxLjE5AAAAAAAAAAAAAAAAJAKjAAAAAAAAAymyjycdAAAAAAAAAAAAAAAAAP/zQMQAAAADSAAAAABMQU1FMy4xMDBVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxFsAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==";
@@ -62,6 +62,23 @@
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
+  }
+
+  function loadAudioBytes(file) {
+    var chunked = /^(audio\/[^#]+\.mp3)\.part01\.b64#parts=(\d+)$/.exec(file);
+    var paths = [file];
+    if (chunked) {
+      paths = [];
+      for (var i = 1; i <= Number(chunked[2]); i++) {
+        paths.push(chunked[1] + ".part" + (i < 10 ? "0" : "") + i + ".b64");
+      }
+    }
+    return Promise.all(paths.map(function (path) {
+      return fetch(path).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      }).then(decodeBase64Audio);
+    }));
   }
 
   function makeListenButton(file, title) {
@@ -92,10 +109,9 @@
         if (unlocked && unlocked.catch) unlocked.catch(function () {});
       } catch (e) {}
 
-      fetch(file)
-        .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); })
-        .then(function (text) {
-          var blob = new Blob([decodeBase64Audio(text)], { type: "audio/mpeg" });
+      loadAudioBytes(file)
+        .then(function (bytes) {
+          var blob = new Blob(bytes, { type: "audio/mpeg" });
           var url = URL.createObjectURL(blob);
           audio.pause();
           audio.src = url;
