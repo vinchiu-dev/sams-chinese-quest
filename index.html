@@ -3094,7 +3094,8 @@ function ChipsScreen({ onDone }) {
   });
   const visibleLog = showAll ? filteredLog : filteredLog.slice(0, 20);
 
-  const quickReasons = ["🤼 Wrestling", "🎤 Presentation", "🥋 Jiu-Jitsu", "🌟 Great effort", "📚 Extra reading"];
+  // --- Jan 1, 2027: Vin asked to remove Wrestling & Jiu-Jitsu, add 5 Chinese sentences, and use a non-"1" coin icon ---
+  const quickReasons = ["🗣️ 5 Chinese sentences", "🎤 Presentation", "🌟 Great effort", "📚 Extra reading"];
   const quickPrizes = ["📒 Sticker book", "🧱 LEGO", "🍦 Treat", "🎮 Game time"];
 
   const tabBtn = (active, color) => ({
@@ -3125,15 +3126,27 @@ function ChipsScreen({ onDone }) {
 
   return (
     <div>
-      {/* Balance Hero */}
+      {/* Balance Hero — gold star coin SVG (no "1" so it doesn't clash with the chip count) */}
       <div style={{ textAlign: "center", marginBottom: 14 }}>
-        <div style={{ fontSize: 46, lineHeight: 1 }}>🪙</div>
+        <div style={{ display: "inline-flex", justifyContent: "center", marginBottom: 4 }}>
+          <svg width="52" height="52" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="#F4B41A" stroke="#C98A08" strokeWidth="4" />
+            <circle cx="32" cy="32" r="22" fill="#FFD447" stroke="#E09F10" strokeWidth="2.5" />
+            <polygon
+              points="32,16 36.6,25.4 47,26.9 39.5,34.2 41.3,44.5 32,39.6 22.7,44.5 24.5,34.2 17,26.9 27.4,25.4"
+              fill="#FFF4C2"
+              stroke="#C98A08"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
         <div style={{ fontSize: 42, fontWeight: 800, color: "#D99B16", lineHeight: 1.1 }}>{chips}</div>
         <div style={{ color: "#7a7391", fontWeight: 700, fontSize: 14 }}>
           money chip{chips === 1 ? "" : "s"} banked
         </div>
         <div style={{ fontSize: 12, color: "#9a94ad", marginTop: 3 }}>
-          Today's practice: {Math.min(getDayCount(), DAILY_GOAL)}/{DAILY_GOAL} → +1 🪙
+          Today's practice: {Math.min(getDayCount(), DAILY_GOAL)}/{DAILY_GOAL} → +1 chip
         </div>
       </div>
 
@@ -3173,7 +3186,7 @@ function ChipsScreen({ onDone }) {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") doAdd(); }}
-              placeholder="Reason (e.g. Wrestling, Presentation)"
+              placeholder="Reason (e.g. 5 Chinese sentences, Presentation)"
               style={{ ...inp, fontFamily: "inherit", fontSize: 14, padding: "10px 12px", marginBottom: 8 }}
             />
 
