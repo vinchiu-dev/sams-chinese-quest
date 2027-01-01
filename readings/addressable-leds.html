@@ -271,7 +271,17 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   <p><b>Flicker, flicker, glow.</b> Your Valheim hearth lamp dances with orange, yellow and red light, just like a fire in a Viking hall. Tap your phone, and the same lamp turns swamp green, portal purple or ice blue.</p>
   <p>There is no real fire inside, only 30 tiny lights called LEDs. How can little lights pretend to be flames, and how can each one glow a different color? The secret is in how light mixes, and in tiny chips hiding inside each LED.</p>
 
-  <!-- NotebookLM Cinematic video slot: the daily video pipeline inserts the inline video here. -->
+  <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
+  <figure class="lesson-video" id="lesson-video">
+    <p class="lesson-video-title" id="lesson-video-title">Watch: Addressable LEDs – Mixing Light to Make a Glowing Hearth (5:28)</p>
+    <div class="lesson-video-frame">
+      <video playsinline preload="metadata" aria-labelledby="lesson-video-title" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;display:block;">
+        Your browser does not support inline video.
+      </video>
+      <button type="button" class="lesson-video-play" aria-label="Play video: Addressable LEDs – Mixing Light to Make a Glowing Hearth"><span class="lesson-video-play-label"><span class="lesson-video-play-icon" aria-hidden="true">▶</span><span class="lesson-video-status" aria-live="polite">Play video</span></span></button>
+    </div>
+    <figcaption class="lesson-video-footer"><a href="https://notebook.google.com/notebook/c2b856ee-ffad-4fe7-bdfa-3850a427891a" target="_blank" rel="noopener noreferrer">Open in NotebookLM ↗</a></figcaption>
+  </figure>
 
   <h2><span class="n">1</span>What Is an LED?</h2>
   <p>LED stands for light-emitting diode. An LED is a tiny electronic part that makes light when electricity flows through it. LEDs are great for small projects because they use little electricity, stay cool compared with old light bulbs, and can be very small.</p>
@@ -503,7 +513,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   var video=card.querySelector("video");
   var button=card.querySelector(".lesson-video-play");
   var status=card.querySelector(".lesson-video-status");
-  var parts=["video/tickling.part01.b64", "video/tickling.part02.b64", "video/tickling.part03.b64", "video/tickling.part04.b64", "video/tickling.part05.b64", "video/tickling.part06.b64", "video/tickling.part07.b64", "video/tickling.part08.b64", "video/tickling.part09.b64", "video/tickling.part10.b64", "video/tickling.part11.b64", "video/tickling.part12.b64"];
+  var parts=["video/addressable-leds.part01.b64", "video/addressable-leds.part02.b64", "video/addressable-leds.part03.b64", "video/addressable-leds.part04.b64", "video/addressable-leds.part05.b64", "video/addressable-leds.part06.b64", "video/addressable-leds.part07.b64", "video/addressable-leds.part08.b64", "video/addressable-leds.part09.b64", "video/addressable-leds.part10.b64", "video/addressable-leds.part11.b64", "video/addressable-leds.part12.b64"];
   var loading=false;
   var ready=false;
 
@@ -521,7 +531,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
       return res.text();
     });
   }
-  getText("video/tickling-poster.jpg.b64").then(function (text) {
+  getText("video/addressable-leds-poster.jpg.b64").then(function (text) {
     video.poster=URL.createObjectURL(new Blob([decode(text)],{type:"image/jpeg"}));
   }).catch(function () { /* The video can still play without its poster. */ });
 

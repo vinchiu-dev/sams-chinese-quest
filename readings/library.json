@@ -167,6 +167,7 @@
       ],
       "worksheet": "addressable-leds-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/c2b856ee-ffad-4fe7-bdfa-3850a427891a",
+      "videoUrl": "https://notebook.google.com/notebook/c2b856ee-ffad-4fe7-bdfa-3850a427891a",
       "audioFile": "audio/addressable-leds.mp3.part01.b64#parts=5"
     },
     {
@@ -197,6 +198,7 @@
       ],
       "worksheet": "electricity-loops-spelling.html",
       "audioUrl": "https://notebook.google.com/notebook/7e95b3c1-5097-400d-bf65-2c582bb9bd90",
+      "videoUrl": "https://notebook.google.com/notebook/7e95b3c1-5097-400d-bf65-2c582bb9bd90",
       "audioFile": "audio/electricity-loops.mp3.part01.b64#parts=8"
     },
     {
@@ -1105,7 +1107,8 @@
         "friction"
       ],
       "worksheet": "",
-      "audioUrl": ""
+      "audioUrl": "",
+      "videoUrl": "https://notebook.google.com/notebook/9f891e5e-3cc8-4854-b131-7fb299cc2f59"
     },
     {
       "id": "moon-phases",

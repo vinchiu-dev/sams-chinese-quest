@@ -271,7 +271,17 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   <p><b>Your Valheim hearth lamp is glowing like a campfire.</b> Then someone bumps a wire, and the fire goes out in a blink. Nothing burned. Nothing broke. So why did the light stop?</p>
   <p>The answer is one of the most important ideas in electricity: electricity travels in a <b><mark class="w" data-say="circuit">circuit</mark></b>, which is a loop. If the loop is broken anywhere, the electricity stops everywhere. Let's follow the loop through your lamp.</p>
 
-  <!-- NotebookLM Cinematic video slot: the daily video pipeline inserts the inline video here. -->
+  <!-- Dec 27: Vin asked to put the widescreen video inline in the reading. -->
+  <figure class="lesson-video" id="lesson-video">
+    <p class="lesson-video-title" id="lesson-video-title">Watch: Electricity Loops – Power, Ground and Complete Circuits (4:27)</p>
+    <div class="lesson-video-frame">
+      <video playsinline preload="metadata" aria-labelledby="lesson-video-title" style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;display:block;">
+        Your browser does not support inline video.
+      </video>
+      <button type="button" class="lesson-video-play" aria-label="Play video: Electricity Loops – Power, Ground and Complete Circuits"><span class="lesson-video-play-label"><span class="lesson-video-play-icon" aria-hidden="true">▶</span><span class="lesson-video-status" aria-live="polite">Play video</span></span></button>
+    </div>
+    <figcaption class="lesson-video-footer"><a href="https://notebook.google.com/notebook/7e95b3c1-5097-400d-bf65-2c582bb9bd90" target="_blank" rel="noopener noreferrer">Open in NotebookLM ↗</a></figcaption>
+  </figure>
 
   <h2><span class="n">1</span>Electricity Needs a Loop</h2>
   <p>Electricity is the flow of tiny charged particles called electrons. Electrons move through metal wires, a bit like water moving through a hose. But there is a big difference: water can pour out of the end of a hose, while electricity only keeps flowing if it can travel all the way around and come back.</p>
@@ -504,7 +514,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
   var video=card.querySelector("video");
   var button=card.querySelector(".lesson-video-play");
   var status=card.querySelector(".lesson-video-status");
-  var parts=["video/tickling.part01.b64", "video/tickling.part02.b64", "video/tickling.part03.b64", "video/tickling.part04.b64", "video/tickling.part05.b64", "video/tickling.part06.b64", "video/tickling.part07.b64", "video/tickling.part08.b64", "video/tickling.part09.b64", "video/tickling.part10.b64", "video/tickling.part11.b64", "video/tickling.part12.b64"];
+  var parts=["video/electricity-loops.part01.b64", "video/electricity-loops.part02.b64", "video/electricity-loops.part03.b64", "video/electricity-loops.part04.b64", "video/electricity-loops.part05.b64", "video/electricity-loops.part06.b64", "video/electricity-loops.part07.b64", "video/electricity-loops.part08.b64", "video/electricity-loops.part09.b64", "video/electricity-loops.part10.b64", "video/electricity-loops.part11.b64", "video/electricity-loops.part12.b64"];
   var loading=false;
   var ready=false;
 
@@ -522,7 +532,7 @@ button.ds-def:focus-visible { outline: 3px solid var(--tangerine, #FF8A1F); outl
       return res.text();
     });
   }
-  getText("video/tickling-poster.jpg.b64").then(function (text) {
+  getText("video/electricity-loops-poster.jpg.b64").then(function (text) {
     video.poster=URL.createObjectURL(new Blob([decode(text)],{type:"image/jpeg"}));
   }).catch(function () { /* The video can still play without its poster. */ });
 
