@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updated": "2026-12-28",
+  "updated": "2027-01-01",
   "series": "Lanlan & Xiaoji",
   "episodes": [
     {
@@ -4045,6 +4045,509 @@
           "end": 326.34,
           "py": "Nǐ hē yíxià nǎichá! Zhēn tián!",
           "en": "Have a drink of milk tea! It is very sweet!"
+        }
+      ]
+    },
+    {
+      "id": "ep11",
+      "number": 12,
+      "title": "Ep. 11: The Zoo Milk-Tea Mystery!",
+      "zhTitle": "动物园奶茶大冒险",
+      "desc": "Listen closely to the Chinese! Help Lanlan, Xiaoji, Tangtang, and Doudou solve Mystery Boxes, order from cheeky monkeys, reboot frozen Xiaoji, and unlock the Giant Panda & Giraffe Boba Party!",
+      "thumb": "ep11/w4.jpg",
+      "audio": "ep11/audio.mp3",
+      "duration": 637.05,
+      "scenes": [
+        {
+          "img": "ep11/w4.jpg",
+          "start": 0.0,
+          "end": 0.8
+        },
+        {
+          "img": "ep11/a1_w1.jpg",
+          "start": 0.8,
+          "end": 10.23
+        },
+        {
+          "img": "ep11/a1_w2.jpg",
+          "start": 10.23,
+          "end": 19.9
+        },
+        {
+          "img": "ep11/card_secret.jpg",
+          "start": 19.9,
+          "end": 35.42
+        },
+        {
+          "img": "ep11/w1.jpg",
+          "start": 35.42,
+          "end": 48.6
+        },
+        {
+          "img": "ep11/c_lanlan.jpg",
+          "start": 48.6,
+          "end": 57.96
+        },
+        {
+          "img": "ep11/c_doudou.jpg",
+          "start": 57.96,
+          "end": 67.62
+        },
+        {
+          "img": "ep11/c_xiaoji.jpg",
+          "start": 67.62,
+          "end": 74.75
+        },
+        {
+          "img": "ep11/mystery_box.jpg",
+          "start": 74.75,
+          "end": 110.43
+        },
+        {
+          "img": "ep11/w2.jpg",
+          "start": 110.43,
+          "end": 120.49
+        },
+        {
+          "img": "ep11/c_tangtang.jpg",
+          "start": 120.49,
+          "end": 129.23
+        },
+        {
+          "img": "ep11/w2.jpg",
+          "start": 129.23,
+          "end": 141.34
+        },
+        {
+          "img": "ep11/c_xiaoji.jpg",
+          "start": 141.34,
+          "end": 150.01
+        },
+        {
+          "img": "ep11/a1_q1.jpg",
+          "start": 150.01,
+          "end": 169.85
+        },
+        {
+          "img": "ep11/a1_r1.jpg",
+          "start": 169.85,
+          "end": 180.13
+        },
+        {
+          "img": "ep11/a1_q2.jpg",
+          "start": 180.13,
+          "end": 198.79
+        },
+        {
+          "img": "ep11/a1_r2.jpg",
+          "start": 198.79,
+          "end": 210.64
+        },
+        {
+          "img": "ep11/a2_w1.jpg",
+          "start": 210.64,
+          "end": 220.32
+        },
+        {
+          "img": "ep11/a2_w2.jpg",
+          "start": 220.32,
+          "end": 229.77
+        },
+        {
+          "img": "ep11/w3.jpg",
+          "start": 229.77,
+          "end": 244.49
+        },
+        {
+          "img": "ep11/c_lanlan.jpg",
+          "start": 244.49,
+          "end": 253.18
+        },
+        {
+          "img": "ep11/choice_drinks_q.jpg",
+          "start": 253.18,
+          "end": 288.61
+        },
+        {
+          "img": "ep11/choice_drinks_a.jpg",
+          "start": 288.61,
+          "end": 300.38
+        },
+        {
+          "img": "ep11/c_doudou.jpg",
+          "start": 300.38,
+          "end": 306.15
+        },
+        {
+          "img": "ep11/w3.jpg",
+          "start": 306.15,
+          "end": 320.27
+        },
+        {
+          "img": "ep11/c_tangtang.jpg",
+          "start": 320.27,
+          "end": 328.46
+        },
+        {
+          "img": "ep11/unlock1_q.jpg",
+          "start": 328.46,
+          "end": 351.41
+        },
+        {
+          "img": "ep11/unlock1_r.jpg",
+          "start": 351.41,
+          "end": 365.5
+        },
+        {
+          "img": "ep11/c_xiaoji.jpg",
+          "start": 365.5,
+          "end": 376.5
+        },
+        {
+          "img": "ep11/c_doudou.jpg",
+          "start": 376.5,
+          "end": 388.87
+        },
+        {
+          "img": "ep11/a2_q1.jpg",
+          "start": 388.87,
+          "end": 409.14
+        },
+        {
+          "img": "ep11/a2_r1.jpg",
+          "start": 409.14,
+          "end": 421.08
+        },
+        {
+          "img": "ep11/a3_w1.jpg",
+          "start": 421.08,
+          "end": 430.33
+        },
+        {
+          "img": "ep11/a3_w2.jpg",
+          "start": 430.33,
+          "end": 439.65
+        },
+        {
+          "img": "ep11/mystery_curtain.jpg",
+          "start": 439.65,
+          "end": 480.45
+        },
+        {
+          "img": "ep11/w4.jpg",
+          "start": 480.45,
+          "end": 500.28
+        },
+        {
+          "img": "ep11/c_lanlan.jpg",
+          "start": 500.28,
+          "end": 508.88
+        },
+        {
+          "img": "ep11/c_tangtang.jpg",
+          "start": 508.88,
+          "end": 517.26
+        },
+        {
+          "img": "ep11/c_doudou.jpg",
+          "start": 517.26,
+          "end": 526.36
+        },
+        {
+          "img": "ep11/choice_animals_q.jpg",
+          "start": 526.36,
+          "end": 554.33
+        },
+        {
+          "img": "ep11/choice_animals_a.jpg",
+          "start": 554.33,
+          "end": 566.04
+        },
+        {
+          "img": "ep11/unlock2_q.jpg",
+          "start": 566.04,
+          "end": 589.86
+        },
+        {
+          "img": "ep11/unlock2_r.jpg",
+          "start": 589.86,
+          "end": 602.92
+        },
+        {
+          "img": "ep11/w4.jpg",
+          "start": 602.92,
+          "end": 615.96
+        },
+        {
+          "img": "ep11/card_secret_end.jpg",
+          "start": 615.96,
+          "end": 637.05
+        }
+      ],
+      "cues": [
+        {
+          "start": 0.8,
+          "end": 10.23,
+          "py": "dòngwùyuán",
+          "en": "zoo"
+        },
+        {
+          "start": 10.23,
+          "end": 19.9,
+          "py": "nǎichá",
+          "en": "milk tea"
+        },
+        {
+          "start": 19.9,
+          "end": 35.42,
+          "py": "Secret Word: nǎichá (milk tea)",
+          "en": "Shout BUBBLES every time you hear nǎichá!"
+        },
+        {
+          "start": 35.42,
+          "end": 48.6,
+          "py": "Jīntiān tiānqì zhēn hǎo! Lánlán, Xiǎojī hé Dòudòu lái dào dòngwùyuán ménkǒu! Dòudòu de jiǎo shàng dǐngzhe yí ge chāojí dà de shénmì xiāngzi!",
+          "en": "What a sunny day! Lanlan, Xiaoji, and Doudou arrive at the zoo gate—and Doudou is balancing a giant mystery box on his horn!"
+        },
+        {
+          "start": 48.6,
+          "end": 57.96,
+          "py": "Wā! Wǒmen qù dòngwùyuán! Dòudòu, nǐ de jiǎo zhēn lìhai! Xiāngzi lǐmiàn yǒu shénme ya?",
+          "en": "Whoa! Let's go to the zoo! Doudou, your horn is awesome! What's inside the box?"
+        },
+        {
+          "start": 57.96,
+          "end": 67.62,
+          "py": "Hēihēi! Xiāngzi yìzhí zài dǒu! Lǐmiàn yǒu yí wèi hǎo péngyou, hái dàizhe hǎo duō nǎichá!",
+          "en": "Hehe! The box keeps wiggling! Inside is a good friend carrying SO MUCH milk tea!"
+        },
+        {
+          "start": 67.62,
+          "end": 74.75,
+          "py": "Bībī! Wǒ tīngdào gūlū gūlū de shēngyīn! Wǒ xiǎng hē yì bēi nǎichá!",
+          "en": "Beep beep! I hear bubbling sounds! I want to drink a cup of milk tea!"
+        },
+        {
+          "start": 74.75,
+          "end": 110.43,
+          "py": "Yǎnjing dà dà de! Bízi cháng cháng de!",
+          "en": ""
+        },
+        {
+          "start": 110.43,
+          "end": 120.49,
+          "py": "Wāhāhā! Shì yì zhī xiǎo dàxiàng! Dàxiàng de bízi hěn cháng, zhèngzài yòng bízi pāo sān bēi nǎichá!",
+          "en": "Bwahahaha! It's a baby elephant! The elephant's nose is super long—and it's juggling THREE cups of milk tea!"
+        },
+        {
+          "start": 120.49,
+          "end": 129.23,
+          "py": "Hāya! Tángtáng lái bāngmáng! Kàn wǒ de gōngfu jiē nǎichá! Āiya!",
+          "en": "HI-YAH! Tangtang to the rescue! Watch my kung-fu milk-tea catch! OOPS!"
+        },
+        {
+          "start": 129.23,
+          "end": 141.34,
+          "py": "Pūtōng! Yì kē dà zhēnzhū fēi chūqù, pā de yì shēng zhān zài Xiǎojī de tiānxiàn shàng! Xiǎojī xiàng jiǎobànjī yíyàng zhuàn qǐlái la!",
+          "en": "BOING! A giant boba pearl flies out and sticks right onto Xiaoji's antenna! Xiaoji starts spinning like a blender!"
+        },
+        {
+          "start": 141.34,
+          "end": 150.01,
+          "py": "Wāwāwā! Wǒ kàndào hǎo duō xīngxing! Wǒ yě kàndào yì zhī dàxiàng hé sān bēi nǎichá!",
+          "en": "Whoa-whoa-whoa! I see so many stars! I also see one elephant and three cups of milk tea!"
+        },
+        {
+          "start": 150.01,
+          "end": 169.85,
+          "py": "Pause the video if you need more time ⏸️",
+          "en": "Say in Chinese: Let's go to the zoo!"
+        },
+        {
+          "start": 169.85,
+          "end": 180.13,
+          "py": "Wǒmen qù dòngwùyuán!",
+          "en": "Let's go to the zoo!"
+        },
+        {
+          "start": 180.13,
+          "end": 198.79,
+          "py": "Pause the video if you need more time ⏸️",
+          "en": "Say in Chinese: I want to drink a cup of milk tea!"
+        },
+        {
+          "start": 198.79,
+          "end": 210.64,
+          "py": "Wǒ xiǎng hē yì bēi nǎichá!",
+          "en": "I want to drink a cup of milk tea!"
+        },
+        {
+          "start": 210.64,
+          "end": 220.32,
+          "py": "duōshao qián?",
+          "en": "how much money?"
+        },
+        {
+          "start": 220.32,
+          "end": 229.77,
+          "py": "hóuzi",
+          "en": "monkey"
+        },
+        {
+          "start": 229.77,
+          "end": 244.49,
+          "py": "Tāmen zǒuzhe zǒuzhe, kàndào yí ge yáoyáo huànghuàng de zhúzi nǎichá chē! Chē hòumiàn yǒu sān zhī tiáopí de hóuzi, yìbiān yáo bēizi, yìbiān wǎng tiānshàng rēng xiāngjiāo!",
+          "en": "Walking along, they spot a wobbly bamboo milk-tea cart—run by three cheeky monkeys shaking cups and tossing bananas in the air!"
+        },
+        {
+          "start": 244.49,
+          "end": 253.18,
+          "py": "Hāhāhā! Wǒ kàndào sān zhī hóuzi! Zhèlǐ yǒu nǎichá, yǒu chá, háiyǒu shuǐ!",
+          "en": "Hahaha! I see three monkeys! They have milk tea, tea, and water!"
+        },
+        {
+          "start": 253.18,
+          "end": 288.61,
+          "py": "Wǒ xiǎng hē yì bēi nǎichá! Wǒ yào zhège!",
+          "en": ""
+        },
+        {
+          "start": 288.61,
+          "end": 300.38,
+          "py": "A! Yì bēi nǎichá!",
+          "en": "A! A cup of milk tea!"
+        },
+        {
+          "start": 300.38,
+          "end": 306.15,
+          "py": "Qǐngwèn, xiǎo hóuzi, yì bēi nǎichá duōshao qián?",
+          "en": "Excuse me, little monkeys, how much is a cup of milk tea?"
+        },
+        {
+          "start": 306.15,
+          "end": 320.27,
+          "py": "Sān zhī hóuzi dàhǎn: Yì bǎi kuài qián! Hái yào shí gēn xiāngjiāo! Huālā! Xiǎojī de nǎodai màochū liǎng duǒ báiyān, kǎzhù bú dòng la!",
+          "en": "The three monkeys shout: ONE HUNDRED DOLLARS—plus ten bananas! POOF! Steam puffs out of Xiaoji's head and he freezes solid!"
+        },
+        {
+          "start": 320.27,
+          "end": 328.46,
+          "py": "Tiān na! Xiǎojī dòngzhù le! Sam, kuài bāng wǒmen chóngqǐ Xiǎojī!",
+          "en": "Oh no! Xiaoji is frozen! Sam, hurry—help us reboot Xiaoji!"
+        },
+        {
+          "start": 328.46,
+          "end": 351.41,
+          "py": "Pause the video if you need more time ⏸️",
+          "en": "Say in Chinese to reboot Xiaoji: How much is this one?"
+        },
+        {
+          "start": 351.41,
+          "end": 365.5,
+          "py": "Zhège duōshao qián?",
+          "en": "How much is this one?"
+        },
+        {
+          "start": 365.5,
+          "end": 376.5,
+          "py": "Bībī! Xièxie nǐ, Sam! Hóuzimen, yì bǎi kuài qián tài guì le! Sān kē liàngjīngjīng de xiǎo shítou xíng bu xíng?",
+          "en": "Beep beep! Thank you, Sam! Monkeys, 100 dollars is way too much! How about three shiny pebbles?"
+        },
+        {
+          "start": 376.5,
+          "end": 388.87,
+          "py": "Wǒ yǒu qián, wǒ yě yǒu liàngjīngjīng de xiǎo shítou! Gěi nǐmen! Hāhā, hóuzimen kāixīn jí le, sòng le wǒmen shí bēi nǎichá!",
+          "en": "I have money, AND I have shiny pebbles! Here you go! Haha, the monkeys are thrilled—they gave us TEN cups of milk tea!"
+        },
+        {
+          "start": 388.87,
+          "end": 409.14,
+          "py": "Pause the video if you need more time ⏸️",
+          "en": "Say in Chinese: How much is a cup of milk tea?"
+        },
+        {
+          "start": 409.14,
+          "end": 421.08,
+          "py": "Yì bēi nǎichá duōshao qián?",
+          "en": "How much is a cup of milk tea?"
+        },
+        {
+          "start": 421.08,
+          "end": 430.33,
+          "py": "xióngmāo",
+          "en": "panda"
+        },
+        {
+          "start": 430.33,
+          "end": 439.65,
+          "py": "chángjǐnglù",
+          "en": "giraffe"
+        },
+        {
+          "start": 439.65,
+          "end": 480.45,
+          "py": "Tā gèzi hěn gāo! Pángbiān hái yǒu yì zhī hēibáisè de hǎo péngyou, yǎnjing dà dà de, zuǐba xiǎo xiǎo de!",
+          "en": ""
+        },
+        {
+          "start": 480.45,
+          "end": 500.28,
+          "py": "Huā! Shì yì zhī dàizhe pàiduì màozi de chángjǐnglù, hái yǒu yì zhī pànghūhū de dà xióngmāo! Dòudòu bǎ shí bēi nǎichá dié chéng yí zuò gāogāo de tǎ, dǐng zài jiǎo shàng!",
+          "en": "TA-DA! A tall giraffe in a tiny party hat AND a chubby panda! Doudou stacks all ten cups of milk tea into a giant wobbling tower on his horn while the giraffe sips from the very top!"
+        },
+        {
+          "start": 500.28,
+          "end": 508.88,
+          "py": "Kuài kàn nà zhī xióngmāo! Tā de yǎnjing dà dà de, zuǐba xiǎo xiǎo de, zhèngzài jiē fēi chūlái de zhēnzhū!",
+          "en": "Look at that panda! Its eyes are big, its mouth is small, and it's catching flying boba pearls!"
+        },
+        {
+          "start": 508.88,
+          "end": 517.26,
+          "py": "Kàn wǒ de fēitī jiē zhēnzhū! Āiya, bēizi wāi le! Dòudòu dǐngzhù ya!",
+          "en": "Watch my flying kick boba catch! Whoa—the tower is wobbling! Hold steady, Doudou!"
+        },
+        {
+          "start": 517.26,
+          "end": 526.36,
+          "py": "Méi wèntí! Yì bēi, liǎng bēi, sān bēi... shí bēi nǎichá, quánbù wěnwěn jiēzhù!",
+          "en": "No problem! One cup, two cups, three cups... all TEN cups of milk tea caught safe and steady!"
+        },
+        {
+          "start": 526.36,
+          "end": 554.33,
+          "py": "Nǎge dòngwù de bízi hěn cháng? Shéi de bízi hěn cháng?",
+          "en": ""
+        },
+        {
+          "start": 554.33,
+          "end": 566.04,
+          "py": "B! Dàxiàng de bízi hěn cháng!",
+          "en": "B! The elephant's nose is very long!"
+        },
+        {
+          "start": 566.04,
+          "end": 589.86,
+          "py": "Pause the video if you need more time ⏸️",
+          "en": "Say in Chinese to open the gate: I see a panda!"
+        },
+        {
+          "start": 589.86,
+          "end": 602.92,
+          "py": "Wǒ kàndào yì zhī xióngmāo!",
+          "en": "I see a panda!"
+        },
+        {
+          "start": 602.92,
+          "end": 615.96,
+          "py": "Tài bàng la! Dòngwùyuán lǐ zhēn hǎowán! Wǒmen kàndào le dàxiàng, hóuzi, chángjǐnglù hé dà xióngmāo, hái hē le chāojí hǎohē de nǎichá!",
+          "en": "Woohoo! The zoo is so much fun! We saw an elephant, monkeys, a giraffe, and a giant panda—and drank super yummy milk tea!"
+        },
+        {
+          "start": 615.96,
+          "end": 637.05,
+          "py": "Sam, jīntiān nǐ tīng de zhēn bàng! Wǒmen xià yí cì màoxiǎn zàijiàn!",
+          "en": "Sam, you listened so well today! See you on our next adventure!"
         }
       ]
     }

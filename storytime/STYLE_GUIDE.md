@@ -2,10 +2,10 @@
 
 Standing creative direction from Vin (updated 2026-12-28) for all future **Chinese Storytime** episodes (`ep05+`).
 
-## 0. Cadence, Length & Variety (Vin, 2026-12-28)
+## 0. Cadence, Length & Variety (Vin, updated 2027-01-01)
 
 - **3 episodes per lesson**: Every time a new GoEast Chinese lesson is uploaded, produce **3 separate Chinese Storytime episodes**, each with a **completely different subject, story, setting, and topic**, while all three weave in the new lesson's vocabulary plus earlier `vocab.json` words.
-- **Target length: ~7–8 minutes** (richer dialogue, playful banter, natural vocab repetition, and longer comedic stretches — instead of the older 4–5 min length).
+- **Target length: ~10 minutes** (updated 2027-01-01 from 7–8 min — richer dialogue, playful banter, natural vocab repetition, longer comedic stretches, and interactive listening challenges).
 - **Fresh scenery & travel**: Regularly get the characters **outside the house** to visually distinct locations (park, outer space, beach, jungle, zoo, mountains, train, aquarium, etc.) so episodes don't feel like the same room every day.
 - **Occasional new characters**: Every few episodes, introduce a fun new side/guest character (e.g., goofy Moon Aliens, a park animal, a funny chef/robot) to keep the world fresh and exciting.
 
@@ -47,6 +47,11 @@ Introduce a **new bug character every 2–3 episodes** and rotate characters in 
 - **Speed**: Keep **English at normal 100% speed** (`+0%`), and slow **ONLY Chinese pronunciation to 80% speed** (`-20%`).
 - **Clear speaker cuts**: Generate dedicated close-up character shots (1 per speaking character) alongside wide action panels, and **cut to the speaking character's close-up** whenever they talk (plus a subtle speaker badge) so Sam always knows who is speaking!
 - **Interspersed review segments with 10-second spoken recall**: Give Sam an English sentence and prompt him to say the Chinese, give a full **10-second pause**, and show clear on-screen text telling him **"Pause the video if you need more time ⏸️"**, then chime and reveal the Pinyin + 80%-speed Mandarin.
+- **Active Chinese-attention mechanics (Vin, 2027-01-01)**: Sam tends to just watch the pictures if the visuals give everything away. Build in listening-driven moments throughout each episode so he has to pay attention to the Mandarin:
+  1. **Audio-first / delayed visual reveal**: Speak a key Mandarin clue or punchline over a mystery box / closed curtain / silhouette for 2–3 seconds *before* revealing the funny picture.
+  2. **Secret Word / Magic Word mission**: Give Sam 1–2 target Mandarin words to listen for during a scene (when a character says it, something silly happens — Sam counts or shouts it).
+  3. **"Help the character!" spoken unlocks**: A character gets stuck (e.g., Xiǎojī freezes or a magic door won't open) and asks Sam to say the Mandarin phrase out loud during the pause to fix it.
+  4. **Audio-only choice ("Which one did they ask for?")**: Show 2–3 silly options on screen while a character asks for one in Mandarin (hiding the English subtitle for ~3 seconds) so Sam points/guesses from the Chinese before the reveal.
 - **Bigger English subtitles**: Use large, bold, easy-to-read English subtitles (`Fontsize 46` in 1080p ASS) stacked cleanly beneath tone-marked yellow Pinyin (`Fontsize 48`).
 - **Cartoon thumbnail**: Always keep the **enticing cartoon illustration** as the episode thumbnail (`thumb` in `episodes.json` and YouTube cover) — never a dry text title card.
 - Crisp static 1080p panels (no `zoompan` jitter), H.264 Main + 48 kHz stereo AAC MP4 under **50 MB** (`-tune stillimage -crf 25`), verified 0 decode errors (`ffmpeg -v error -i <mp4> -f null -`).
